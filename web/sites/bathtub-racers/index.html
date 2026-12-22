@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bathtub Racers</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#0f7f9a;--text:#0d3b4a;--act:#ff7a3a;--on-act:#fff;overflow:hidden}
+.out{position:absolute;z-index:4;top:10px;right:10px}.out .btn{min-height:44px;padding:.3em .9em;background:#fff;color:#0d3b4a}
+.dock{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(#0f7f9ad9,#36c1d6d9)}.dock>div{width:min(1060px,100%);margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:320px 1fr;gap:18px 26px;align-items:start}
+.dock h1{grid-column:1/-1;color:#fff;margin:0;text-shadow:0 4px 0 #0a5468}.dock h2{color:#fff;font-size:1.3rem;margin:0 0 8px;text-shadow:0 2px 0 #0a5468}
+.yard{background:#fff;border-radius:30px;padding:16px;box-shadow:0 8px 0 #0a546855;text-align:center;display:grid;gap:10px}.yard canvas{width:100%;height:150px;border-radius:20px;background:#8fe3f0}.yard h3{margin:0;font-size:1.4rem}.yard p{margin:0;min-height:3em}.pickb{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.seg{display:flex;gap:4px;background:#dff6fa;border-radius:18px;padding:4px}.seg button{flex:1;border:0;background:none;border-radius:14px;min-height:46px;padding:0 6px;font:700 1rem/1.05 var(--plain);color:#0d3b4a;cursor:pointer}.seg button[aria-pressed=true]{background:#ff7a3a;color:#fff}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}.dish{border:0;border-radius:36px 36px 30px 30px;background:var(--c);padding:10px 8px 12px;cursor:pointer;font:700 1rem/1.15 var(--plain);color:#0d3b4a;box-shadow:inset 0 -7px 0 #0002,inset 0 5px 0 #fff7,0 7px 0 #0a546855;transition:transform .4s cubic-bezier(.3,2.4,.5,1);display:grid;justify-items:center;align-content:start;gap:4px}.dish canvas{width:112px;height:78px}.dish:hover{transform:translateY(-6px) rotate(-2deg)}.dish:active{transform:scale(.94)}.dish.shut{filter:saturate(.3);opacity:.65}.dish i{font:400 1rem/1 var(--puffy);color:#c05a00;height:1rem;letter-spacing:2px}
+.cups{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}.cup{flex:1 1 200px;border:0;border-radius:26px;background:linear-gradient(#ffe48a,#ffc233);color:#5a3a00;font:400 1.3rem/1.1 var(--puffy);padding:14px 18px;cursor:pointer;box-shadow:inset 0 -7px 0 #0002,0 7px 0 #0a546855;transition:transform .4s cubic-bezier(.3,2.4,.5,1);text-align:left}.cup small{display:block;font:700 1rem/1.3 var(--plain)}.cup:hover{transform:translateY(-5px) rotate(-1deg)}
+.board{display:grid;gap:7px;margin:12px 0;text-align:left}.board div{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;background:#e8f8fb;border-radius:14px;padding:7px 12px;line-height:1.2}.board b{font:400 1.3rem/1 var(--puffy);color:#ff7a3a}.board .you{background:#ffeebc}.board small{display:block;font-size:.95rem;color:#3d6673}.board span:last-child{font:400 1.05rem var(--puffy)}
+@media(max-width:760px){.dock>div{grid-template-columns:minmax(0,1fr);padding:14px 12px 30px}.yard canvas{height:120px}.yard p{min-height:0}.dishes{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}.dish canvas{width:90px;height:62px}.dish{font-size:.95rem}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
