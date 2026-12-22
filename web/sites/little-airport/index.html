@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Airport</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#4fc3ee;--text:#2a1c3d;--act:#ff7a2a;--on-act:#fff;overflow:hidden}canvas{touch-action:none}
+.say{position:absolute;z-index:4;top:8px;left:50%;translate:-50% 0;width:max-content;max-width:min(560px,100% - 20px);background:#2a1c3de8;color:#fff;border-radius:18px;padding:8px 20px 9px;font-size:1.08rem;line-height:1.3;text-align:center;text-wrap:balance;border-bottom:5px solid #ffd23a;pointer-events:none}.say b{display:block;font:400 1.3rem/1.15 var(--puffy);color:#ffd23a}.say.new{animation:drop .4s cubic-bezier(.3,1.7,.5,1)}@keyframes drop{from{transform:translateY(-14px) scale(.95)}}
+.dock{position:absolute;z-index:4;left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:space-between;pointer-events:none}.dock .btn{pointer-events:auto;--text:#2a1c3d;--page:#fff;background:#fff;color:#2a1c3d;min-height:46px;padding:.4em 1em}.dock .btn[aria-pressed=true]{background:#ffd23a}.dock div{display:flex;gap:8px}
+.home{position:absolute;inset:0;z-index:5;display:grid;align-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:radial-gradient(circle at 50% 50%,#1b2a6a90,#1b2a6a18 70%)}.home h1{margin:0;color:#fff;font-size:clamp(2.6rem,9vw,5.4rem);line-height:1;text-shadow:0 5px 0 #ff7a2a,0 12px 24px #0006}.home p{margin:0;color:#fff;font-size:1.2rem;max-width:30ch;text-wrap:balance}.board{background:#2a1c3d;color:#ffd23a;font:400 1.35rem/1.2 var(--puffy);border-radius:16px;padding:12px 24px;border:4px solid #fff;letter-spacing:.02em}.home .row{justify-content:center}.home .btn.soft{background:#fff;color:#2a1c3d}.home .btn[aria-pressed=true]{background:#ffd23a}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.book div{border-radius:18px;padding:8px 8px 12px;text-align:center;font-size:1rem;line-height:1.25;background:#dff4ff;color:#2a1c3d}.book div.no{background:#e8e6f0;color:#6a6288}.book canvas{width:134px;height:100px}.book b{display:block;font:400 1.12rem/1.2 var(--puffy);margin-bottom:3px}.book i{display:inline-block;margin-top:6px;font-style:normal;border:2px dashed #e8407a;color:#c82a62;border-radius:8px;padding:0 8px;rotate:-3deg}
+.card{width:100%;border-radius:12px;border:8px solid #fff;box-shadow:0 6px 20px #1a0b4640;display:block}
+@media(max-width:600px){.dock .btn{padding:.35em .7em;font-size:1rem}.say b{font-size:1.18rem}.say{font-size:1rem;padding:6px 14px 8px}.book{grid-template-columns:1fr 1fr;gap:8px}.book canvas{width:120px;height:90px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
