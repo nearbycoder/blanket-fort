@@ -22,11 +22,12 @@ const recent = new Map();
 export function sfx(name, { vol = 1, rate = 1, at = 0, pan = 0, loop = LOOPS.has(name) } = {}) {
   let live = null, dead = false; const handle = { stop() { dead = true; live?.stop(); } };
   if (!can() || !level.sfx) return handle;
-  const now = performance.now(); if (now - (recent.get(name) ?? 0) < 35) return handle; recent.set(name, now);
+  const now = performance.now(); if (now - (recent.get(name) ?? -99) < 35) return handle; recent.set(name, now);
   (async () => {
     const list = EFFECTS[name];
-    if (!list?.length) { const play = await synthReady(); if (!dead) live = play(name, { vol, rate, at, pan }); return; }
-    const b = await load(list[Math.floor(Math.random() * list.length)]); if (dead || !b) return;
+    const b = list?.length ? await load(list[Math.floor(Math.random() * list.length)]) : null; if (dead) return;
+    if (!b) { const play = await synthReady(); if (!dead) live = play(name, { vol, rate, at, pan }); return; }
+    if (!loop && performance.now() - now > 1200) return; // too late to be any use
     const { a, s } = desk(), n = a.createBufferSource(), g = a.createGain(), p = a.createStereoPanner(), t = a.currentTime + at; n.buffer = b; n.loop = loop; n.playbackRate.value = rate * (loop ? 1 : .95 + Math.random() * .1); p.pan.value = pan;
     g.gain.setValueAtTime(loop ? 0 : vol, t); if (loop) g.gain.linearRampToValueAtTime(vol, t + .6); n.connect(g).connect(p).connect(s); n.start(t); n.onended = () => { g.disconnect(); p.disconnect(); };
     live = { stop() { const e = a.currentTime; g.gain.cancelScheduledValues(e); g.gain.setTargetAtTime(0, e, .12); n.stop(e + .7); } };

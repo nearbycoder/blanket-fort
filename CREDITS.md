@@ -18,6 +18,8 @@ The fort has its own synthesiser, in `web/shared/band`. Its songs and sounds wer
 
 Ten of the songs are recordings in `web/shared/band/takes`. They were made for the fort on a home computer with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) (MIT), from descriptions written for this project. Gemini Neon listened to every take, chose the best and trimmed them into loops. They are MIT too.
 
+Many of the sounds, such as the animals, the rain and the campfire, are recordings in the same folder. They were made the same way with [MOSS-SoundEffect v2](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) (Apache-2.0). Gemini Neon listened to each one next to the synthesiser's version, and only the clearly better ones were kept. The clips are MIT like the rest.
+
 ## d3-celestial
 
 Copyright (c) 2015, Olaf Frohn

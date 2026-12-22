@@ -28,7 +28,7 @@ export const noisy = {
   make(W, H) {
     load(); let w = W, hh = H, t = 0, last = -1, spots = [], notes = []; const pop = {};
     const lay = () => { const cols = w < 520 ? 4 : w < 900 ? 6 : 8, rows = Math.ceil(16 / cols), top = 74, room = hh - top - 128, cw = w / cols, ch = room / rows, r = Math.min(cw * .46, ch * .48, 92); spots = NAMES.map((n, i) => ({ n, r, x: cw * (i % cols + .5), y: top + ch * (Math.floor(i / cols) + .5) })); };
-    const poke = (x, y) => { const i = spots.findIndex((s) => Math.hypot(s.x - x, s.y - y) < s.r); if (i === last) return; last = i; if (i < 0) return; const s = spots[i]; pop[s.n] = 1; sfx(s.n === 'lion' ? 'lion-small' : s.n, { pan: (s.x / w - .5) * 1.2 }); for (let k = 0; k < 6; k++) notes.push({ x: s.x, y: s.y - s.r * .7, vx: (Math.random() - .5) * 190, vy: -110 - Math.random() * 150, a: 1, c: ['#ffd66b', '#ff8fc4', '#8fe8ff', '#fff'][k % 4], g: k % 2 ? '\u266a' : '\u266b' }); };
+    const poke = (x, y) => { const i = spots.findIndex((s) => Math.hypot(s.x - x, s.y - y) < s.r); if (i === last) return; last = i; if (i < 0) return; const s = spots[i]; pop[s.n] = 1; sfx({ lion: 'lion-small', monkey: 'giggle', penguin: 'squeak' }[s.n] ?? s.n, { rate: s.n === 'monkey' ? 1.35 : 1, pan: (s.x / w - .5) * 1.2 }); for (let k = 0; k < 6; k++) notes.push({ x: s.x, y: s.y - s.r * .7, vx: (Math.random() - .5) * 190, vy: -110 - Math.random() * 150, a: 1, c: ['#ffd66b', '#ff8fc4', '#8fe8ff', '#fff'][k % 4], g: k % 2 ? '\u266a' : '\u266b' }); };
     lay();
     return { size(a, b) { w = a; hh = b; lay(); }, down(x, y) { last = -1; poke(x, y); }, move: poke, up() { last = -1; },
       draw(c, a, b, dt) {

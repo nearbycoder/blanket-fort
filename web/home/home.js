@@ -1,4 +1,5 @@
 import { h, $, api, ready, save, sound, drag, rnd, calm, oops, dayNumber } from '/shared/fort.js';
+import { sfx } from '/shared/sounds.js';
 import { bunny } from '/shared/art.js';
 import { ROOMS } from '/shared/rooms.js';
 import { JOKES } from '/shared/bits.js';
@@ -28,7 +29,7 @@ function draw() {
 function pockets() {
   const time = h('div', { class: 'big' }), date = h('div'), tick = () => { const d = new Date(); time.textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); date.textContent = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }); }; tick(); clearInterval(pockets.t); pockets.t = setInterval(tick, 5000);
   const note = h('textarea', { 'aria-label': 'Sticky note', placeholder: 'Remember...', maxlength: 500 }); save.get('note', '').then((v) => { note.value = v; }, () => {}); let t; note.oninput = () => { clearTimeout(t); t = setTimeout(() => save.set('note', note.value), 600); };
-  const die = h('button', { class: 'btn', style: 'font:400 3rem/1 var(--puffy);min-height:92px', 'aria-label': 'Roll the dice', onclick: () => { let n = 0; const go = () => { die.textContent = 1 + Math.floor(Math.random() * 6); sound.tick(); if (n++ < 9) setTimeout(go, 40 + n * 12); }; go(); } }, '6');
+  const die = h('button', { class: 'btn', style: 'font:400 3rem/1 var(--puffy);min-height:92px', 'aria-label': 'Roll the dice', onclick: () => { let n = 0; sfx('dice'); const go = () => { die.textContent = 1 + Math.floor(Math.random() * 6); if (n++ < 9) setTimeout(go, 40 + n * 12); }; go(); } }, '6');
   const j = JOKES[dayNumber() % JOKES.length], end = h('p', { hidden: true, style: 'margin:0;font-weight:700' }, j[1]);
   const out = h('output', '0'); let a = null, op = null, cur = '';
   const show = (v) => { out.textContent = v === '' ? '0' : Number.isFinite(+v) ? String(+(+v).toPrecision(10)) : 'Oops'; };
