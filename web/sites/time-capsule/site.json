@@ -1,0 +1,4 @@
+{ "name": "The Time Capsule", "wing": "together", "order": 46.4, "blurb": "Fill a tin, bury it under the tree, and dig it up when you are older.", "patch": "#6a5acd",
+  "words": ["time", "capsule", "bury", "dig", "future", "memory", "letter", "birthday", "tin", "treasure", "height"], "links": ["my-page", "time-train"], "song": "wonder",
+  "makes": { "capsule": ["Then and now", "a then and now"] },
+  "bunny": { "name": "Later", "fluff": "#b8a8e8", "ears": "flop", "wears": "scarf", "about": "Buried a biscuit last year. Is trying very hard not to think about it." } }
