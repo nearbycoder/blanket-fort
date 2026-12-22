@@ -1,10 +1,11 @@
 // Each machine: steps to read, start() for its state, and draw(). x and y run from 0 to 100 in a square.
+// It can also have knobs: [[what it changes in the state, label, lowest, highest, step]] for sliders, and demo(s, t, dt) for how it shows off on the wall. More of them in more-rigs.js.
 import { clamp } from '/shared/fort.js';
-const ink = '#1d2350', T = Math.PI * 2;
-const line = (c, pts, w, col, cap = 'round') => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = cap; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
-const ball = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, T); c.fill(); };
-const box = (c, x, y, w, h, r, col) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
-const label = (c, s, x, y, col = '#fff') => { c.fillStyle = col; c.font = '400 4.2px "Bagel Fat One"'; c.textAlign = 'center'; c.fillText(s, x, y); };
+export const ink = '#1d2350', T = Math.PI * 2;
+export const line = (c, pts, w, col, cap = 'round') => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = cap; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
+export const ball = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, Math.max(0, r), 0, T); c.fill(); };
+export const box = (c, x, y, w, h, r, col) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); };
+export const label = (c, s, x, y, col = '#fff') => { c.fillStyle = col; c.font = '400 4.2px "Bagel Fat One"'; c.textAlign = 'center'; c.fillText(s, x, y); };
 export function gear(c, x, y, r, n, a, col, hub = '#fff7e2') { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = col; c.beginPath(); const d = T / n; for (let i = 0; i < n; i++) { const b = i * d; for (const [k, q] of [[-.27, r - 1.8], [-.15, r + 1.8], [.15, r + 1.8], [.27, r - 1.8]]) c.lineTo(Math.cos(b + k * d) * q, Math.sin(b + k * d) * q); } c.fill(); c.fillStyle = '#0002'; c.beginPath(); c.arc(0, 0, r * .68, 0, T); c.fill(); c.fillStyle = col; for (let i = 0; i < 4; i++) { c.rotate(T / 4); c.fillRect(-r * .1, 0, r * .2, r * .75); } ball(c, 0, 0, r * .28, hub); ball(c, 0, 0, r * .1, ink); c.restore(); }
 
 export const RIGS = {
