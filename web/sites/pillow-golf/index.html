@@ -5,11 +5,13 @@
 <title>Pillow Golf</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
 <style>
 body{--page:#3b2a86;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:radial-gradient(circle at 50% 20%,#6a55c8,#2a1c66)}
+body{transition:background .5s}body.wet{background:repeating-linear-gradient(0deg,#0b6f9a55 0 3px,transparent 3px 74px),repeating-linear-gradient(90deg,#0b6f9a55 0 3px,transparent 3px 74px),radial-gradient(circle at 50% 20%,#7fd8f0,#2a8fc0)}
 .full canvas{cursor:grab}.hud small{font:700 1rem var(--plain);opacity:.85}
 .say2{position:absolute;left:50%;bottom:76px;translate:-50% 0;background:#fff;color:#1d2350;border-radius:20px;padding:10px 20px;font:400 1.25rem/1.2 var(--puffy);width:max-content;max-width:calc(100% - 30px);text-align:center;opacity:0;scale:.6;transition:all .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none;box-shadow:0 5px 0 #0004}.say2.on{opacity:1;scale:1}
-.skip{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}.skip .btn{pointer-events:auto;min-height:44px}
+.skip{gap:8px;position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}.skip .btn{pointer-events:auto;min-height:44px}
 .titlecard[hidden]{display:none}.card9{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:14px 0}.card9 div{background:#eef2ff;border-radius:10px;padding:6px 0}.card9 span,.card9 i{display:block;font:700 .8rem var(--plain);color:#5a639c}.card9 b{font:400 1.4rem/1.2 var(--puffy)}
 @media(max-width:480px){.card9{grid-template-columns:repeat(5,1fr)}}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.course{border:0;border-radius:20px;padding:12px;cursor:pointer;color:#1d2350;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #0003;transition:transform .3s cubic-bezier(.3,2.4,.5,1);font-family:var(--plain)}.course:hover,.course:focus-visible{transform:translateY(-5px) rotate(-1deg)}.c0{background:#e3d8ff}.c1{background:#c8f0ff}.course i{width:100%;max-width:140px}.course b{font:400 1.35rem var(--puffy)}.course small{line-height:1.25;font-size:.9rem}.course em{font:700 .9rem var(--plain);background:#fff;border-radius:9px;padding:2px 9px}
 </style>
 </head>
 <body><main id="main"></main><script type="module" src="site.js"></script></body>
