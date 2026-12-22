@@ -1,9 +1,9 @@
 // Each creature is drawn facing right, around 0,0, about 100 units long.
-const P = (c, fill, d) => { c.fillStyle = fill; c.fill(new Path2D(d)); };
-const L = (c, col, w, d) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.stroke(new Path2D(d)); };
-const O = (c, fill, x, y, rx, ry = rx) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
-const eye = (c, x, y, r = 4) => { O(c, '#fff', x, y, r * 1.5); O(c, '#111', x + r * .3, y, r * .85); };
-const fish = (body, fin, { tall = 20, stripes, mouth } = {}) => (c, t) => {
+export const P = (c, fill, d) => { c.fillStyle = fill; c.fill(new Path2D(d)); };
+export const L = (c, col, w, d) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.stroke(new Path2D(d)); };
+export const O = (c, fill, x, y, rx, ry = rx) => { c.fillStyle = fill; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
+export const eye = (c, x, y, r = 4) => { O(c, '#fff', x, y, r * 1.5); O(c, '#111', x + r * .3, y, r * .85); };
+export const fish = (body, fin, { tall = 20, stripes, mouth } = {}) => (c, t) => {
   const w = Math.sin(t * 7) * 7; P(c, fin, `M-34 0L-56 ${-16 + w}Q-48 0 -56 ${16 + w}z`); P(c, fin, `M-12 ${-tall + 4}Q0 ${-tall - 16} 18 ${-tall + 6}zM-6 ${tall - 4}Q2 ${tall + 10} 12 ${tall - 6}z`); O(c, body, 0, 0, 40, tall);
   if (stripes) { c.save(); c.beginPath(); c.ellipse(0, 0, 40, tall, 0, 0, 7); c.clip(); c.fillStyle = stripes; for (const x of [-26, -4, 16]) c.fillRect(x, -40, 8, 80); c.restore(); } eye(c, 24, -4); L(c, mouth ?? '#0006', 2, 'M37 6q-6 2-9 0');
 };
@@ -25,8 +25,8 @@ export const SEA = [
   { name: 'Gulper eel', at: 1900, size: 1.2, slow: .6, fact: 'It is nearly all mouth. It can swallow something bigger than itself, then its tummy stretches to fit.', draw(c, t) { let d = 'M10 0'; for (let x = 5; x > -95; x -= 5) d += `L${x} ${Math.sin(x * .07 + t * 3) * (12 - x * .1)}`; L(c, '#23232e', 7, d); P(c, '#2e2e3c', `M4 -8L52 ${-20 - Math.sin(t) * 6}Q30 0 50 ${26 + Math.sin(t) * 8}Q14 34 4 6z`); eye(c, 40, -14, 2); O(c, '#ff8fae', -94, 0, 4); } },
   { name: 'Sperm whale', at: 2200, size: 2.7, slow: .6, read: 'whale', fact: 'Sperm whales dive down here to hunt squid. They can hold their breath for more than an hour.', draw(c, t) { const w = Math.sin(t * 1.5) * 6; P(c, '#57606b', `M64 -16Q66 14 40 14L-10 18Q-40 14 -56 ${4 + w}L-76 ${12 + w} -70 ${w} -76 ${-12 + w} -54 ${-4 + w}Q-24 -22 20 -24 60 -26 64 -16z`); L(c, '#39414a', 2, 'M58 12Q36 8 20 9'); P(c, '#454d57', 'M10 12L0 28 24 14z'); O(c, '#111', 22, 4, 1.8); } },
   { name: 'Dumbo octopus', at: 3500, size: .9, read: 'octopus', fact: 'It flaps the fins on its head to swim, so people named it after a flying elephant. It lives deeper than any other octopus.', draw: octo('#f2a07b', true) },
-  { name: 'Tripod fish', at: 4300, size: .9, slow: 0, fact: 'It stands on the mud on three long, stiff fins and waits for food to bump into it.', draw(c, t) { L(c, '#b9c2cb', 2, 'M10 10L22 56M10 -10L16 56M-36 0L-58 56'); fish('#8c97a3', '#6f7a86', { tall: 11 })(c, t * .3); } },
-  { name: 'Sea pig', at: 5000, size: .7, slow: .3, fact: 'Not a pig at all. It is a sea cucumber that walks across the mud on water-filled legs.', draw(c, t) { for (let i = 0; i < 6; i++) L(c, '#f0a9b4', 6, `M${-28 + i * 11} 14l${Math.sin(t * 3 + i) * 4} 18`); O(c, '#f7c1c9', 0, 0, 40, 20); L(c, '#f0a9b4', 4, 'M-10 -18l-6 -18M8 -19l6 -18M26 -14l12 -12'); O(c, '#d98592', 38, 6, 6); } },
+  { name: 'Tripod fish', at: 4300, size: .9, rock: true, drop: 52, slow: 0, fact: 'It stands on the mud on three long, stiff fins and waits for food to bump into it.', draw(c, t) { L(c, '#b9c2cb', 2, 'M10 10L22 56M10 -10L16 56M-36 0L-58 56'); fish('#8c97a3', '#6f7a86', { tall: 11 })(c, t * .3); } },
+  { name: 'Sea pig', at: 5000, size: .7, rock: true, slow: .3, fact: 'Not a pig at all. It is a sea cucumber that walks across the mud on water-filled legs.', draw(c, t) { for (let i = 0; i < 6; i++) L(c, '#f0a9b4', 6, `M${-28 + i * 11} 14l${Math.sin(t * 3 + i) * 4} 18`); O(c, '#f7c1c9', 0, 0, 40, 20); L(c, '#f0a9b4', 4, 'M-10 -18l-6 -18M8 -19l6 -18M26 -14l12 -12'); O(c, '#d98592', 38, 6, 6); } },
   { name: 'Cusk eel', at: 6300, size: .9, fact: 'Cusk eels are some of the deepest fish in the sea. One kind was found more than 8 kilometres down.', draw(c, t) { let d = 'M36 0'; for (let x = 30; x > -70; x -= 5) d += `L${x} ${Math.sin(x * .06 + t * 3) * 6}`; L(c, '#d8b8a4', 13, d); O(c, '#d8b8a4', 34, 0, 16, 11); O(c, '#5e4a40', 40, -3, 2); } },
   { name: 'Snailfish', at: 7900, size: .8, read: 'fish', fact: 'Soft, pink and squishy. The water here pushes as hard as an elephant standing on your thumb, and the snailfish is just fine.', draw: fish('#f7ccd4', '#eab1bd', { tall: 17 }) },
   { name: 'Deep sea jelly', at: 9000, size: .8, glow: true, read: 'jellyfish', fact: 'Jellyfish have no brain, no heart and no bones, and they live at almost every depth of the sea.', draw: jelly('#ff9a6b') },
