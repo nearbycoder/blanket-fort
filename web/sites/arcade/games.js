@@ -6,6 +6,9 @@ import { picture, stamp, shape } from '/shared/scenery.js';
 import { pinball } from './pinball.js';
 import { sound, beep, hush } from './hush.js';
 import { toast, roofs, visitors } from './more.js';
+import { crumbs, ducks, mole } from './extra1.js';
+import { jelly, bumble, sub } from './extra2.js';
+import { tennis, band, climb } from './extra3.js';
 export { hush };
 const face = (o) => picture(bunny(o)), svg = (s) => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const draw = (c, kind, x, y, r, colour, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = colour; shape(c, kind, r); c.restore(); };
@@ -148,4 +151,10 @@ const tickle = {
 };
 addEventListener('keydown', (e) => { if (location.hash === '#tickle' && /^[1-9]$/.test(e.key)) tickle.now?.key(e.key - 1); });
 
-export const GAMES = [snake, toast, pillows, clouds, pinball, visitors, mop, roofs, tickle];
+// The hall has three rooms of six. Walking off the end of one brings you into the next.
+export const ROOMS = [
+  { name: 'Kitchen', colour: '#ff9d5c', wall: [62, 20, 70], glow: [150, 52, 96], games: [snake, toast, crumbs, jelly, tennis, pillows] },
+  { name: 'Moon Room', colour: '#7ab4ff', wall: [12, 10, 58], glow: [52, 44, 150], games: [pinball, visitors, band, mop, roofs, clouds] },
+  { name: 'Garden', colour: '#7be07a', wall: [6, 40, 56], glow: [20, 108, 100], games: [ducks, mole, tickle, bumble, sub, climb] },
+];
+export const GAMES = ROOMS.flatMap((r) => r.games);
