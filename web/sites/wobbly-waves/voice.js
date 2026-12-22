@@ -1,0 +1,23 @@
+// Every sound in here is made on the spot. Nothing is ever listened to: there is no microphone.
+import { audio } from '/shared/fort.js';
+import { level } from '/shared/sounds.js';
+let out; const cache = new Map();
+export function bus() { const a = audio(); if (!out) { out = a.createGain(); out.gain.value = 0; const c = a.createDynamicsCompressor(); out.connect(c).connect(a.destination); document.addEventListener('visibilitychange', loud); } loud(); return { a, out }; }
+export const loud = () => { if (out) out.gain.setTargetAtTime(document.hidden ? 0 : level.sfx * .6, out.context.currentTime, .03); };
+// a note that keeps going until you tell it to stop
+export function voice() {
+  let o, g, lp; return {
+    set({ f, v = 0, type, table, cut = 9000 }) { if (!o) { if (v <= .0005) return; const { a, out } = bus(); o = a.createOscillator(); g = a.createGain(); lp = a.createBiquadFilter(); g.gain.value = 0; o.connect(lp).connect(g).connect(out); o.frequency.value = f; o.start(); } const now = o.context.currentTime; if (table) o.setPeriodicWave(table); else if (type && o.type !== type) o.type = type; o.frequency.setTargetAtTime(f, now, .018); lp.frequency.setTargetAtTime(cut, now, .03); g.gain.setTargetAtTime(v, now, .025); },
+    stop() { if (!o) return; const now = o.context.currentTime; g.gain.setTargetAtTime(0, now, .04); o.stop(now + .3); o = null; },
+  };
+}
+// the shape of a wave, turned into sound: how much of each higher wave is hiding in it
+export function shape(t) { const { a } = bus(), n = t.length, K = 32, re = new Float32Array(K), im = new Float32Array(K); for (let k = 1; k < K; k++) { let r = 0, s = 0; for (let i = 0; i < n; i++) { const q = 2 * Math.PI * k * i / n; r += t[i] * Math.cos(q); s += t[i] * Math.sin(q); } re[k] = 2 * r / n; im[k] = 2 * s / n; } return a.createPeriodicWave(re, im, { disableNormalization: true }); }
+const play = (buf, v, rate = 1) => { const { a, out } = bus(), s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; s.playbackRate.value = rate; g.gain.value = v; s.connect(g).connect(out); s.start(); };
+// a plucked string: a burst of fizz running round and round a loop exactly as long as the string, getting smoother each time
+export function pluck(f, v = .5, soft = .5) { const { a } = bus(), R = a.sampleRate, key = `${Math.round(f)}|${soft > .5}`; let b = cache.get(key); if (!b) { const n = Math.max(2, Math.round(R / f)), len = Math.round(R * 2.2), d = new Float32Array(len), ring = new Float32Array(n); let q = 0; for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; q += (w - q) * (soft > .5 ? .3 : .75); ring[i] = q; } const keep = Math.min(.9985, .9945 + f / 200000); for (let i = 0; i < len; i++) { const j = i % n; d[i] = ring[j]; ring[j] = (ring[j] + ring[(j + 1) % n]) * .5 * keep; } b = a.createBuffer(1, len, R); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); for (let i = 0; i < len; i++) d[i] *= Math.min(1, (len - i) / 4000) / (m || 1); b.copyToChannel(d, 0); if (cache.size > 90) cache.clear(); cache.set(key, b); } play(b, v * 1.4, f / (R / Math.max(2, Math.round(R / f)))); }
+const env = (f, v, len, type = 'sine') => { const { a, out } = bus(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0004, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len + .05); };
+export const ting = (f) => { env(f, .4, 1.5); env(f * 2.76, .13, .7); env(f * 5.4, .06, .3); };
+export function toot(f, len = .9) { const { a, out } = bus(), t = a.currentTime, o = a.createOscillator(), g = a.createGain(), n = a.createBufferSource(), bp = a.createBiquadFilter(), ng = a.createGain(), b = a.createBuffer(1, a.sampleRate * (len + .2), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; n.buffer = b; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 6; o.frequency.setValueAtTime(f * .97, t); o.frequency.linearRampToValueAtTime(f, t + .1); for (const [q, v] of [[g, .4], [ng, .45]]) { q.gain.setValueAtTime(0, t); q.gain.linearRampToValueAtTime(v, t + .09); q.gain.setValueAtTime(v, t + len * .7); q.gain.linearRampToValueAtTime(0, t + len); } o.connect(g).connect(out); n.connect(bp).connect(ng).connect(out); o.start(t); n.start(t); o.stop(t + len + .1); n.stop(t + len + .1); }
+export const boom = (f) => { env(f, .6, .5); env(f * 1.59, .25, .3); env(f * 2.14, .12, .2); };
+export const NOTE = { C: 261.63, D: 293.66, E: 329.63, F: 349.23, G: 392, A: 440, B: 493.88 };
