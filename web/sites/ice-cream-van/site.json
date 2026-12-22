@@ -1,0 +1,4 @@
+{ "name": "The Ice Cream Van", "wing": "play", "order": 29.83, "blurb": "Drive to the seaside, the castle or the Moon. Ring the chime, stack the scoops and pour the sauce.", "patch": "#5fc4f0",
+  "words": ["ice cream", "van", "truck", "cone", "scoop", "sprinkles", "shop", "drive", "food", "flavour", "summer"], "links": ["bunny-bakery", "little-cooks", "weather-machine"], "song": "party",
+  "makes": { "icecream": ["Ice cream", "an ice cream"] },
+  "bunny": { "name": "Ninety-Nine", "fluff": "#fff3cf", "ears": "one", "wears": "scarf", "about": "Lives in the freezer. Says it is a bit warm in there." } }
