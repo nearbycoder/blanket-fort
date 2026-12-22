@@ -1,0 +1,4 @@
+{ "name": "Raise a Dragon", "wing": "play", "order": 29.86, "blurb": "Warm an egg, meet whoever is inside, and grow up together. How you play decides which dragon.", "patch": "#7a62d0",
+  "words": ["dragon", "egg", "hatch", "pet", "baby", "flying", "cave", "tricks", "fire", "magic", "look after"], "links": ["little-airport", "potion-pot", "tiny-zoo"], "song": "wonder",
+  "makes": { "dragon": ["Dragon", "a dragon"] },
+  "bunny": { "name": "Cinder", "fluff": "#b0a4b8", "ears": "short", "wears": "scarf", "about": "Was a white bunny once. Then a dragon sneezed." } }

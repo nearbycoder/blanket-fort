@@ -1,0 +1,4 @@
+{ "name": "Teddy Hospital", "wing": "play", "order": 29.81, "blurb": "Toys with funny troubles are waiting. Listen, look, stitch, and send them home happy.", "patch": "#3fb99a",
+  "words": ["teddy", "hospital", "doctor", "nurse", "toys", "bandage", "xray", "vet", "poorly", "medicine", "better"], "links": ["body-works", "toy-box", "quiet-corner"], "song": "together",
+  "makes": { "getwell": ["Get-well card", "a get-well card"] },
+  "bunny": { "name": "Plaster", "fluff": "#ffe0c2", "ears": "flop", "wears": "bow", "about": "Has never been poorly, but does like the stickers." } }
