@@ -1,5 +1,5 @@
-dist/
-data/
+/dist/
+/data/
 node_modules/
 *.log
 app/out/
