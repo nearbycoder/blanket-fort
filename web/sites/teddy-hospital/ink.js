@@ -1,5 +1,5 @@
 // Soft, round, stuffed-looking drawing on a canvas. const p = ink(ctx); p.ball(0, 0, 40, 30, '#f80');
-const T = 6.2832, paths = new Map(), path = (d) => { if (!paths.has(d)) paths.set(d, new Path2D(d)); return paths.get(d); };
+const T = 6.2832, paths = new Map(), path = (d) => { if (!paths.has(d)) { if (paths.size > 900) paths.clear(); paths.set(d, new Path2D(d)); } return paths.get(d); };
 const tuft = new Path2D(); for (let i = 0; i < 58; i++) { const a = i / 58 * T, b = (i + .5) / 58 * T, q = 1.005 + (i * 7 % 5) * .008; tuft.lineTo(Math.cos(a) * .97, Math.sin(a) * .97); tuft.lineTo(Math.cos(b) * q, Math.sin(b) * q); } tuft.closePath();
 export function ink(c) {
   const shade = c.createRadialGradient(-.35, -.45, .05, 0, 0, 1.08); shade.addColorStop(0, '#ffffff66'); shade.addColorStop(.45, '#ffffff00'); shade.addColorStop(.72, '#1a0b4600'); shade.addColorStop(1, '#1a0b4640');
