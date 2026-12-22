@@ -2,6 +2,9 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { COURSES, tee, roll, rolling, hit } from '../web/sites/pillow-golf/course.js';
 import { LEVELS, CHUNKS, join, start, tick, surprise } from '../web/sites/sock-jump/world.js';
+import { area, lay, push as nudge, step as topple } from '../web/sites/domino-day/run.js'; import { IDEAS as TABLES, CHALLENGES } from '../web/sites/domino-day/plans.js';
+import { begin, step as slide } from '../web/sites/doodle-sled/ride.js'; import { HILLS, JOBS } from '../web/sites/doodle-sled/hills.js';
+import { board, step as tumble, solved } from '../web/sites/marble-run/board.js'; import { LEVELS as MARBLES, IDEAS as BOARDS } from '../web/sites/marble-run/plans.js';
 const MOVES = [{ right: true }, { right: true, jump: true }, { jump: true }, {}, { left: true }, { left: true, jump: true }];
 function solve(rows, limit = 60000, done = (c) => c.out === 'home') {
   const first = start(rows.map((r) => r.replaceAll('o', ' '))), heap = Array.from({ length: first.W * 2 + 2 }, () => []), seen = new Set(); let top = 0, n = 0; const push = (s) => { const k = Math.max(0, Math.floor(s.x * 2)); heap[k].push(s); top = Math.max(top, k); }; push(first);
@@ -29,5 +32,17 @@ LEVELS.forEach((l, i) => test(`Sock Jump level ${i + 1} hides a lost sock that c
 test('any chunk can follow any other, so surprise levels can be finished', async () => { // nearly a thousand pairs, so four robots share them
   const stuck = await Promise.all([0, 1, 2, 3].map((part) => new Promise((ok, no) => { const w = new Worker(new URL(import.meta.url), { workerData: part }); w.once('message', ok); w.once('error', no); }))); assert.deepEqual(stuck.flat(), []);
 });
+// Dominoes: one push has to reach every domino and every toy, on a big table and on a small one.
+const tables = [[1280, 744], [390, 788], [820, 1124]], shove = (T) => { nudge(T, T.doms[0], 1); let n = 0; while (topple(T, 1 / 120) && n++ < 20000); return T.things.every((g) => g.on); };
+for (const [name, f] of Object.entries(TABLES)) test(`Domino Day: ${name} falls all the way`, () => { for (const [w, h] of tables) { const A = area(w, h), T = lay(f(A.h > A.w), w, h); assert.ok(shove(T) && T.doms.every((d) => d.go), `${w} wide`); } });
+CHALLENGES.forEach((c, i) => test(`Domino Day challenge ${i + 1} can be done, and not by doing nothing`, () => { for (const [w, h] of tables) { const A = area(w, h), o = { flip: A.h > A.w, fixed: c.s.length }, set = (more) => lay({ strokes: [...c.s, ...more], extras: c.x, ponds: c.p, tidy: true }, w, h, o); assert.ok(shove(set(c.sol)), `${w} wide`); assert.ok(!shove(set([]))); } }));
+// Sleds: every ready hill gets the bunny to the flag past every star, and every puzzle needs its missing bit.
+const sled = (lines, things) => { const s = begin(); for (let i = 0; i < 1500 && !s.won && !s.out && s.p[0].y < 5000; i++) slide(s, lines, things); return !!s.won && things.every((g, i) => g[0] !== 'star' || s.got.has(i)); };
+for (const q of HILLS) test(`Doodle Sled: ${q.name} gets to the flag`, () => assert.ok(sled(q.lines, q.things)));
+for (const q of JOBS) test(`Doodle Sled puzzle: ${q.name} can be finished, and not by doing nothing`, () => { assert.ok(sled([...q.lines, ...q.sol], [...q.things, ...q.add ?? []])); assert.ok(!sled(q.lines, q.things)); });
+// Marbles: each puzzle's answer works whatever way the marbles wobble, and the ready boards use every bit and never jam.
+const pourOut = (l, parts, secs, seed) => { let z = seed; const s = board({ ...l, set: l.set?.map((p) => ({ ...p })) }, parts.map((p) => ({ ...p })), () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296); s.pour = true; for (let i = 0; i < secs * 60; i++) { tumble(s); if (l.outs.length && solved(s)) return true; } return l.outs.length ? false : s; };
+MARBLES.forEach((l, i) => test(`Marble Run puzzle ${i + 1} can be done, and not by doing nothing`, () => { for (const seed of [5, 96, 187]) assert.ok(pourOut(l, l.sol, 30, seed), `marbles ${seed}`); assert.ok(!pourOut(l, [], 20, 8)); }));
+for (const q of BOARDS) test(`Marble Run: ${q.name} runs to the end`, () => { const s = pourOut({ in: q.in, outs: [], walls: [] }, q.parts, 40, 3); assert.deepEqual(s.parts.filter((p) => !s.used.has(p)).map((p) => p.t), []); assert.ok(s.stuck <= s.poured * .05); });
 test('a surprise level is seven chunks long', () => assert.equal(surprise()[0].length, 6 + 7 * 12 + 8));
 } else { const K = Object.keys(CHUNKS), stuck = []; K.forEach((a, i) => K.forEach((b, j) => { if ((i + j) % 4 === workerData && !solve(join([a, b]), 20000)) stuck.push(`${a} then ${b}`); })); parentPort.postMessage(stuck); }
