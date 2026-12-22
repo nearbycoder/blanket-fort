@@ -6,7 +6,9 @@
 <style>
 body{--page:#3a1a4e;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow:hidden}
 .game{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 1.3rem/1.2 var(--puffy)}.found{display:flex;gap:6px}.found i{width:26px;height:26px;border-radius:50%;background:#ffffff2b;display:block}.found i.on{background:#ffd66b;animation:bump .4s;box-shadow:0 0 14px #ffd66b}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;place-content:center;min-height:0;container-type:size}.pair canvas{width:100%;height:auto;max-height:100cqh;border-radius:22px;box-shadow:0 0 0 6px #fff,0 12px 0 6px #0003;cursor:crosshair;touch-action:manipulation;margin:auto;max-width:calc(100cqh*4/3)}.pair{padding:6px;gap:26px}.under{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:480px){.top{font-size:1.15rem}.found{gap:4px}.found i{width:18px;height:18px}}
 @media(max-aspect-ratio:1/1){.pair{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pair canvas{max-height:calc(50cqh - 10px);max-width:calc((50cqh - 10px)*4/3);width:min(100%,calc((50cqh - 10px)*4/3))}}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}.album button{display:flex;flex-direction:column;align-items:center;border:0;background:#f3e6f6;border-radius:16px;padding:6px 6px 9px;cursor:pointer;position:relative;color:#1d2350;font-family:var(--plain);transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.album button:hover,.album button:focus-visible{transform:translateY(-4px) rotate(-1deg)}.album canvas{width:100%;border-radius:11px;display:block;margin-bottom:6px}.album i{position:absolute;right:-4px;top:-6px;width:38px}
 </style>
 </head>
 <body><main id="main"></main><script type="module" src="site.js"></script></body>
