@@ -57,3 +57,8 @@ body.inside { --page: #17124a; --text: #fff; --act: var(--lamp); --on-act: var(-
 /* making your own room */
 .meet{width:128px;height:128px;border-radius:50%;margin:0 auto;padding:14px;border:5px solid #fff;box-shadow:0 0 0 4px #1d235022,0 10px 24px #1d235040;animation:meet .55s cubic-bezier(.3,2.2,.5,1)}@keyframes meet{from{transform:scale(.6) rotate(-14deg)}}
 .choose{display:flex;flex-wrap:wrap;gap:8px}.choose button{width:54px;height:54px;border-radius:16px;border:3px solid #1d235022;padding:4px;cursor:pointer;transition:transform .35s cubic-bezier(.3,2.4,.5,1)}.choose button:not([class]){background:#f2f4ff}.choose button:hover{transform:translateY(-4px) rotate(-4deg)}.choose button[aria-pressed=true]{border-color:#1d2350;transform:scale(1.12)}
+
+/* Shelves in a big room, and a glint on places nobody has been to yet */
+.shelf { margin-bottom: 34px; } .shelf h2 { color: #fff; text-shadow: 0 3px 0 #0a083080; margin-bottom: .5em; }
+.patch .fresh { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; background: #ffe27a; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: glint 2.4s calc(var(--i, 0) * -.37s) ease-in-out infinite; } @keyframes glint { 50% { transform: scale(.55) rotate(45deg); opacity: .65; } }
+@media (prefers-reduced-motion: reduce) { .patch .fresh { animation: none; } }

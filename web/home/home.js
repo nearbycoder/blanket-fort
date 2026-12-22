@@ -1,14 +1,14 @@
 import { h, $, api, ready, save, sound, drag, rnd, calm, oops, dayNumber } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { bunny } from '/shared/art.js';
-import { ROOMS } from '/shared/rooms.js';
+import { ROOMS, shelves } from '/shared/rooms.js';
 import { JOKES } from '/shared/bits.js';
 import { sky, ground, fireflies } from '/shared/magic.js';
 import { PLACE } from '/shared/places.js';
 import { land, lean } from '/shared/land.js';
 const main = $('#main');
 const me = await ready; const { sites, tunnel } = await api('sites').catch((e) => { oops(e); return { sites: [], tunnel: [] }; });
-const patch = (s, i) => h('a', { class: 'patch', href: `/sites/${s.id}/`, style: `--i:${i};--patch:${s.patch};--on-patch:${s.on ?? '#fff'}`, title: s.blurb, onclick: () => sound.chime(i) }, h('img', { src: `/sites/${s.id}/icon.svg`, alt: '' }), h('span', s.name), s.id === 'string-phone' && me.unread > 0 && h('span', { class: 'new' }, `${me.unread} new`));
+const patch = (s, i) => h('a', { class: 'patch', href: `/sites/${s.id}/`, style: `--i:${i};--patch:${s.patch};--on-patch:${s.on ?? '#fff'}`, title: s.blurb, onclick: () => sound.chime(i) }, h('img', { src: `/sites/${s.id}/icon.svg`, alt: '' }), h('span', s.name), !s.visited && h('span', { class: 'fresh', title: 'You have not been here yet' }), s.id === 'string-phone' && me.unread > 0 && h('span', { class: 'new' }, `${me.unread} new`));
 
 sky({ moon: .8 }); fireflies(40); const floor = ground({ height: 190 }); let scene, first = true;
 const TINT = { wander: '#2a4fb8', wonder: '#7a3fc0', play: '#b83a7a', make: '#1f8a7a', together: '#c0602a' };
@@ -17,7 +17,7 @@ function draw() {
   floor.hidden = !room;
   if (room) {
     const [name, fabric, , about] = room;
-    main.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: `roomhead dye-${fabric}` }, h('div', { class: 'art', svg: PLACE[key] }), h('div', h('h1', name), h('p', about + '.'))), lean(h('div', { class: 'quilt' }, sites.filter((s) => s.wing === key).map(patch))), h('p', { style: 'margin-top:36px' }, h('a', { class: 'btn', href: '/home/' }, 'Back to my fort'))));
+    main.replaceChildren(h('div', { class: 'wrap' }, h('div', { class: `roomhead dye-${fabric}` }, h('div', { class: 'art', svg: PLACE[key] }), h('div', h('h1', name), h('p', about + '.'))), shelves(key, sites).map(([title, list], i) => h('section', { class: 'shelf' }, title && h('h2', title), lean(h('div', { class: 'quilt' }, list.map((s, j) => patch(s, i * 3 + j)))))), h('p', { style: 'margin-top:36px' }, h('a', { class: 'btn', href: '/home/' }, 'Back to my fort'))));
     return;
   }
   const by = Object.fromEntries(sites.map((s) => [s.id, s])), H = [['#7af0ff', '#b58bff'], ['#ff8fc4', '#ffd66b'], ['#8dffb0', '#4aa8ff']];
