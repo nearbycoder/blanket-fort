@@ -3,7 +3,7 @@ import { sfx } from '/shared/sounds.js';
 import { bunny } from '/shared/art.js';
 import { GOODS, SWEETS, SHELVES, WEATHER, PEOPLE, THANKS, DECO } from './goods.js';
 import { room, bit, coin, width, till, scales, acorn, weatherIcon } from './room.js';
-const me = await ready;
+const me = (await ready)?.me;
 const all = Object.values(GOODS), RATE = [1, 3, 7], SIZES = ['Little shop', 'Busy shop', 'Grand shop'], ABOUT = ['Small numbers. The till does the adding.', 'You add it up, and give change from 50.', 'Big numbers, and cloth notes worth 100 and 200.'], N = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const S = await save.get('shop', { day: 1, level: 0, money: 0, stock: {}, deco: [], name: '', stage: 'van', served: 0, known: [], sold: {}, took: 0, talk: false, ever: 0 });
 const keepIt = () => save.set('shop', S), sky = (d) => ['sun', 'rain', 'picnic', 'wind', 'party', 'snow'][(d - 1) % 6], price = (g) => g.price[S.level], title = () => S.name || 'The Corner Shop', spare = () => Object.values(S.stock).reduce((a, b) => a + b, 0);

@@ -3,7 +3,7 @@ import { sfx } from '/shared/sounds.js';
 import { bunny } from '/shared/art.js';
 import { FAMILIES, HEROES, OPEN, MIDDLE, END, LIMERICKS, SHORT, FINISH, LETTERS } from './verses.js';
 import { machine, lever, bottle } from './machine.js';
-const me = await ready, wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+const me = (await ready)?.me, wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 60) : ms));
 const S = await save.get('machine', { made: 0, aloud: true, name: '', draft: [] }), keepIt = () => save.set('machine', S);
 const last = (s) => (s.toLowerCase().replace(/[’']/g, '\'').match(/[a-z'-]+/g) ?? []).at(-1)?.replace(/^[-']+|[-']+$/g, '') ?? '', family = (word) => FAMILIES.find((f) => f.some((x) => x.toLowerCase() === word)), cap = (s) => s[0].toUpperCase() + s.slice(1), an = (s) => s.replace(/\ba (?=[aeiou])/g, 'an ').replace(/\bA (?=[aeiou])/g, 'An ');
 const works = h('div', { class: 'works' }), box = h('div', { class: 'boiler', svg: machine }), slip = h('div', { class: 'slip' }), levers = h('div', { class: 'levers' }), room = h('div', { class: 'full factory' }, works, slip); works.append(box, levers); $('#main').append(room); $('.port', box).innerHTML = bunny({ fluff: '#ffe0a8', ears: 'one', wears: 'goggles' }).replace('<svg', '<svg x="262" y="196" width="116" height="116"');
