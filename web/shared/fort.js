@@ -62,7 +62,16 @@ export function live(event, fn) {
 }
 
 // ---------- telling kids things
-export function toast(msg, ms = 3200) { $$('.toast').forEach((t) => t.remove()); const t = h('div', { class: 'toast', role: 'status' }, msg); (document.querySelector('dialog[open]') ?? document.body).append(t); setTimeout(() => t.remove(), ms); }
+export function toast(msg, ms = 3200) { $$('.toast').forEach((t) => t.remove()); const t = h('div', { class: 'toast', role: 'status' }, msg); (document.querySelector('dialog[open]') ?? document.body).append(t); clear(t); setTimeout(() => t.remove(), ms); }
+// Messages move up out of the way of any buttons they would cover, as long as there is room.
+function clear(t) {
+  t.style.animation = 'none'; let up = 0;
+  for (let i = 0; i < 6; i++) {
+    const r = t.getBoundingClientRect(), under = [0, .25, .5, .75, 1].flatMap((x) => [.1, .9].flatMap((y) => document.elementsFromPoint(r.left + r.width * x, r.top + r.height * y))).filter((e) => e.matches('button, a, input, textarea, select') && !e.classList.contains('full'));
+    if (!under.length) break; up += r.bottom - Math.min(...under.map((e) => e.getBoundingClientRect().top)) + 12; if (up > innerHeight * .45) { up = 0; t.style.marginBottom = ''; break; } t.style.marginBottom = `${up}px`;
+  }
+  t.style.animation = '';
+}
 export const oops = (e) => { toast(e.message ?? String(e), 5000); };
 export function modal(title, ...body) {
   heard('open');
@@ -111,14 +120,19 @@ export function drag(el, { down, move, up }) {
   for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, (e) => { if (e.pointerId === on) { on = null; up?.(...at(e)); } });
 }
 // Held-down keys, plus round thumb buttons on touch screens: pad(el, ['left','right'], ['jump'])
-export const keys = new Set();
+let asked = -1e4, minded = false; // is anything on this page using the keys?
+export const keys = new (class extends Set { has(n) { asked = performance.now(); return super.has(n); } })();
 const NAMES = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', ' ': 'jump', Enter: 'go' };
-const typing = (e) => /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName);
-addEventListener('keydown', (e) => { const n = NAMES[e.key] ?? NAMES[e.key.toLowerCase()]; if (n && !typing(e)) { if (!keys.has(n)) { keys.add(n); dispatchEvent(new CustomEvent('press', { detail: n })); } if (e.key.startsWith('Arrow') || e.key === ' ') e.preventDefault(); } });
+const playing = () => minded || performance.now() - asked < 500, press = (n) => { keys.add(n); const e = new CustomEvent('press'); Object.defineProperty(e, 'detail', { get() { minded = true; return n; } }); dispatchEvent(e); };
+// Typing stays typing. A button keeps Enter and the space bar, but the arrows still belong to the game.
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || /^(BUTTON|A)$/.test(e.target.tagName) && (e.key === ' ' || e.key === 'Enter' || e.defaultPrevented || !!e.target.closest('dialog'));
+addEventListener('keydown', (e) => { const n = NAMES[e.key] ?? NAMES[e.key.toLowerCase()]; if (!n || typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; if (!Set.prototype.has.call(keys, n)) press(n); if (playing() && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault(); });
+// In a game, a button you clicked lets go again, or the space bar would press it instead of jumping.
+addEventListener('click', (e) => { const el = document.activeElement; if (e.detail && playing() && el?.matches('button, a') && el.contains(e.target) && !el.closest('dialog')) el.blur(); });
 addEventListener('keyup', (e) => keys.delete(NAMES[e.key] ?? NAMES[e.key.toLowerCase()])); addEventListener('blur', () => keys.clear());
 export function pad(parent, left, right = []) {
   const L = { left: '◀', right: '▶', up: '▲', down: '▼', jump: '⬤' };
-  const b = (n) => h('button', { type: 'button', 'aria-label': n, onpointerdown: (e) => { e.preventDefault(); keys.add(n); dispatchEvent(new CustomEvent('press', { detail: n })); }, onpointerup: () => keys.delete(n), onpointercancel: () => keys.delete(n), onpointerleave: () => keys.delete(n), oncontextmenu: (e) => e.preventDefault() }, L[n]);
+  const b = (n) => h('button', { type: 'button', 'aria-label': n, onpointerdown: (e) => { e.preventDefault(); press(n); }, onpointerup: () => keys.delete(n), onpointercancel: () => keys.delete(n), onpointerleave: () => keys.delete(n), oncontextmenu: (e) => e.preventDefault() }, L[n]);
   parent.append(h('div', { class: 'pad' }, h('div', left.map(b)), h('div', right.map(b))));
 }
 

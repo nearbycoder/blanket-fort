@@ -57,7 +57,7 @@ input[type=range] { accent-color: var(--act); min-height: 32px; }
 dialog { border: 0; border-radius: 26px; padding: 26px; width: min(480px, 100vw - 32px); max-height: calc(100dvh - 32px); overflow: auto; background: var(--sheet); color: var(--ink); --page: var(--sheet); --text: var(--ink); --act: var(--ink); --on-act: #fff; }
 dialog::backdrop { background: #10173fb8; }
 dialog h2 { margin-right: 40px; }
-.toast { position: fixed; z-index: 90; left: 50%; bottom: var(--toast, 24px); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 16px; box-shadow: 0 0 0 3px #fff; width: max-content; max-width: calc(100vw - 32px); animation: pop .25s; }
+.toast { position: fixed; pointer-events: none; z-index: 90; left: 50%; bottom: var(--toast, 24px); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 16px; box-shadow: 0 0 0 3px #fff; width: max-content; max-width: calc(100vw - 32px); animation: pop .25s; }
 @keyframes pop { from { transform: translate(-50%, 30px) scale(.9); opacity: 0; } }
 .pad { position: absolute; z-index: 5; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: none; justify-content: space-between; pointer-events: none; }
 .pad div { display: flex; gap: 10px; }
