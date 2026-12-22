@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Up, Up and Away</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#8fd0ee;--text:#1d2350;--act:#e8483f;--on-act:#fff;overflow:hidden}
+.map{position:absolute;inset:0;z-index:5;overflow:auto;padding:18px 16px 40px;text-align:center}.map h1{color:#fff;text-shadow:0 4px 0 #1d235055,0 0 24px #1d235066;margin:.1em 0 .15em}.map>p{color:#fff;font-weight:700;text-shadow:0 2px 0 #1d2350aa;margin:0 auto .8em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:min(980px,100%);margin:0 auto 18px}
+.card{border:0;padding:10px 10px 12px;background:#fff9ec;border-radius:10px;cursor:pointer;box-shadow:0 8px 0 #0a083033,0 14px 24px #0a083044;color:#1d2350;font:400 1.2rem/1.1 var(--puffy);transition:transform .4s cubic-bezier(.3,2,.5,1);transform:rotate(var(--r));animation:sewn .6s calc(var(--i)*60ms) cubic-bezier(.3,1.6,.5,1) backwards}.card:hover,.card:focus-visible{transform:rotate(0) translateY(-8px) scale(1.04)}.card:active{transform:scale(.95)}
+.full .card canvas{width:100%;height:auto;border-radius:6px;display:block;margin-bottom:9px}.card small{display:block;font:700 .95rem/1.2 var(--plain);opacity:.75;margin-top:4px}.pips{display:inline-flex;gap:3px;vertical-align:middle}.pips svg{width:22px;height:22px;margin:0}
+.go{position:absolute;z-index:4;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:104px;height:104px;border-radius:50%;border:6px solid #fff;background:radial-gradient(circle at 50% 35%,#ffb347,#e8483f 70%);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 0 #0a083044,0 12px 26px #0a083066;transition:transform .15s;padding:0}.go svg{width:62px;margin:auto;pointer-events:none}.go.on{transform:translateX(-50%) scale(.9);background:radial-gradient(circle at 50% 60%,#fff3a0,#ff8a2a 70%)}
+.hud .btn{min-height:46px;padding:.4em .9em}.jobs{display:flex;gap:6px;flex-wrap:wrap;background:#fff9ecf2;border-radius:18px;padding:6px 10px;align-items:center;text-shadow:none;color:#1d2350;font-size:1.1rem}.jobs svg{width:34px;height:34px;transition:.4s}.jobs .done{opacity:.28;transform:scale(.8)}
+.note{position:absolute;z-index:3;left:50%;top:74px;transform:translateX(-50%);width:min(440px,100% - 28px);background:#fff9ec;color:#1d2350;border-radius:18px;padding:10px 16px;text-align:center;box-shadow:0 6px 0 #0a083033;pointer-events:none;animation:boing .5s cubic-bezier(.3,1.7,.5,1)}.note b{display:block;font:400 1.3rem/1.1 var(--puffy);color:#d1432f}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.book button{border:0;background:#fdf0d5;border-radius:14px;padding:6px;font:700 .95rem/1.1 var(--plain);cursor:pointer;min-height:112px}.book canvas{width:100%;display:block}.book button:disabled{opacity:.75;cursor:default}
+.sew{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.sew button{width:48px;height:48px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #1d235033;cursor:pointer}.sew button[aria-pressed=true]{box-shadow:0 0 0 4px #1d2350}.sew .pat{width:auto;border-radius:16px;background:#fdf0d5;font:700 1rem/1 var(--plain);padding:0 14px}
+@media(min-width:760px){.go{left:auto;right:26px;bottom:26px;transform:none;width:124px;height:124px}.go.on{transform:scale(.9)}.go svg{width:76px}}@media(max-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:12px}.card{font-size:1.05rem;padding:7px 7px 10px}.go{width:92px;height:92px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

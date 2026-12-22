@@ -1,0 +1,18 @@
+// Lays out a ride: ground, bends, hills, and everything standing about on it.
+export const SEG = 100, R = 260, LONG = 3.1;
+export const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+export function course(ride, seed) {
+  const q = seeded(seed * 7919 + 13), segs = [], pick = (l) => l[q() * l.length | 0], put = (i, k, x, o = {}) => { if (segs[i]) segs[i].items.push({ k, x, y: 0, ...o }); }; let fish = 0, bend = 0, want = 0, y = 0, slope = 0;
+  for (const part of ride.split(' ')) { const g = part[0], n = Math.round(part.slice(1) * LONG); for (let i = 0; i < n; i++) { const k = segs.length; if (k % 42 === 0) want = (q() - .5) * (g === 'c' || g === 'i' ? 5.5 : 4.4); bend += (want - bend) * .06; const tilt = g === 'f' ? 0 : g === 'd' ? -26 + Math.sin(k * .19) * 26 : Math.sin(k * .11) * 13 + Math.sin(k * .047) * 9; slope += (tilt - slope) * .16; y += slope; segs.push({ g, bend, y, items: [], from: i, of: n }); } }
+  const N = segs.length, shoal = (i, x, n = 5, dx = 0, h = () => 0) => { for (let j = 0; j < n; j++) if (segs[i + j * 2]) { put(i + j * 2, 'fish', Math.max(-R + 40, Math.min(R - 40, x + dx * j)), { y: h(j) }); fish++; } }; const lane = () => pick([-170, 0, 170]);
+  // side of the track
+  for (let i = 4; i < N; i += 2 + (q() * 3 | 0)) { const g = segs[i].g, s = q() < .5 ? -1 : 1, far = R + 130 + q() * 900; if (g === 'c' || g === 'i') continue; const k = g === 'f' ? pick(['berg', 'berg2', 'berg', 'whale', 'tail']) : pick(['berg', 'fan', 'fan', 'snowman', 'rock', 'lump', 'berg2', 'tent', 'sign', 'flag']); put(i, k, s * (k === 'fan' ? R + 70 + q() * 90 : ['berg', 'berg2', 'whale'].includes(k) ? far + 240 : far), { side: true, n: i }); if (k === 'fan' && q() < .6) put(i + 1, 'fan', s * (R + 150 + q() * 80), { side: true, n: i + 1 }); }
+  // on the track
+  let i = 16, letters = 0; while (i < N - 34) {
+    const g = segs[i].g, left = segs[i].of - segs[i].from; if (g === 'f') { const x = lane() + (q() - .5) * 60; if (left > 5) { const len = 3 + (q() * 3 | 0); for (let j = 0; j < len; j++) if (segs[i + j]?.g === 'f') segs[i + j].floe = { x, w: 125 + q() * 14 }; } const r = q(); if (r < .45) shoal(i, x, 3); else if (r < .6) put(i + 2, 'seal', x); else shoal(i + 1, lane(), 4, q() * 40 - 20); i += 7; continue; }
+    const r = q(); if (r < .2 && left > 24 && i > 30) { const x = pick([-90, 0, 90]); put(i, 'ramp', x); for (let j = 3; j < 6; j++) segs[i + j].gap = true; shoal(i + 2, x, 5, 0, (j) => [110, 190, 210, 160, 60][j]); i += 19; } else if (r < .42) { const x = lane(); for (const l of [-170, 0, 170]) if (l !== x && q() < .8) put(i, pick(['lump', 'lump', 'snowman']), l + (q() - .5) * 40, { solid: true }); shoal(i - 2, x, 4); i += 11; } else if (r < .55) { put(i, 'seal', lane()); shoal(i + 3, 0, 4, 0, (j) => [120, 200, 190, 90][j]); i += 13; } else if (r < .72) { const x = (q() - .5) * 220; for (let j = 0; j < 4; j++) { const X = x + (j % 2 ? 90 : -90); put(i + j * 5, 'flag2', X - 88); put(i + j * 5, 'flag', X + 88); put(i + j * 5, 'gate', X); put(i + j * 5, 'fish', X); fish++; } i += 24; } else { shoal(i, lane(), 6, (q() - .5) * 90); i += 13; }
+  }
+  // three lost letters, one in each third
+  for (let j = 0; j < 3; j++) { let at = Math.round(N * (.2 + j * .27) + q() * N * .05); while (segs[at]?.gap || segs[at]?.items.some((o) => !o.side)) at++; put(at, 'letter', lane()); letters++; } put(N - 14, 'arch', 0, { side: true }); for (let j = 0; j < 7; j++) for (const s of [-1, 1]) put(N - 12 + j, 'fan', s * (R + 40 + (j % 3) * 60), { side: true, n: j * 2 + (s > 0) });
+  return { segs, fish, letters, long: N * SEG };
+}

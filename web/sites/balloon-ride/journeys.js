@@ -1,0 +1,58 @@
+// Where you can fly. Heights and distances are in the same little units: a tree is about 90 tall.
+// winds: from the ground up, [top of this wind, speed]. Minus blows left. land: [x, height] points; below 0 is water.
+// things: [what, x, extra height]. parcels: who is waiting, and where. rider: who wants a lift.
+export const JOURNEYS = [
+  { id: 'meadow', name: 'Buttercup Meadow', tip: 'Hold the flame to go up. Let go to sink.', sky: ['#5db8ea', '#d8f3ff'], hill: ['#a9d89a', '#8cc97c'], grass: ['#74bf5a', '#4f9c43'], w: 4600, from: 500,
+    winds: [[230, 62], [480, 120], [760, -95], [1300, 150]], land: [[0, 70], [600, 40], [1200, 90], [1900, 30], [2600, 110], [3300, 50], [4000, 60], [4600, 110]],
+    things: [['tree', 80], ['house', 260], ['tree', 380], ['tree', 700], ['sheep', 860], ['sheep', 960], ['tractor', 1500], ['windmill', 2020], ['tree', 2200], ['tree', 2280], ['sheep', 2560], ['church', 3060], ['house', 3240], ['tree', 3480], ['scarecrow', 3640], ['tree', 4300], ['tree', 4420]],
+    parcels: [['farmer', 1700]], rider: ['goose', 2600, 420], picnic: 3950, flock: [[1500, 380, 60]] },
+  { id: 'town', name: 'Saturday Town', tip: 'The wind blows different ways at different heights.', sky: ['#f59a7a', '#ffe9c4'], hill: ['#d99a9a', '#c27d8a'], grass: ['#8fae5a', '#667f3f'], w: 5200, from: 2500,
+    winds: [[210, -58], [450, 105], [740, -120], [1300, 120]], land: [[0, 60], [800, 30], [1700, 50], [2500, 100], [3200, 40], [4200, 30], [5200, 90]],
+    things: [['tree', 160], ['castle', 520], ['tree', 860], ['house', 1080], ['shop', 1240], ['house', 1420], ['church', 1700], ['tree', 1900], ['tree', 2300], ['sheep', 2720], ['house', 3120], ['shop', 3300], ['clock', 3520], ['house', 3720], ['train', 4050], ['tree', 4500], ['windmill', 4900]],
+    parcels: [['baker', 3900], ['queen', 700]], rider: ['cat', 1700, 520], picnic: 2120, flock: [[3000, 560, -50]] },
+  { id: 'sea', name: 'The Salty Islands', tip: 'Splashing is allowed. Balloons float.', sky: ['#2f9fd8', '#c9f6f2'], hill: ['#7fc6d6', '#5fb3cc'], grass: ['#f2d68a', '#cfa552'], w: 6000, from: 420, sea: true,
+    winds: [[190, 70], [430, -90], [700, 130], [1300, -130]], land: [[0, 80], [520, 60], [860, -260], [1500, -260], [1800, 60], [2200, 60], [2500, -260], [3400, -260], [3650, 110], [3950, 110], [4200, -260], [5000, -260], [5300, 60], [6000, 90]],
+    things: [['palm', 140], ['house', 280], ['boat', 1150], ['palm', 1880], ['palm', 2120], ['whale', 2900], ['lighthouse', 3800], ['boat', 4600], ['dolphin', 1400], ['dolphin', 3250], ['palm', 5480], ['palm', 5900], ['castle', 5680]],
+    parcels: [['sailor', 1150], ['keeper', 3700], ['pirate', 5400]], rider: ['crab', 2000, 120], picnic: 1980, flock: [[4400, 300, -40]] },
+  { id: 'peaks', name: 'Over the Big Peaks', tip: 'Climb early. Mountains do not budge.', sky: ['#3f7fd0', '#e6f1ff'], hill: ['#a9bfe0', '#8aa5d0'], grass: ['#8fa88f', '#5f7f78'], snow: 330, w: 5600, from: 380,
+    winds: [[260, 60], [560, 95], [850, -110], [1400, 140]], land: [[0, 60], [600, 60], [1000, 260], [1300, 520], [1600, 280], [1950, 200], [2300, 420], [2650, 700], [3000, 380], [3350, 160], [3800, 150], [4200, 470], [4550, 260], [5000, 80], [5600, 90]],
+    things: [['pine', 120], ['cabin', 240], ['pine', 520], ['pine', 720], ['goat', 1130], ['pine', 1760], ['cabin', 1960], ['snowman', 2080], ['pine', 2180], ['goat', 2560], ['eagle', 2700, 1000], ['waterfall', 3060], ['pine', 3400], ['train', 3600], ['pine', 3860], ['goat', 4120], ['pine', 4900], ['pine', 5460]],
+    parcels: [['climber', 1860], ['goatherd', 3720]], rider: ['kid', 2650, 760], picnic: 5150, flock: [[4400, 720, 50]] },
+  { id: 'festival', name: 'The Balloon Festival', tip: 'Everybody is up tonight. Bump gently.', sky: ['#4a2f86', '#ff9f7a'], hill: ['#6a4a9a', '#54397f'], grass: ['#3f6f5f', '#2c5048'], dusk: true, crowd: 11, w: 5200, from: 2600,
+    winds: [[200, 65], [420, -85], [660, 110], [900, -120], [1400, 90]], land: [[0, 70], [900, 40], [2000, 60], [2700, 40], [3600, 80], [4400, 40], [5200, 80]],
+    things: [['tree', 140], ['house', 340], ['tent', 900], ['bigwheel', 1300], ['tent', 1620], ['tree', 1900], ['tent', 2350], ['clock', 2900], ['tent', 3300], ['tree', 3500], ['fireworks', 3900], ['house', 4300], ['tent', 4640], ['tree', 5000]],
+    parcels: [['juggler', 1050], ['band', 4450], ['baker', 2450]], rider: ['duck', 3300, 520], picnic: 3650, flock: [[2000, 760, -260]] },
+  { id: 'night', name: 'The Night Post', tip: 'Follow the lit windows. Everyone else is asleep.', sky: ['#0d1440', '#3f4f96'], hill: ['#27326f', '#1f285c'], grass: ['#24506a', '#173850'], night: true, w: 6200, from: 500,
+    winds: [[220, 60], [460, -80], [720, 130], [1000, -110], [1500, 150]], land: [[0, 50], [900, 90], [1700, 30], [2300, -260], [2900, -260], [3200, 60], [4100, 200], [4700, 80], [5500, 40], [6200, 90]],
+    things: [['tree', 120], ['house', 300], ['tree', 760], ['owl', 1150, 130], ['house', 1500], ['church', 1740], ['boat', 2600], ['house', 3350], ['windmill', 3650], ['pine', 3900], ['cabin', 4150], ['pine', 4400], ['house', 4900], ['tree', 5200], ['castle', 5700], ['lights', 4200, 900], ['meteor', 2400, 1000]],
+    parcels: [['baker', 1620], ['sailor', 2600], ['astronomer', 4260], ['queen', 5500]], rider: ['owlet', 3000, 620], picnic: 5050, flock: [[3600, 420, 60]] },
+];
+// What goes in the scrapbook, with something true about each.
+export const SIGHTS = {
+  goose: ['Geese', 'Geese fly in a V. Each bird gets a little lift from the air behind the one in front.'],
+  windmill: ['Windmill', 'Many windmills can turn their top round, so the sails always face the wind.'],
+  sheep: ['Sheep', 'Sheep can remember the faces of about fifty other sheep, for years.'],
+  tractor: ['Tractor', 'A tractor has huge back wheels so it does not sink into soft mud.'],
+  church: ['Bell tower', 'Bells are put up high so the sound can travel a long way.'],
+  scarecrow: ['Scarecrow', 'Crows are clever. They soon work out that a scarecrow never moves.'],
+  castle: ['Castle', 'Castles were cold and draughty, so people hung big woven pictures on the walls.'],
+  shop: ['Bakery', 'Bread puffs up because yeast makes bubbles of gas in the dough.'],
+  clock: ['Clock tower', 'The biggest clocks have minute hands taller than a grown-up.'],
+  train: ['Steam train', 'Steam takes up far more room than water. That push turns the wheels.'],
+  boat: ['Fishing boat', 'A heavy boat floats because it pushes a lot of water out of the way.'],
+  whale: ['Humpback whale', 'Humpback whales sing. One song can last for twenty minutes.'],
+  dolphin: ['Dolphins', 'Every dolphin has its own whistle, a bit like a name.'],
+  lighthouse: ['Lighthouse', 'Lighthouses flash in different patterns, so sailors know which one they can see.'],
+  goat: ['Mountain goat', 'A mountain goat has rough, squashy pads on its hooves that grip the rock.'],
+  eagle: ['Eagle', 'Eagles ride on warm air that is rising, so they hardly need to flap.'],
+  snowman: ['Snowman', 'Snow is made of clear ice. It looks white because it scatters the light.'],
+  waterfall: ['Waterfall', 'Angel Falls in Venezuela is the tallest waterfall on land, nearly a kilometre high.'],
+  bigwheel: ['Big wheel', 'The first Ferris wheel, in 1893, had cabins as big as buses. Each one held sixty people.'],
+  fireworks: ['Fireworks', 'Different metals make the colours. Copper burns blue.'],
+  balloon: ['Another balloon', 'The first passengers in a hot air balloon, in 1783, were a sheep, a duck and a cockerel.'],
+  owl: ['Owl', 'Owls have soft, fringed feathers, so they fly almost without a sound.'],
+  lights: ['Northern lights', 'Tiny bits blown out by the Sun hit the air high up and make it glow.'],
+  meteor: ['Shooting star', 'Most shooting stars are specks of space dust, burning up in the air.'],
+};
+export const RIDERS = { goose: 'Gerald the goose', cat: 'Biscuit the cat', crab: 'Nippy the crab', kid: 'Hopscotch the kid goat', duck: 'Admiral Duck', owlet: 'Blink the owlet' };
+export const PEOPLE = { farmer: ['a farmer', '#4f8f3a', '#e0b050'], baker: ['the baker', '#fff', '#fff'], queen: ['the queen', '#a83f8f', '#ffd23a'], sailor: ['a sailor', '#2f63c4', '#fff'], keeper: ['the lighthouse keeper', '#dc3f38', '#26336f'], pirate: ['a retired pirate', '#3a2a4a', '#1d1d2f'], climber: ['a climber', '#f3ae22', '#dc3f38'], goatherd: ['a goatherd', '#8a5a3c', '#6cc255'], juggler: ['a juggler', '#2fb98a', '#ff6aa6'], band: ['the one-man band', '#dc3f38', '#ffd23a'], astronomer: ['an astronomer', '#5a45c4', '#5a45c4'] };
