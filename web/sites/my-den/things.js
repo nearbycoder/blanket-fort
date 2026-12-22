@@ -1,5 +1,6 @@
 // Things to put in a den. Each is [name, width as a share of the room, drawing, what it does when you tap it]
 const c = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, r = (x, y, w, h, f, q = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${m}/>`, p = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, l = (d, k, w = 4, m = '') => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`, e = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+import { MORE, WALLS2, FLOORS2, EXTRA } from './more.js';
 export const SHELVES = {
   Comfy: {
     bed: ['Bed', .34, '0 0 220 130', r(0, 20, 14, 110, '#8a5a30', 5) + r(206, 50, 14, 80, '#8a5a30', 5) + r(8, 76, 204, 34, '#fff', 8) + r(8, 90, 204, 24, '#a8703c', 4) + p('M70 66h134q10 0 10 12v24H60V78q0-12 10-12z', '#4f9fd8') + [90, 122, 154, 186].map((x) => c(x, 84, 5, '#ffd23a')).join('') + r(16, 56, 52, 26, '#ffd0e0', 12), 'squish'],
@@ -52,3 +53,6 @@ export const SHELVES = {
 };
 export const WALLS = { stars: ['Night sky', '#2a2a72'], stripes: ['Stripes', '#ffd0dc'], wood: ['Planks', '#c9925a'], clouds: ['Clouds', '#a8dcf5'], spots: ['Spots', '#d8f0c4'], sea: ['Under the sea', '#2f8fb8'], blanket: ['Blanket', '#d9534a'], jungle: ['Jungle', '#3f8a58'] };
 export const FLOORS = { boards: ['Boards', '#b57a44'], carpet: ['Soft carpet', '#8a6ad0'], grass: ['Grass', '#6cb84f'], checks: ['Tiles', '#e8eef7'], sand: ['Sand', '#f0d594'], patch: ['Patchwork', '#f2a0b8'] };
+for (const k in MORE) Object.assign(SHELVES[k], MORE[k]);
+Object.assign(WALLS, WALLS2); Object.assign(FLOORS, FLOORS2);
+for (const s of Object.values(SHELVES)) for (const k in EXTRA) if (s[k]) { const x = EXTRA[k], was = s[k][3]; if (x.draw) s[k][3] = (n) => x.draw(n, was); if (x.sound) s[k][4] = x.sound; s[k][5] = x.n ?? 0; s[k][6] = x.move; }
