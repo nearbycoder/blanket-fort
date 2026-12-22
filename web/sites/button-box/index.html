@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Button Box</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--toast:110px;--page:#ffe6d8;--text:#4a2440;--act:#e8437c;--on-act:#fff}
+.shop{width:min(1080px,100% - 20px);margin:0 auto;padding:18px 0 70px;text-align:center}.shop>p{margin:0 auto 14px}.shop h1{margin:0 0 4px}.row.mid{justify-content:center;margin:10px 0 6px}
+.rail{position:relative;padding-top:26px;margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 8px}.peg{border:0;background:none;cursor:pointer;padding:20px 0 0;position:relative;color:inherit;font:400 1.0625rem/1.100 var(--puffy);transition:transform .35s cubic-bezier(.3,2.400,.5,1);transform-origin:50% 0}.peg::before{content:'';position:absolute;left:-6px;right:-6px;top:0;height:9px;background:linear-gradient(#d8945a,#b5703e);border-radius:5px}.peg::after{content:'';position:absolute;left:50%;top:5px;width:12px;height:20px;margin-left:-6px;border-radius:0 0 7px 7px;background:#8a4e2a}.peg:hover{transform:rotate(-4deg)}.peg canvas{width:120px;height:146px;display:block;margin:0 auto 2px}.peg:disabled{cursor:default;transform:none}.peg:disabled canvas{filter:brightness(0) opacity(.16)}.peg small{display:block;font:400 1.0625rem/1.200 var(--plain)}.peg .n{position:absolute;right:6px;top:120px;background:#fff;border-radius:14px;padding:4px 9px;box-shadow:0 3px 0 #0002}
+.tin{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;background:#c8d8e8;border-radius:30px;padding:16px;box-shadow:inset 0 0 0 8px #fff8,0 9px 0 #0002;max-width:640px;margin:16px auto}.tin button{border:0;border-radius:20px;background:#ffffff80;cursor:pointer;padding:6px;min-height:104px;display:grid;place-items:center;font:400 1.0625rem/1.100 var(--puffy);color:#4a2440}.tin canvas{width:78px;height:78px}.tin .no canvas{filter:brightness(0);opacity:.1}
+.say{position:absolute;z-index:3;background:#fff;color:#4a2440;border-radius:20px;padding:9px 16px;font:400 1.0625rem/1.300 var(--plain);box-shadow:0 6px 0 #0002;pointer-events:none;text-align:center}.say b{display:block;font:400 1.200rem/1.200 var(--puffy)}
+.tools{position:absolute;left:6px;right:6px;bottom:max(10px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}.tools>*{pointer-events:auto}.tools .btn{min-height:50px;min-width:48px}.tools .soft{background:#fff;color:#4a2440}.sp{width:54px;height:54px;border:4px solid #fff;border-radius:50%;padding:0;background:#fff8;cursor:pointer;box-shadow:0 4px 0 #0002}.sp[disabled]{border-style:dashed;cursor:default;box-shadow:none;opacity:.75}.sp:not([disabled]){animation:jig 1.500s ease-in-out infinite alternate}@keyframes jig{from{rotate:-7deg}to{rotate:7deg}}
+.fin{text-align:center}.fin canvas{width:200px;height:244px;margin:0 auto;display:block}
+@media(max-width:700px){.tools .btn{padding:.4em .7em;min-height:46px}.tools{gap:6px}.sp{width:48px;height:48px}.say{font-size:1rem;padding:7px 11px}.say b{font-size:1.0625rem}.rail{grid-template-columns:repeat(3,1fr);gap:22px 2px}.peg canvas{width:104px;height:127px}.peg .n{top:104px;right:0}.peg small{font-size:1rem}.tin canvas{width:62px;height:62px}.tin{padding:10px;gap:6px 4px}.tin button{font-size:1rem}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

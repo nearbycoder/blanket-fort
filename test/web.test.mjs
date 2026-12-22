@@ -14,6 +14,11 @@ test('every sound a page asks for exists', async () => {
   for (const f of fs.readdirSync(web, { recursive: true, encoding: 'utf8' })) { if (!/\.(js|json)$/.test(f) || /band/.test(f)) continue; const s = fs.readFileSync(path.join(web, f), 'utf8'); for (const [, n] of s.matchAll(/(?:sfx\(|ambience\(|"air": *)['"]([a-z-]+)['"]/g)) if (!has(n)) missing.push(`${f}: ${n}`); }
   assert.deepEqual(missing, []);
 });
+test('every song and background sound a place asks for exists', async () => {
+  const { SONGS } = await import('../web/shared/band/music.js'), { LOOPS } = await import('../web/shared/band/takes.js'), synth = fs.readFileSync(path.join(web, 'shared/band/sfx.js'), 'utf8'), missing = [];
+  for (const id of fs.readdirSync(path.join(web, 'sites'))) { const s = JSON.parse(fs.readFileSync(path.join(web, 'sites', id, 'site.json'), 'utf8')), song = s.song === undefined ? s.wing : s.song; if (song !== null && !SONGS[song]) missing.push(`${id}: ${song}`); if (s.air && !LOOPS[s.air] && !new RegExp(`\\b'?${s.air}'?[:(]`).test(synth)) missing.push(`${id}: ${s.air}`); }
+  assert.deepEqual(missing, []);
+});
 test('recordings and their list agree', async () => { const { SONGS, EFFECTS } = await import('../web/shared/band/takes.js'); for (const f of [...Object.values(SONGS).map((s) => s.file), ...Object.values(EFFECTS).flat()]) assert.ok(fs.existsSync(path.join(web, 'shared/band/takes', f)), f); });
 test('turtle trails: each is different from the others', () => { QUESTS.forEach((a, i) => QUESTS.forEach((b, j) => assert.equal(same(a[2], b[2]), i === j, `${a[0]} / ${b[0]}`))); for (const p of Object.values(SHOWS)) assert.ok(!run(p).cut); });
 test('the website builds, with a policy on every page and everything in the offline list', () => {
