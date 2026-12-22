@@ -18,7 +18,7 @@ cup.append(h('b', 'Shake me!'));
 const table = h('div', { class: 'table' }, h('div', { class: 'top' }, owl, bubble, how), felt, h('div', { class: 'foot' }, line, acts)); $('#main').append(h('div', { class: 'full' }, h('div', { class: 'lampglow' }), table));
 
 // ---------- the dice
-let live = [];
+let live = [], was = [1, 1]; // was: how big the tray was when the dice were laid
 const size = () => { const a = felt.clientWidth * felt.clientHeight / Math.max(4, state.n + 1); return clamp(Math.min(Math.sqrt(a) * .56, felt.clientHeight * .46), 50, 140); };
 function make(d) {
   const die = DICE[PICS[d][0]].find((q) => q.includes(d)), k = die.indexOf(d), s = size(), el = h('button', { class: 'die', type: 'button', 'aria-label': PICS[d][1], style: `--c:${colour(d)}` }, ...FACE.map((f) => h('i', { class: 'in', style: `transform:${f} translateZ(calc(var(--s)*.462))` })), ...die.map((q, i) => h('i', { style: `transform:${FACE[i]} translateZ(calc(var(--s)*.5))`, svg: art(q) }))), sh = h('div', { class: 'shade' });
@@ -29,7 +29,7 @@ function spots(n) { // tidy places for them to stop, so no picture is ever hidde
   const W = felt.clientWidth, H = felt.clientHeight, s = size(); let best = null; for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), g = Math.min(W * .92 / c, H * .9 / r); if (!best || g > best.g + 1) best = { c, r, g }; }
   const out = []; for (let i = 0; i < n; i++) { const row = Math.floor(i / best.c), inRow = row === best.r - 1 ? n - row * best.c : best.c, w = W * .88 / best.c, hh = H * .86 / best.r, j = Math.max(0, Math.min(w, hh) - s * 1.25) * .4; out.push([clamp(W / 2 + (i % best.c - (inRow - 1) / 2) * w + rnd(-j, j), s * .8, W - s * .8), clamp(H / 2 - s * .12 + (row - (best.r - 1) / 2) * hh + rnd(-j, j), s * .68, H - s * .92)]); } return shuffle(out);
 }
-function lay(list) { felt.querySelectorAll('.die,.shade').forEach((e) => e.remove()); live = list.map(make); felt.style.setProperty('--s', `${size()}px`); const sp = spots(live.length); live.forEach((it, i) => { [it.x, it.y] = it.to = sp[i] ; it.s = size(); place(it); }); }
+function lay(list) { felt.querySelectorAll('.die,.shade').forEach((e) => e.remove()); live = list.map(make); was = [felt.clientWidth, felt.clientHeight]; felt.style.setProperty('--s', `${size()}px`); const sp = spots(live.length); live.forEach((it, i) => { [it.x, it.y] = it.to = sp[i] ; it.s = size(); place(it); }); }
 const roll = () => { const left = SETS[state.n].slice(), out = []; for (const d of state.line) { const i = left.indexOf(PICS[d][0]); if (i >= 0) left.splice(i, 1); } const used = new Set(state.line.map((d) => DICE[PICS[d][0]].find((q) => q.includes(d)))); for (const k of left) { const die = pick(DICE[k].filter((q) => !used.has(q))) ?? pick(DICE[k]); used.add(die); out.push(pick(die.filter((d) => !out.includes(d) && !state.line.includes(d)))); } return out; };
 function throwThem(from = [felt.clientWidth / 2, felt.clientHeight * .6], push = [0, -1]) {
   rolling = true; cup.remove(); state.dice = roll(); throws++; save.set('throws', throws); store(); lay(state.dice); draw(); sfx('dice'); const T = calm ? .01 : 1;
@@ -90,6 +90,6 @@ function read(story = null, list = state.line.slice(), made = null) {
 function opened(m) { const d = m.data ?? {}, list = (d.line ?? []).filter((q) => PICS[q]); if (d.story) read(d.story.map((s) => ({ ...s, die: PICS[s.die] ? s.die : null })), list, m); else write(d.text ?? '', m, list); }
 
 if (state.dice.length || state.line.length) { lay(state.dice); talk('Your dice are just where you left them.'); } else { setCup(); talk(throws ? 'Back for another story? Shake the cup.' : 'I know every story except yours. Shake the cup, then let go!'); } draw();
-let was = [felt.clientWidth, felt.clientHeight]; new ResizeObserver(() => { const now = [felt.clientWidth, felt.clientHeight]; for (const it of live) { it.to = it.to.map((v, i) => v * now[i] / was[i]); it.s = size(); if (!rolling) { [it.x, it.y] = it.to; place(it); } } felt.style.setProperty('--s', `${size()}px`); was = now; }).observe(felt); // the dice stay put when the tray changes shape
+new ResizeObserver(() => { const now = [felt.clientWidth, felt.clientHeight]; for (const it of live) { it.s = size(); it.to = it.to.map((v, i) => clamp(v * now[i] / was[i], it.s * .7, now[i] - it.s * [.7, .85][i])); if (!rolling) { [it.x, it.y] = it.to; place(it); } } felt.style.setProperty('--s', `${size()}px`); was = now; }).observe(felt); // the dice stay put when the tray changes shape
 addEventListener('resize', () => draw());
 const route = async () => { const id = /^#open\/(\d+|[\w-]+)$/.exec(location.hash)?.[1]; if (id) try { opened(await api('made/' + id)); } catch (e) { toast(e.message); } }; addEventListener('hashchange', route); route();
