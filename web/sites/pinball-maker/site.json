@@ -1,0 +1,4 @@
+{ "name": "The Pinball Maker", "wing": "make", "order": 39.52, "blurb": "Build a pinball table out of bumpers, ramps and one busy duck. Then play it.", "patch": "#4a3ac0",
+  "words": ["pinball", "flippers", "bumper", "arcade", "build", "table", "ball", "duck", "ramp", "game"], "links": ["marble-run", "arcade"], "song": "arcade",
+  "makes": { "pinball": ["Pinball table", "a pinball table"] },
+  "bunny": { "name": "Flipper", "fluff": "#ffb9dc", "ears": "flop", "wears": "goggles", "about": "Has been the ball. Would like to be the ball again." } }
