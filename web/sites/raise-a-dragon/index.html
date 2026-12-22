@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raise a Dragon</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#765e9c;--text:#33204f;--act:#f0604a;--on-act:#fff;overflow:hidden}canvas{touch-action:none}
+.say{position:absolute;z-index:4;top:10px;left:50%;translate:-50% 0;width:max-content;max-width:min(580px,100% - 150px);background:#33204fea;color:#fff;border-radius:22px;padding:8px 22px 10px;font-size:1.1rem;line-height:1.32;text-align:center;text-wrap:balance;pointer-events:none}.say b{display:block;font:400 1.35rem/1.15 var(--puffy);color:#ffd97a}.say.new{animation:puff .5s cubic-bezier(.3,1.8,.5,1)}@keyframes puff{from{transform:scale(.88)}}
+.corner{position:absolute;z-index:5;top:12px;left:12px}.corner .btn{background:#fff;color:#33204f}
+.dock{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:9px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 16px)}
+.tile{border:0;border-radius:22px;background:#fff;color:#33204f;width:98px;padding:7px 3px 9px;font:700 1rem/1.08 var(--plain);cursor:pointer;display:grid;justify-items:center;align-content:start;gap:3px;box-shadow:0 5px 0 #33204f60;touch-action:none;transition:transform .3s cubic-bezier(.3,2.2,.5,1)}.tile canvas{width:62px;height:52px;pointer-events:none}.tile:hover{transform:translateY(-5px) rotate(-2deg)}.tile:active{transform:scale(.92)}.tile[aria-pressed=true]{background:#ffd97a}.tile small{font-size:.9rem;color:#e8604a;letter-spacing:2px;line-height:.7;height:.7em}
+.strip{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 6px 8px;max-width:calc(100% - 8px)}.strip .tile{flex:none}
+.title{position:absolute;z-index:3;top:8%;left:0;right:0;text-align:center;pointer-events:none}.title h1{margin:0;color:#fff;font-size:clamp(2.4rem,8vw,4.8rem);line-height:1;text-shadow:0 5px 0 #f0604a,0 12px 24px #0007}.title p{color:#fff;font-size:1.25rem;margin:12px auto 0;max-width:none;text-shadow:0 2px 6px #0008}
+.book{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.book div{border-radius:20px;background:#efe6ff;padding:8px 10px 12px;text-align:center;font-size:1rem;line-height:1.25;color:#33204f}.book div.no{background:#eceaf2;color:#6a6288}.book canvas{width:144px;height:112px}.book b{display:block;font:400 1.14rem/1.2 var(--puffy);margin-bottom:3px}.book .btn{margin-top:8px;min-height:44px;padding:.3em .55em;font-size:1rem;white-space:nowrap}
+.show{width:100%;max-width:420px;display:block;margin:0 auto 14px;border-radius:22px}
+@media(max-width:600px){.say{font-size:1rem;padding:6px 14px 8px;max-width:calc(100% - 128px)}.say.wide{max-width:calc(100% - 20px)}.say b{font-size:1.16rem}.dock{gap:7px}.tile{width:86px;border-radius:18px;font-size:.93rem}.tile canvas{width:52px;height:44px}.book{grid-template-columns:1fr 1fr;gap:8px}.book canvas{width:126px;height:98px}.title{top:11%}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
