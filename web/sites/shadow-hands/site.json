@@ -1,0 +1,4 @@
+{ "name": "Shadow Hands", "wing": "together", "order": 46.1, "blurb": "Make a dog out of one hand. Then put on a play in the dark.", "patch": "#e8a13a",
+  "words": ["shadow", "hands", "torch", "puppets", "animals", "dark", "light", "play", "wall", "fingers"], "links": ["puppet-show", "quiet-corner"], "song": "goodnight",
+  "makes": { "shadowplay": ["Shadow play", "a shadow play"] },
+  "bunny": { "name": "Flicker", "fluff": "#f4d58a", "ears": "up", "wears": "hat", "about": "Is very brave in the dark, as long as somebody holds the torch." } }
