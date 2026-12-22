@@ -19,8 +19,9 @@ function badge(i) { const c = h('canvas', { width: 92, height: 92, style: 'width
 
 // ---------- where everything goes
 const isWide = () => S.w >= 1000 && S.h > 440;
-function bowl() { const w = S.w, hh = S.h, tall = w < 700, rx = Math.min(w * (tall ? .47 : isWide() ? .33 : .4), hh * .6), ry = tall ? Math.min(rx * .74, hh * .175) : Math.min(rx * .46, hh * .21); return { x: isWide() ? w * .53 : w / 2, y: hh * .6, rx, ry }; }
-function seat(i) { const b = bowl(), w = S.w, tall = w < 700, s = Math.min(tall ? w * .37 : 250, S.h * (tall ? .185 : isWide() ? .33 : .27)), gap = tall ? w * .31 : Math.min(250, b.rx * .66), order = [-1, 1, 0][i]; return { x: b.x + order * gap, y: b.y - b.ry * .72 + (tall ? 0 : 4), s }; }
+const low = matchMedia('(max-height:520px) and (min-width:640px) and (max-width:999px)'); // a phone on its side: the words and tools move into a column beside the soup
+function bowl() { const w = S.w, hh = S.h, tall = w < 700 && !low.matches, rx = Math.min(w * (tall ? .47 : isWide() ? .33 : .4), hh * .6), ry = tall ? Math.min(rx * .74, hh * .175) : Math.min(rx * .46, hh * .21); return { x: isWide() ? w * .53 : w / 2, y: hh * .6, rx, ry }; }
+function seat(i) { const b = bowl(), w = S.w, tall = w < 700 && !low.matches, s = Math.min(tall ? w * .37 : 250, S.h * (tall ? .185 : isWide() ? .33 : .27)), gap = tall ? w * .31 : Math.min(250, b.rx * .66), order = [-1, 1, 0][i]; return { x: b.x + order * gap, y: b.y - b.ry * .72 + (tall ? 0 : 4), s }; }
 const letterSize = () => { const b = bowl(); return clamp(b.rx * (bits.length > 6 ? .15 : .17), 26, 58); };
 
 // ---------- the letters
@@ -112,7 +113,7 @@ function draw(c, w, hh, dt) {
   // things on their way to a mouth
   flying = flying.filter((q) => { q.t += dt * 1.9; if (q.t < 0) { glyph(c, q.b, q.x0, q.y0, 1.2); return true; } const u = Math.min(1, q.t), x = q.x0 + (q.x1 - q.x0) * u, y = q.y0 + (q.y1 - q.y0) * u - Math.sin(u * 3.14) * 120; glyph(c, q.b, x, y, 1.25 - u * .7, u * 6); if (u >= 1) { sfx('eat', { vol: .6, rate: rnd(.9, 1.2) }); chew[q.m] = Math.max(chew[q.m], q.last ? .9 : .4); fx.burst(q.x1, q.y1, { n: 6, speed: 130, colours: [f.soup[0], '#fff3cf'], shapes: ['dot'], size: 4 }); return false; } return true; });
   if (!calm && Math.random() < dt * 3.5 && steam.length < 16) steam.push({ x: b.x + rnd(-.7, .7) * b.rx, y: b.y - b.ry * .3, l: 1, s: rnd(18, 38), p: rnd(0, 6) }); steam = steam.filter((s) => (s.l -= dt * .45) > 0); for (const s of steam) { c.fillStyle = `rgba(255,255,255,${.12 * Math.sin(s.l * 3.14)})`; c.beginPath(); c.arc(s.x + Math.sin(t * 1.4 + s.p) * 12, s.y - (1 - s.l) * 150, s.s * (1.5 - s.l * .6), 0, 7); c.fill(); }
-  fx.draw(c, dt); fx.after(c); spoon.style.top = `${b.y + b.ry * 1.12 + (w < 700 ? 22 : 30)}px`; spoon.style.left = `${b.x}px`; if (!isWide()) { const s = seat(lv), r = order.offsetWidth; order.style.setProperty('--tail', `${clamp(r / 2 + s.x - b.x, 34, r - 34)}px`); }
+  fx.draw(c, dt); fx.after(c); spoon.style.top = `${b.y + b.ry * 1.12 + (w < 700 ? low.matches ? 16 : 22 : 30)}px`; spoon.style.left = `${b.x}px`; if (!isWide()) { const s = seat(lv), r = order.offsetWidth; order.style.setProperty('--tail', `${clamp(r / 2 + s.x - b.x, 34, r - 34)}px`); }
 }
 function glyph(c, b, x, y, k = 1, rot = 0, glow = false) { const z = letterSize() * k, ch = caps ? b.ch.toUpperCase() : b.ch; c.save(); c.translate(x, y); c.rotate(b.a + rot); c.font = `700 ${z * 1.75}px Andika, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; const base = z * ('gjpqy'.includes(ch) ? .3 : 'aceimnorsuvwxz'.includes(ch) ? .48 : .62); c.lineWidth = z * .46; c.strokeStyle = '#8a3a10'; c.globalAlpha *= .35; c.strokeText(ch, 0, base + z * .12); c.globalAlpha /= .35; c.lineWidth = z * .4; c.strokeStyle = glow ? '#fff' : '#ffe9a8'; c.strokeText(ch, 0, base); c.lineWidth = z * .1; c.strokeStyle = c.fillStyle = glow ? '#e0502a' : '#a8501a'; c.fillText(ch, 0, base); c.strokeText(ch, 0, base); c.restore(); }
 function letters(c, b, dt) {
