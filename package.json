@@ -1,0 +1,16 @@
+{
+  "name": "blanket-fort",
+  "version": "0.1.0",
+  "description": "A small, completely offline internet for kids. Runs on a Raspberry Pi, an old laptop, or anything with Node.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "build:web": "node scripts/build-web.mjs",
+    "preview:web": "node scripts/build-web.mjs && node scripts/preview-web.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

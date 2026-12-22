@@ -1,0 +1,42 @@
+// Skeletons are built from a few measurements: how long the neck and tail are,
+// how high the hips stand, what is on the head. All in metres.
+export const DINOS = [
+  { name: 'Tyrannosaurus rex', say: 'tie-RAN-oh-SORE-us', long: 12, neck: 1.6, tail: 5.6, hip: 3.4, two: true, arm: .7, head: 1.4, teeth: true, when: '68 million years ago', ate: 'meat', fact: 'It could bite hard enough to crush bone. Its arms were only about as long as yours, but very strong.' },
+  { name: 'Triceratops', say: 'try-SERRA-tops', long: 8.5, neck: .9, tail: 2.6, hip: 2.3, arm: 1.9, head: 1.5, frill: true, horns: 3, when: '68 million years ago', ate: 'plants', fact: 'Its head was one of the biggest of any land animal. The frill may have been for showing off.' },
+  { name: 'Stegosaurus', say: 'STEG-oh-SORE-us', long: 8, neck: 1.3, tail: 3.3, hip: 2.6, arm: 1.4, head: .5, plates: true, spikes: true, when: '150 million years ago', ate: 'plants', fact: 'It had a brain the size of a lime. The spikes on its tail are called a thagomizer, a name that started as a joke in a cartoon.' },
+  { name: 'Brachiosaurus', say: 'BRACK-ee-oh-SORE-us', long: 21, neck: 8.5, tail: 7, hip: 4.6, arm: 5.6, head: .8, up: 1.05, when: '154 million years ago', ate: 'plants', fact: 'As tall as a four-storey building. It could eat leaves from treetops without lifting its feet.' },
+  { name: 'Diplodocus', say: 'dip-LOD-oh-kus', long: 26, neck: 7, tail: 13.5, hip: 4, arm: 3.2, head: .7, up: .3, when: '152 million years ago', ate: 'plants', fact: 'It may have cracked its tail like a whip, with a bang as loud as thunder.' },
+  { name: 'Velociraptor', say: 'vel-OSS-ee-RAP-tor', long: 2, neck: .4, tail: 1.05, hip: .5, two: true, arm: .32, head: .24, teeth: true, claw: true, when: '74 million years ago', ate: 'meat', fact: 'The real one was about as big as a turkey, and it had feathers.' },
+  { name: 'Spinosaurus', say: 'SPY-no-SORE-us', long: 14, neck: 2.2, tail: 6.6, hip: 2.7, two: true, arm: 1.6, head: 1.7, teeth: true, sail: true, when: '97 million years ago', ate: 'fish', fact: 'It had a sail taller than a grown-up on its back and a tail like a paddle. It hunted fish in rivers.' },
+  { name: 'Ankylosaurus', say: 'an-KIE-loh-SORE-us', long: 7, neck: .7, tail: 2.8, hip: 1.5, arm: 1.2, head: .65, armour: true, club: true, when: '68 million years ago', ate: 'plants', fact: 'Built like a tank. Even its eyelids had armour, and its tail had a bony club.' },
+  { name: 'Parasaurolophus', say: 'PA-ra-sore-OL-oh-fus', long: 9.5, neck: 1.7, tail: 4.2, hip: 2.8, arm: 2, head: 1, crest: true, when: '76 million years ago', ate: 'plants', fact: 'The long tube on its head worked like a trumpet, so it could honk at its friends.' },
+  { name: 'Pachycephalosaurus', say: 'PACK-ee-SEF-a-loh-SORE-us', long: 4.5, neck: .7, tail: 2.2, hip: 1.4, two: true, arm: .6, head: .55, dome: true, when: '70 million years ago', ate: 'plants', fact: 'The top of its skull was as thick as a brick. It may have bumped heads with others.' },
+  { name: 'Compsognathus', say: 'komp-sog-NATH-us', long: 1, neck: .2, tail: .55, hip: .25, two: true, arm: .13, head: .11, teeth: true, when: '150 million years ago', ate: 'lizards and bugs', fact: 'As small as a chicken. One fossil still had its lunch inside: a little lizard.' },
+  { name: 'Iguanodon', say: 'ig-WAH-no-don', long: 10, neck: 1.6, tail: 4.3, hip: 2.7, arm: 2.1, head: 1, thumb: true, when: '125 million years ago', ate: 'plants', fact: 'It had a spike for a thumb. The first people to find it thought the spike belonged on its nose.' },
+];
+export function skeleton(c, d, w, hh, col = '#fff6df', edge = '#6b4a2c') {
+  const body = Math.max(.1, d.long - d.neck - d.tail - d.head), lift = Math.sin(d.up ?? .35), run = Math.cos(d.up ?? .35), wide = d.tail * .97 + body + d.neck * run + d.head * 1.05, tall = d.hip * 1.35 + d.neck * lift + d.head + (d.sail ? 2 : d.plates ? 1 : 0), k = Math.min(w * .9 / wide, hh * .84 / tall), ox = (w - wide * k) / 2, oy = hh * .95, u = body * k;
+  const X = (m) => ox + m * k, Y = (m) => oy - m * k; c.lineCap = c.lineJoin = 'round';
+  const bone = (pts, s) => { for (const [cc, e] of [[edge, 3], [col, 0]]) { c.strokeStyle = cc; c.lineWidth = s + e; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.stroke(); } };
+  const knob = (x, y, r) => { c.fillStyle = col; c.strokeStyle = edge; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke(); };
+  const shape = (pts) => { c.fillStyle = col; c.strokeStyle = edge; c.lineWidth = 2; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fill(); c.stroke(); };
+  const hip = d.tail * .97, sh = hip + body, shY = d.two ? d.hip * 1.15 : Math.max(d.arm * 1.12, d.hip * .85), th = Math.max(3, u * .055);
+  const spine = []; for (let i = 0; i <= 26; i++) { const q = i / 26; spine.push([X(hip * (1 - q)), Y(d.hip * (1.02 - q * .3) + Math.sin(q * 3.1) * d.hip * .1), th * (1.15 - q)]); } const tail = spine.slice();
+  const back = []; for (let i = 0; i <= 12; i++) { const q = i / 12; back.push([X(hip + body * q), Y(d.hip * 1.02 + (shY - d.hip * 1.02) * q + Math.sin(q * Math.PI) * body * .16), th * 1.15]); }
+  const neck = []; const nn = Math.round(6 + d.neck / d.long * 26); for (let i = 1; i <= nn; i++) { const q = i / nn; neck.push([X(sh + d.neck * run * q), Y(shY + d.neck * lift * (q ** 1.25)), th * (1.1 - q * .45)]); }
+  const leg = (x, y, up, fwd) => { const kx = x + fwd * up * .17, ky = y * .56, ax = x - fwd * up * .12, ay = y * .2; bone([[X(x), Y(y)], [X(kx), Y(ky)]], th * 1.25); bone([[X(kx), Y(ky)], [X(ax), Y(ay)]], th); bone([[X(ax), Y(ay)], [X(ax + up * .06), Y(.02 * y)], [X(ax + up * .24), Y(0)]], th * .7); knob(X(kx), Y(ky), th * .75); };
+  leg(hip + body * .06, d.hip, d.hip, 1); if (!d.two) leg(sh - body * .06, shY * .94, shY, -1);
+  if (d.sail) for (let i = 1; i < 12; i++) bone([[back[i][0], back[i][1]], [back[i][0] - 2, back[i][1] - Math.sin(i / 12 * Math.PI) * 1.9 * k]], th * .4);
+  if (d.plates) [...back.filter((_, i) => i % 2 === 0), ...tail.filter((_, i) => i % 5 === 3).slice(0, 3)].forEach((p, i) => { const s = k * (.72 - Math.abs(i - 3) * .1); shape([[p[0] - s * .5, p[1] - s * .3], [p[0] - s * .1, p[1] - s * 1.3], [p[0] + s * .5, p[1] - s * .3], [p[0], p[1] + 2]]); });
+  if (d.armour) back.forEach((p) => shape([[p[0] - th, p[1] - th * .8], [p[0], p[1] - th * 3], [p[0] + th, p[1] - th * .8]]));
+  for (let i = 2; i < 12; i++) { const p = back[i], q = i / 12, len = Math.sin(q * 2.6 + .45) * (shY * .5) * k; c.lineWidth = th * .5; for (const [cc, e] of [[edge, 2.5], [col, 0]]) { c.strokeStyle = cc; c.lineWidth = th * .42 + e; c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[0] - len * .42, p[1] + len * .55, p[0] + len * .06, p[1] + len); c.stroke(); } }
+  for (const p of [...tail.reverse(), ...back, ...neck]) knob(p[0], p[1], Math.max(1.6, p[2] * .72));
+  if (d.club) knob(...tail[0].slice(0, 2), th * 2); if (d.spikes) for (const i of [1, 3]) for (const s of [-1, 1]) bone([[tail[i][0], tail[i][1]], [tail[i][0] - .6 * k, tail[i][1] - .5 * k * s]], th * .5);
+  if (d.two) { const a = [X(sh - body * .05), Y(shY * .88)]; bone([a, [a[0] - d.arm * .16 * k, a[1] + d.arm * .5 * k], [a[0] + d.arm * .34 * k, a[1] + d.arm * .72 * k]], th * .6); } else leg(sh + body * .02, shY * .94, shY, -1); leg(hip - body * .02, d.hip, d.hip, .7);
+  // the skull
+  const [nx, ny] = neck.at(-1), s = d.head * k, S = (pts) => pts.map(([x, y]) => [nx + x * s, ny + y * s]);
+  if (d.frill) shape(S([[.2, .12], [-.12, -.2], [-.24, -.62], [.05, -.78], [.36, -.5]])); if (d.crest) bone(S([[.3, -.2], [-.2, -.52], [-.75, -.72]]), s * .13);
+  shape(S(d.teeth ? [[0, -.22], [.22, -.36], [.5, -.3], [.98, -.1], [1, .06], [.5, .08], [.08, .1]] : [[0, -.2], [.25, d.dome ? -.62 : -.36], [.55, d.dome ? -.4 : -.27], [.92, .02], [.96, .16], [.45, .14], [.06, .1]])); shape(S([[.04, .12], [.5, .16], [.92, d.teeth ? .14 : .22], [.9, .25], [.4, .31], [.08, .24]]));
+  if (d.horns) for (const [x, y, a, b] of [[.35, -.33, .82, -.72], [.28, -.35, .7, -.84], [.84, -.04, .98, -.3]]) bone(S([[x, y], [a, b]]), s * .055); c.fillStyle = edge; for (const [x, y, r] of [[.33, -.17, .075], [.78, -.02, .035]]) { c.beginPath(); c.arc(nx + x * s, ny + y * s, r * s, 0, 7); c.fill(); }
+  if (d.teeth) for (let i = 0; i < 8; i++) { const x = .4 + i * .07; shape(S([[x, .06], [x + .025, .15], [x + .05, .06]])); }
+}

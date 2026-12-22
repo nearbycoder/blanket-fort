@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Movies</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#1a0a14;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow-x:hidden}
+.foyer{width:min(1080px,100% - 28px);margin:24px auto 80px}.foyer h1{text-align:center;color:#ffe9b0;text-shadow:0 0 22px #ffb03a,0 4px 0 #7a1f2a}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin:10px 0 34px}.item{border:0;background:#ffffff12;color:#fff;border-radius:18px;padding:10px;cursor:pointer;font:400 1.08rem/1.15 var(--puffy);text-align:left;display:grid;gap:8px;align-content:start;transition:transform .45s cubic-bezier(.3,2.2,.5,1);animation:sewn .5s calc(var(--i)*40ms) cubic-bezier(.3,1.5,.5,1) backwards;overflow-wrap:anywhere}.item:hover{transform:translateY(-10px) rotate(-1.500deg) scale(1.04);background:#ffffff24}.item img,.item .blank{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}.item .blank{display:grid;place-items:center;background:linear-gradient(135deg,var(--c),#2a0f2a)}.item .blank svg{width:54px}
+.screen{position:fixed;inset:58px 0 0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#0a0408;z-index:5}.screen .see{display:grid;place-items:center;min-height:0;padding:14px;position:relative}.screen video,.screen img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 0 90px #ffd9a055;animation:fade 1.2s}.screen .bar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:12px}.seats{position:absolute;left:0;right:0;bottom:-6px;height:44px;background:radial-gradient(circle at 50% 100%,#2a0f1a 60%,#0000 62%) 0 0/70px 60px;pointer-events:none}
+.disc2{width:min(56vmin,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd66b 0 6%,#dc3f38 7% 30%,#1a1a22 31%),#111;background-blend-mode:normal;box-shadow:0 0 60px #ff8fc466;animation:spin3 3s linear infinite;animation-play-state:paused;position:relative}.disc2::after{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 5px,#ffffff10 5px 6px),conic-gradient(#fff0,#ffffff30,#fff0 20%,#fff0 50%,#ffffff30 60%,#fff0 70%)}.disc2.on{animation-play-state:running}@keyframes spin3{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

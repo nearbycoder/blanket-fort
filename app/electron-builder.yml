@@ -1,0 +1,36 @@
+# Builds the installers: cd app && npm ci && npm run dist
+appId: online.blanketfort.app
+productName: Blanket Fort
+copyright: MIT licensed, made by the Blanket Fort contributors
+directories: { output: out, buildResources: build }
+files:
+  - main.mjs
+  - build/icon.png
+  - { from: .., to: fort, filter: [server/**/*, web/**/*, package.json, LICENSE, CREDITS.md] }
+asar: true
+npmRebuild: false
+electronLanguages: [en-US, en-GB]
+# Turn off the ways a packaged app could be made to run something else.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: false
+mac:
+  category: public.app-category.kids-games
+  target: [{ target: dmg, arch: [universal] }]
+  artifactName: Blanket-Fort-mac.${ext}
+  hardenedRuntime: true
+  gatekeeperAssess: false
+win:
+  target: [{ target: nsis, arch: [x64, arm64] }]
+  artifactName: Blanket-Fort-windows.${ext}
+nsis: { oneClick: true, perMachine: false, deleteAppDataOnUninstall: false }
+linux:
+  category: Education
+  syncDesktopName: true
+  target: [{ target: AppImage, arch: [x64] }, { target: deb, arch: [x64] }]
+  artifactName: Blanket-Fort-linux.${ext}
+  synopsis: A little internet just for kids, that works completely offline

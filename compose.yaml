@@ -1,0 +1,10 @@
+services:
+  fort:
+    build: .
+    restart: unless-stopped
+    ports: ["4300:4300", "4301:4301"]
+    volumes:
+      - ./data:/data
+      # - /media/usb:/shelves/usb:ro     and add FORT_SHELVES below
+    # environment:
+    #   FORT_SHELVES: /shelves/usb

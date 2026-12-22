@@ -1,0 +1,13 @@
+import { h, $, api, dayNumber } from '/shared/fort.js';
+import { OUTSIDE } from '/shared/bits.js';
+import { bunny } from '/shared/art.js';
+import { sky, ground, fireflies } from '/shared/magic.js';
+import('/shared/sounds.js').then((m) => m.music('goodnight'));
+sky({ moon: .82, hour: 23 }); ground({ height: 200, tone: 0 }); fireflies(26);
+const say = { hours: 'It is past closing time.', limit: 'You have had all your fort time for today.', paused: 'A grown-up has turned out the lights for a bit.' };
+const why = h('p', { class: 'lead' }), when = h('p'), idea = h('p', { style: 'font-size:1.3rem;margin:0' }); let n = dayNumber() + new Date().getHours();
+const next = () => { idea.textContent = OUTSIDE[n++ % OUTSIDE.length]; }; next();
+$('#main').append(h('div', { class: 'wrap', style: 'max-width:680px;display:grid;justify-items:center;text-align:center;min-height:100dvh;align-content:center;gap:6px' }, h('div', { style: 'width:170px', svg: `${bunny({ fluff: '#8f98cf', ears: 'flop' }).replace('class="bunny"', '')}` }), h('h1', 'The fort is asleep'), why, when, h('section', { class: 'sheet', style: 'margin:14px 0;width:100%;display:grid;gap:14px;justify-items:center' }, h('h2', { style: 'margin:0' }, 'Out here instead'), idea, h('button', { class: 'btn soft', onclick: next }, 'Another idea')), h('a', { class: 'btn soft', href: '/' }, 'Front door')));
+$('#main svg').style.animation = 'breathe 5s ease-in-out infinite'; document.head.append(h('style', '@keyframes breathe{50%{transform:scale(1.05,.95) translateY(3px)}}'));
+const look = async () => { try { const { clock } = await api('me'); if (clock.state !== 'asleep') { location.href = '/home/'; return; } why.textContent = say[clock.reason] ?? ''; when.textContent = clock.opens ? `It opens again at ${new Date(`2000-01-01T${clock.opens}`).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.` : clock.reason === 'paused' ? '' : 'See you tomorrow.'; } catch (e) { if (e.status === 401) location.href = '/'; } };
+look(); setInterval(look, 15_000);

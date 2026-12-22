@@ -1,0 +1,1 @@
+{ "name": "The Sandbox", "wing": "wonder", "order": 15, "blurb": "Pour sand, water, lava and seeds and see what they do to each other.", "patch": "#a9762a", "words": ["sand", "water", "fire", "lava", "science", "experiment", "simulation"], "links": ["toy-box"], "bunny": { "name": "Dune", "fluff": "#e6cb8d", "ears": "flop", "about": "Mostly sand. Please do not add water." } }

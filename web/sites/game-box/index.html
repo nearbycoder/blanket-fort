@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Game Box</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3a1230;--text:#fff;--act:#ffd66b;--on-act:#1d2350}
+.lid{width:min(900px,100% - 28px);margin:26px auto 80px}.shelfbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px;margin-top:22px;perspective:900px}
+.cart{border:0;cursor:pointer;height:210px;border-radius:14px 14px 22px 22px;padding:14px 14px 40px;color:#fff;font:400 1.3rem/1.1 var(--puffy);background:linear-gradient(#fff3,#fff0 20%),var(--c);box-shadow:inset 0 -26px 0 #0004,inset 0 0 0 5px #ffffff30,0 9px 0 #1a0716;display:grid;gap:8px;align-content:center;transition:transform .5s cubic-bezier(.3,2,.5,1);animation:sewn .6s calc(var(--i)*70ms) cubic-bezier(.3,1.6,.5,1) backwards}.cart:hover,.cart:focus-visible{transform:translateY(-18px) rotateX(-14deg) rotate(-2deg)}.cart small{font:400 1rem/1.25 var(--plain)}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}.out{position:absolute;z-index:3;right:12px;top:12px}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

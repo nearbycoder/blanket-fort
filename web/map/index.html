@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Yarn Map</title><link rel="icon" href="/shared/icon.svg"><link rel="stylesheet" href="/shared/fort.css"><link rel="stylesheet" href="/shared/inside.css">
+<style>
+/* Not quite solid on purpose: Chrome leaves a white hole in the sky behind a solid scrolling box. */
+.cork{overflow:auto;opacity:.995;border-radius:22px;border:14px solid #7a5028;height:min(72vh,888px);background:#b07c45 radial-gradient(#8a5a2c55 1.4px,transparent 1.6px) 0 0/13px 13px;box-shadow:0 0 0 3px #5a3818,0 20px 50px #0008;cursor:grab;animation:boing .7s cubic-bezier(.3,1.5,.5,1)}.cork:active{cursor:grabbing}.field{position:relative;margin:auto}
+.field path{stroke-dasharray:1;animation:spin-yarn .7s calc(var(--i)*var(--step) + .3s) ease-out backwards}@keyframes spin-yarn{from{stroke-dashoffset:1}}
+.spot{position:absolute;width:92px;margin:-44px 0 0 -46px;padding:12px 6px 8px;text-align:center;text-decoration:none;font:400 .88rem/1 var(--puffy);border-radius:8px;box-shadow:0 5px 0 #0002,0 8px 14px #0005;transform:rotate(var(--r));transform-origin:50% 4px;transition:transform .5s cubic-bezier(.3,2.6,.5,1);animation:pin-up .6s calc(var(--i)*var(--step) + .2s) cubic-bezier(.3,1.7,.5,1) backwards}.spot img{width:44px;height:44px;margin:0 auto 4px}
+.spot::before{content:'';position:absolute;left:50%;top:-7px;width:17px;height:17px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--pin) 45%);box-shadow:0 4px 5px #0006}.spot:hover,.spot:focus-visible{transform:rotate(calc(var(--r)*-1.6)) scale(1.16);z-index:2}
+@keyframes pin-up{from{opacity:0;transform:translateY(-60px) rotate(20deg) scale(1.4)}}@media(prefers-reduced-motion:reduce){.cork,.spot,.field path{animation:none}}
+</style>
+</head>
+<body class="inside"><main id="main"></main><script type="module" src="map.js"></script></body>
+</html>

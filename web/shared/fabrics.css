@@ -1,0 +1,15 @@
+/* The six blankets. Each kid picks one, and each room is made from one. */
+.fabric-tomato, .fabric-marigold, .fabric-sky, .fabric-pine, .fabric-grape, .fabric-bubble { background-color: var(--dye); }
+.fabric-tomato { --dye: #dc3f38; --dye-deep: #a92824; --on-dye: #fff;
+  background-image: linear-gradient(#ffffff3d 50%, transparent 0), linear-gradient(90deg, #ffffff3d 50%, transparent 0); background-size: 36px 36px; }
+.fabric-marigold { --dye: #f3ae22; --dye-deep: #b97a05; --on-dye: #1d2350;
+  background-image: radial-gradient(#fff 5px, transparent 5.7px), radial-gradient(#fff 5px, transparent 5.7px); background-size: 40px 40px; background-position: 0 0, 20px 20px; }
+.fabric-sky { --dye: #3f9fdc; --dye-deep: #216ea3; --on-dye: #08213a;
+  background-image: repeating-linear-gradient(90deg, #ffffff8c 0 10px, transparent 10px 28px, #ffffff40 28px 32px, transparent 32px 44px); }
+.fabric-pine { --dye: #18735a; --dye-deep: #0c4c3a; --on-dye: #fff;
+  background-image: repeating-linear-gradient(0deg, transparent 0 22px, #0c4c3a99 22px 38px, transparent 38px 46px, #ffd66b99 46px 48px), repeating-linear-gradient(90deg, transparent 0 22px, #0c4c3a99 22px 38px, transparent 38px 46px, #ffd66b99 46px 48px); }
+.fabric-grape { --dye: #6a48b5; --dye-deep: #452a84; --on-dye: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23ffd66b'%3E%3Cpath d='m14 6 2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.7-4.9 2.7 1-5.5-4-3.8 5.5-.7z'/%3E%3Cpath d='m42 34 2.4 5 5.5.7-4 3.8 1 5.5-4.9-2.7-4.9 2.7 1-5.5-4-3.8 5.5-.7z' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3C/svg%3E"); }
+.fabric-bubble { --dye: #f28bb2; --dye-deep: #bb4b78; --on-dye: #43122a;
+  background-image: radial-gradient(circle at 50% 0, transparent 12px, #ffffff80 12.500px 15px, transparent 15.5px), radial-gradient(circle at 50% 0, transparent 12px, #ffffff80 12.500px 15px, transparent 15.5px); background-size: 40px 28px; background-position: 0 0, 20px 14px; }
+.dye-tomato { --dye: #dc3f38; --dye-deep: #8f1f2c; } .dye-marigold { --dye: #e08a12; --dye-deep: #8f4f06; } .dye-sky { --dye: #2b86c9; --dye-deep: #145080; } .dye-pine { --dye: #188a68; --dye-deep: #0b4a3a; } .dye-grape { --dye: #7a50cf; --dye-deep: #432680; } .dye-bubble { --dye: #d9588f; --dye-deep: #8a2a58; }

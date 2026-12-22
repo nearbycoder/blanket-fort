@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Big Quilt</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#2a1a4a;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow:hidden}
+.loom{position:fixed;inset:58px 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.loom header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px}.loom h1{margin:0;font-size:clamp(1.5rem,4vw,2.4rem)}
+@media(max-width:560px){.loom header{flex-direction:column;align-items:flex-start;gap:6px}.loom header .row{gap:7px}}.frame{overflow:auto;display:grid;place-items:safe center;padding:12px}.quilt2{position:relative;border:16px solid #8a5a34;border-radius:18px;box-shadow:inset 0 0 0 4px #5a3a1a,0 0 0 3px #5a3a1a,0 20px 40px #0009;flex:none;animation:boing .7s cubic-bezier(.3,1.5,.5,1)}.quilt2 canvas{display:block;max-width:none;cursor:crosshair;border-radius:4px}
+.dyes2{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:12px 12px max(14px,env(safe-area-inset-bottom))}.spool{width:40px;height:48px;border:0;background:none;padding:0;cursor:pointer;transition:transform .35s cubic-bezier(.3,2.4,.5,1)}.spool:hover{transform:translateY(-7px) rotate(-6deg)}.spool[aria-pressed=true]{transform:translateY(-12px) scale(1.22);filter:drop-shadow(0 0 8px #fff)}.spool svg{width:100%}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

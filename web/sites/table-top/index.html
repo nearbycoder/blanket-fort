@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Table Top</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#12332f;--text:#fff;--act:#ffd66b;--on-act:#1d2350}
+.lobby{width:min(900px,100% - 28px);margin:24px auto 70px;text-align:center}.lobby h1{text-shadow:0 5px 0 #0a1f1d}
+.fan{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:44px 0 38px}
+.gcard{width:204px;height:290px;border:0;border-radius:22px;background:#fffaf0;color:#1d2350;cursor:pointer;font:400 1.3rem/1.05 var(--puffy);padding:14px;display:grid;align-content:center;justify-items:center;gap:14px;box-shadow:inset 0 0 0 8px #fffaf0,inset 0 0 0 11px var(--c),0 10px 0 #0a1f1d99;transition:transform .5s cubic-bezier(.3,2,.5,1);rotate:calc((var(--i) - 1.5)*4deg);translate:0 calc((var(--i) - 1.5)*(var(--i) - 1.5)*6px);animation:deal .7s calc(var(--i)*110ms) cubic-bezier(.3,1.5,.5,1) backwards}@keyframes deal{from{transform:translate(0,-70vh) rotate(200deg)}}
+.gcard:hover,.gcard:focus-visible,.gcard[aria-pressed=true]{transform:translateY(-22px) scale(1.07)}.gcard[aria-pressed=true]{background:#fff3c4}.gcard svg{width:128px;animation:bobble 3s calc(var(--i)*-.6s) ease-in-out infinite}
+.who{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.who .btn svg{width:44px;height:44px;margin:-8px 0}.waiting{display:grid;gap:10px;margin:26px auto 0;width:min(460px,100%)}.waiting>.btn{justify-content:space-between}
+.game{width:min(620px,100% - 20px);margin:14px auto 40px;text-align:center}
+.sides{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.side{display:flex;align-items:center;gap:10px;background:#0a1f1d88;border-radius:20px;padding:6px 16px 6px 8px;font:400 1.15rem/1.1 var(--puffy);transition:all .4s cubic-bezier(.3,2,.5,1);opacity:.6;min-width:0;text-align:left}.side svg{width:52px;flex:none}.side.go{opacity:1;background:#fff;color:#1d2350;transform:scale(1.06);box-shadow:0 0 0 4px var(--c),0 0 34px var(--c)}.side.go svg{animation:bobble .9s ease-in-out infinite}.side.win svg{animation:spin360 1s cubic-bezier(.3,1.6,.5,1) 3}@keyframes spin360{to{transform:rotate(360deg)}}
+.table{position:relative;width:min(100%,calc(100dvh - 330px),560px);min-width:280px;margin:auto;padding:16px;border-radius:30px;background:repeating-linear-gradient(95deg,#0000 0 22px,#3b1a0a1c 22px 25px),linear-gradient(#c17a3f,#8a4b20);box-shadow:0 12px 0 #4a2410,0 26px 50px #000a;animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
+.grid{display:grid;gap:6px}.grid button{border:0;padding:0;cursor:pointer;min-width:0;position:relative;touch-action:manipulation}
+.noughts{grid-template-columns:repeat(3,1fr);gap:10px}.noughts button{aspect-ratio:1;border-radius:22px;background:#fff3dc;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.noughts button:not(.taken):hover{transform:scale(1.05);background:#fffdf5}
+.piece{position:absolute;inset:10%;display:block;animation:plop .5s cubic-bezier(.3,1.9,.5,1)}@keyframes plop{from{transform:scale(2.2) rotate(-50deg);opacity:0}}.hit .piece{animation:cheer .6s ease-in-out infinite alternate}@keyframes cheer{to{transform:scale(1.16) rotate(12deg)}}
+.four{grid-template-columns:repeat(7,1fr);background:#2a5bd0;border-radius:22px;padding:10px;box-shadow:inset 0 6px 0 #ffffff40,inset 0 -8px 0 #0004;overflow:hidden}.four button{aspect-ratio:1;border-radius:50%;background:radial-gradient(#0c2140 66%,#1b3f98 68%)}.four .piece{inset:6%;border-radius:50%;animation:dropin calc(.18s + var(--y)*.07s) cubic-bezier(.5,0,.9,.6),land .3s calc(.18s + var(--y)*.07s)}@keyframes dropin{from{transform:translateY(calc((var(--y) + 1)*-112%))}}@keyframes land{40%{transform:translateY(-14%)}}
+.disc{border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff9,#fff0 34%),radial-gradient(circle,var(--d) 52%,#0003 53% 58%,var(--d) 59%);box-shadow:inset 0 -5px 0 #0003,0 3px 5px #0006}
+.draughts{grid-template-columns:repeat(8,1fr);gap:0;border-radius:14px;overflow:hidden}.draughts button{aspect-ratio:1;background:#f6e3bd}.draughts button.dark{background:#8f5a32}.draughts .can{box-shadow:inset 0 0 0 4px #ffe27a}.draughts .to::after{content:'';position:absolute;inset:32%;border-radius:50%;background:#ffe27a;animation:twinkle .8s infinite}.draughts .sel .piece{transform:translateY(-14%) scale(1.12);transition:transform .25s}.draughts .piece{animation:none}.draughts .fresh .piece{animation:hopin .35s cubic-bezier(.3,1.6,.5,1)}@keyframes hopin{from{transform:translate(var(--fx),var(--fy)) scale(1.25)}}.king::after{content:'♛';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.4rem;text-shadow:0 1px 2px #000}
+.boxes{display:block}.boxes svg{width:100%;overflow:visible}.boxes .edge{stroke:#fff3dc33;stroke-width:9;stroke-linecap:round;cursor:pointer;transition:stroke .2s}.boxes .edge.done{stroke:#fff;cursor:default;animation:draw .35s}.boxes .edge:not(.done):hover,.boxes .edge:focus-visible{stroke:#ffe27a;outline:none}@keyframes draw{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}.boxes .fillbox{animation:plop .5s cubic-bezier(.3,1.9,.5,1);transform-box:fill-box;transform-origin:center}
+.said{min-height:2.2em;margin:14px auto 6px;font:400 1.4rem/1.2 var(--puffy)}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

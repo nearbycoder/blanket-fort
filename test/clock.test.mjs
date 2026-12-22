@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { status, cleanRules, dayKey } from '../web/shared/clock.js';
+const at = (s) => Date.parse(s + 'Z'), rules = { school: { from: '07:00', to: '19:30', limit: 60 }, weekend: { from: '08:00', to: '20:00', limit: null } };
+test('closed before opening, and says when it opens', () => { const s = status(rules, 0, at('2026-12-21T06:30')); assert.equal(s.state, 'asleep'); assert.equal(s.opens, '07:00'); });
+test('the daily limit runs out', () => { assert.equal(status(rules, 3600, at('2026-12-21T12:00')).reason, 'limit'); assert.equal(status(rules, 1800, at('2026-12-21T12:00')).left, 30); });
+test('the last five minutes are dusk', () => assert.equal(status(rules, 56 * 60, at('2026-12-21T12:00')).state, 'dusk'));
+test('closing time beats the limit', () => assert.equal(status(rules, 0, at('2026-12-21T19:20')).left, 10));
+test('a grown-up can give more time, and can turn the lights out', () => { const w = at('2026-12-21T21:00'); assert.equal(status(rules, 9999, w, { until: w + 15 * 60_000 }).left, 15); assert.equal(status(rules, 0, at('2026-12-21T12:00'), { paused: true }).reason, 'paused'); });
+test('open all day never closes, not even at midnight', () => { const r = { school: { from: '00:00', to: '23:59', limit: null }, weekend: { from: '00:00', to: '23:59', limit: null } }; for (const t of ['00:00', '12:00', '23:58', '23:59']) { const s = status(r, 1e6, at(`2026-12-21T${t}`)); assert.equal(s.state, 'open'); assert.ok(Number.isFinite(s.left)); } });
+test('muddled rules fall back to sensible ones', () => { const r = cleanRules({ school: { from: '25:00', to: 'x', limit: -4 }, weekend: { from: '20:00', to: '08:00', limit: '' } }); assert.equal(r.school.from, '07:00'); assert.equal(r.school.limit, 0); assert.ok(r.weekend.to > r.weekend.from); assert.equal(r.weekend.limit, null); });
+test('days', () => assert.equal(dayKey(at('2026-12-21T23:59')), '2026-12-21'));

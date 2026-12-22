@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doodle Sled</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#dff1ff;--text:#1d2350;--toast:110px}
+.tools{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:max-content;max-width:calc(100% - 20px);z-index:4}
+.tools .btn{min-height:48px}.pen{width:52px;height:48px;border:0;border-radius:15px;background:#e8ecf8;cursor:pointer;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.pen:hover{transform:translateY(-4px) rotate(-5deg)}.pen[aria-pressed=true]{background:#ffd66b;transform:translateY(-5px) scale(1.1)}.pen svg{width:32px}
+.go{background:#dc3f38;color:#fff}.speed{position:absolute;right:16px;top:14px;font:400 1.5rem/1 var(--puffy);color:#2b4fa8;z-index:3}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

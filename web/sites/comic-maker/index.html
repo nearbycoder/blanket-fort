@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comic Maker</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#ffd23a;--text:#1d2350;overflow-x:hidden;--toast:40px}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(circle,#ff9a2a 28%,#0000 31%) 0 0/22px 22px,linear-gradient(#ffd23a,#ff8a5c);animation:dots 14s linear infinite}@keyframes dots{to{background-position:220px 220px,0 0}}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:16px;max-width:1280px;margin:auto;align-items:start}
+.pagepaper{background:#fff;padding:14px;border-radius:6px;box-shadow:0 10px 0 #0003,0 20px 40px #0004;display:grid;gap:12px;grid-template-columns:repeat(6,1fr);width:min(100%,(100dvh - 160px)*.86);margin:auto;animation:boing .6s cubic-bezier(.3,1.6,.5,1)}
+.panel{position:relative;overflow:hidden;border:5px solid #1d2350;border-radius:4px;background:#fff center/cover;grid-column:span var(--w);aspect-ratio:var(--r);touch-action:none;cursor:pointer;container-type:inline-size}.panel.sel{outline:6px solid #dc3f38;outline-offset:1px}
+.thing{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:calc(var(--s)*100cqw);transform:translate(-50%,-50%) rotate(var(--a,0deg));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.thing img{width:100%;pointer-events:none;transform:scaleX(var(--f,1))}.thing.on{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px #ff3a8a) drop-shadow(0 0 3px #ff3a8a)}.edit .thing{animation:plonk .4s cubic-bezier(.3,1.9,.5,1)}@keyframes plonk{from{scale:0}}
+.words{--k:calc(var(--s)*13cqw);font:700 var(--k)/1.12 var(--plain);background:#fff;color:#1d2350;border:max(2px,.7cqw) solid #1d2350;border-radius:calc(var(--k)*1.2);padding:calc(var(--k)*.45) calc(var(--k)*.7);width:max-content;max-width:78cqw;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+.words.say::after{content:'';position:absolute;left:28%;top:calc(100% - .3cqw);border:calc(var(--k)*.42) solid #0000;border-top:calc(var(--k)*.75) solid #1d2350;border-left-width:0}.words.shout{background:#ffe27a;font-family:var(--puffy);border-radius:4px;clip-path:none;transform:translate(-50%,-50%) rotate(-3deg);text-transform:uppercase}.words.think{border-style:dotted}.words.tell{border-radius:2px;background:#fff6c9}.words.big{background:none;border:0;font-family:var(--puffy);font-size:calc(var(--k)*1.9);color:#ff3a5a;-webkit-text-stroke:.6cqw #1d2350;paint-order:stroke fill;transform:translate(-50%,-50%) rotate(-7deg)}
+.side{display:grid;gap:12px;position:sticky;top:74px;max-height:calc(100dvh - 90px);overflow:auto;padding:4px 4px 12px}.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs .btn{min-height:42px;padding:.3em .75em}
+.pickers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:36vh;overflow:auto;padding:4px}.pickers button{border:0;background:#eef0fb;border-radius:14px;padding:6px;cursor:pointer;min-height:62px;transition:transform .3s cubic-bezier(.3,2.4,.5,1);font:700 1rem/1.1 var(--plain)}.pickers button:hover{transform:scale(1.13) rotate(-4deg)}.pickers img{width:100%}
+.read{position:fixed;inset:0;z-index:70;background:#1d2350f2;display:grid;place-items:center;cursor:pointer}.read .pagepaper{width:min(94vw,86vh*.8);animation:none;background:none;box-shadow:none}.read .panel{visibility:hidden}.read .panel.in{visibility:visible;animation:slam .6s cubic-bezier(.3,1.7,.5,1)}@keyframes slam{from{transform:scale(1.9) rotate(12deg);opacity:0}}.read .panel.in .thing{animation:plonk .5s calc(.25s + var(--i)*.22s) cubic-bezier(.3,1.9,.5,1) backwards}.read .thing:not(.words) img{animation:bobble 2.4s calc(var(--i)*-.7s) ease-in-out infinite}
+@media(max-width:860px){.lay{grid-template-columns:minmax(0,1fr);padding:10px}.side{position:static;max-height:none}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

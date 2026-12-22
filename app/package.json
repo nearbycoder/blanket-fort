@@ -1,0 +1,22 @@
+{
+  "name": "blanket-fort-app",
+  "desktopName": "blanket-fort-app.desktop",
+  "productName": "Blanket Fort",
+  "version": "0.1.0",
+  "description": "A little internet just for kids, that works completely offline.",
+  "homepage": "https://blanketfort.online",
+  "author": "The Blanket Fort makers <hello@blanketfort.online>",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Rabbit Hole</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#4a2a1a;--text:#fff6e6;--act:#ffd66b;--on-act:#3b2417;background:#2b160a}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:end}.top .bun{width:100%}.peek{animation:peek 6s cubic-bezier(.4,1.5,.5,1) infinite}@keyframes peek{0%,100%{transform:translateY(74px)}12%,46%{transform:none}52%,60%{transform:translateY(26px)}66%,88%{transform:none}}.ear{transform-origin:88px 66px;animation:ear 2.3s ease-in-out infinite}.ear.two{transform-origin:132px 66px;animation-delay:-1s}@keyframes ear{50%{transform:rotate(-7deg)}}.eyes{transform-origin:110px 90px;animation:wink 3.7s infinite}@keyframes wink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+h1,h2,.lead{text-shadow:0 3px 0 #0006,0 0 22px #0008}
+/* little round doors */
+.tun{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:16px}.tun a{position:relative;min-height:104px;border-radius:70px 70px 12px 12px;padding:26px 14px 14px;display:grid;place-items:center;text-align:center;text-decoration:none;color:#fff;font:400 1.05rem/1.08 var(--puffy);background:repeating-linear-gradient(90deg,#0000001c 0 3px,#0000 3px 26px),var(--c,#8a4a22);box-shadow:inset 0 0 0 5px #0000002e,0 0 0 5px #3a1e0c,0 8px 0 5px #0005;transition:transform .45s cubic-bezier(.3,2.2,.5,1)}
+.tun a::after{content:'';position:absolute;right:13px;top:56%;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd66b 40%,#a86a10)}.tun a:hover,.tun a:focus-visible{transform:translateY(-7px) rotate(-2deg) scale(1.06)}.tun a.seen{background:radial-gradient(circle at 50% 60%,#fff3c4,#ffc65a 70%,#e08a2a);color:#4a2410}.tun a.seen::after{background:none;content:'\2713';right:0;left:0;top:7px;width:auto;height:auto;font-size:1rem}
+/* the page you land on */
+article{max-width:720px;--page:#fffaf0;--text:#2a1740;--act:#6b2fa0;--on-act:#fff;color:var(--text);background:#fffaf0;border-radius:34px;padding:clamp(20px,5vw,42px);box-shadow:0 10px 0 #0004,0 30px 70px #000a;margin:auto;transform-origin:50% 0;animation:land .95s cubic-bezier(.25,1.35,.45,1)}@keyframes land{from{opacity:0;transform:translateY(85vh) rotate(7deg) scale(.7)}}.up article{animation-name:rise}@keyframes rise{from{opacity:0;transform:translateY(-70vh) rotate(-5deg) scale(.7)}}article h1{text-shadow:none;color:#6b2fa0}article h3{margin-top:.4em}
+article .body{font-size:1.4rem;line-height:1.65}article .body a{color:#6b2fa0;font-weight:700;text-decoration:none;background:linear-gradient(#e3cbff,#e3cbff) 0 100%/100% .42em no-repeat;border-radius:4px;transition:background-size .25s,color .2s}article .body a:hover{background-size:100% 100%;color:#3b0f6a}article .tun a{min-height:88px}
+.trail{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;max-width:720px;margin:0 auto 20px;font-size:1rem}.trail>*{position:relative;border-radius:12px;padding:5px 13px;text-decoration:none;background:#fff6e6;color:#4a2410;font-weight:700}.trail>*+*::before{content:'';position:absolute;right:100%;top:50%;width:20px;border-top:4px dotted #ffd66b}.trail b{background:#ffd66b}
+.depth{display:inline-block;font:400 1rem/1 var(--puffy);color:#fff;background:#6b2fa0;border-radius:20px;padding:7px 14px;margin-bottom:12px;animation:beckon 1.8s ease-in-out infinite}
+@media(max-width:560px){.top{grid-template-columns:1fr}.top .bun{width:170px;margin:-10px auto 0}.tun{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
