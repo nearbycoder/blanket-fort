@@ -12,22 +12,23 @@ A whole little internet, just for kids, that works with no internet at all. Game
 | --- | --- |
 | ![A home page drawn as a fairground at night](docs/pictures/home.jpg) | ![A neon arcade with five cabinets](docs/pictures/arcade.jpg) |
 | ![A dressing-up stage](docs/pictures/dress.jpg) | ![Machines with their lids off](docs/pictures/works.jpg) |
+| ![A shaggy monster in a barber's chair](docs/pictures/salon.jpg) | ![A dragon egg in a crystal cave](docs/pictures/dragon.jpg) |
 
 ## What is inside
 
-57 places in five wings, and every one moves, sings or falls over when you poke it.
+114 places in five wings, and every one moves, sings or falls over when you poke it.
 
-- **Wander:** a globe, a submarine dive, a sky map, the planets, a train through time, a garden that grows while you sleep, hello in 18 languages, a rabbit hole of 238 short articles, a daily newspaper
-- **Wonder:** a microscope, a body with layers, a dinosaur dig, machines with the lid off, a weather machine, marble runs, sums with a frog, coding with a turtle, secret codes, a shop full of clocks
-- **Play:** an arcade with eighteen cabinets, a bunny bakery, golf on a very big bed, a puzzle drawer, a platform game, a sledge you draw the hill for, board games, a typing game, dominoes to knock over, a train set, a hedge maze, a potion pot, magic tricks to learn, spot the difference
-- **Make:** paint, comics, flipbooks, puppet shows, songs, dressing up, pixel pictures, a little town, a den of your own, a fish tank, paper folding, drawing lessons, your own home page
-- **Together:** a string phone for notes, a quilt everybody sews, family photos and films, 36 things to go and do away from the screen, 12 recipes, a quiet corner for big feelings
+- **Wander** (16): a globe, a submarine, the real night sky, the planets, a rocket yard, moon rocks to collect, a balloon that goes where the wind goes, a quiet safari, an echoing cave, a treasure map, a train through time, an ant town, a garden that grows while you sleep, hello in 36 languages
+- **Wonder** (27): a rabbit hole of 238 short articles, a story nook, a quiz with a bunny in a bow tie, a microscope, a body with layers, fourteen machines with the lid off, bubbles, magnets, circuits, bridges, light, sound, sums with a frog, a corner shop, pizza fractions, coding with a turtle, secret codes
+- **Play** (37): an arcade of eighteen machines, golf on a very big bed, bathtub boats, kites, fishing, penguin bowling, fourteen kinds of puzzle, eight board games, a hedge maze, a biscuit mystery, dominoes, a train set, a teddy hospital, a monster salon, an ice cream van, an airport, a muddy farm, a dragon to raise
+- **Make** (23): paint, comics, flipbooks, stop motion, puppet shows, songs, a beat box, a floor piano, pixel pictures, potato prints, pop-up cards, beads, badges, monsters, pinball tables, a little town, a den of your own, a fish tank, paper folding, your own home page
+- **Together** (11): a string phone for notes, a quilt everybody sews, sofa games for four, a family tree, a time capsule, hand shadows, family films, 24 recipes, 72 things to go and do away from the screen, a daily newspaper, a quiet corner for big feelings
 
 There is also a dust bunny hiding in every place, a yarn map of where you have been, a backpack for everything you make, and lights that go down gently at bedtime.
 
 ## Three ways to have one
 
-**On the website.** Open [blanketfort.online](https://blanketfort.online) and go in. Everything a child makes is saved in that browser, on that device. Press *Keep it offline* once and it works with no connection from then on. Clearing the browser's site data empties the fort, so the Grown-ups page can save a copy of everything to a file.
+**On the website.** Open [blanketfort.online](https://blanketfort.online) and go in. Everything a child makes is saved in that browser, on that device. Press *Keep the whole fort* once (about 20 MB, music and all) and it works with no connection from then on. Clearing the browser's site data empties the fort, so the Grown-ups page can save a copy of everything to a file.
 
 **As an app.** For Mac, Windows and Linux. The first downloads are on their way to [Releases](https://github.com/nearbycoder/blanket-fort/releases). There is no address bar and no search engine, and the app refuses every request that would leave the computer.
 
