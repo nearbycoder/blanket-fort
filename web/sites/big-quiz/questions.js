@@ -202,7 +202,7 @@ green: ['Food and Plants', '#6aae2a', `
 Which of these grows under the ground?|A carrot|An apple|A strawberry|A pea|The carrot is the root of the plant.
 What is bread mostly made from?|Flour|Sand|Eggs|Cheese|Flour is usually made from wheat, ground up small.
 Where does cow's milk come from?|A cow|A tree|A river|A factory|Butter, cheese and yoghurt can all be made from it.
-What does a seed grow into?|A plant|A stone|An egg|A worm|Some seeds are as small as dust. The biggest is as heavy as a toddler.
+What does a seed grow into?|A plant|A stone|An egg|A worm|Some seeds are as small as dust. The biggest is as heavy as a child of four.
 Which fruit is long, curved and yellow?|A banana|A plum|A cherry|A grape|Bananas grow pointing up.
 What do bees make that we can eat?|Honey|Jam|Butter|Sugar|A bee makes only a tiny bit of honey in its whole life.
 What do we call a baby plant?|A seedling|A puppy|A duckling|A pebble|It has very small leaves to start with.
