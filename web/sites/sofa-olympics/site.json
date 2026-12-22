@@ -1,0 +1,3 @@
+{ "name": "The Sofa Olympics", "wing": "together", "order": 46.3, "blurb": "Quick silly games for up to four people on one screen.", "patch": "#e4572e",
+  "words": ["party", "games", "two players", "multiplayer", "medals", "race", "team", "sofa", "sport", "together", "friends"], "links": ["table-top", "arcade"], "song": "party",
+  "bunny": { "name": "Medal", "fluff": "#ffd66b", "ears": "one", "wears": "crown", "about": "Came first at sitting down. Nobody else had noticed it was a race." } }
