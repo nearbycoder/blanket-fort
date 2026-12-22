@@ -1,0 +1,32 @@
+// A week at the pizzeria. share: so many people, so many pizzas. box: that much of a pizza to take away. top: a topping on part of it.
+// cuts says which cutters are clean. Leave it out for all of them.
+export const CUTS = [2, 3, 4, 5, 6, 8, 10, 12];
+const share = (people, pizzas = 1, cuts) => ({ kind: 'share', people, pizzas, cuts }), box = (parts, say, cuts) => ({ kind: 'box', parts, say, cuts, pizzas: 1 }), top = (tops, cuts) => ({ kind: 'top', tops, cuts, pizzas: 1 });
+export const DAYS = [
+  { name: 'Monday', about: 'Quiet day. Fair shares.', gift: 'sweetcorn', orders: [share(2), box([[1, 2]]), share(4), box([[1, 4]]), top([['mushroom', 1, 2]]), share(3)] },
+  { name: 'Tuesday', about: 'Thirds, and a very hungry five.', gift: 'pineapple', orders: [box([[3, 4]]), box([[1, 3]]), top([['olive', 3, 4]]), box([[2, 3]]), share(5), top([['tomato', 1, 3]])] },
+  { name: 'Wednesday', about: 'Half the cutters are in the wash.', gift: 'onion', orders: [box([[1, 2]], null, [4, 6, 8]), box([[1, 4]], null, [8, 12]), box([[3, 4]], null, [5, 8]), share(3, 1, [6, 8]), box([[2, 3]], null, [4, 6]), top([['pepper', 1, 2]], [3, 8, 10])] },
+  { name: 'Thursday', about: 'Everybody wants something on top.', gift: 'broccoli', orders: [top([['mushroom', 1, 2], ['olive', 1, 4]]), top([['tomato', 2, 3], ['basil', 1, 3]]), top([['pepper', 5, 8]]), top([['olive', 1, 2], ['tomato', 1, 3]]), top([['mushroom', 3, 4], ['basil', 1, 8]]), top([['pepper', 4, 5], ['olive', 1, 10]])] },
+  { name: 'Friday', about: 'More pizzas! More people!', gift: 'star', orders: [share(4, 2), share(2, 3), share(3, 2), share(4, 3), share(5, 2), share(3, 4)] },
+  { name: 'Saturday', about: 'Two bits of this, and one bit of that.', gift: 'chilli', orders: [box([[1, 2], [1, 4]]), box([[1, 3], [1, 6]]), box([[7, 8]], 'I would like a whole one, but take off one eighth. I am watching my tail.'), box([[1, 2], [1, 3]]), box([[1, 4], [1, 8]]), box([[1, 2], [1, 6]])] },
+  { name: 'Sunday', about: 'The whole town is here. Deep breath.', gift: 'heart', orders: [box([[3, 10]]), share(6, 4), box([[1, 4], [1, 3]]), top([['basil', 7, 12], ['tomato', 1, 4]]), share(5, 3), box([[1, 2], [1, 5]])] },
+];
+export const total = (parts) => { let [n, d] = [0, 1]; for (const [a, b] of parts) { n = n * b + a * d; d *= b; } return low(n, d); };
+export const low = (n, d) => { const g = (a, b) => (b ? g(b, a % b) : a), k = g(n, d) || 1; return [n / k, d / k]; };
+// The amount each plate, or the box, or a topping should come to.
+export const aims = (o) => (o.kind === 'share' ? [low(o.pizzas, o.people)] : o.kind === 'box' ? [total(o.parts)] : o.tops.map(([, n, d]) => low(n, d)));
+export const works = (o, cut) => aims(o).every(([n, d]) => n * cut % d === 0);
+export const good = (o) => (o.cuts ?? CUTS).filter((c) => works(o, c));
+const WORD = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['quarter', 'quarters'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'], 12: ['twelfth', 'twelfths'] }, NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+export const count = (n) => NUM[n] ?? String(n);
+export const words = (n, d) => (n % d === 0 ? (n / d === 1 ? 'a whole pizza' : n ? `${count(n / d)} whole pizzas` : 'nothing') : n > d ? `${count(Math.floor(n / d))} and ${words(n % d, d)}` : `${count(n)} ${WORD[d]?.[n === 1 ? 0 : 1] ?? `out of ${d}`}`);
+// Saturday night never ends: an order made up on the spot. hard goes from 0 to 1.
+export function surprise(hard, tops, R = Math.random) {
+  const pick = (a) => a[Math.floor(R() * a.length)], kind = pick(['share', 'box', 'box', 'top']); for (let tries = 0; tries < 60; tries++) {
+    let o; if (kind === 'share') o = share(pick(hard < .4 ? [2, 3, 4] : [3, 4, 5, 6]), hard < .4 ? 1 : pick([1, 2, 3, 4]));
+    if (kind === 'box') { const d = pick(hard < .4 ? [2, 3, 4] : [3, 4, 5, 6, 8, 10]); o = box([[1 + Math.floor(R() * (d - 1)), d]]); if (hard > .6 && R() < .5) { const e = pick([2, 3, 4, 6, 8]); o = box([[1, e], [1, pick([2, 3, 4, 6].filter((q) => q !== e))]]); } }
+    if (kind === 'top') { const d = pick(hard < .4 ? [2, 4] : [3, 4, 6, 8]), a = pick(tops), b = pick(tops.filter((q) => q !== a)); o = top(hard > .5 ? [[a, 1 + Math.floor(R() * (d - 1)), d], [b, 1, pick([2, 4])]] : [[a, 1 + Math.floor(R() * (d - 1)), d]]); }
+    if (hard > .3 && R() < .5) { const g = good(o), bad = CUTS.filter((c) => !g.includes(c)); o.cuts = [pick(g.filter((c) => c > 4).length ? g.filter((c) => c > 4) : g), pick(bad)].filter(Boolean).sort((a, b) => a - b); }
+    const [n, d] = aims(o)[0]; if (o.kind === 'box' && n > d) continue; if (good(o).length) return o;
+  } return share(4);
+}
