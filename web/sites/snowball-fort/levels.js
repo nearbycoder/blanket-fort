@@ -25,7 +25,7 @@ export const LEVELS = [
   { name: 'Swing bridge', balls: 'nnbb', map: ['.k.k.k.', '=======', '#.....#', '#.....#', '#..c..#', '#.###.#'] },
   { name: 'The wobbly library', balls: 'nbtb', map: ['.t.t.t.', '.=====.', '.|.|.|.', '.=====.', '.|k|k|.', '.=====.', '.|.|.|.'] },
   { name: 'Jelly castle', balls: 'nnbb', map: ['..k....', '.JJJ...', '.===...', '.#.#..s', '.#k#..J', 'JJJJJ.#'] },
-  { name: 'Snow café', balls: 'nbtbb', map: ['.===..c', '.|.|..#', '.|s|.t#', '=======', '#.k.#.#'] },
+  { name: 'Snow café', balls: 'nbtbb', map: ['.===..c', '.|.|..#', '.|s|.t#', '=======', '|.k.#.#'] },
   { name: 'Skyscraper', balls: 'nbbbb', map: ['..k..', '.===.', '.|.|.', '.|k|.', '=====', '#...#', '#.s.#', '=====', '#.#.#', '#k#.#'] },
   { name: 'Boulder alley', balls: 'nbbbb', map: ['.o.o...', '.====..', '.#..#.k', '.#s.#.#', '====..=', '|.k|.t#'] },
   { name: 'The Grand Snow Fort', balls: 'nbtbbb', map: ['....s.....', '...====...', 'k..|..|..k', '#..|k.|..#', '==========', '#.II..II.#', '#.I..t.I.#'] },
