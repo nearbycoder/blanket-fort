@@ -15,13 +15,13 @@ A whole little internet, just for kids, that works with no internet at all. Game
 
 ## What is inside
 
-32 places in five wings, and every one moves, sings or falls over when you poke it.
+44 places in five wings, and every one moves, sings or falls over when you poke it.
 
-- **Wander:** a globe, a submarine dive, a sky map, the planets, a rabbit hole of short articles, a daily newspaper
-- **Wonder:** a microscope, a body with layers, a dinosaur dig, machines with the lid off, coding with a turtle
-- **Play:** an arcade, a puzzle drawer, a platform game, a sledge you draw the hill for, board games, a typing game
-- **Make:** paint, comics, flipbooks, puppet shows, songs, dressing up, your own home page
-- **Together:** a string phone for notes, a quilt everybody sews, family photos and films
+- **Wander:** a globe, a submarine dive, a sky map, the planets, a train through time, a garden that grows while you sleep, hello in 18 languages, a rabbit hole of 186 short articles, a daily newspaper
+- **Wonder:** a microscope, a body with layers, a dinosaur dig, machines with the lid off, a weather machine, marble runs, sums with a frog, coding with a turtle
+- **Play:** an arcade with nine cabinets, a bunny bakery, golf on a very big bed, a puzzle drawer, a platform game, a sledge you draw the hill for, board games, a typing game
+- **Make:** paint, comics, flipbooks, puppet shows, songs, dressing up, pixel pictures, a little town, a den of your own, your own home page
+- **Together:** a string phone for notes, a quilt everybody sews, family photos and films, 36 things to go and do away from the screen
 
 There is also a dust bunny hiding in every place, a yarn map of where you have been, a backpack for everything you make, and lights that go down gently at bedtime.
 

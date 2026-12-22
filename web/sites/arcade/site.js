@@ -1,9 +1,9 @@
 import { h, $, ready, stage, drag, pad, sound, calm } from '/shared/fort.js';
 import { sparks, titleCard } from '/shared/scenery.js';
-import { GAMES } from './games.js';
+import { GAMES, hush } from './games.js';
 import { hall } from './hall.js';
 await ready;
-const main = $('#main'); let gone = false, room = null, last = 3;
+const main = $('#main'); let gone = false, room = null, last = 4;
 
 function play(g) {
   const view = h('div', { class: 'full', style: 'z-index:2' }), points = h('span', '0'), extra = h('span'); let game = null, S, k = 1, ox = 0, oy = 0, t = 0; gone = false;
@@ -14,7 +14,7 @@ function play(g) {
     c.fillStyle = '#0b0525'; c.fillRect(0, 0, w, hh); // a glowing grid runs away behind the screen
     c.strokeStyle = g.colour; c.lineWidth = 2; c.globalAlpha = .35; for (let i = 0; i < 14; i++) { const p = ((i + t * .6) % 14) / 14, y = hh * .35 + p * p * hh * .7; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } for (let i = -12; i <= 12; i++) { c.beginPath(); c.moveTo(w / 2 + i * 16, hh * .35); c.lineTo(w / 2 + i * w * .16, hh); c.stroke(); } c.globalAlpha = 1;
     c.save(); c.translate(ox, oy); c.scale(k, k); c.beginPath(); c.roundRect(0, 0, W, H, 18); c.fillStyle = g.back ?? '#1b0f45'; c.shadowColor = g.colour; c.shadowBlur = 30; c.fill(); c.shadowBlur = 0; c.clip();
-    fx.before(c); (game ?? demo).draw(c, card.el.hidden ? dt : 0, t); fx.draw(c, dt); fx.after(c); c.restore();
+    fx.before(c); if (!game) hush.on = true; try { (game ?? demo).draw(c, card.el.hidden ? dt : 0, t); } finally { hush.on = false; } fx.draw(c, dt); fx.after(c); c.restore();
   });
   const card = titleCard(view, { name: g.name, how: g.how, game: g.id, art: g.art, back: () => { location.hash = ''; }, play: () => { on.score(0); extra.textContent = ''; game = g.make({ W, H, fx, on, over: (n, line) => { if (game.dead) return; game.dead = true; fx.shake(12); sound.bad(); setTimeout(() => !gone && card.over(n, line), 900); } }); } });
   const demo = g.make({ W, H, fx: sparks(), on: { score() {}, note() {} }, over() {} });

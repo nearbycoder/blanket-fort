@@ -1,6 +1,6 @@
 // Pinball. The table is a list of walls (lines) and bumpers (circles); the ball is
 // moved in small steps so it never slips through a flipper.
-import { sfx } from '/shared/sounds.js';
+import { sfx } from './hush.js';
 import { keys, rnd, clamp } from '/shared/fort.js';
 import { sound, beep } from './hush.js';
 import { shape } from '/shared/scenery.js';

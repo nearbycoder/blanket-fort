@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Town</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#bfe6fb;--text:#1d2350;--act:#e4447c;--on-act:#fff;overflow:hidden}
+.town{height:calc(100dvh - var(--bar));display:grid;grid-template-rows:minmax(0,1fr) auto}.land{position:relative;min-height:0}.land canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.kit{background:#fff;color:#1d2350;--page:#fff;--text:#1d2350;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:grid;gap:8px;box-shadow:0 -6px 0 #1d235022;border-radius:26px 26px 0 0;z-index:2}.bits2{display:flex;gap:6px;overflow-x:auto;padding:6px 4px 8px}.bits2:before,.bits2:after{content:"";margin:auto}.bits2 button{flex:none;width:80px;border:0;border-radius:16px;background:#eef6fb;font:700 .95rem/1.05 var(--plain);color:#1d2350;padding:4px 2px 7px;cursor:pointer;transition:transform .2s cubic-bezier(.3,2,.5,1)}.bits2 canvas{width:58px;height:62px;display:block;margin:0 auto 2px}.bits2 button:hover{transform:translateY(-5px)}.bits2 [aria-pressed=true]{background:#ffd23a;transform:translateY(-4px) rotate(-2deg)}
+.kit .row{justify-content:center}.kit .btn{min-height:44px;padding:.4em .9em}.kit .btn[hidden]{display:none}.sun{display:flex;align-items:center;gap:10px;font-weight:700}.sun input{width:170px;accent-color:#e4447c;height:30px}
+@media(max-width:640px){.kit .row{gap:6px}.sun{flex:1 1 100%}.sun input{flex:1}.bits2 button{width:72px}.kit .btn{flex:1 1 auto}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

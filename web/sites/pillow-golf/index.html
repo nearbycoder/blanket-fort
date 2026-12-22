@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pillow Golf</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3b2a86;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:radial-gradient(circle at 50% 20%,#6a55c8,#2a1c66)}
+.full canvas{cursor:grab}.hud small{font:700 1rem var(--plain);opacity:.85}
+.say2{position:absolute;left:50%;bottom:76px;translate:-50% 0;background:#fff;color:#1d2350;border-radius:20px;padding:10px 20px;font:400 1.25rem/1.2 var(--puffy);width:max-content;max-width:calc(100% - 30px);text-align:center;opacity:0;scale:.6;transition:all .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none;box-shadow:0 5px 0 #0004}.say2.on{opacity:1;scale:1}
+.skip{position:absolute;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}.skip .btn{pointer-events:auto;min-height:44px}
+.titlecard[hidden]{display:none}.card9{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:14px 0}.card9 div{background:#eef2ff;border-radius:10px;padding:6px 0}.card9 span,.card9 i{display:block;font:700 .8rem var(--plain);color:#5a639c}.card9 b{font:400 1.4rem/1.2 var(--puffy)}
+@media(max-width:480px){.card9{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,10 +1,11 @@
 // The machines. Each one draws into its own little world (480 by 640 unless it says so).
-import { sfx } from '/shared/sounds.js';
+import { sfx } from './hush.js';
 import { keys, rnd, pick, clamp, shuffle } from '/shared/fort.js';
 import { bunny } from '/shared/art.js';
 import { picture, stamp, shape } from '/shared/scenery.js';
 import { pinball } from './pinball.js';
 import { sound, beep, hush } from './hush.js';
+import { toast, roofs, visitors } from './more.js';
 export { hush };
 const face = (o) => picture(bunny(o)), svg = (s) => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const draw = (c, kind, x, y, r, colour, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = colour; shape(c, kind, r); c.restore(); };
@@ -147,4 +148,4 @@ const tickle = {
 };
 addEventListener('keydown', (e) => { if (location.hash === '#tickle' && /^[1-9]$/.test(e.key)) tickle.now?.key(e.key - 1); });
 
-export const GAMES = [snake, pillows, clouds, pinball, mop, tickle];
+export const GAMES = [snake, toast, pillows, clouds, pinball, visitors, mop, roofs, tickle];

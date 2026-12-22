@@ -33,7 +33,7 @@ export function backdrop({ from = '#3b2a86', to = '#e58ab0', shapes = ['star', '
       b.x += drift[0] * b.v * dt / w; b.y += drift[1] * b.v * dt / hh; b.a += b.s * dt; b.x = (b.x + 1.1) % 1.1; b.y = (b.y + 1.1) % 1.1;
       const x = b.x * (w + 80) - 40 + Math.sin(t * .6 + b.a) * 12, y = b.y * (hh + 80) - 40, dx = x + b.ox - mx, dy = y + b.oy - my, d = Math.hypot(dx, dy) || 1;
       if (d < 130) { b.ox += dx / d * (130 - d) * dt * 5; b.oy += dy / d * (130 - d) * dt * 5; } b.ox *= .97; b.oy *= .97;
-      c.save(); c.translate(x + b.ox, y + b.oy); c.rotate(b.a); c.globalAlpha = alpha * (.75 + .25 * Math.sin(t * 2 + b.a * 3)); c.fillStyle = b.c; shape(c, b.k, b.r); c.restore();
+      c.save(); c.translate(x + b.ox, y + b.oy); if (b.k !== 'cloud') c.rotate(b.a); c.globalAlpha = alpha * (.75 + .25 * Math.sin(t * 2 + b.a * 3)); c.fillStyle = b.c; shape(c, b.k, b.r); c.restore();
     }
     if (hills) hills.forEach((col, i) => { const y0 = hh - (hills.length - i) * 46; c.fillStyle = col; c.beginPath(); c.moveTo(0, hh); for (let x = 0; x <= w + 20; x += 20) c.lineTo(x, y0 + Math.sin(x * .006 + i * 2 + t * .12 * (i + 1)) * 22); c.lineTo(w, hh); c.fill(); c.strokeStyle = '#ffffff55'; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); for (let x = 0; x <= w + 20; x += 20) c.lineTo(x, y0 + 12 + Math.sin(x * .006 + i * 2 + t * .12 * (i + 1)) * 22); c.stroke(); c.setLineDash([]); });
   }
