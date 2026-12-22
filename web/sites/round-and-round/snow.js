@@ -1,0 +1,26 @@
+// Paper snowflakes. A flake is { n: points, paper, cuts: [{ p: [x, y...] } | { k: punch, x, y, s, a }] }, cut from one folded wedge with its tip at 0,0 pointing up.
+export const PAPERS = [['Snow white', '#ffffff', '#cfe0ff'], ['Ice blue', '#c9f2ff', '#7fc4ee'], ['Gold foil', '#ffe79a', '#e0a73a'], ['Rose', '#ffd0e4', '#ee8fbb'], ['Mint', '#d2ffe6', '#7ed6ab'], ['Lilac', '#e6d6ff', '#a98be6']];
+export const half = (n) => Math.PI / n / 2; // half the angle of the wedge
+const EDGE = 985;
+export function wedgePath(n) { const a = half(n), p = new Path2D(), x = Math.tan(a) * EDGE; p.moveTo(0, 0); p.lineTo(-x, -EDGE); p.lineTo(x, -EDGE); p.closePath(); return p; }
+export const cutPath = (q) => { const p = new Path2D(); if (q.p) { p.moveTo(q.p[0], q.p[1]); for (let i = 2; i < q.p.length; i += 2) p.lineTo(q.p[i], q.p[i + 1]); p.closePath(); } else { const m = new DOMMatrix().translate(q.x, q.y).rotate(q.a); const s = new Path2D(), r = q.s; if (q.k === 'dot') s.arc(0, 0, r, 0, 7); else if (q.k === 'diamond') { s.moveTo(0, -r * 1.3); s.lineTo(r * .8, 0); s.lineTo(0, r * 1.3); s.lineTo(-r * .8, 0); s.closePath(); } else if (q.k === 'star') { for (let i = 0; i < 10; i++) { const a = i * .6283, k = i % 2 ? r * .48 : r * 1.15; s.lineTo(Math.sin(a) * k, -Math.cos(a) * k); } s.closePath(); } else if (q.k === 'heart') { s.moveTo(0, r); s.bezierCurveTo(-r * 1.9, -r * .3, -r * .8, -r * 1.3, 0, -r * .45); s.bezierCurveTo(r * .8, -r * 1.3, r * 1.9, -r * .3, 0, r); } p.addPath(s, m); } return p; };
+export const PUNCHES = { snip: 'Scissors', dot: 'Hole', diamond: 'Diamond', star: 'Star', heart: 'Heart' };
+// One wedge with its holes: a square canvas 700 high with the tip in the middle of the bottom edge.
+export function wedge(f, size = 700) {
+  const cv = document.createElement('canvas'), w = Math.ceil(Math.tan(half(f.n)) * size * 2) + 4; cv.width = w; cv.height = size; const c = cv.getContext('2d'), k = size / 1000; c.setTransform(k, 0, 0, k, w / 2, size);
+  const [, a, b] = PAPERS[f.paper] ?? PAPERS[0], g = c.createLinearGradient(-200, -1000, 200, 0); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fill(wedgePath(f.n)); if (f.paper === 2) { c.globalAlpha = .5; c.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { c.beginPath(); c.arc(((i * 137.5) % 560) - 280, -((i * 91.7) % 980), 2 + i % 4, 0, 7); c.globalCompositeOperation = 'source-atop'; c.fill(); } c.globalAlpha = 1; }
+  c.globalCompositeOperation = 'destination-out'; for (const q of f.cuts) c.fill(cutPath(q)); return cv;
+}
+// How a flake unfolds: which wedges are open after each turn, and the line each turn goes over.
+export const folds = (n) => n === 6 ? [1, 2, 4, 6, 12] : n === 4 ? [1, 2, 4, 8] : [1, 2, 4, 8, 16];
+export function drawFlake(c, w, n, R, open = 99) { // open: 0 is folded, 1 is one turn, and so on, with halves in between
+  const F = folds(n), A = half(n) * 2, st = Math.min(F.length - 1, Math.floor(open)), done = F[st], more = st < F.length - 1 ? F[st + 1] - done : 0, u = open - st, k = R / w.height, one = (i) => { c.save(); c.rotate(A * i); if (i % 2) c.scale(-1, 1); c.drawImage(w, -w.width / 2 * k, -R, w.width * k, R); c.restore(); };
+  for (let i = 0; i < done; i++) one(i);
+  if (more && u > 0) { const over = A * (done - .5), e = u * u * (3 - 2 * u), flat = -Math.cos(e * Math.PI); c.save(); c.rotate(over); c.scale(flat, 1); c.rotate(-over); for (let i = done; i < done + more; i++) one(i); c.restore(); }
+}
+export const flakeImage = (f, size = 900) => { const cv = document.createElement('canvas'); cv.width = cv.height = size; const c = cv.getContext('2d'); c.translate(size / 2, size / 2); const w = wedge(f, 620); drawFlake(c, w, f.n, size / 2 - 4); c.globalCompositeOperation = 'source-atop'; const A = half(f.n) * 2; for (let i = 0; i < f.n * 2; i++) { c.save(); c.rotate(A * (i - .5)); const g = c.createLinearGradient(0, 0, 26, 0); g.addColorStop(0, i % 2 ? '#16306022' : '#ffffff66'); g.addColorStop(1, '#ffffff00'); c.fillStyle = g; c.fillRect(0, -size / 2, 26, size / 2); c.restore(); } return cv; };
+export function surpriseFlake(rnd, pick) {
+  const n = pick([6, 6, 6, 8, 4]), a = half(n), cuts = [], X = (y) => Math.tan(a) * y; let y = rnd(120, 200);
+  while (y < 900) { const h = rnd(70, 150), side = pick([-1, 1, 0]); if (side) { const x = X(y), d = rnd(.7, 1.5); cuts.push({ p: pick([[side * (x + 40), -y, side * x * (1 - d), -(y + h * rnd(.3, .8)), side * (X(y + h) + 40), -(y + h)], [side * (x + 40), -y, side * x * (1 - d * .6), -(y + h * .1), side * x * (1 - d), -(y + h * .5), side * x * (1 - d * .6), -(y + h * .9), side * (X(y + h) + 40), -(y + h)]]).map(Math.round) }); if (Math.random() < .6) cuts.push({ p: [-side * (X(y + 20) + 40), -(y + 20), -side * X(y + h * .5) * .45, -(y + h * .5), -side * (X(y + h * .8) + 40), -(y + h * .8)].map(Math.round) }); } else cuts.push({ k: pick(['dot', 'diamond', 'star', 'heart']), x: 0, y: Math.round(-y - h / 2), s: Math.round(Math.min(58, X(y) * .55)), a: 0 }); y += h + rnd(18, 46); }
+  const x = X(1000) + 60; cuts.push({ p: pick([[-x, -1010, -x, -rnd(800, 880), 0, -985, x, -rnd(800, 880), x, -1010], [-x, -1010, -x * .5, -1010, 0, -rnd(820, 880), x * .5, -1010, x, -1010, x, -1100, -x, -1100], [0, -1000, -x, -rnd(760, 860), -x, -1100, 0, -1100]]).map(Math.round) }); return { n, paper: Math.floor(rnd(0, 6)), cuts };
+}

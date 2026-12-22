@@ -1,0 +1,18 @@
+// Six instruments. play(midi) returns a function that lets go of the note.
+import { audio } from '/shared/fort.js';
+import { level } from '/shared/sounds.js';
+export const TOYS = { piano: 'Floor piano', xylo: 'Xylophone', organ: 'Organ', box: 'Music box', cats: 'Cat choir', bubbles: 'Bubbles' };
+let bus = null; function out() { const a = audio(); if (!bus) { const g = a.createGain(), k = a.createDynamicsCompressor(), r = a.createConvolver(), w = a.createGain(), ir = a.createBuffer(2, a.sampleRate * 1.6, a.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; } r.buffer = ir; w.gain.value = .22; k.threshold.value = -14; k.ratio.value = 5; g.connect(k); g.connect(r); r.connect(w).connect(k); k.connect(a.destination); bus = g; } bus.gain.value = level.sfx * .9; return bus; }
+export const hz = (m) => 440 * 2 ** ((m - 69) / 12);
+export function play(toy, m, { at = 0, vol = 1, len = 0 } = {}) {
+  if (!level.sfx || navigator.userActivation?.hasBeenActive === false) return () => {};
+  const a = audio(), t = a.currentTime + at + .003, f = hz(m), to = out(), all = [], held = toy === 'organ' || toy === 'cats', g = a.createGain(); g.connect(to);
+  const osc = (type, k, v, life, attack = .004, dest = g) => { const o = a.createOscillator(), e = a.createGain(); o.type = type; o.frequency.value = f * k; e.gain.setValueAtTime(.0001, t); e.gain.linearRampToValueAtTime(v * vol, t + attack); if (life) e.gain.exponentialRampToValueAtTime(.0001, t + life); o.connect(e).connect(dest); o.start(t); if (life) o.stop(t + life + .05); all.push(o); return o; }, long = Math.min(2.6, 2.4 * (261 / f) ** .45);
+  if (toy === 'piano') { osc('triangle', 1, .34, long); osc('sine', 2, .12, long * .6); osc('sine', 3.01, .05, long * .3); osc('square', 1, .03, .09); }
+  else if (toy === 'xylo') { osc('sine', 1, .5, .55, .002); osc('sine', 3.93, .16, .16, .001); osc('sine', 9.2, .05, .05, .001); }
+  else if (toy === 'box') { osc('sine', 2, .26, 1.7, .001); osc('sine', 4.02, .09, .8, .001); osc('triangle', 8.1, .025, .2, .001); }
+  else if (toy === 'bubbles') { const o = osc('sine', 1, .5, .3, .006); o.frequency.setValueAtTime(f * .7, t); o.frequency.exponentialRampToValueAtTime(f, t + .05); osc('sine', 2, .1, .12, .004); }
+  else if (toy === 'organ') { for (const [k, v] of [[.5, .06], [1, .11], [2, .07], [3, .03], [4, .035], [6, .012]]) osc('sine', k, v * 1.500, 0, .035); osc('triangle', 1.003, .05, 0, .05); }
+  else { const b1 = a.createBiquadFilter(), b2 = a.createBiquadFilter(), mix = a.createGain(); for (const [b, p] of [[b1, [500, 1000, 760]], [b2, [2300, 1500, 1150]]]) { b.type = 'bandpass'; b.Q.value = 4.500; b.frequency.setValueAtTime(p[0], t); b.frequency.linearRampToValueAtTime(p[1], t + .13); b.frequency.linearRampToValueAtTime(p[2], t + .45); b.connect(mix); } mix.gain.value = 1.8; mix.connect(g); const o = osc('sawtooth', 1, .4, 0, .05, b1), p = osc('sawtooth', 1.004, .4, 0, .05, b2), l = a.createOscillator(), lg = a.createGain(); for (const q of [o, p]) { q.frequency.setValueAtTime(f * .86, t); q.frequency.exponentialRampToValueAtTime(f, t + .1); lg.connect(q.frequency); } l.frequency.value = 5.5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .013, t + .4); l.connect(lg); l.start(t); all.push(l); }
+  let off = false; const stop = (when = a.currentTime) => { if (off || !held) return; off = true; const w = Math.max(when, t + .12); g.gain.setValueAtTime(1, w); g.gain.setTargetAtTime(.0001, w, .06); for (const o of all) o.stop(w + .45); }; if (len && held) stop(t + len); else if (held) setTimeout(() => stop(), 9000); return () => stop();
+}

@@ -1,0 +1,4 @@
+{ "name": "The Badge Workshop", "wing": "make", "order": 39.46, "blurb": "Make a shiny badge, medal or rosette, then pin it on somebody who has earned it.", "patch": "#b8862b",
+  "words": ["badge", "medal", "rosette", "certificate", "door sign", "award", "prize", "ribbon", "gold", "well done", "print"], "links": ["dress-up", "my-page", "potato-prints"], "song": null,
+  "makes": { "badge": ["Badge", "a badge"] },
+  "bunny": { "name": "Clasp", "fluff": "#f0c34a", "ears": "flop", "wears": "crown", "about": "Has given itself forty badges. One is for giving out badges." } }
