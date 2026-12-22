@@ -7,14 +7,14 @@ const N = 128, TAU = Math.PI * 2, make = (f) => Float32Array.from({ length: N },
 const SHAPES = { smooth: ['Smooth', (u) => Math.sin(u * TAU) * .75], square: ['Square', (u) => (u < .5 ? .5 : -.5)], saw: ['Pointy', (u) => .65 - 1.3 * u], hum: ['Lumpy', (u) => Math.sin(u * TAU) * .5 + Math.sin(u * TAU * 3) * .25 + Math.sin(u * TAU * 5) * .12] };
 export function wave(app) {
   const { fx, save } = app, a = voice(), b = voice(); let T = make(SHAPES.smooth[1]), u = .35, pal = 'none', on = false, touch = null, t = 0, ph = 0, W = 1, H = 1, vol = 0, bent = false, tab = null, dirty = true, slide = false, still = 0, beat = 0, name = 'smooth', made = { id: null, title: '', shared: false }, wait = 0;
-  const freq = () => 90 * 2 ** (u * 3.6), cycles = () => 1.2 + u * 7, rms = () => Math.sqrt(T.reduce((n, x) => n + x * x, 0) / N), G = () => ({ x: W / 2, w: Math.min(W - 40, 900), y: 86 + (H - app.low() - 210) / 2, h: Math.min(170, (H - app.low() - 230) / 2) });
+  const freq = () => 90 * 2 ** (u * 3.6), cycles = () => 1.2 + u * 7, rms = () => { const m = T.reduce((n, x) => n + x, 0) / N; return Math.sqrt(T.reduce((n, x) => n + (x - m) ** 2, 0) / N); }, G = () => ({ x: W / 2, w: Math.min(W - 40, 900), y: 86 + (H - app.low() - 210) / 2, h: Math.min(170, (H - app.low() - 230) / 2) });
   const bar = () => { const g = G(), y = H - app.low() - 46; return { x: g.x - g.w / 2 + 44, w: g.w - 88, y }; };
   function bend(x, y) { const g = G(), c = cycles(), at = (((x - (g.x - g.w / 2)) / g.w * c - ph) % 1 + 1) % 1 * N, want = clamp((g.y - y) / g.h, -1, 1), wide = clamp(46 / (g.w / c) * N, 5, 26); for (let i = 0; i < N; i++) { let d = Math.abs(i - at); d = Math.min(d, N - d); T[i] += (want - T[i]) * Math.exp(-((d / wide) ** 2)) * .8; } dirty = true; bent = true; name = ''; }
   const sing = () => touch || on || slide;
   function step(dt) {
     t += dt; if (!touch && !calm) ph = (ph + dt * .35) % 1; const go = sing(), r = rms(); vol += ((go ? 1 : 0) - vol) * Math.min(1, dt * 14); wait -= dt; if (dirty && go && wait < 0) { tab = shape(T); dirty = false; wait = .04; a.set({ f: freq(), v: vol * .5, table: tab }); if (pal === 'near') b.set({ f: freq() + 3, v: vol * .5, table: tab }); }
     if (vol > .01 && tab) { const v = pal === 'twin' ? 0 : vol * (pal === 'near' ? .34 : .5); a.set({ f: freq(), v }); if (pal === 'near') b.set({ f: freq() + 3, v, table: undefined }); else b.stop(); } else { a.stop(); b.stop(); if (!go) dirty = true; }
-    if (go) { if (bent && touch) app.did('bend', true); if (r < .05) { still += dt; if (still > .5) app.did('flat'); } else still = 0; if (r > .68) app.did('loud'); if (u > .97) app.did('high'); if (u < .03) app.did('low'); if (pal === 'twin' && (beat += dt) > .8) app.did('twin'); if (pal === 'near' && (beat += dt) > 1.5) app.did('beat'); }
+    if (go) { if (bent && touch) app.did('bend', true); if (r < .05) { still += dt; if (still > .5) app.did('flat'); } else still = 0; if (r > .6) app.did('loud'); if (u > .97) app.did('high'); if (u < .03) app.did('low'); if (pal === 'twin' && (beat += dt) > .8) app.did('twin'); if (pal === 'near' && (beat += dt) > 1.5) app.did('beat'); }
   }
   const look = (q) => T[((Math.floor(q * N) % N) + N) % N];
   function set(p) { pal = p; beat = 0; b.stop(); dirty = true; if (!on && p !== 'none') on = true; sfx('pop', { vol: .4 }); app.tray(); }
