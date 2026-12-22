@@ -1,0 +1,3 @@
+{ "name": "Muddy Farm", "wing": "play", "order": 29.85, "blurb": "Wake the cockerel, wash the pig, shear Barbara and herd the ducks. Then count the stars.", "patch": "#e0683c",
+  "words": ["farm", "animals", "pig", "cow", "sheep", "tractor", "eggs", "milk", "ducks", "mud", "harvest", "hen"], "links": ["grow-a-garden", "teddy-hospital", "bunny-bakery"], "song": "together",
+  "bunny": { "name": "Haystack", "fluff": "#f0d890", "ears": "up", "wears": "hat", "about": "Sneezes a lot. Will not say why." } }
