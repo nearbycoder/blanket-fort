@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { QUESTS, SHOWS, run, same } from '../web/sites/turtle-trail/turtle.js';
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), web = path.join(root, 'web'), all = fs.readdirSync(web, { recursive: true }).map(String).filter((f) => fs.statSync(path.join(web, f)).isFile()), read = (f) => fs.readFileSync(path.join(web, f), 'utf8');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), web = path.join(root, 'web'), all = fs.readdirSync(web, { recursive: true }).map((f) => String(f).split(path.sep).join('/')).filter((f) => fs.statSync(path.join(web, f)).isFile()), read = (f) => fs.readFileSync(path.join(web, f), 'utf8');
 const sites = fs.readdirSync(path.join(web, 'sites'));
 test('no page asks anything outside the fort', () => { for (const f of all.filter((x) => /\.(js|css|html)$/.test(x) && x !== 'shared/release.js')) { const s = read(f).replace(/http:\/\/www\.w3\.org\/[^"'` )]*/g, ''); const m = s.match(/https?:\/\/[^"'`\s)]+/g)?.filter((u) => !/^https?:\/\/(\$\{|localhost)/.test(u)); assert.ok(!m?.length, `${f}: ${m}`); assert.ok(!/\b(XMLHttpRequest|WebSocket|sendBeacon)\b/.test(s) || f === 'grownups/grownups.js', f); } });
 test('no inline scripts or eval, so the strict policy can stay', () => { for (const f of all) { if (f.endsWith('.html')) assert.ok(!/<script(?![^>]*\bsrc=)|\son\w+=/i.test(read(f)), f); if (f.endsWith('.js')) assert.ok(!/\beval\(|new Function\(/.test(read(f)), f); } });

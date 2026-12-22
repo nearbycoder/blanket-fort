@@ -132,7 +132,7 @@ export function build(options) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = +(process.env.FORT_PORT ?? 4300), contentPort = +(process.env.FORT_CONTENT_PORT ?? port + 1), host = process.env.FORT_HOST ?? '0.0.0.0';
   const app = build({
-    data: path.resolve(process.env.FORT_DATA ?? path.join(root, 'data')), shelves: (process.env.FORT_SHELVES ?? '').split(':').filter(Boolean),
+    data: path.resolve(process.env.FORT_DATA ?? path.join(root, 'data')), shelves: (process.env.FORT_SHELVES ?? '').split(path.delimiter).filter(Boolean),
     publicPort: +(process.env.FORT_PUBLIC_PORT ?? port), publicContentPort: +(process.env.FORT_PUBLIC_CONTENT_PORT ?? contentPort),
   });
   if (process.argv.includes('--forget-pin')) {

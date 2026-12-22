@@ -67,7 +67,7 @@ The Pi can then be unplugged from the internet for good.
 | --- | --- | --- |
 | `FORT_PORT`, `FORT_CONTENT_PORT` | 4300, 4301 | The second one keeps library books and games apart from the fort |
 | `FORT_DATA` | `./data` | Everything the children make |
-| `FORT_SHELVES` | | More shelf folders, with `:` between them |
+| `FORT_SHELVES` | | More shelf folders, with `:` between them (`;` on Windows) |
 
 Forgot the PIN? Run `node server/index.mjs --forget-pin` on that computer.
 
