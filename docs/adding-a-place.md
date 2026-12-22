@@ -20,7 +20,7 @@ web/sites/bubble-lab/
 ```
 
 - `wing` is `wander`, `wonder`, `play`, `make` or `together`. `order` sorts within the wing and may be a decimal.
-- `song` is `fort wander wonder play make together arcade puzzle race space deep dino story party` or `goodnight`. Leave it out to use the wing's music, or set it to `null` for quiet.
+- `song` is `fort wander wonder play make together arcade puzzle race space deep dino story` or `goodnight`. (`party` is only a six second fanfare, so never use it here. For the sound of the sea and so on, use `air`.) Leave it out to use the wing's music, or set it to `null` for quiet.
 - `air` is a quiet background sound: `waves rain fire crickets wind underwater clock`. Leave it out for none.
 - `makes` is only for places that use `keep('bubble', …)`. Each kind has a name and how a newspaper would say it. A kind is lower case letters and belongs to one place.
 - `bunny` is the dust bunny that hides there. `ears` is `up flop one short`. `wears` is `goggles scarf bow hat glasses star leaf crown`, or leave it out.

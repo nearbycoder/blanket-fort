@@ -14,9 +14,9 @@ test('every sound a page asks for exists', async () => {
   for (const f of fs.readdirSync(web, { recursive: true, encoding: 'utf8' })) { if (!/\.(js|json)$/.test(f) || /band/.test(f)) continue; const s = fs.readFileSync(path.join(web, f), 'utf8'); for (const [, n] of s.matchAll(/(?:sfx\(|ambience\(|"air": *)['"]([a-z-]+)['"]/g)) if (!has(n)) missing.push(`${f}: ${n}`); }
   assert.deepEqual(missing, []);
 });
-test('every song a place asks for exists', async () => {
+test('every song a place asks for exists, and is not the short fanfare', async () => {
   const { SONGS } = await import('../web/shared/band/music.js'), missing = [];
-  for (const id of fs.readdirSync(path.join(web, 'sites'))) { const s = JSON.parse(fs.readFileSync(path.join(web, 'sites', id, 'site.json'), 'utf8')), song = s.song === undefined ? s.wing : s.song; if (song !== null && !SONGS[song]) missing.push(`${id}: ${song}`); }
+  for (const id of fs.readdirSync(path.join(web, 'sites'))) { const s = JSON.parse(fs.readFileSync(path.join(web, 'sites', id, 'site.json'), 'utf8')), song = s.song === undefined ? s.wing : s.song; if (song !== null && (!SONGS[song] || song === 'party')) missing.push(`${id}: ${song}`); }
   assert.deepEqual(missing, []);
 });
 test('recordings and their list agree', async () => { const { SONGS, EFFECTS } = await import('../web/shared/band/takes.js'); for (const f of [...Object.values(SONGS).map((s) => s.file), ...Object.values(EFFECTS).flat()]) assert.ok(fs.existsSync(path.join(web, 'shared/band/takes', f)), f); });
