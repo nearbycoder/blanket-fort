@@ -1,0 +1,25 @@
+// [name, what to do, what is fixed, what you add (one way of doing it), what is wanted, what to know, extra bits in the box, loose bits already on the board, which loose bit to take away]
+// Wanted, one letter for each light or machine: b bright, d dim, o going, - off. With switches it is a list, "10:b" meaning first switch on, second off.
+export const LEVELS = [
+  ['Close the gap', 'Drag a wire from peg to peg to finish the loop.', 'b21r o23r w31dd', 'w21dd', 'b', 'Electricity needs a complete loop. Out of one end of the battery, all the way round, and back in the other.'],
+  ['The long way round', 'Join the battery to the bulb, both sides.', 'b20r o24r', 'w20dddd w30dddd', 'b', 'The loop can be any shape. Electricity does not mind corners.'],
+  ['Nobody home', 'This loop has no push. Put a battery in it.', 'o21r w21d w31d', 'b23r w22d w32d', 'b', 'A battery pushes. The push is called voltage.'],
+  ['On and off', 'Put a switch in, so the bulb can have a rest.', 'b24r o21r w31ddd', 's21d w22dd', ['0:-', '1:b'], 'A switch is just a gap you can close.'],
+  ['Ding dong', 'Make a doorbell. It should ring only while you press.', 'b02d z52d', 'w02urrrrrd w03rr p23r w33rr', ['0:-', '1:o'], 'A push button springs open again when you let go.'],
+  ['A nice breeze', 'Make the fan go, with a switch.', 'm20r', 'w20dd b22r s30d w31d', ['0:-', '1:o'], 'Inside a motor, electricity makes a magnet, and the magnet does the pushing.'],
+  ['One after the other', 'Put both bulbs in one loop. They will both be dim.', 'b23r o11r o31r', 'w11ddr w21r w41ddl', 'dd', 'In one loop they have to share the push. This is called series.'],
+  ['A road each', 'Make both bulbs bright. Give each one its own road.', 'b25r o21r o23r', 'w21dddd w31dddd', 'bb', 'Each bulb has its own loop back to the battery, so neither has to share. This is called parallel, and it is how houses are wired.'],
+  ['One way street', 'This light only works one way round. Tap the battery to turn it.', 'e21r', 'b33l w21dd w31dd', 'b', 'This is an LED. It lets electricity through one way and stops it the other way.'],
+  ['Twice the push', 'Two bulbs in one loop, but bright, please.', 'o11r o21r', 'w11dd b13r b23r w31dd', 'bb', 'Two batteries nose to tail push twice as hard.'],
+  ['A bit of a shortcut', 'Something is wrong here. Take one wire away.', 'b24r o21r', '', 'b', 'That wire let the electricity skip the bulb. It is called a short circuit. A real battery gets very hot, so never do it with a real one.', '', 'w21ddd w31ddd w23r', 'w23r'],
+  ['What gets through?', 'One of these will finish the loop. Which one?', 'b24r o21r w31ddd w21d w23d', 'S22d', 'b', 'Metals let electricity through. Wood and rubber do not.', 'W D'],
+  ['Only the top one', 'The switch turns off the top bulb. The bottom one stays on.', 'b25r o21r o23r', 'w21d s22d w23dd w31dddd', ['0:-b', '1:bb'], 'The switch only cuts one road. The other road is still open.'],
+  ['Night light', 'Make one bulb dim. A pencil might help.', 'b24r o21r', 'w21ddd P31d w32dd', 'd', 'Pencil lead is really graphite. It lets electricity through, but it makes it work for it.'],
+  ['Front door, back door', 'Two buttons, one bell. Either button should ring it.', 'b25r z20r p12d p22d', 'w20dd w23dd w12r w13r w30ddddd', ['00:-', '10:o', '01:o', '11:o'], 'Two gaps side by side. Close either one and the loop is complete.'],
+  ['The secret biscuit tin', 'The fan should go only when both switches are on.', 'b25r m20r', 'w20d s21d s22d w23dd w30ddddd', ['00:-', '10:-', '01:-', '11:o'], 'Two gaps in one road. Close both or nothing happens. Computers think with billions of tiny switches.'],
+  ['One loud, two quiet', 'Top bulb bright, bottom two dim.', 'b15r o11r o13r o23r', 'w21r w11dddd w31dddd w25r', 'bdd', 'The top one has a road to itself. The other two share.'],
+  ['Upstairs, downstairs', 'Each bulb needs a switch of its own.', 'b25r o21r o23r', 's11r s13r w11dddd w15r w31dddd', ['00:--', '10:b-', '01:-b', '11:bb'], 'Every light in your home has its own road and its own switch.'],
+  ['Fairy lights', 'All four bright. There are two batteries in the box.', 'o11r o21r o13r o23r', 'w11dddd w31dddd b15r b25r', 'bbbb', 'Fairy lights are often wired in little groups like this. One group can go out and the rest carry on.'],
+  ['Fan, light, bell', 'Fan and light always on. The bell needs a button.', 'b25r m20r o22r z24r', 'w20lddddd w15r w12r p14r w30ddddd', ['0:ob-', '1:obo'], 'Three roads, one battery. It has to work three times as hard, so it runs out sooner.'],
+  ['The whole house', 'One switch for all the lights. The bell must work even when the lights are off.', 'b25r o20r o22r o23r z24r', 'p14r s14u w13uuu w10r w12r w13r w14d w15r w30ddddd', ['00:----', '10:bbb-', '01:---o', '11:bbbo'], 'You are now allowed to say you are an electrician. In here, anyway. Real wall sockets are for grown-ups only.'],
+];
