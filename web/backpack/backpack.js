@@ -3,7 +3,7 @@ import { icon } from '/shared/art.js';
 import { sky, ground, fireflies } from '/shared/magic.js';
 sky({ moon: .82 }); ground(); fireflies(26);
 await ready;
-export const KINDS = { drawing: ['Drawing', 'crayon-box'], flip: ['Flipbook', 'flipbook'], song: ['Song', 'song-maker'], comic: ['Comic', 'comic-maker'], page: ['My page', 'my-page'], turtle: ['Turtle trail', 'turtle-trail'], sled: ['Sled run', 'doodle-sled'], show: ['Puppet show', 'puppet-show'], doll: ['Outfit', 'dress-up'], level: ['Level', 'sock-jump'], pixel: ['Pixel picture', 'pixel-patch'], cake: ['Cake', 'bunny-bakery'], marbles: ['Marble run', 'marble-run'], town: ['Town', 'little-town'], den: ['Den', 'my-den'] };
+export const KINDS = { drawing: ['Drawing', 'crayon-box'], flip: ['Flipbook', 'flipbook'], song: ['Song', 'song-maker'], comic: ['Comic', 'comic-maker'], page: ['My page', 'my-page'], turtle: ['Turtle trail', 'turtle-trail'], sled: ['Sled run', 'doodle-sled'], show: ['Puppet show', 'puppet-show'], doll: ['Outfit', 'dress-up'], level: ['Level', 'sock-jump'], pixel: ['Pixel picture', 'pixel-patch'], cake: ['Cake', 'bunny-bakery'], marbles: ['Marble run', 'marble-run'], town: ['Town', 'little-town'], den: ['Den', 'my-den'], dominoes: ['Dominoes', 'domino-day'], railway: ['Railway', 'train-set'], lesson: ['Drawing', 'draw-with-me'] };
 async function draw() {
   const [{ made }, { pins }] = await Promise.all([api('made'), api('pins')]);
   const bin = (fn) => h('button', { class: 'btn round soft', type: 'button', 'aria-label': 'Throw away', title: 'Throw away', svg: icon.bin, style: 'width:44px;height:44px;min-height:0', onclick: fn });

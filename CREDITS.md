@@ -16,6 +16,8 @@ The articles, stories, jokes, puzzles, drawings and animations were written for 
 
 The fort has its own synthesiser, in `web/shared/band`. Its songs and sounds were written as code by Gemini Neon, which listened to each one and revised it. They are MIT like the rest.
 
+Ten of the songs are recordings in `web/shared/band/takes`. They were made for the fort on a home computer with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) (MIT), from descriptions written for this project. Gemini Neon listened to every take, chose the best and trimmed them into loops. They are MIT too.
+
 ## d3-celestial
 
 Copyright (c) 2015, Olaf Frohn

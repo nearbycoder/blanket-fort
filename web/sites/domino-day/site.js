@@ -1,0 +1,77 @@
+import { h, $, ready, stage, drag, button, save, keep, open, api, toast, sound, sure, rnd, calm, clamp } from '/shared/fort.js';
+import { sfx } from '/shared/sounds.js';
+import { sparks } from '/shared/scenery.js';
+await ready;
+// A design is strokes and extras in 0..1 table space. Dominoes are laid along the strokes whenever the window changes size.
+const TALL = .7, UP = .78, COLS = ['#ff5f7a', '#ff9a3a', '#ffd23a', '#7fe05f', '#3fd0c0', '#5fb8ff', '#8f7bff', '#ff7ad0'];
+let design = await save.get('design', null), made = { id: null, title: '', shared: false }, past = [], tool = 'line', doms = [], things = [], line = null, started = false, fallen = 0, t = 0, floaters = [], S, best = await save.get('best', 0), quiet = 0; const fx = sparks();
+const spiral = () => ({ strokes: [Array.from({ length: 130 }, (_, i) => { const a = i * .13, r = .43 - i * .0026; return [.5 + Math.cos(a) * r, .5 + Math.sin(a) * r]; })], extras: [['rocket', .5, .5]] }), ideas = {
+  Spiral: spiral,
+  Heart: () => ({ strokes: [Array.from({ length: 90 }, (_, i) => { const a = i / 89 * 6.1 + .1; return [.5 + .026 * 16 * Math.sin(a) ** 3, .46 - .026 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]; })], extras: [['bunny', .5, .44]] }),
+  Snake: () => ({ strokes: [Array.from({ length: 160 }, (_, i) => { const row = Math.floor(i / 40), k = (i % 40) / 39, x = row % 2 ? 1 - k : k, e = Math.max(0, Math.abs(k - .5) - .4) / .1; return [.1 + x * .8, .14 + row * .235 + (k > .9 && row < 3 ? e * .117 : k < .1 && row ? -e * .117 : 0)]; })], extras: [['bell', .3, .9], ['rocket', .06, .85]] }),
+  Tree: () => { const s = [], ends = []; const go = (x, y, a, d) => { const l = .28 - (4 - d) * .035, x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l * .8; s.push([[x, y], [x2, y2]]); if (d > 1) for (const k of [-.5, .5]) go(x2, y2, a + k, d - 1); else ends.push([x2 + Math.cos(a) * .025, y2 + Math.sin(a) * .03]); }; go(.03, .5, 0, 4); return { strokes: s, extras: ends.map(([x, y], i) => [['rocket', 'balloon', 'bunny', 'rocket'][i % 4], x, y]) }; },
+};
+design ??= spiral();
+const area = () => { const w = S.w - 40, hh = (S.h - 190) / TALL, r = Math.min(w / hh, 1.9), W = Math.min(w, hh * r); return { x: (S.w - W) / 2, y: 95, w: W, h: Math.min(hh, W * (S.w < 600 ? 1.9 : 1)) }; };
+const toG = ([x, y]) => { const a = area(); return [a.x + x * a.w, y * a.h]; }, scr = (x, y, z = 0) => [x, 95 + y * TALL - z * UP], size = () => clamp(S.w / 1100, .56, 1);
+function lay() {
+  started = false; fallen = 0; floaters = []; doms = []; const k = size(), gap = 19 * k; let n = 0;
+  for (const st of design.strokes) {
+    const p = st.map(toG); let left = 0, prev = null; for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], [bx, by] = p[i], d = Math.hypot(bx - ax, by - ay); if (!d) continue; const ux = (bx - ax) / d, uy = (by - ay) / d; let s = left; while (s <= d) { const x = ax + ux * s, y = ay + uy * s; if (!doms.some((q) => q !== prev && Math.hypot(q.x - x, q.y - y) < gap * .62)) { prev = { x, y, ux, uy, a: 0, v: 0, dir: 1, c: COLS[Math.floor(n / 6) % 8], n: n++, in: calm ? 1 : -n * .006, k }; doms.push(prev); } s += gap; } left = s - d; }
+  } things = design.extras.map(([kind, x, y]) => { const [gx, gy] = toG([x, y]); return { kind, x: gx, y: gy, on: 0 }; }); count();
+}
+const stand = () => { for (const d of doms) { d.a = 0; d.v = 0; d.go = false; d.stop = 0; } for (const g of things) g.on = 0; started = false; fallen = 0; floaters = []; count(); };
+function push(d, dir) { if (d.go) return; d.go = true; d.dir = dir; d.v = 3.2; d.stop = 0; fallen++; quiet = 0; sfx('piece-place', { vol: .34, rate: .8 + (fallen % 36) / 40, pan: clamp(d.x / S.w * 2 - 1, -.8, .8) }); if (fallen % 5 === 0) count(); }
+function fire(g) {
+  g.on = .001; const [x, y] = scr(g.x, g.y, 20); if (g.kind === 'bell') sfx('bell-bike'); if (g.kind === 'bunny') { sfx('bunny'); fx.burst(x, y, { shapes: ['heart'], colours: ['#ff8fc4', '#ffd66b'], n: 24 }); }
+  if (g.kind === 'rocket') { sfx('rocket', { vol: .5 }); floaters.push({ k: 'rocket', x, y, v: 0, l: 1.1 }); } if (g.kind === 'balloon') { sfx('whoosh', { vol: .5 }); for (let i = 0; i < 5; i++) floaters.push({ k: 'balloon', x: x + rnd(-14, 14), y: y - rnd(0, 20), v: rnd(60, 110), l: 9, c: COLS[i * 2 % 8], a: rnd(0, 6) }); }
+}
+function step(dt) {
+  const k = size(), H = 36 * k; let moving = false; for (const d of doms) {
+    if (!d.go || d.stop) continue; moving = true; d.v += (8 + 60 * Math.sin(d.a)) * dt; d.a += d.v * dt; const lim = d.rest ?? 1.5, reach = H * Math.sin(d.a), fx2 = d.ux * d.dir, fy = d.uy * d.dir;
+    if (d.a > .25) { for (const o of doms) { if (o === d) continue; const dx = o.x - d.x, dy = o.y - d.y; if (Math.abs(dx) > H || Math.abs(dy) > H) continue; const f = dx * fx2 + dy * fy, s = Math.abs(dx * -fy + dy * fx2); if (f > 0 && f <= reach + 2 && s < 24 * k && f < H) { if (!o.go) push(o, (o.ux * fx2 + o.uy * fy) >= -.05 ? 1 : -1); if (f > 5 * k) d.rest = Math.min(d.rest ?? 9, Math.PI / 2 - Math.asin(clamp(9 * k / f, .1, .75)) + .06); } } for (const g of things) { if (g.on) continue; const dx = g.x - d.x, dy = g.y - d.y, f = dx * fx2 + dy * fy; if (Math.hypot(dx, dy) < H + 20 && f > -4) fire(g); } }
+    if (d.a >= lim) { d.a = lim; d.stop = 1; }
+  }
+  if (started && !moving) { quiet += dt; if (quiet > .7 && started !== 'done') { started = 'done'; count(); const all = fallen === doms.length; if (fallen > best) { best = fallen; save.set('best', best); } hint.replaceChildren(all && doms.length > 8 ? 'Every single one!' : `${fallen} went down`, h('small', all ? 'Stand them up and do it again, or draw some more.' : `${doms.length - fallen} still standing. Where did it stop?`)); if (all && doms.length > 8) sound.win(); else sound.good(); } }
+}
+const hx = (c, k) => { const n = parseInt(c.slice(1), 16); return `rgb(${[16, 8, 0].map((s) => clamp(Math.round((n >> s & 255) * k), 0, 255)).join()})`; };
+function domino(c, d) { // a little box, tipped by d.a around its bottom front edge
+  const k = d.k * clamp(d.in, 0, 1), W = 11 * k, T = 7 * k, H = 36 * k, fx2 = d.ux * d.dir, fy = d.uy * d.dir, px = -fy, py = fx2, s = Math.sin(d.a), q = Math.cos(d.a), drop = d.in < 1 ? (1 - clamp(d.in, 0, 1)) * 60 : 0, bx = d.x + fx2 * T / 2, by = d.y + fy * T / 2;
+  const P = (a, b, z) => { const o = a * q + z * s, zz = z * q - a * s; return scr(bx + fx2 * o + px * b, by + fy * o + py * b, zz + drop); }, v = [P(-T, -W, 0), P(-T, W, 0), P(0, W, 0), P(0, -W, 0), P(-T, -W, H), P(-T, W, H), P(0, W, H), P(0, -W, H)];
+  const N = (a, z) => [fx2 * (a * q + z * s), fy * (a * q + z * s), z * q - a * s], faces = [[[4, 5, 6, 7], N(0, 1), 1.12], [[3, 2, 6, 7], N(1, 0), 1], [[0, 1, 5, 4], N(-1, 0), 1], [[1, 2, 6, 5], [px, py, 0], .78], [[0, 3, 7, 4], [-px, -py, 0], .78]];
+  for (const [ix, n, sh] of faces) { if (n[1] * .78 + n[2] * .7 <= .001) continue; c.fillStyle = hx(d.c, sh * (.86 + .24 * Math.max(0, n[2]) + .1 * n[1])); c.beginPath(); ix.forEach((i, j) => c[j ? 'lineTo' : 'moveTo'](...v[i])); c.closePath(); c.fill(); c.strokeStyle = '#1a083a80'; c.lineWidth = 1; c.stroke(); if (sh === 1) { const m = (u, w) => { const [a, b, e, f] = ix.map((i) => v[i]); return [0, 1].map((j) => (a[j] * (1 - u) + b[j] * u) * (1 - w) + (f[j] * (1 - u) + e[j] * u) * w); }; c.fillStyle = '#ffffffd9'; for (const [u, w] of [[.3, .72], [.7, .72], [.3, .28], [.7, .28], [.5, .5]]) { c.beginPath(); c.arc(...m(u, w), 1.7 * k, 0, 7); c.fill(); } } }
+}
+function thing(c, g) {
+  const [x, y] = scr(g.x, g.y), k = size() * 1.1, b = Math.sin(t * 3 + g.x) * 2; if (g.on) g.on += .016; c.save(); c.translate(x, y); c.scale(k, k); c.fillStyle = '#0004'; c.beginPath(); c.ellipse(0, 2, 16, 7, 0, 0, 7); c.fill();
+  if (g.kind === 'rocket' && !g.on) { c.fillStyle = '#ff4f7a'; for (const f of [-1, 1]) { c.beginPath(); c.moveTo(f * 7, -14); c.lineTo(f * 15, 0); c.lineTo(f * 6, -4); c.fill(); } c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-8, -3); c.quadraticCurveTo(-12, -30, 0, -46); c.quadraticCurveTo(12, -30, 8, -3); c.fill(); c.fillStyle = '#5fb8ff'; c.beginPath(); c.arc(0, -24, 5, 0, 7); c.fill(); }
+  if (g.kind === 'bell') { const a = g.on ? Math.sin(g.on * 26) * Math.max(0, .6 - g.on * .25) : 0; c.strokeStyle = '#8a5a30'; c.lineWidth = 4; c.beginPath(); c.moveTo(-17, 0); c.lineTo(-17, -44); c.lineTo(17, -44); c.lineTo(17, 0); c.stroke(); c.translate(0, -42); c.rotate(a); c.fillStyle = '#ffc83a'; c.beginPath(); c.moveTo(-4, 0); c.quadraticCurveTo(-8, 18, -13, 24); c.lineTo(13, 24); c.quadraticCurveTo(8, 18, 4, 0); c.fill(); c.fillStyle = '#b5651d'; c.beginPath(); c.arc(0, 26, 3.5, 0, 7); c.fill(); }
+  if (g.kind === 'balloon' && !g.on) for (const [i, bx] of [[0, -9], [1, 9], [2, 0]]) { c.strokeStyle = '#fff9'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, 0); c.lineTo(bx, -30 + b); c.stroke(); c.fillStyle = COLS[i * 3]; c.beginPath(); c.ellipse(bx, -40 - i * 5 + b, 9, 11, 0, 0, 7); c.fill(); }
+  if (g.kind === 'bunny') { const j = g.on ? Math.abs(Math.sin(g.on * 7)) * Math.max(4, 26 - g.on * 4) : 0; c.translate(0, -j); c.fillStyle = '#fff'; for (const f of [-1, 1]) { c.save(); c.translate(f * 5, -28); c.rotate(f * (g.on ? .5 : .12)); c.beginPath(); c.ellipse(0, -11, 4.5, 13, 0, 0, 7); c.fill(); c.restore(); } c.beginPath(); c.arc(0, -16, 15, 0, 7); c.fill(); c.fillStyle = '#1d2350'; for (const f of [-1, 1]) { c.beginPath(); c.arc(f * 5, -18, 2.2, 0, 7); c.fill(); } c.fillStyle = '#ff9ec4'; c.beginPath(); c.arc(0, -13, 2, 0, 7); c.fill(); } c.restore();
+}
+const main = $('#main'), view = h('div', { class: 'full' }), hint = h('div', { class: 'hint', role: 'status' }), tools = h('div', { class: 'tools' }); main.append(view); view.append(hint, tools);
+const count = () => { if (started === true) hint.replaceChildren(String(fallen)); else if (!started) hint.replaceChildren(doms.length ? `${doms.length} dominoes` : 'An empty table', h('small', doms.length ? 'Press Push, or tap any domino to start from there.' : 'Draw a line with your finger.')); };
+S = stage(view, (c, w, hh, dt) => {
+  t += dt; const g = c.createRadialGradient(w / 2, hh * .4, 40, w / 2, hh * .5, Math.max(w, hh) * .8); g.addColorStop(0, '#8f5bf0'); g.addColorStop(.6, '#4a249e'); g.addColorStop(1, '#23104e'); c.fillStyle = g; c.fillRect(0, 0, w, hh); c.fillStyle = '#ffffff0c'; const q = 74; for (let y = -1; y < hh / (q * TALL) + 1; y++) for (let x = -1; x < w / q + 1; x++) if ((x + y) % 2 === 0) c.fillRect(x * q, 95 % (q * TALL) + y * q * TALL, q, q * TALL);
+  for (let i = 0; i < 2; i++) step(dt / 2); for (const d of doms) if (d.in < 1) d.in += dt * 2.2; fx.before(c);
+  if (line) { c.strokeStyle = '#ffffffb0'; c.lineWidth = 5; c.lineCap = c.lineJoin = 'round'; c.setLineDash([2, 11]); c.beginPath(); line.forEach((p, i) => { const [x, y] = scr(...toG(p)); c[i ? 'lineTo' : 'moveTo'](x, y); }); c.stroke(); c.setLineDash([]); }
+  for (const d of doms) { if (d.in <= 0) continue; const [x, y] = scr(d.x + d.ux * d.dir * d.a * 9, d.y + d.uy * d.dir * d.a * 9); c.fillStyle = '#14062e50'; c.beginPath(); c.ellipse(x + 3, y + 2, 13 * d.k, 7 * d.k, 0, 0, 7); c.fill(); }
+  for (const o of [...doms.filter((d) => d.in > 0).map((d) => [d.y + d.uy * d.dir * d.a * 5, d]), ...things.map((g2) => [g2.y, g2])].sort((a, b) => a[0] - b[0])) (o[1].kind ? thing : domino)(c, o[1]);
+  floaters = floaters.filter((f) => { f.l -= dt; if (f.k === 'rocket') { f.v += 620 * dt; f.y -= f.v * dt; c.save(); c.translate(f.x, f.y); c.fillStyle = '#ffc83a'; c.beginPath(); c.moveTo(-6, 4); c.lineTo(0, 24 + rnd(0, 16)); c.lineTo(6, 4); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-8, 5); c.quadraticCurveTo(-12, -20, 0, -36); c.quadraticCurveTo(12, -20, 8, 5); c.fill(); c.restore(); if (f.l <= 0 || f.y < 60) { for (let i = 0; i < 3; i++) fx.burst(f.x + rnd(-40, 40), Math.max(70, f.y) + rnd(-20, 40), { n: 34, speed: 340, colours: COLS, life: 1.4, gravity: 170, size: 6 }); sfx('explode-soft', { vol: .7 }); return false; } return true; } f.y -= f.v * dt; f.a += dt * 2; c.fillStyle = f.c; const x = f.x + Math.sin(f.a) * 14; c.beginPath(); c.ellipse(x, f.y, 11, 14, 0, 0, 7); c.fill(); c.strokeStyle = '#fff8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, f.y + 14); c.quadraticCurveTo(x + 6, f.y + 26, x, f.y + 38); c.stroke(); return f.y > -50 && f.l > 0; });
+  fx.draw(c, dt); fx.after(c);
+}, { resize: () => S && lay() });
+const back = (x, y) => { const a = area(); return [clamp((x - a.x) / a.w, 0, 1), clamp((y - 95) / TALL / a.h, 0, 1)]; }, change = (f) => { past.push(JSON.stringify(design)); if (past.length > 40) past.shift(); f(); save.set('design', design); lay(); };
+let tap = null; drag(S.canvas, {
+  down: (x, y) => { tap = [x, y]; line = [back(x, y)]; },
+  move: (x, y) => { const p = back(x, y), l = line.at(-1), a = area(); if (Math.hypot((p[0] - l[0]) * a.w, (p[1] - l[1]) * a.h) > 7) line.push(p); },
+  up: (x, y) => {
+    const l = line; line = null; if (l.length < 3 && Math.hypot(x - tap[0], y - tap[1]) < 10) {
+      if (tool !== 'line') return change(() => { design.extras.push([tool, ...back(x, y)]); sfx('pop'); });
+      const near = doms.map((d) => { const [sx, sy] = scr(d.x, d.y, 15); return [Math.hypot(sx - x, sy - y), d]; }).sort((a, b) => a[0] - b[0])[0]; if (near && near[0] < 34) { if (started === 'done') stand(); started = true; count(); push(near[1], 1); } return;
+    } change(() => { if (doms.length > 900) return toast('That is the whole box of dominoes!'); const ex = started; for (const d of doms) d.in = 1; design.strokes.push(l.map((p) => p.map((v) => +v.toFixed(4)))); if (ex) started = false; }); for (const d of doms) if (d.n < doms.length - 400) d.in = 1;
+  },
+});
+const pushAll = () => { if (!doms.length) return toast('Draw a line first.'); if (started) stand(); started = true; quiet = 0; count(); push(doms[0], 1); };
+const kit = () => tools.replaceChildren(button('Push!', pushAll, { class: 'btn go' }), button('Stand up', () => { stand(); sfx('piece-slide'); }), ...[['line', 'Line'], ['bell', 'Bell'], ['rocket', 'Rocket'], ['balloon', 'Balloons'], ['bunny', 'Bunny']].map(([k, n]) => button(n, () => { tool = k; kit(); sound.tick(); if (k !== 'line') toast('Tap the table to put it down.'); }, { class: 'btn soft', 'aria-pressed': String(tool === k) })), button('Undo', () => { const p = past.pop(); if (p) { design = JSON.parse(p); save.set('design', design); lay(); sfx('undo'); } }, { class: 'btn soft' }), button('Clear', async () => { if (await sure('Clear the table?', 'All the dominoes go back in the box.', 'Clear it')) change(() => { design = { strokes: [], extras: [] }; }); }, { class: 'btn soft' }),
+  h('select', { 'aria-label': 'Ideas', style: 'width:auto', onchange: (e) => { const f = ideas[e.target.value]; e.target.value = ''; if (f) change(() => { design = f(); }); } }, h('option', { value: '' }, 'Ideas'), Object.keys(ideas).map((n) => h('option', { value: n }, n))), button('Keep', async () => { const s = h('canvas', { width: 320, height: 220 }); s.getContext('2d').drawImage(S.canvas, 0, 0, 320, 220); const r = await keep('dominoes', { data: design, thumb: s.toDataURL('image/webp', .7), ...made }); if (r) made = r; }), button('Open', () => load(), { class: 'btn soft' }));
+async function load(id) { try { const m = id ? await api(`made/${id}`) : await open('dominoes'); if (!m) return; design = m.data; made = { id: m.mine === false ? null : m.id, title: m.title, shared: m.shared }; past = []; lay(); } catch (e) { toast(e.message); } }
+kit(); lay(); const go = /^#open\/(\w+)/.exec(location.hash); if (go) load(go[1]);

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Look Closely</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3a1a4e;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow:hidden}
+.game{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font:400 1.3rem/1.2 var(--puffy)}.found{display:flex;gap:6px}.found i{width:26px;height:26px;border-radius:50%;background:#ffffff2b;display:block}.found i.on{background:#ffd66b;animation:bump .4s;box-shadow:0 0 14px #ffd66b}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;place-content:center;min-height:0;container-type:size}.pair canvas{width:100%;height:auto;max-height:100cqh;border-radius:22px;box-shadow:0 0 0 6px #fff,0 12px 0 6px #0003;cursor:crosshair;touch-action:manipulation;margin:auto;max-width:calc(100cqh*4/3)}.pair{padding:6px;gap:26px}.under{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-aspect-ratio:1/1){.pair{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pair canvas{max-height:calc(50cqh - 10px);max-width:calc((50cqh - 10px)*4/3);width:min(100%,calc((50cqh - 10px)*4/3))}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

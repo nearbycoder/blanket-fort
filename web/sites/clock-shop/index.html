@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Clock Shop</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#4a2a18;--text:#fff;--act:#ffd66b;--on-act:#1d2350}
+.wrap{max-width:920px;text-align:center}.wrap p{margin-inline:auto}.room{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,1fr);gap:22px;align-items:center;margin-top:10px}.clock{width:min(430px,100%);margin:0 auto;touch-action:none;overflow:visible}.clock svg{overflow:visible;width:100%}.clock .door{transition:transform .3s;transform-origin:182px 40px}.clock .bird{transition:transform .35s cubic-bezier(.3,1.9,.5,1);transform:translateY(10px) scale(.2);transform-origin:200px 50px;opacity:0}.clock.cuckoo .bird{transform:none;opacity:1}.clock.cuckoo .door{transform:scaleX(.1)}.clock .pend{animation:pend 1.6s ease-in-out infinite alternate;transform-origin:200px 330px}@keyframes pend{from{transform:rotate(11deg)}to{transform:rotate(-11deg)}}
+.panel{background:#fffaf0;color:#1d2350;border-radius:28px;padding:22px;box-shadow:0 8px 0 #24120a;--page:#fffaf0;--text:#1d2350;--act:#b8502a;--on-act:#fff;text-align:left}.panel h2{font-size:clamp(1.7rem,4.5vw,2.5rem)}.panel p{margin-left:0}.choices{display:grid;gap:10px;margin:12px 0}.choices .btn{font:400 1.3rem/1.2 var(--puffy);min-height:58px}.modes{justify-content:center;gap:8px;margin:12px 0 4px}.digital{font:700 2.5rem/1 var(--plain);font-variant-numeric:tabular-nums;background:#1d2350;color:#7dff9a;border-radius:14px;padding:12px 18px;display:inline-block;letter-spacing:.06em}
+@media(max-width:760px){.room{grid-template-columns:minmax(0,1fr);gap:10px}.clock{width:min(300px,82%)}.wrap{padding-top:14px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
