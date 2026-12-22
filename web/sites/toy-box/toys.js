@@ -1,5 +1,10 @@
-// Each toy: make(w, h, ctx) gives back { draw(ctx, w, h, dt), down, move, up, hover, size }.
+// Each toy: make(w, h, ctx) gives back { draw(ctx, w, h, dt), down, move, up, hover, size, end, tools }. `tools` is a list of [label, what it does].
 import { noisy } from './animals.js';
+import { slime, lava } from './goo.js';
+import { starlings, planes } from './sky.js';
+import { swirls } from './swirl.js';
+import { choir } from './choir.js';
+import { globe } from './globe.js';
 import { sfx } from '/shared/sounds.js';
 import { rnd, pick, beep, clamp, calm } from '/shared/fort.js';
 import { shape } from '/shared/scenery.js';
@@ -57,4 +62,4 @@ const spiro = { id: 'spirals', name: 'Spiral Machine', how: 'Hold and drag: near
     let W = w, H = hh, a = 0, r = .38, d = .8, old = null, n = 0, laps = 0, speed = 1; const paper = (c) => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, W, H); c.strokeStyle = '#dfe6f5'; c.lineWidth = 1; for (let x = 0; x < W; x += 28) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); } for (let y = 0; y < H; y += 28) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); } }; paper(c0); const set = (x, y) => { const R = Math.min(W, H - 120) * .46, k = clamp(Math.hypot(x - W / 2, y - (H - 100) / 2) / R, .08, .95); r = Math.round((.12 + k * .7) * 41) / 41; d = .5 + ((Math.atan2(y - H / 2, x - W / 2) + Math.PI) / 6.283) * .9; old = null; laps = 0; ting(Math.floor(k * 10)); };
     let C; return { size(x, y) { W = x; H = y; paper(c0); old = null; }, down(x, y) { set(x, y); speed = 4; }, move(x, y) { set(x, y); }, up() { speed = 1.6; }, draw(c, _, __, dt) { C = c; const R = Math.min(W, H - 120) * .46, cx = W / 2, cy = (H - 100) / 2; for (let i = 0; i < 22 * speed; i++) { a += .035; n += .12; laps += .035; const q = R * r, k = (R - q) / q, x = cx + (R - q) * Math.cos(a) + d * q * Math.cos(k * a), y = cy + (R - q) * Math.sin(a) - d * q * Math.sin(k * a); if (old) { c.strokeStyle = HUE(n, 52); c.lineWidth = 2.2; c.beginPath(); c.moveTo(...old); c.lineTo(x, y); c.stroke(); } old = [x, y]; } if (laps > 41 * 6.283 * .5) { laps = 0; old = null; r = Math.round(rnd(.15, .8) * 41) / 41; d = rnd(.4, 1.3); C.fillStyle = 'rgba(255,253,246,.55)'; C.fillRect(0, 0, W, H); } void dt; } };
   } };
-export const TOYS = [jelly, noisy, fireworks, kaleido, pond, wrap, spiro];
+export const TOYS = [jelly, slime, noisy, fireworks, choir, kaleido, planes, lava, pond, globe, wrap, starlings, spiro, swirls];
