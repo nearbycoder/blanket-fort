@@ -1,0 +1,4 @@
+{ "name": "The Monster Salon", "wing": "play", "order": 29.82, "blurb": "Very shaggy monsters would like a haircut. Snip, dye, curl and spike. It always grows back.", "patch": "#b04fd0",
+  "words": ["hair", "haircut", "hairdresser", "barber", "monster", "scissors", "comb", "dye", "curl", "salon", "hats"], "links": ["dress-up", "potion-pot"], "song": "party",
+  "makes": { "hairdo": ["Hairdo", "a monster hairdo"] },
+  "bunny": { "name": "Fringe", "fluff": "#e2b0ff", "ears": "up", "wears": "bow", "about": "Cannot see a thing. Will not hear of a trim." } }
