@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Sofa Olympics</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f7a072;--text:#3a1c2c;--act:#e4572e;--on-act:#fff;background:#f7a072;overflow:hidden}
+.view{position:fixed;inset:var(--bar) 0 0;overflow:hidden}.view>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ui{position:absolute;inset:0;pointer-events:none;z-index:2}.ui>*{pointer-events:auto}
+.lobby{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(860px,calc(100% - 20px));background:#fff4e2f5;border-radius:30px;padding:14px 18px 16px;box-shadow:0 8px 0 #b8482a,0 18px 36px #6a1c1c55;display:grid;gap:12px}
+.lobby h2,.card h2{margin:0;color:#b8361a}.row2{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}.row2 b{font:400 1.25rem/1.1 var(--puffy);color:#b8361a}
+.cush{border:0;cursor:pointer;min-width:58px;min-height:54px;border-radius:20px;background:#ffd9b0;color:#7a2c1a;font:400 1.5rem/1 var(--puffy);padding:.2em .6em;box-shadow:0 5px 0 #e0a878;transition:transform .3s cubic-bezier(.3,2.2,.5,1),background .2s}.cush:hover{transform:translateY(-3px) rotate(-2deg)}.cush:active{transform:translateY(3px)}.cush[aria-pressed=true]{background:#2f86e8;color:#fff;box-shadow:0 5px 0 #1c569e}.cush.s{font:700 1.05rem/1.1 var(--plain);min-height:48px}
+.seg{display:flex;gap:5px}.go{border:0;cursor:pointer;flex:1 1 200px;min-height:68px;border-radius:24px;background:#e4572e;color:#fff;font:400 1.4rem/1.1 var(--puffy);box-shadow:0 6px 0 #9c2c14;padding:8px 14px;transition:transform .3s cubic-bezier(.3,2.2,.5,1)}.go:hover{transform:translateY(-4px) scale(1.02)}.go:active{transform:translateY(4px)}.go small{display:block;font:700 1rem/1.2 var(--plain);opacity:.95}.go.b{background:#f2b01e;color:#4a2a08;box-shadow:0 6px 0 #a87408}.go.c{background:#3f9e54;box-shadow:0 6px 0 #1f6a34}
+.card{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:#fff4e2f7;border-radius:28px;padding:12px 18px 14px;text-align:center;box-shadow:0 7px 0 #b8482a}.card .say{display:flex;gap:10px;align-items:center;justify-content:center}.card p{margin:4px 0;font-size:1.3rem;line-height:1.3;max-width:none}.card .hint{font-weight:700;color:#1c569e;font-size:1.1rem}
+.stop{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-height:44px;background:#3a1c2ccc;color:#fff;box-shadow:none;padding:.2em 1.2em}
+.foot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:0 12px}.foot .go{flex:0 1 auto;min-height:60px;padding:8px 24px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}.shelf button{position:relative;border:0;border-radius:20px;background:#ffd9b0;color:#7a2c1a;font:400 1.2rem/1.1 var(--puffy);padding:7px 7px 11px;cursor:pointer;box-shadow:0 5px 0 #e0a878;transition:transform .3s cubic-bezier(.3,2.2,.5,1)}.shelf button:hover{transform:rotate(-2deg) scale(1.03)}.shelf canvas{display:block;width:100%;border-radius:14px;margin-bottom:7px}.shelf i{position:absolute;top:0;right:0;width:38px;height:38px}.shelf small{display:block;font:700 1rem/1.2 var(--plain);margin-top:3px;color:#1f6a34}
+dialog:has(.shelf){width:min(880px,calc(100vw - 24px));max-width:none!important}@media(max-width:700px){.row2:first-child b{width:100%;text-align:center}.lobby{padding:11px 10px 13px;gap:9px;border-radius:24px}.cush{min-width:50px;min-height:48px}.cush.s{font-size:1rem;padding:.2em .55em}.go{flex:1 1 130px;font-size:1.15rem;min-height:60px;padding:6px 8px}.card p{font-size:1.12rem}.shelf{grid-template-columns:1fr 1fr}.paws .card{bottom:calc(var(--paw) + 12px)}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

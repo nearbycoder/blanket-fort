@@ -1,0 +1,4 @@
+{ "name": "Stop Motion Studio", "wing": "make", "order": 39.51, "blurb": "Move it a tiny bit. Click. Move it again. Now it is alive.", "patch": "#e0653a",
+  "words": ["animation", "film", "movie", "clay", "camera", "toys", "cartoon", "photo", "frames", "cinema"], "links": ["flipbook", "puppet-show"], "song": "make",
+  "makes": { "stopmotion": ["Stop motion film", "a stop motion film"] },
+  "bunny": { "name": "Clapper", "fluff": "#ffc9a0", "ears": "short", "wears": "scarf", "about": "Says 'action' very loudly, then has a nap." } }
