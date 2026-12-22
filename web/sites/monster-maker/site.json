@@ -1,0 +1,4 @@
+{ "name": "The Monster Maker", "wing": "make", "order": 39.42, "blurb": "Pull the dough, stick on eleven eyes, and send it off to join the parade.", "patch": "#3fae5a",
+  "words": ["monster", "creature", "dough", "build", "eyes", "horns", "fur", "dance", "parade", "silly", "voice", "character"], "links": ["dress-up", "puppet-show", "comic-maker"], "song": "play",
+  "makes": { "monster": ["Monster", "a monster"] },
+  "bunny": { "name": "Grrrnold", "fluff": "#b6f08a", "ears": "short", "wears": "crown", "about": "Has been practising being scary. It is going very badly." } }
