@@ -1,9 +1,11 @@
-// Each puzzle has start(area, { level, win, lose }) and gives back a function that tidies up.
+// Each puzzle has start(area, { level, win, lose }) and gives back a function that tidies up. The newer ones are in more.js and jigsaw.js.
 import { sfx } from '/shared/sounds.js';
 import { h, sound, beep, shuffle, pick, rnd, drag, clamp } from '/shared/fort.js';
 import { face, bunny } from '/shared/art.js';
 import { PLACE } from '/shared/places.js';
 import { asURL } from '/shared/scenery.js';
+import { jigsaw } from './jigsaw.js';
+import { hose, cats, oneline, numbers, towers, wool } from './more.js';
 const svg = (s) => `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const SHAPES = ['<circle cx="32" cy="32" r="24" fill="#dc3f38"/>', '<path d="M32 6l7 18 19 1-15 12 5 19-16-11-16 11 5-19L6 25l19-1z" fill="#f3ae22"/>', '<rect x="10" y="10" width="44" height="44" rx="8" fill="#3f9fdc"/>', '<path d="M32 56C-6 28 14 4 32 20 50 4 70 28 32 56z" fill="#f2689c"/>', '<path d="M32 8l26 46H6z" fill="#2fb98a" stroke="#2fb98a" stroke-width="5" stroke-linejoin="round"/>', '<path d="M42 6a27 27 0 1 0 14 42A23 23 0 0 1 42 6z" fill="#7a5bd6"/>'].map(svg);
 const around = (i, w, hh = w) => { const x = i % w, y = Math.floor(i / w), out = []; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if ((a || b) && x + a >= 0 && x + a < w && y + b >= 0 && y + b < hh) out.push(i + a + b * w); return out; };
@@ -98,4 +100,5 @@ const words = {
     drag(el, { down(x, y) { a = at(x, y); mark(a); }, move(x, y) { mark(at(x, y)); }, up() { const w = line.map((i) => S[i].textContent).join(''), r = [...w].reverse().join(''), hit = left.has(w) ? w : left.has(r) ? r : null; S.forEach((s) => s.classList.remove('hot')); if (!hit) return; left.delete(hit); const c = COL[left.size % 10]; line.forEach((i, k) => { S[i].style.setProperty('--c', c); S[i].style.setProperty('--i', k); S[i].classList.remove('got'); void S[i].offsetWidth; S[i].classList.add('got'); }); tags[list.indexOf(hit)].className = 'done'; sound.good(); if (!left.size) setTimeout(() => win('You found all eight words.'), 700); } });
   },
 };
-export const PUZZLES = [merge, lamps, pairs, slide, shapes, naps, words];
+for (const p of [jigsaw, hose, cats, oneline, numbers, towers, wool]) p.keeps = true; // these remember a half-finished puzzle
+export const PUZZLES = [jigsaw, hose, pairs, cats, lamps, oneline, merge, numbers, slide, wool, shapes, towers, naps, words];
