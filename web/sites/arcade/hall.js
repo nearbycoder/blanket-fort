@@ -39,6 +39,8 @@ export function hall(at, enter, kid) {
   el.addEventListener('pointerup', let_go); el.addEventListener('pointercancel', let_go);
   let wheel = 0; el.addEventListener('wheel', (e) => { e.preventDefault(); if (performance.now() - wheel < 260) return; const d = e.deltaY || e.deltaX; if (Math.abs(d) > 8) { wheel = performance.now(); walk(want + Math.sign(d)); } }, { passive: false });
   const press = (e) => { const d = e.detail, r = roomOf(on(want)); if (d === 'left') walk(want - 1); else if (d === 'right') walk(want + 1); else if (d === 'up') toRoom((r + 1) % 3); else if (d === 'down') toRoom((r + 2) % 3); else if (d === 'jump' || d === 'go') go(); }; addEventListener('press', press);
+  // The arrows still walk about when a button has the focus, and a clicked button hands it back.
+  el.addEventListener('keydown', (e) => { const d = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key]; if (d && e.target.closest('button')) { e.preventDefault(); press({ detail: d }); } }); el.addEventListener('click', (e) => { if (e.detail) e.target.closest('button')?.blur(); });
 
   // A machine nobody is using plays itself.
   const attract = (k, dt) => {
@@ -86,7 +88,7 @@ export function hall(at, enter, kid) {
     cabs.forEach((k, i) => {
       const o = near(i), a = Math.abs(o), x = o * step() - Math.sign(o) * Math.max(0, a - 1) * W * .2 + Math.sign(o) * e * 500, z = -Math.min(a, 1) * 150 - Math.max(0, a - 1) * 130 + (a < .5 ? e * 1000 : 0), p = 1300 / Math.max(200, 1300 - z), seenNow = a < .6 || a < 5 && (Math.abs(x) - W * .56) * p < w / 2;
       if (k.shown !== seenNow) { k.shown = seenNow; k.el.style.display = seenNow ? '' : 'none'; } if (!seenNow) return; // machines out of sight are not drawn at all
-      k.el.style.zIndex = 20 - Math.round(a * 2); k.el.style.transform = `translateX(${x}px) translateZ(${z}px) translateY(${a < .5 ? -Math.abs(Math.sin(t * 2.2)) * 5 * (1 - a * 2) + e * 60 : 0}px) rotateY(${clamp(-o * 34, -46, 46) + clamp(vel, -5, 5) * 2.5}deg)`; if (k.lit && (a < .6 || !calm && frame % 3 === i % 3)) attract(k, a < .6 ? dt : Math.min(.05, dt * 3));
+      k.el.style.zIndex = 20 - Math.round(a * 2); k.el.style.transform = `translateX(${x}px) translateZ(${z}px) translateY(${a < .5 ? -Math.abs(Math.sin(t * 2.2)) * 5 * (1 - a * 2) + e * 60 : 0}px) rotateY(${clamp(-o * 34, -46, 46) + clamp(vel, -5, 5) * 2.5}deg)`; if (k.lit && (a < .6 || (calm ? !k.game : frame % 3 === i % 3))) attract(k, a < .6 ? dt : Math.min(.05, dt * 3));
     });
   }; requestAnimationFrame(loop); tops();
   return { el, stop() { dead = true; ro.disconnect(); removeEventListener('press', press); } };
