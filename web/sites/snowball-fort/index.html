@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowball Fort</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#2f5f9e;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow:hidden}
+.full canvas{cursor:grab}.hud{align-items:flex-start}.hud small{display:block;font:700 1rem/1.3 var(--plain)}.hud .r{display:flex;gap:8px}
+.hud .btn{min-height:46px;padding:.4em .9em;text-shadow:none;background:#fff;color:#1d2350}
+.low{position:absolute;z-index:4;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}.low>*{pointer-events:auto}.low .btn{min-height:48px}.low .btn.soft{background:#1d3a72;color:#fff}
+.map{position:absolute;inset:0;z-index:6;overflow:auto;padding:18px 16px 40px;background:linear-gradient(#17346fcc,#3a72bfb0 60%,#5d92d4d0)}.map>div{width:min(860px,100%);margin:0 auto}
+.map header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:12px}.map h1{margin:0;text-shadow:0 3px 0 #0a2050}.map h2{font-size:1.3rem;margin:18px 0 8px;text-shadow:0 2px 0 #0a2050}
+.go{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 10px}
+.ball{border:0;background:none;color:#1d3a72;cursor:pointer;padding:0;display:grid;justify-items:center;align-content:start;font:700 .95rem/1.15 var(--plain);gap:4px}
+.ball b{width:78px;height:78px;border-radius:50%;display:grid;place-content:center;font:400 2rem/1 var(--puffy);background:radial-gradient(circle at 34% 28%,#fff 0 30%,#dcefff 62%,#a9cdf0);box-shadow:inset -5px -7px 10px #6fa3da66,0 6px 0 #1d3a7255;transition:transform .4s cubic-bezier(.3,2.4,.5,1);position:relative}
+.ball i{font:400 .82rem/1 var(--puffy);letter-spacing:2px;color:#ffd66b;text-shadow:0 1px 2px #0a2050}.ball i:empty{display:none}.ball:hover b{transform:translateY(-5px) rotate(-8deg) scale(1.08)}.ball:active b{transform:scale(.9)}
+.ball span{color:#fff;text-shadow:0 1px 3px #0a2050,0 0 6px #0a205099;text-align:center;max-width:110px}.ball.next b{animation:beckon 1.6s infinite;background:radial-gradient(circle at 34% 28%,#fff 0 20%,#ffe9a8 62%,#ffc94a)}.ball.shut{cursor:default}.ball.shut b{opacity:.45;filter:saturate(.4)}
+.kit{display:flex;gap:6px;background:#fffffff2;border-radius:22px;padding:8px;box-shadow:0 6px 0 #0a305544;max-width:100%;overflow-x:auto}.kit button{border:0;background:#e4f1ff;border-radius:14px;width:54px;height:56px;padding:3px;cursor:pointer;flex:none;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.kit button:hover{transform:translateY(-5px)}.kit canvas{width:48px;height:48px}
+.titlecard .stars{font:400 3rem/1 var(--puffy);color:#ffc233;letter-spacing:6px;margin:0 0 8px;text-shadow:0 3px 0 #b97a05}.titlecard .stars s{color:#d5ddf0;text-decoration:none;text-shadow:none}
+@media(max-width:560px){.go{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}.ball b{width:68px;height:68px;font-size:1.7rem}.hud{font-size:1.2rem}.kit button{width:54px;height:54px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
