@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Floor Piano</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#12345c;--text:#fff;--act:#ffd23a;--on-act:#12264a;overflow:hidden;--toast:44%}
+.hall{position:fixed;inset:var(--bar) 0 0}.hall canvas{width:100%;height:100%;touch-action:none;cursor:pointer}
+.top{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;pointer-events:none}.top>*{pointer-events:auto}
+.toys{display:flex;gap:4px;background:#0a1f3acc;padding:5px;border-radius:22px;box-shadow:0 5px 0 #0004}.toys button{width:58px;height:58px;border:0;border-radius:17px;background:none;padding:5px;cursor:pointer;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.toys button:hover{transform:scale(1.12) rotate(-4deg)}.toys button[aria-pressed=true]{background:#fff}.toys svg{width:100%;height:100%}
+.acts{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}.btn.dim{background:#0a1f3ae6;color:#fff}.btn.rec{background:#ff5f5f;color:#fff}
+.title{background:#fff;color:#12264a;border-radius:18px;padding:7px 16px 9px;font:400 1.25rem/1.1 var(--puffy);box-shadow:0 5px 0 #0004;text-align:center;max-width:340px}.title small{display:block;font:400 .98rem/1.25 var(--plain);margin-top:3px}
+.ways{display:flex;background:#0a1f3ae6;border-radius:18px;padding:4px;gap:3px}.ways button{border:0;background:none;color:#fff;min-height:44px;border-radius:14px;padding:0 13px;font:700 1rem/1 var(--plain);cursor:pointer}.ways button[aria-pressed=true]{background:#ffd23a;color:#12264a}
+.chords{position:absolute;left:10px;right:10px;display:flex;gap:7px;justify-content:center;pointer-events:none}.chords button{pointer-events:auto;flex:0 1 92px;min-height:54px;border:0;border-radius:16px;background:linear-gradient(#fff4,#0000),var(--c);color:#12264a;font:400 1.35rem/1 var(--puffy);cursor:pointer;box-shadow:0 6px 0 #0006;touch-action:none;transition:transform .1s}.chords button.down{transform:translateY(5px);box-shadow:0 1px 0 #0006}.chords button.glow{animation:glow .5s infinite alternate}@keyframes glow{to{box-shadow:0 6px 0 #0006,0 0 0 5px #fff,0 0 26px 6px #fff}}.chords small{display:block;font:700 .82rem/1.1 var(--plain);opacity:.8;margin-top:2px}
+dialog{width:min(760px,100vw - 24px)}.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}.songs button{border:0;border-radius:18px;padding:11px 13px;background:var(--c);color:#12264a;text-align:left;cursor:pointer;font:400 1.13rem/1.1 var(--puffy);display:grid;gap:4px;align-content:start;box-shadow:0 4px 0 #0002;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.songs button:hover{transform:translateY(-3px) rotate(-1deg)}.songs small{font:400 .95rem/1.25 var(--plain)}.songs i{font-style:normal;color:#b86a00;letter-spacing:2px;font-family:var(--plain)}.songs h3{grid-column:1/-1;margin:8px 0 0}
+@media(max-width:760px){.top{top:7px;left:5px;right:5px;gap:6px}.toys button{width:50px;height:50px}.acts .btn{min-height:44px;padding:.35em .75em}.acts{gap:5px}.chords{gap:4px;left:5px;right:5px}.chords button{font-size:1.1rem;min-height:50px}.chords small{display:none}.songs{grid-template-columns:repeat(2,minmax(0,1fr))}.songs button{padding:9px}.title{padding:5px 12px 7px;font-size:1.1rem}.ways button{padding:0 11px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
