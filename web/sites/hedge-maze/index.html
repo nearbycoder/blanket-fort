@@ -5,6 +5,8 @@
 <title>The Hedge Maze</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
 <style>
 body{--page:#0c2b2a;--text:#fff;--act:#ffd66b;--on-act:#1d2350;overflow:hidden}.tools{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:none}.tools>*{pointer-events:auto}.tools .btn{min-height:50px}.hud b{color:#ffb15a}
+.hud small{display:block;font:700 1rem/1.2 var(--plain);opacity:.85}.speech{position:absolute;left:50%;top:64px;translate:-50% -20px;z-index:4;background:#fff;color:#1d2350;border-radius:18px;padding:12px 18px;font:400 1.15rem/1.25 var(--puffy);width:max-content;max-width:min(520px,92%);text-align:center;opacity:0;pointer-events:none;transition:.3s cubic-bezier(.3,1.8,.5,1);box-shadow:0 5px 0 #0004}.speech.on{opacity:1;translate:-50% 0}.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}.shelf div{background:#e6f5e2;border-radius:16px;padding:8px;text-align:center}.shelf i svg{height:86px;margin:0 auto}.shelf b{display:block;font:400 1.05rem/1.1 var(--puffy)}.shelf small{font-size:.95rem;line-height:1.25;display:block;margin-top:3px}.shelf .no{background:#eef0f4}.shelf .no svg{filter:brightness(0);opacity:.14}
+@media(max-width:600px){.tools{gap:6px}.tools .btn{min-height:46px;padding:6px 12px;font-size:1rem}.shelf{grid-template-columns:repeat(3,1fr);gap:8px}}
 </style>
 </head>
 <body><main id="main"></main><script type="module" src="site.js"></script></body>
