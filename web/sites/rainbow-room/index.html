@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Rainbow Room</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#141040;--text:#fff;--act:#ffd23a;--on-act:#241a66;overflow:hidden;--toast:120px}.toast{pointer-events:none}
+.top{position:absolute;z-index:4;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:start;pointer-events:none}.top>*{pointer-events:auto}.top .row{gap:7px;flex-wrap:nowrap}.top .btn{min-height:44px;padding:.35em .9em}
+.name{border:0;border-radius:18px;background:#fff;color:#241a66;font:400 1.15rem/1.15 var(--puffy);padding:8px 16px;cursor:pointer;text-align:left;box-shadow:0 5px 0 #0005;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.name:hover{transform:rotate(-1.5deg) scale(1.03)}.name small{display:block;font:400 .95rem/1.2 var(--plain);color:#5a4f9a}
+.tray{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:7px;align-items:center;justify-content:center;background:#ffffffee;width:max-content;max-width:calc(100% - 16px);flex-wrap:wrap;padding:9px 11px;min-height:80px}
+.bit{border:0;background:#ece8ff;border-radius:18px;width:66px;height:68px;padding:3px;position:relative;cursor:grab;touch-action:none;font:700 .85rem/1 var(--plain);color:#241a66;display:grid;justify-items:center;align-content:center;gap:2px;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.bit:hover{transform:translateY(-5px) rotate(-3deg)}.bit canvas{width:44px;height:44px;pointer-events:none}.bit i{position:absolute;top:-6px;right:-4px;min-width:24px;height:24px;border-radius:12px;background:#ff5f9a;color:#fff;font:700 .95rem/24px var(--plain)}.bit[aria-pressed=true]{background:#ffd23a}.bit:disabled{opacity:.3}
+.tray p{margin:0;padding:4px 12px;font-weight:700;text-align:center;max-width:46ch}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:9px;margin-bottom:14px}.levels button{border:0;border-radius:50%;aspect-ratio:1;background:#e5e0ff;color:#241a66;font:400 1.35rem/1 var(--puffy);cursor:pointer;transition:transform .3s cubic-bezier(.3,2.4,.5,1)}.levels button:hover{transform:scale(1.15) rotate(-6deg)}.levels .done{background:radial-gradient(circle,#ffe27a 34%,var(--p) 36%);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--p)}dialog h3{margin:12px 0 6px}
+@media(max-width:600px){.bit{width:56px;height:60px;border-radius:15px}.bit canvas{width:36px;height:36px}.tray{gap:6px;padding:7px 8px;min-height:72px;border-radius:20px}.top .btn{padding:.35em .7em;font-size:1rem}.name{font-size:1.05rem;padding:7px 12px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
