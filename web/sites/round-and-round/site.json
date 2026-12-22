@@ -1,0 +1,4 @@
+{ "name": "Round and Round", "wing": "make", "order": 39.41, "blurb": "Paint one line and twenty-four mirrors join in. Then it spins, blooms and sings.", "patch": "#5b1fa8",
+  "words": ["mandala", "symmetry", "kaleidoscope", "mirror", "pattern", "snowflake", "rangoli", "glow", "neon", "spin", "paper", "scissors"], "links": ["crayon-box", "paper-folds", "song-maker"], "song": null,
+  "makes": { "mandala": ["Glow picture", "a glowing picture"], "snowflake": ["Paper snowflake", "a paper snowflake"] },
+  "bunny": { "name": "Whirl", "fluff": "#d9b3ff", "ears": "flop", "wears": "star", "about": "Looks the same whichever way up you hold it. Please do not test this." } }
