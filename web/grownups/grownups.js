@@ -2,6 +2,7 @@ import { ROOMS } from '/shared/rooms.js';
 import { h, $, api, button, modal, sure, toast, oops, inBrowser } from '/shared/fort.js';
 import { face } from '/shared/art.js';
 import { knockKeys } from '/door.js';
+import { COFFEE } from '/shared/release.js';
 const main = $('#main'), g = (p, b, m) => api('grownups/' + p, b, m);
 const deviceWall = () => Date.now() - new Date().getTimezoneOffset() * 60000;
 const clockText = (w) => new Date(w).toLocaleString([], { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -22,7 +23,7 @@ function draw(o) {
       !o.pin && h('section', { class: 'warn' }, h('h2', 'There is no PIN yet'), h('p', 'Anyone who uses this device can open this page. Choose a PIN to keep it for grown-ups. After that, only you can add children.'), button('Choose a PIN', () => pinBox('Choose a PIN'))),
       off && h('section', { class: 'warn' }, h('h2', 'The fort has the wrong time'), h('p', `The fort thinks it is ${clockText(o.wall)}. This device says ${clockText(deviceWall())}. Bedtimes use the fort's clock.`), button("Use this device's time", () => act(g('settings', { wall: deviceWall() }, 'PUT')))),
       o.kids.length === 0 && h('section', h('h2', 'Add your first child'), h('p', 'Each child gets their own space, their own hours and their own backpack for the things they make.'), button('Add a child', () => editKid(o))),
-      o.kids.map((k) => kidCard(o, k)), o.kids.length > 0 && h('p', button('Add another child', () => editKid(o))), o.shelf ? shelf(o) : h('section', h('h2', 'Films, games and encyclopedias'), h('p', 'The website keeps things simple. In the Blanket Fort app you can also add family films and photos, web games and whole encyclopedias, and none of it needs the internet.'), h('a', { class: 'btn', href: '/get/' }, 'Get the app')), h('section', { id: 'notes' }, h('h2', 'String phone'), h('p', 'Every note children send each other shows up here. They know you can read them: the string phone says so.'), button('Read the notes', notes)), copies(), settings(o)));
+      o.kids.map((k) => kidCard(o, k)), o.kids.length > 0 && h('p', button('Add another child', () => editKid(o))), o.shelf ? shelf(o) : h('section', h('h2', 'Films, games and encyclopedias'), h('p', 'The website keeps things simple. In the Blanket Fort app you can also add family films and photos, web games and whole encyclopedias, and none of it needs the internet.'), h('a', { class: 'btn', href: '/get/' }, 'Get the app')), h('section', { id: 'notes' }, h('h2', 'String phone'), h('p', 'Every note children send each other shows up here. They know you can read them: the string phone says so.'), button('Read the notes', notes)), copies(), settings(o), inBrowser && coffee()));
 }
 function kidCard(o, k) {
   const c = k.clock, most = Math.max(30, ...k.days), state = c.state === 'asleep' ? { hours: 'Closed: outside opening hours', limit: 'Closed: time for today is used up', paused: 'Lights are out' }[c.reason] : `${k.here ? 'Inside now. ' : ''}${c.left >= 1440 ? 'No limit today' : `${mins(Math.round(c.left))} left today`}`;
@@ -60,6 +61,7 @@ async function notes() {
   const { notes: n } = await g('notes'); const box = $('#notes');
   box.replaceChildren(h('h2', 'String phone'), ...(n.length ? n.map((x) => h('div', { class: 'note' }, h('div', h('b', `${x.name} to ${x.to ?? 'everyone'}`), h('span', { style: 'margin-left:10px;font-size:.9rem' }, clockText(x.at)), h('p', { style: 'margin:4px 0 0' }, x.text)), x.doodle && h('img', { src: x.doodle, alt: 'Doodle' }), button('Delete', () => g(`notes/${x.id}`, undefined, 'DELETE').then(notes, oops), { class: 'btn soft' }))) : [h('p', 'No notes yet.')]));
 }
+const coffee = () => h('p', { class: 'coffee' }, h('a', { href: COFFEE, target: '_blank', rel: 'noopener' }, h('span', { svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h1a3 3 0 0 1 0 6h-1M8 3v2M13 3v2"/></svg>' }), 'Buy me a coffee'));
 function settings(o) {
   return h('section', h('h2', 'The fort itself'), h('p', `Fort clock: ${clockText(o.wall)}`), h('div', { class: 'row' }, button(o.pin ? 'Change the PIN' : 'Choose a PIN', () => { pinBox(o.pin ? 'Change the PIN' : 'Choose a PIN'); }, { class: 'btn soft' }), button('Clear the Big Quilt', async () => { if (await sure('Clear the Big Quilt?', "Everyone's patches will be gone.", 'Clear it')) act(g('quilt', undefined, 'DELETE')); }, { class: 'btn soft' })));
 }
