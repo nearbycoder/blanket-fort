@@ -6,6 +6,10 @@ import { PLACE } from '/shared/places.js';
 import { asURL } from '/shared/scenery.js';
 import { jigsaw } from './jigsaw.js';
 import { hose, cats, oneline, numbers, towers, wool } from './more.js';
+import { sunmoon, tents, futoshiki, mosaic, quilt, starbattle, bridges } from './more2.js';
+import { pancakes, penguin, knights, pegs, frogleap, rushjam, maze } from './more3.js';
+import { flood, mastermind, simon, trio, tangram, spinlock, mirror } from './more4.js';
+import { anagram, kakuro, kakurasu, numpath, wordladder, mathgrid, wordbloom } from './more5.js';
 const svg = (s) => `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const SHAPES = ['<circle cx="32" cy="32" r="24" fill="#dc3f38"/>', '<path d="M32 6l7 18 19 1-15 12 5 19-16-11-16 11 5-19L6 25l19-1z" fill="#f3ae22"/>', '<rect x="10" y="10" width="44" height="44" rx="8" fill="#3f9fdc"/>', '<path d="M32 56C-6 28 14 4 32 20 50 4 70 28 32 56z" fill="#f2689c"/>', '<path d="M32 8l26 46H6z" fill="#2fb98a" stroke="#2fb98a" stroke-width="5" stroke-linejoin="round"/>', '<path d="M42 6a27 27 0 1 0 14 42A23 23 0 0 1 42 6z" fill="#7a5bd6"/>'].map(svg);
 const around = (i, w, hh = w) => { const x = i % w, y = Math.floor(i / w), out = []; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if ((a || b) && x + a >= 0 && x + a < w && y + b >= 0 && y + b < hh) out.push(i + a + b * w); return out; };
@@ -101,4 +105,28 @@ const words = {
   },
 };
 for (const p of [jigsaw, hose, cats, oneline, numbers, towers, wool]) p.keeps = true; // these remember a half-finished puzzle
-export const PUZZLES = [jigsaw, hose, pairs, cats, lamps, oneline, merge, numbers, slide, wool, shapes, towers, naps, words];
+for (const p of [shapes, numbers, towers, naps]) p.cat = 'logic';
+for (const p of [hose, cats, oneline, slide, wool]) p.cat = 'paths';
+for (const p of [jigsaw, pairs, lamps]) p.cat = 'patterns';
+for (const p of [merge, words]) p.cat = 'words';
+
+export const CATEGORIES = [
+  { id: 'all', name: 'All Drawers' },
+  { id: 'logic', name: 'Grid & Logic' },
+  { id: 'paths', name: 'Sliding & Paths' },
+  { id: 'patterns', name: 'Patterns & Memory' },
+  { id: 'words', name: 'Numbers & Words' },
+];
+
+export const PUZZLES = [
+  // Existing 14 classics
+  jigsaw, hose, pairs, cats, lamps, oneline, merge, numbers, slide, wool, shapes, towers, naps, words,
+  // 7 Grid & Logic
+  sunmoon, tents, futoshiki, mosaic, quilt, starbattle, bridges,
+  // 7 Sliding & Paths
+  pancakes, penguin, knights, pegs, frogleap, rushjam, maze,
+  // 7 Patterns & Memory
+  flood, mastermind, simon, trio, tangram, spinlock, mirror,
+  // 7 Numbers & Words
+  anagram, kakuro, kakurasu, numpath, wordladder, mathgrid, wordbloom,
+];

@@ -1,6 +1,7 @@
 // Each lesson is a list of steps: what to say, and the lines to copy, in a 200 by 200 box.
+import { MORE_LESSONS } from './more-lessons.js';
 const ring = (x, y, r, q = r) => `M${x - r} ${y}a${r} ${q} 0 1 0 ${r * 2} 0a${r} ${q} 0 1 0 ${-r * 2} 0`, dot = (x, y, r = 3) => ring(x, y, r);
-export const LESSONS = [
+const CORE_LESSONS = [
   { name: 'Cat', steps: [['A big round head.', [ring(100, 82, 44, 38)]], ['Two pointy ears. One line up, one line down.', ['M62 62L60 26 88 47', 'M112 47L140 26 138 62']], ['Eyes, a tiny nose and a smile like a letter W.', [dot(84, 78, 5), dot(116, 78, 5), 'M96 90h8l-4 5z', 'M100 95q-6 9-14 4M100 95q6 9 14 4']], ['Three whiskers on each side.', ['M56 82L24 76M56 90H22M58 98L26 106', 'M144 82l32-6M144 90h34M142 98l32 8']], ['A body like a tall egg, sitting down.', ['M74 114Q52 150 60 184H140Q148 150 126 114']], ['Paws, and a long curly tail.', ['M84 184v-22M100 184v-14M116 184v-22', 'M140 180q36 2 36-26 0-20-16-18-10 3-6 12']]] },
   { name: 'Bunny', steps: [['A round head.', [ring(100, 96, 34, 30)]], ['Two long ears. Floppy is fine.', ['M82 70Q66 14 82 12q16 0 14 54', 'M106 66q0-54 16-54 14 4-2 58']], ['Eyes, a small nose, and two big teeth.', [dot(87, 92, 4), dot(113, 92, 4), 'M96 102h8l-4 5zM100 107v5', 'M94 112h12v10H94zM100 112v10']], ['A round body.', ['M76 118Q50 140 58 168q8 20 42 20t42-20q8-28-18-50']], ['Two big feet, sticking out.', [ring(72, 184, 20, 9), ring(128, 184, 20, 9)]], ['Little arms, and a carrot to hold.', ['M72 136q10 14 22 10M128 136q-10 14-22 10', 'M92 140h16l-8 32zM100 140v-12M96 140l-6-10M104 140l6-10']]] },
   { name: 'Owl', steps: [['An egg shape, with a dip at the top.', ['M54 40Q100 62 146 40q20 130-46 146Q34 170 54 40']], ['Two huge circles for eyes.', [ring(80, 78, 23), ring(120, 78, 23)]], ['Smaller circles inside, and a beak.', [ring(82, 78, 9), ring(118, 78, 9), 'M94 92h12l-6 14z']], ['A wing on each side.', ['M52 92q-22 40 10 68 6-36-10-68M148 92q22 40-10 68-6-36 10-68']], ['Feathers on its tummy, like little smiles.', ['M80 122q6 8 12 0M94 122q6 8 12 0M108 122q6 8 12 0', 'M86 138q6 8 12 0M102 138q6 8 12 0M94 154q6 8 12 0']], ['A branch to sit on, and toes to hold it.', ['M20 186q80-10 160 2', 'M84 176v14M92 178v13M108 178v13M116 176v14']]] },
@@ -30,7 +31,42 @@ export const LESSONS = [
   { name: 'Tree house', steps: [['A thick trunk with roots.', ['M84 184q-4-30 0-62M118 184q4-30 0-62', 'M84 184q-12 0-20 6M118 184q12 0 20 6M94 188q6-8 14 0']], ['A flat platform on top of it.', ['M44 116h114v8H44zM84 124l-20 20M118 124l20 20']], ['A little house on the platform.', ['M66 116V74h68v42', 'M56 76l44-32 44 32z']], ['A door, a window, and a flag.', ['M76 116V90h18v26', ring(114, 94, 9), 'M114 85v18M105 94h18', dot(90, 104, 1.5), 'M100 44V26l14 5-14 5']], ['A rope ladder to climb.', ['M50 124v62M64 128v58M50 136h14M50 148h14M50 160h14M50 172h14']], ['Big fluffy leaves all round. Look, an owl.', ['M52 112q-34 2-34-26-6-24 16-32 2-32 36-30 18-24 44-10 32-6 40 20 28 6 24 34 12 32-20 42', 'M150 116v-14q8 6 16 0v14q-8 6-16 0z', dot(155, 107, 1.5), dot(161, 107, 1.5)]]] },
   { name: 'Wizard', steps: [['A pointy hat with a bend in it.', ['M58 64Q84 40 88 6q22 14 26 24l-10-2q8 22 38 36z', 'M40 68q60-18 120 0-58 14-120 0z']], ['A round nose and two twinkly eyes.', [ring(100, 88, 8), dot(84, 82, 3.5), dot(116, 82, 3.5), 'M76 74q8-6 14 0M110 74q8-6 14 0']], ['A beard, all the way down to his tummy.', ['M66 72q-8 40 34 88 42-48 34-88', 'M100 98q-14-6-22 4 10 8 22-2 12 10 22 2-8-10-22-4']], ['A long robe.', ['M70 112q-26 30-30 74h120q-4-44-30-74']], ['Sleeves, and a wand.', ['M62 122q-26 10-34 34l18 8q6-14 14-20', 'M138 122q26-6 36-28l-16-10q-8 14-24 20', 'M166 88L184 48']], ['Stars! On the hat, on the robe, on the wand.', ['M184 26l4 9 10 1-7 7 2 9-9-4-8 4 2-9-8-7 10-1z', 'M94 40l3 6 6 1-4 4 1 6-6-3-5 3 1-6-5-4 7-1z', 'M60 162l3 6 6 1-4 4 1 6-6-3-5 3 1-6-5-4 7-1zM138 158l3 6 6 1-4 4 1 6-6-3-5 3 1-6-5-4 7-1z', 'M176 72l6 4M170 60l-8-2M196 66l4 4']]] },
 ];
+export const LESSONS = [...CORE_LESSONS, ...MORE_LESSONS];
 // The list is in these heaps on the front page.
-export const HEAPS = { 'Fur and feathers': ['Cat', 'Dog', 'Bunny', 'Owl', 'Penguin', 'Lion', 'Elephant', 'Hedgehog'], 'Splash, buzz and hop': ['Fish', 'Frog', 'Snail', 'Bee', 'Butterfly', 'Octopus', 'Shark'], 'Once upon a time': ['Dragon', 'Unicorn', 'Dinosaur', 'Mermaid', 'Wizard', 'Castle', 'Robot'], 'Things that go, and things to eat': ['Rocket', 'Racing car', 'Steam train', 'Pirate ship', 'Tree house', 'Ice cream'] };
+export const HEAPS = {
+  'Fur & feathers': ['Cat', 'Dog', 'Bunny', 'Owl', 'Penguin', 'Lion', 'Elephant', 'Hedgehog', 'Fox', 'Bear', 'Giraffe', 'Panda', 'Koala', 'Duck'],
+  'Splash & buzz': ['Fish', 'Frog', 'Snail', 'Bee', 'Butterfly', 'Octopus', 'Shark', 'Whale', 'Turtle', 'Ladybird', 'Crab', 'Jellyfish'],
+  'Once upon a time': ['Dragon', 'Unicorn', 'Dinosaur', 'Mermaid', 'Wizard', 'Castle', 'Robot', 'Fairy', 'Ghost', 'Monster', 'Crown', 'Treasure chest'],
+  'Things that go': ['Racing car', 'Steam train', 'Pirate ship', 'Submarine', 'Aeroplane', 'Helicopter', 'Hot air balloon', 'Fire engine', 'Tractor', 'Sailing boat'],
+  'Up in space': ['Rocket', 'Astronaut', 'Alien', 'Flying saucer', 'Saturn', 'Moon', 'Shooting star', 'Telescope', 'Space rover'],
+  'Out in nature': ['Tree house', 'Sunflower', 'Toadstool', 'Rainbow', 'Cactus', 'Lighthouse', 'Volcano', 'Tulip', 'Tent'],
+  'Yummy things': ['Ice cream', 'Cupcake', 'Pizza', 'Birthday cake', 'Donut', 'Strawberry', 'Watermelon', 'Teapot', 'Pineapple'],
+  'Seasons & cosy': ['Snowman', 'Pumpkin', 'Umbrella', 'Kite', 'Mittens', 'Gingerbread', 'Igloo', 'Sun', 'Sandcastle'],
+};
 // Three dice for a silly idea. Any of the first goes with any of the others.
-export const DICE = [['a penguin', 'a very old wizard', 'your teacher', 'a robot', 'a tiny dragon', 'a potato', 'a cat', 'an octopus', 'your left foot', 'a snowman', 'a brave snail', 'the moon'], ['riding a bicycle', 'eating spaghetti', 'having a bath', 'playing the drums', 'wearing seven hats', 'flying a kite', 'looking for its keys', 'on roller skates', 'blowing a huge bubble', 'giving a dog a haircut', 'dancing', 'fast asleep'], ['on top of a cake', 'at the bottom of the sea', 'in space', 'in a tree house', 'at the swimming pool', 'inside a teapot', 'on a desert island', 'in the rain', 'at a birthday party', 'on the back of a whale', 'in the library', 'up a mountain']];
+export const DICE = [
+  [
+    'a penguin', 'a very old wizard', 'your teacher', 'a robot', 'a tiny dragon', 'a potato',
+    'a cat', 'an octopus', 'your left foot', 'a snowman', 'a brave snail', 'the moon',
+    'a grumpy cactus', 'a disco bear', 'a sleepy koala', 'a bossy duck', 'a giant frog', 'a friendly ghost',
+    'a pirate fox', 'a bouncy alien', 'a shiny toaster', 'a polite shark', 'a sparkly unicorn', 'a tiny knight',
+    'a clumsy giraffe', 'a proud teapot', 'a singing cupcake', 'a sneaky raccoon', 'a fluffy cloud', 'a woolly mammoth',
+    'a jellyfish in boots', 'a detective owl', 'a purple dinosaur', 'a dancing pineapple', 'a superhero hamster', 'a talking umbrella',
+  ],
+  [
+    'riding a bicycle', 'eating spaghetti', 'having a bath', 'playing the drums', 'wearing seven hats', 'flying a kite',
+    'looking for its keys', 'on roller skates', 'blowing a huge bubble', 'giving a dog a haircut', 'dancing', 'fast asleep',
+    'juggling pancakes', 'baking a giant pie', 'painting a rainbow', 'surfing a tidal wave', 'steering a submarine', 'skipping rope',
+    'knitting a scarf', 'chasing a runaway hat', 'building a blanket fort', 'hula-hooping', 'balancing a teacup', 'playing hide-and-seek',
+    'doing a handstand', 'blowing up a balloon', 'fishing for stars', 'riding a skateboard', 'making a silly face', 'conducting an orchestra',
+    'delivering a parcel', 'planting giant beans', 'tiptoeing past a dragon', 'drinking hot chocolate', 'reading a huge map', 'singing opera',
+  ],
+  [
+    'on top of a cake', 'at the bottom of the sea', 'in space', 'in a tree house', 'at the swimming pool', 'inside a teapot',
+    'on a desert island', 'in the rain', 'at a birthday party', 'on the back of a whale', 'in the library', 'up a mountain',
+    'on a bouncy cloud', 'inside a giant shoe', 'on a pirate ship', 'in a marshmallow jungle', 'at the top of a lighthouse', 'under a giant toadstool',
+    'on a rainbow bridge', 'in a cosy igloo', 'inside a treasure chest', 'at the North Pole', 'on a flying carpet', 'in a secret cave',
+    'on the rings of Saturn', 'in a snowy forest', 'inside a bubble', 'at a pancake restaurant', 'on a steam train', 'in a sunflower field',
+    'on a giant lily pad', 'inside a sandcastle', 'at the moon museum', 'on a wobbly raft', 'in a tiny submarine', 'on a volcano picnic',
+  ],
+];

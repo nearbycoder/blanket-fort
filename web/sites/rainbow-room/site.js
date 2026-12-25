@@ -6,7 +6,12 @@ import { LEVELS, read } from './levels.js';
 import { piece, flower, halo } from './draw.js';
 await ready;
 const TAU = Math.PI * 2, fx = sparks(), done = new Set(await save.get('done', []));
-const GROUPS = [['Mirrors', 0, '#8fb8ff'], ['Coloured glass', 6, '#ff8f8f'], ['Prisms', 10, '#c79aff'], ['Half mirrors', 14, '#ffa8d8'], ['Mixing light', 18, '#7fe0d0'], ['All together', 23, '#ffc46b']], NAMES = { lamp: 'Lamp', mirror: 'Mirror', split: 'Half', glass: 'Glass', prism: 'Prism', mix: 'Mixer', flower: 'Flower', pot: 'Pot' };
+const GROUPS = [
+  ['Mirrors', 0, '#8fb8ff'], ['Coloured glass', 6, '#ff8f8f'], ['Prisms', 10, '#c79aff'],
+  ['Half mirrors', 14, '#ffa8d8'], ['Mixing light', 18, '#7fe0d0'], ['All together', 23, '#ffc46b'],
+  ['Mirror maze', 30, '#66c2ff'], ['Stained glass', 40, '#ff7a90'], ['Prism garden', 50, '#b78aff'],
+  ['Hall of splitters', 60, '#ff99cc'], ['Colour kitchen', 70, '#5ce0c8'], ['Grand greenhouse', 80, '#ffbb55'],
+], NAMES = { lamp: 'Lamp', mirror: 'Mirror', split: 'Half', glass: 'Glass', prism: 'Prism', mix: 'Mixer', flower: 'Flower', pot: 'Pot' };
 let S, W = 0, H = 0, C = 60, ox = 0, oy = 0, land = true, t = 0, level = 0, P = [], stock = [], T = trace([]), won = false, dawn = 0, carry = null, picked = null, armed = null, show = false, dance = false, beat = 0, bees = [], grown = new Map(), motes = [], made = { id: null, title: '', shared: false }, say = '';
 
 // The bench is taller than it is wide. On a wide screen it lies down: across and down swap over.
@@ -110,7 +115,7 @@ function hint() { // puts one piece where it goes
   const there = on(miss.x, miss.y); if (there && !there.fix && !(there.k === miss.k && there.c === miss.c)) { P = P.filter((p) => p !== there); stock.push(there); } let p = there?.k === miss.k && there.c === miss.c ? there : null; if (!p) { const i = stock.findIndex((q) => q.k === miss.k && q.c === miss.c); if (i >= 0) [p] = stock.splice(i, 1); else p = P.find((q) => !q.fix && q.k === miss.k && q.c === miss.c && !right(q)); if (!P.includes(p)) P.push(p); } Object.assign(p, { x: miss.x, y: miss.y, a: miss.a, show: undefined }); const [x, y] = put(p.x, p.y); fx.burst(x, y, { n: 26 }); sfx('magic', { vol: .6 }); picked = armed = null; relight(); tray();
 }
 function menu() {
-  const d = modal('Which flowers are sleepy?', ...GROUPS.flatMap(([n, a, col], g) => [h('h3', n), h('div', { class: 'levels', style: `--p:${col}` }, LEVELS.slice(a, GROUPS[g + 1]?.[1] ?? 99).map((l, i) => h('button', { type: 'button', class: done.has(a + i) ? 'done' : '', title: l[0], 'aria-label': `Puzzle ${a + i + 1}, ${l[0]}`, onclick: () => { d.close(); load(a + i); } }, String(a + i + 1))))]), button('Make my own light show', () => { d.close(); lights(); }));
+  const d = modal('Which flowers are sleepy?', ...GROUPS.flatMap(([n, a, col], g) => [h('h3', n), h('div', { class: 'levels', style: `--p:${col}` }, LEVELS.slice(a, GROUPS[g + 1]?.[1] ?? LEVELS.length).map((l, i) => h('button', { type: 'button', class: done.has(a + i) ? 'done' : '', title: l[0], 'aria-label': `Puzzle ${a + i + 1}, ${l[0]}`, onclick: () => { d.close(); load(a + i); } }, String(a + i + 1))))]), button('Make my own light show', () => { d.close(); lights(); }));
 }
 function top() {
   head.replaceChildren(h('button', { class: 'name', type: 'button', onclick: menu }, show ? 'Light show' : LEVELS[level][0], h('small', show ? 'Anything goes' : `Puzzle ${level + 1} of ${LEVELS.length}`)), h('div', { class: 'row' }, ...(show ? [button(dance ? 'Stop' : 'Dance', () => { dance = !dance; if (!dance) draft(); top(); }), button('Keep', async () => { picked = null; await new Promise((r) => setTimeout(r, 60)); const r = await keep('lightshow', { data: { P: P.map(({ k, x, y, a, c }) => ({ k, x, y, a, c })) }, thumb: thumb(), ...made }); if (r) made = r; }), iconButton('bin', 'Start again', async () => { if (!P.length || await sure('Clear the bench?', 'Everything goes back in the drawer.', 'Clear it')) { P = []; picked = null; made = { id: null, title: '', shared: false }; relight(true); draft(); tray(); } }, { class: 'btn round soft', style: 'width:44px;height:44px' })] : [button('Hint', hint, { class: 'btn soft' }), button('Light show', () => lights(), { class: 'btn soft' })])));

@@ -1,4 +1,6 @@
 // More outlines, more things for the sand, and who might swim past
+import { SHAPES3, THINGS3, PRINTS2, PASS2, THEMES, LIKES3, NAMES3 } from './more2.js';
+export { THEMES };
 const spiky = () => { let s = ''; for (let i = 0; i < 44; i++) { const a = i / 44 * 6.2832, r = i % 2 ? 72 : 55; s += `${i ? 'L' : 'M'}${(132 + Math.cos(a) * r).toFixed(1)} ${(80 + Math.sin(a) * r).toFixed(1)}`; } return `${s}ZM82 62L30 40Q44 80 30 122L82 98Z`; };
 export const SHAPES2 = {
   angel: { name: 'Angelfish', eye: [184, 72, 10], body: 'M222 82C206 58 180 44 160 40L132 4C126 22 120 34 112 42 94 50 78 62 64 74L24 48Q36 82 24 116L64 92C78 106 94 116 112 122 120 130 126 142 132 158L160 124C184 118 206 104 222 82Z', lines: 'M152 46q-14 36 0 74M114 48q-12 34 0 68M208 92q-10 4-16 0' },
@@ -11,6 +13,7 @@ export const SHAPES2 = {
   snail: { name: 'Sea snail', way: 'crawl', eye: [180, 36, 9], eye2: [216, 36], body: 'M26 146C18 124 36 114 56 116 40 70 66 26 112 26 152 26 178 62 165 110 180 104 186 92 184 76L174 42Q180 34 188 40L198 68 208 40Q216 34 222 42L212 78C222 112 206 146 176 146Z', lines: 'M112 112q-38-2-37-36 5-30 38-30 28 5 25 32-5 21-26 18-15-6-8-21M190 112q10 6 18-4' },
   lantern: { name: 'Lantern fish', eye: [156, 76, 14], body: 'M212 90C212 122 176 146 132 142 100 140 76 124 62 106L22 134Q36 94 22 58L62 84C74 58 100 42 126 38 124 16 150 2 172 10 190 2 210 16 202 32 192 46 172 40 171 24 156 18 142 26 144 40 182 44 208 62 212 90Z', lines: 'M208 102q-26 20-60 6M196 108l-5-9-6 13M176 112l-5-10-6 11M106 92q-22-2-26 14 18 6 28-4' },
   bunnyfish: { name: 'Bunny fish', eye: [182, 80, 11], body: 'M222 90C214 62 192 48 176 46 192 26 190 4 177 3 162 3 156 24 158 42L150 42C152 20 142 0 129 5 116 12 124 36 136 45 104 50 80 64 62 80L20 50Q34 86 20 128L62 102C84 124 120 138 156 134 192 130 216 112 222 90Z', lines: 'M212 100q-8 9-18 2M200 98l26-3M200 103l24 6M174 12q-7 12-7 28M132 14q0 14 10 26M124 92q-20-4-28 14 18 6 28-4' },
+  ...SHAPES3,
 };
 const el = (c, x, y, a, b, r = 0) => { c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill(); }, po = (c, f, ...p) => { c.fillStyle = f; c.beginPath(); p.forEach(([x, y]) => c.lineTo(x, y)); c.fill(); }, glow = (c, x, y, r, f) => { const g = c.createRadialGradient(x, y, 2, x, y, r); g.addColorStop(0, f + 'b0'); g.addColorStop(1, f + '00'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
 export const THINGS2 = {
@@ -24,6 +27,7 @@ export const THINGS2 = {
   statue: { name: 'Bunny statue', draw(c) { c.fillStyle = '#8f98b4'; c.fillRect(-44, -18, 88, 26); c.fillStyle = '#a8b2cc'; c.fillRect(-36, -30, 72, 14); el(c, 0, -58, 30, 34); el(c, 0, -100, 27, 24); el(c, -13, -138, 8, 28, -.12); el(c, 13, -138, 8, 28, .12); c.fillStyle = '#c2cbe0'; el(c, -13, -138, 4, 20, -.12); el(c, 13, -138, 4, 20, .12); el(c, 0, -52, 17, 22); c.fillStyle = '#5f6884'; el(c, -10, -102, 3, 4); el(c, 10, -102, 3, 4); el(c, 0, -93, 4, 3); c.fillStyle = '#58c45f'; el(c, -30, -28, 14, 5); el(c, 24, -118, 9, 4, .5); } },
   lamp: { name: 'Street lamp', draw(c, t, night) { if (night) { glow(c, 0, -152, 150, '#ffe27a'); po(c, '#ffe27a22', [-16, -140], [16, -140], [74, 8], [-74, 8]); } c.fillStyle = '#2c3a66'; c.fillRect(-5, -132, 10, 138); c.fillRect(-18, -2, 36, 10); c.fillRect(-20, -138, 40, 7); c.fillStyle = night ? '#fff3b0' : '#cfe4f2'; c.beginPath(); c.moveTo(-13, -138); c.lineTo(-19, -170); c.lineTo(19, -170); c.lineTo(13, -138); c.fill(); po(c, '#2c3a66', [-25, -170], [0, -190], [25, -170]); } },
   bottle: { name: 'Message in a bottle', draw(c) { c.rotate(-1.15); c.translate(12, 4); c.fillStyle = '#8fe0c0b0'; c.beginPath(); c.roundRect(-20, -66, 40, 74, 13); c.fill(); c.fillRect(-9, -92, 18, 30); c.fillStyle = '#b97a42'; c.fillRect(-8, -104, 16, 16); c.save(); c.rotate(.06); c.fillStyle = '#fff3cf'; c.beginPath(); c.roundRect(-9, -58, 18, 54, 4); c.fill(); c.fillStyle = '#e8384a'; c.fillRect(-10, -36, 20, 6); c.restore(); c.fillStyle = '#ffffff90'; c.fillRect(-14, -54, 4, 44); } },
+  ...THINGS3,
 };
 // One-tap patterns for the drawing: (context, ink)
 export const PRINTS = {
@@ -31,6 +35,7 @@ export const PRINTS = {
   Spots: (x) => { for (let i = 0; i < 40; i++) { x.beginPath(); x.arc((i % 8) * 32 + (Math.floor(i / 8) % 2 ? 22 : 6), 12 + Math.floor(i / 8) * 32, 8, 0, 7); x.fill(); } },
   Scales: (x) => { x.strokeStyle = x.fillStyle; x.lineWidth = 3.5; for (let r = 0; r < 9; r++) for (let i = 0; i < 12; i++) { x.beginPath(); x.arc(i * 22 + (r % 2 ? 11 : 0), r * 19, 11, 1.57, 4.71); x.stroke(); } },
   Rainbow: (x) => { const g = x.createLinearGradient(20, 0, 224, 0); ['#ff5f5f', '#ff9a3a', '#ffd23a', '#7fd858', '#3fc8e8', '#8f6bf0', '#ff7ac2'].forEach((f, i) => g.addColorStop(i / 6, f)); x.fillStyle = g; x.fillRect(0, 0, 240, 160); },
+  ...PRINTS2,
 };
 // Passers-by, drawn behind the fish. (context, seconds, night), facing right
 export const PASS = {
@@ -38,6 +43,7 @@ export const PASS = {
   whale: ['Something very big just went past. It said excuse me.', (c, t) => { c.scale(2.4, 2.4); c.globalAlpha = .42; c.fillStyle = '#0a3a6a'; c.beginPath(); c.moveTo(100, 6); c.bezierCurveTo(98, -44, 20, -58, -40, -34); c.quadraticCurveTo(-80, -16, -112, -8); c.lineTo(-140, -34 + Math.sin(t * 1.4) * 9); c.quadraticCurveTo(-134, -4, -122, 2); c.lineTo(-142, 24 + Math.sin(t * 1.4) * 9); c.quadraticCurveTo(-112, 22, -98, 12); c.bezierCurveTo(-40, 50, 86, 54, 100, 6); c.fill(); c.fillStyle = '#dff6ff'; el(c, 70, -6, 3, 3); }],
   mermaid: ['A mermaid! She waved. Wave back, quick.', (c, t) => { c.rotate(Math.sin(t * 2) * .05); c.fillStyle = '#3fc8a8'; c.beginPath(); c.moveTo(4, -10); c.quadraticCurveTo(-50, -20, -92, 4 + Math.sin(t * 4) * 12); c.lineTo(-124, -22 + Math.sin(t * 4) * 18); c.quadraticCurveTo(-112, 6, -124, 34 + Math.sin(t * 4) * 18); c.lineTo(-90, 14 + Math.sin(t * 4) * 12); c.quadraticCurveTo(-40, 24, 4, 16); c.fill(); c.fillStyle = '#8f6bf0'; el(c, 12, 2, 20, 13); c.fillStyle = '#ff6f4a'; c.beginPath(); c.moveTo(52, -30); c.bezierCurveTo(10, -46, -10, -20, -44, -26 + Math.sin(t * 3) * 8); c.bezierCurveTo(-20, -6, 10, 2, 40, 6); c.fill(); c.fillStyle = '#a86a42'; el(c, 46, -10, 19, 19); c.strokeStyle = '#a86a42'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(24, -4); c.lineTo(48, -46 + Math.sin(t * 8) * 7); c.stroke(); c.fillStyle = '#ff6f4a'; el(c, 40, -24, 18, 9, -.3); c.fillStyle = '#1d2350'; el(c, 50, -10, 2.4, 3); el(c, 60, -10, 2.2, 3); c.strokeStyle = '#1d2350'; c.lineWidth = 2; c.beginPath(); c.arc(55, -5, 5, .3, 2.6); c.stroke(); }],
   turtle: ['An old turtle, on its way to somewhere warmer.', (c, t) => { const f = Math.sin(t * 2.4) * .5; c.fillStyle = '#7fbf6a'; for (const [x, a, l] of [[34, .7 + f, 44], [-34, 2 + f * .5, 26]]) { c.save(); c.translate(x, 12); c.rotate(a); el(c, l * .6, 0, l, 11); c.restore(); } el(c, 74, -10, 20, 14); c.fillStyle = '#4f7f4a'; c.beginPath(); c.ellipse(0, 6, 62, 40, 0, Math.PI, 0); c.fill(); c.fillStyle = '#c9a85a'; el(c, 0, 8, 62, 10); c.strokeStyle = '#3a6238'; c.lineWidth = 4; for (const x of [-28, 0, 28]) { c.beginPath(); c.moveTo(x, 2); c.lineTo(x * .7, -30); c.stroke(); } c.fillStyle = '#1d2350'; el(c, 80, -14, 3, 3); c.strokeStyle = '#1d2350'; c.lineWidth = 2; c.beginPath(); c.arc(84, -8, 5, .4, 2); c.stroke(); }],
+  ...PASS2,
 };
-export const LIKES2 = ['being told it is a good fish', 'the bossy sign, and has read it four times', 'racing bubbles to the top', 'a bit of a sing before bed', 'pretending to be a leaf', 'Thursdays', 'its own tail, when it can catch it', 'the big light in the morning', 'swimming backwards, by accident', 'you, mostly'];
-export const NAMES2 = ['Biscuit', 'Admiral', 'Wobble', 'Tinfoil', 'Lady Gill', 'Pickle', 'Sprinkle', 'Mister Fins'];
+export const LIKES2 = ['being told it is a good fish', 'the bossy sign, and has read it four times', 'racing bubbles to the top', 'a bit of a sing before bed', 'pretending to be a leaf', 'Thursdays', 'its own tail, when it can catch it', 'the big light in the morning', 'swimming backwards, by accident', 'you, mostly', ...LIKES3];
+export const NAMES2 = ['Biscuit', 'Admiral', 'Wobble', 'Tinfoil', 'Lady Gill', 'Pickle', 'Sprinkle', 'Mister Fins', ...NAMES3];

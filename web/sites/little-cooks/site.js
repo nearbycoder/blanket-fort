@@ -3,15 +3,17 @@ import { sfx } from '/shared/sounds.js';
 import { backdrop } from '/shared/scenery.js';
 import { RECIPES as FIRST } from './recipes.js';
 import { MORE } from './more.js';
-const RECIPES = [...FIRST, ...MORE];
+import { MORE2 } from './more2.js';
+import { MORE3 } from './more3.js';
+const RECIPES = [...FIRST, ...MORE, ...MORE2, ...MORE3];
 await ready; backdrop({ from: '#c94a20', to: '#ffb84a', shapes: ['ring', 'heart', 'dot', 'star', 'button'], colours: ['#fff', '#ffe9a8', '#ffd0b0', '#c8f0a0'], n: 32, size: [8, 26], alpha: .3 });
 const did = new Set(await save.get('did', [])), main = $('#main'), slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-'); let tick = 0;
 // What to show, and what to leave out. The leaving out is remembered, because allergies do not change
 const alone = (r) => !r.steps.some((q) => q[1]), SHOW = { all: ['Everything', () => true], alone: ['All by yourself', alone], quick: ['Quick', (r) => r.mins <= 10], sweet: ['Sweet', (r) => r.sweet], not: ['Not sweet', (r) => !r.sweet] }, OUT = { milk: /milk/, egg: /egg/, wheat: /wheat|oats/, nuts: /nut/, sesame: /sesame/ }; let show = 'all'; const out = new Set(await save.get('leave-out', []));
 function menu() {
   clearInterval(tick); const grid = h('div', { class: 'menu2 pop-in' }), chips = h('div', { class: 'chips' }), chip = (on, name, fn, no) => h('button', { type: 'button', class: no ? 'no' : '', 'aria-pressed': String(on), onclick: () => { fn(); sfx(on ? 'undo' : 'pop', { vol: .5 }); fill(); } }, name);
-  const fill = () => { const list = RECIPES.filter((r) => SHOW[show][1](r) && ![...out].some((k) => OUT[k].test(r.contains))); chips.replaceChildren(h('div', { role: 'group', 'aria-label': 'Show' }, Object.entries(SHOW).map(([k, [n]]) => chip(show === k, n, () => { show = k; }))), h('div', { role: 'group', 'aria-label': 'Leave out' }, h('b', 'Leave out'), Object.keys(OUT).map((k) => chip(out.has(k), k === 'wheat' ? 'wheat and oats' : k, () => { out.has(k) ? out.delete(k) : out.add(k); save.set('leave-out', [...out]); }, true))));
-    grid.replaceChildren(...(list.length ? list.map((r, i) => h('button', { type: 'button', class: did.has(r.name) ? 'got' : '', style: `--i:${i}`, onclick: () => { sfx('page'); location.hash = slug(r.name); } }, h('span', { svg: r.art }), r.name, h('small', `${r.mins} minutes, ${alone(r) ? 'all by yourself' : 'with a grown-up'}`))) : [h('p', 'Nothing left on the menu. Try taking one of the crosses off.')])); };
+  const fill = () => { const list = RECIPES.filter((r) => SHOW[show][1](r) && ![...out].some((k) => OUT[k].test(r.contains))); chips.replaceChildren(h('div', { role: 'group', 'aria-label': 'Show' }, Object.entries(SHOW).map(([k, [n]]) => chip(show === k, n, () => { show = k; }))), h('div', { role: 'group', 'aria-label': 'Leave out' }, h('b', 'Leave out'), Object.keys(OUT).map((k) => chip(out.has(k), k === 'wheat' ? 'wheat and oats' : k, () => { out.has(k) ? out.delete(k) : out.add(k); save.set('leave-out', [...out]); }, true))), h('p', { style: 'margin:2px 0 0;font-weight:700' }, `${list.length} of ${RECIPES.length} recipes${did.size ? ` · ${did.size} made` : ''}`));
+    grid.replaceChildren(...(list.length ? list.map((r, i) => h('button', { type: 'button', class: did.has(r.name) ? 'got' : '', style: `--i:${i % 12}`, onclick: () => { sfx('page'); location.hash = slug(r.name); } }, h('span', { svg: r.art }), r.name, h('small', `${r.mins} minutes, ${alone(r) ? 'all by yourself' : 'with a grown-up'}`))) : [h('p', 'Nothing left on the menu. Try taking one of the crosses off.')])); };
   fill(); main.replaceChildren(h('div', { class: 'wrap' }, h('h1', 'Little Cooks'), h('p', 'Real food, made by you. Wash your hands first, all the way up to the elbows. When you see the yellow badge, fetch a grown-up.'), chips, grid, h('p', { class: 'note' }, 'If something makes you poorly, ask a grown-up to read every packet as well. Packets know things that we do not.')));
 }
 function cook(r) {

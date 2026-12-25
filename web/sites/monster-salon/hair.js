@@ -1,6 +1,14 @@
 // Hair you can cut. Every strand is a bendy chain of six bits, with a springy sway, that remembers its own length, colour and curl.
 import { DYES } from './monsters.js';
-export const N = 6; const T = 6.2832, H = Math.PI / 2, RB = ['red', 'orange', 'yellow', 'green', 'sea', 'blue', 'purple'];
+export const N = 6; const T = 6.2832, H = Math.PI / 2;
+const MULTI = {
+  rainbow: ['red', 'orange', 'yellow', 'green', 'sea', 'blue', 'purple'],
+  pastel: ['peach', 'yellow', 'mint', 'sky', 'lavender', 'pink'],
+  sunset: ['crimson', 'red', 'orange', 'gold', 'pink', 'purple'],
+  ocean: ['indigo', 'blue', 'sky', 'turquoise', 'sea', 'mint'],
+  galaxy: ['black', 'indigo', 'purple', 'magenta', 'sky', 'lavender'],
+  candy: ['pink', 'neon_pink', 'white', 'sky', 'yellow', 'mint'],
+};
 const wrap = (a) => { a %= T; return a > Math.PI ? a - T : a < -Math.PI ? a + T : a; }, hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), shadeOf = new Map();
 function shades(h) { if (!shadeOf.has(h)) { const q = hex(h); shadeOf.set(h, [-.28, -.15, 0, .13, .27].map((k) => `rgb(${q.map((v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)).join()})`)); } return shadeOf.get(h); }
 const muddy = (h) => { const k = h + 'm'; if (!shadeOf.has(k)) { const q = hex(h); shadeOf.set(k, [.5, .58, .64, .7, .78].map((v) => `rgb(${q.map((x, i) => Math.round(x * (v + .12) * .78 + [120, 92, 70][i] * .22)).join()})`)); } return shadeOf.get(k); };
@@ -25,12 +33,12 @@ export function moveHair(o, dt, shake = 0) {
     for (let i = 1; i <= N; i++) { const u = i / N, a = s.dir + g * u ** 1.2 + (s.sway + idle) * u + s.curl * Math.sin(u * 10 + s.ph) * 1.7; x += Math.cos(a) * st; y += Math.sin(a) * st; let X = x, Y = y; if (s.clump) { const k = s.clump * u; X += (cx * (m.w * .95 + u * L) - X) * k; Y += (cy * (m.h * .95 + u * L) - Y) * k; } if (Y > -10 && !m.beard) { const q = (X / fx) ** 2 + ((Y - 6) / fy) ** 2; if (q < 1) { const z = 1 / Math.sqrt(q + .02); X *= z; x = X; } } p[i * 2] = X; p[i * 2 + 1] = Y; }
   }
 }
-const colour = (o, s, z) => { const k = s.cols[z], h = !k ? o.col : DYES[k][0]; return (s.dirt > .4 ? muddy(h) : shades(h))[Math.max(0, s.sh - (s.wet > .5 ? 1 : 0))]; };
+const colour = (o, s, z) => { const k = s.cols[z], h = !k || !DYES[k]?.[0] ? o.col : DYES[k][0]; return (s.dirt > .4 ? muddy(h) : shades(h))[Math.max(0, s.sh - (s.wet > .5 ? 1 : 0))]; };
 export function drawHair(c, o, front) {
   c.lineCap = c.lineJoin = 'round';
   for (const s of o.S) { if (s.front !== front) continue; const p = s.pts, one = s.cols[0] === s.cols[1] && s.cols[1] === s.cols[2]; if (s.len < 9) { c.fillStyle = colour(o, s, 0); c.beginPath(); c.arc(p[0], p[1], s.w * .6, 0, 7); c.fill(); continue; }
     for (let z = 0; z < (one ? 1 : 3); z++) { c.strokeStyle = colour(o, s, z); c.lineWidth = s.w * (one ? 1 : [1.05, 1, .9][z]); c.beginPath(); const a = one ? 0 : z * 2, b = one ? N : z * 2 + 2; c.moveTo(p[a * 2], p[a * 2 + 1]); for (let i = a + 1; i <= b; i++) c.lineTo(p[i * 2], p[i * 2 + 1]); c.stroke(); }
-    if (s.gl && Math.sin(o.t * 3 + s.ph * 7) > .3) { const i = 1 + Math.floor(s.ph) % N, q = 2.4 + Math.sin(o.t * 5 + s.ph * 3); c.fillStyle = '#fff'; c.fillRect(p[i * 2] - q / 2, p[i * 2 + 1] - q * 1.6, q, q * 3.2); c.fillRect(p[i * 2] - q * 1.6, p[i * 2 + 1] - q / 2, q * 3.2, q); } }
+    if (s.gl && Math.sin(o.t * 3 + s.ph * 7) > .3) { const i = 1 + Math.floor(s.ph) % N, q = 2.4 + Math.sin(o.t * 5 + s.ph * 3); c.fillStyle = s.gl === 2 ? '#ffe27a' : '#fff'; c.fillRect(p[i * 2] - q / 2, p[i * 2 + 1] - q * 1.6, q, q * 3.2); c.fillRect(p[i * 2] - q * 1.6, p[i * 2 + 1] - q / 2, q * 3.2, q); } }
 }
 const near = (s, x, y, r) => { const p = s.pts; for (let i = 0; i <= N; i += 1) if ((p[i * 2] - x) ** 2 + (p[i * 2 + 1] - y) ** 2 < r * r) return i || .5; return 0; };
 // Each of these does its job on the strands by x,y and says how many it touched.
@@ -43,7 +51,8 @@ export const WORK = {
   curl(o, x, y, dt) { let n = 0; for (const s of o.S) if (near(s, x, y, 36)) { s.curl = Math.min(1, s.curl + dt * 2.6); s.stiff = Math.max(s.stiff * .97, .25 * s.curl); s.clump *= .9; n++; } return n; },
   gel(o, x, y, dt) { let n = 0; for (const s of o.S) if (near(s, x, y, 42)) { const k = Math.min(1, dt * 6); s.stiff += (1 - s.stiff) * k; s.clump += (1 - s.clump) * k; s.curl *= 1 - k; s.dir += wrap(s.n - s.dir) * k; n++; } return n; },
   grow(o, x, y, dt) { let n = 0; for (const s of o.S) if (near(s, x, y, 40) && s.len < s.base * 1.75 + 24) { s.len += dt * (70 + s.base * .6); s.sv += (Math.random() - .5) * .8; n++; } return n; },
-  dye(o, x, y, k) { let n = 0; for (const s of o.S) { const p = s.pts; for (let i = 0; i <= N; i++) if ((p[i * 2] - x) ** 2 + (p[i * 2 + 1] - y) ** 2 < 26 * 26) { if (k === 'glitter') s.gl = 1; else { const col = k === 'rainbow' ? RB[Math.min(6, Math.max(0, Math.floor((s.x / o.m.w + 1) * 3.5)))] : k, z = Math.min(2, Math.floor(i / 2)); s.cols[z] = col; if (s.len < 34) s.cols.fill(col); s.dirt = 0; } n++; } } return n; },
+  dye(o, x, y, k) { let n = 0; for (const s of o.S) { const p = s.pts; for (let i = 0; i <= N; i++) if ((p[i * 2] - x) ** 2 + (p[i * 2 + 1] - y) ** 2 < 26 * 26) { if (k === 'glitter' || k === 'gold_glitter') s.gl = k === 'gold_glitter' ? 2 : 1; else { const pal = MULTI[k], col = pal ? pal[Math.min(pal.length - 1, Math.max(0, Math.floor((s.x / o.m.w + 1) * (pal.length / 2))))] : k, z = Math.min(2, Math.floor(i / 2)); s.cols[z] = col; if (s.len < 34) s.cols.fill(col); s.dirt = 0; } n++; } } return n; },
 };
-const HUE = (h) => { const [r, g, b] = hex(h); return g > r * 1.1 && g > b * 1.05 ? 'green' : r > 200 && b > 120 && g < 180 ? 'pink' : 'other'; };
-export function stats(o) { const n = o.S.length, q = { len: 0, curl: 0, spike: 0, wet: 0, glitter: 0 }, hues = {}; for (const s of o.S) { q.len += s.len / s.base / n; q.curl += (s.len > 20 ? s.curl : 0) / n; q.spike += s.clump * s.stiff / n; q.wet += s.wet / n; q.glitter += s.gl / n; for (const k of s.cols) hues[k] = (hues[k] ?? 0) + 1 / n / 3; } const top = Object.entries(hues).sort((a, b) => b[1] - a[1])[0][0]; q.hues = Object.values(hues).filter((v) => v > .05).length; q.top = top || HUE(o.col); return q; }
+const BUCKET = { pink: 'pink', neon_pink: 'pink', magenta: 'pink', coral: 'red', red: 'red', crimson: 'red', orange: 'orange', peach: 'orange', caramel: 'orange', yellow: 'yellow', gold: 'yellow', green: 'green', lime: 'green', neon_green: 'green', mint: 'green', sea: 'sea', turquoise: 'sea', blue: 'blue', sky: 'blue', indigo: 'blue', purple: 'purple', lavender: 'purple', plum: 'purple', berry: 'purple', white: 'white', silver: 'white', black: 'black', chocolate: 'black' };
+const HUE = (h) => { const [r, g, b] = hex(h); return g > r * 1.1 && g > b * 1.05 ? 'green' : r > 200 && b > 120 && g < 180 ? 'pink' : b > r * 1.1 && b > g * 1.05 ? 'blue' : r > 200 && g > 170 && b < 110 ? 'yellow' : r > 200 && g < 110 && b < 110 ? 'red' : 'other'; };
+export function stats(o) { const n = o.S.length, q = { len: 0, curl: 0, spike: 0, wet: 0, glitter: 0 }, hues = {}; for (const s of o.S) { q.len += s.len / s.base / n; q.curl += (s.len > 20 ? s.curl : 0) / n; q.spike += s.clump * s.stiff / n; q.wet += s.wet / n; q.glitter += (s.gl ? 1 : 0) / n; for (const k of s.cols) hues[k] = (hues[k] ?? 0) + 1 / n / 3; } const top = Object.entries(hues).sort((a, b) => b[1] - a[1])[0][0]; q.hues = Object.values(hues).filter((v) => v > .05).length; q.top = BUCKET[top] || top || HUE(o.col); return q; }

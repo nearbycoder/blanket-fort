@@ -1,26 +1,117 @@
-// Six caves, what is hiding in them, and what is true about it.
+// Eighteen caves, what is hiding in them, and what is true about it.
 export const WIDE = 1500, HIGH = 700;
-export const CAVES = [ // colours: far wall, near wall, floor, rim light, mist
+export const CAVES = [
+  // Original 6 chambers preserved intact
   { key: 'door', name: 'The Front Door', back: ['#7a5a8a', '#3a2f66'], rock: '#4a3a72', floor: '#5a4680', rim: '#c8a8e8', glow: '#ffd9a0', notes: [0, 2, 4], tunes: [2, 3, 3], finds: ['bat', 'bone', 'cricket'], paint: 'hand', seed: 3 },
   { key: 'drip', name: 'The Dripping Hall', back: ['#b87a4a', '#5a3040'], rock: '#7a4a3e', floor: '#8a5844', rim: '#ffd0a0', glow: '#ffb86a', notes: [0, 1, 2, 4], tunes: [3, 3, 4], finds: ['drip', 'pearl', 'spider'], paint: 'fish', seed: 11 },
-  { key: 'glow', name: 'The Glow Grotto', back: ['#2a7a7a', '#143a56'], rock: '#1f5560', floor: '#2a6a68', rim: '#8ff0d8', glow: '#7affd8', notes: [0, 1, 2, 3, 4], tunes: [3, 4, 4], finds: ['worm', 'moth', 'frog'], paint: 'deer', seed: 23 },
+  { key: 'glow', name: 'The Glow Grotto', back: ['#2a7a7a', '#143a56'], rock: '#1f5560', floor: '#2a6a68', rim: '#8ff0d8', glow: '#7affd8', notes: [0, 1, 2, 3, 4], tunes: [3, 4, 4], finds: ['worm', 'moth', 'frog'], paint: 'deer', seed: 23, glowC: true },
   { key: 'lake', name: 'The Underground Lake', back: ['#4a5ac0', '#1f2468'], rock: '#33408e', floor: '#2f58a8', rim: '#a8c8ff', glow: '#8fb8ff', notes: [0, 2, 3, 4, 5], tunes: [4, 4, 5], finds: ['fish', 'olm', 'boat'], paint: 'mammoth', seed: 31, lake: true },
   { key: 'paint', name: 'The Painted Gallery', back: ['#d08a5a', '#7a3a3a'], rock: '#a05a44', floor: '#b06a4a', rim: '#ffe0b8', glow: '#ffc88a', notes: [0, 1, 2, 3, 4, 5], tunes: [4, 5, 5], finds: ['lamp', 'ochre', 'print'], paint: 'horse', seed: 47 },
-  { key: 'star', name: 'The Singing Stars', back: ['#a04ab0', '#2a1a66'], rock: '#5a2f92', floor: '#6a3aa8', rim: '#ffb8f0', glow: '#ff9ae0', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [5, 6, 7], finds: ['geode', 'moon', 'pup'], paint: 'dance', seed: 59 }];
+  { key: 'star', name: 'The Singing Stars', back: ['#a04ab0', '#2a1a66'], rock: '#5a2f92', floor: '#6a3aa8', rim: '#ffb8f0', glow: '#ff9ae0', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [5, 6, 7], finds: ['geode', 'moon', 'pup'], paint: 'dance', seed: 59 },
+  // 12 new chambers (total 18 = 3×)
+  { key: 'echo', name: 'The Whispering Arch', back: ['#6254a8', '#251e54'], rock: '#423678', floor: '#52448e', rim: '#c4b8ff', glow: '#ffd69a', notes: [0, 2, 4, 6], tunes: [3, 4, 4], finds: ['tuning', 'wave', 'swift'], paint: 'owl', seed: 67, pitch: 1.06 },
+  { key: 'ice', name: 'The Frost Vault', back: ['#3c82b8', '#143058'], rock: '#285684', floor: '#346ca0', rim: '#c8f2ff', glow: '#9ae8ff', notes: [1, 2, 4, 5, 6], tunes: [3, 4, 5], finds: ['icicle', 'hoar', 'crystalball'], paint: 'bear', seed: 73, lake: true, pitch: 1.18 },
+  { key: 'amber', name: 'The Amber Tunnel', back: ['#c88838', '#5e321e'], rock: '#8a542c', floor: '#9c6234', rim: '#ffe4a8', glow: '#ffc85a', notes: [0, 1, 3, 4, 5], tunes: [4, 4, 5], finds: ['amber', 'millipede', 'curtain'], paint: 'bison', seed: 83, pitch: .92 },
+  { key: 'emerald', name: 'The Moss Cavern', back: ['#2e8864', '#123e36'], rock: '#1e5c48', floor: '#287256', rim: '#9ef4c8', glow: '#7affb8', notes: [0, 2, 3, 4, 6], tunes: [4, 4, 5], finds: ['fern', 'moss', 'newt'], paint: 'turtle', seed: 97, glowC: true, pitch: .96 },
+  { key: 'shell', name: 'The Fossil Vault', back: ['#567a8a', '#223644'], rock: '#3c5664', floor: '#486676', rim: '#b8dce8', glow: '#ffe2a8', notes: [0, 1, 2, 4, 5], tunes: [4, 5, 5], finds: ['ammonite', 'trilobite', 'crinoid'], paint: 'whale', seed: 107, pitch: .88 },
+  { key: 'lava', name: 'The Basalt Tube', back: ['#a44638', '#3c1622'], rock: '#5c282a', floor: '#6e3230', rim: '#ffb088', glow: '#ff8a52', notes: [0, 1, 2, 3, 5, 6], tunes: [4, 5, 6], finds: ['pumice', 'obsidian', 'pillar'], paint: 'bird', seed: 113, pitch: .84 },
+  { key: 'quartz', name: 'The Crystal Hall', back: ['#c26898', '#4c1e4a'], rock: '#7e3c68', floor: '#924878', rim: '#ffd4ec', glow: '#ffa8dc', notes: [0, 1, 2, 4, 5, 6], tunes: [4, 5, 6], finds: ['selenite', 'rose', 'prism'], paint: 'lion', seed: 127, pitch: 1.12 },
+  { key: 'river', name: 'The Sunken River', back: ['#2c6cb4', '#10265c'], rock: '#204884', floor: '#265c9c', rim: '#9ed4ff', glow: '#78e0ff', notes: [0, 2, 3, 4, 5, 6], tunes: [5, 5, 6], finds: ['crayfish', 'shrimp', 'waterfall'], paint: 'dolphin', seed: 139, lake: true, pitch: 1.04 },
+  { key: 'organ', name: 'The Stalactite Organ', back: ['#8e5a7c', '#361c3a'], rock: '#5e3854', floor: '#704464', rim: '#f0c4dc', glow: '#ffd688', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [5, 5, 6], finds: ['organ', 'drum', 'bell'], paint: 'ibex', seed: 151, pitch: .94 },
+  { key: 'cobalt', name: 'The Firefly Abyss', back: ['#283a8e', '#0c123a'], rock: '#1c2a64', floor: '#26387a', rim: '#9eb8ff', glow: '#ffe87a', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [5, 6, 6], finds: ['shroom', 'beetle', 'druzy'], paint: 'fox', seed: 163, glowC: true, pitch: 1.08 },
+  { key: 'salt', name: 'The Salt Palace', back: ['#d08882', '#5e323c'], rock: '#985c5c', floor: '#ae706e', rim: '#ffe6e0', glow: '#fff0c4', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [5, 6, 7], finds: ['halite', 'gypsum', 'brine'], paint: 'sun', seed: 179, lake: true, pitch: 1.15 },
+  { key: 'aurora', name: 'The Grand Choir', back: ['#6a3ec0', '#180e4a'], rock: '#40227e', floor: '#502c96', rim: '#d0b8ff', glow: '#8fffe0', notes: [0, 1, 2, 3, 4, 5, 6], tunes: [6, 7, 8], finds: ['amethyst', 'meteorite', 'choir'], paint: 'stars', seed: 193, glowC: true, pitch: 1.2 },
+];
+
 export const HUE = ['#ff6f7a', '#ffa04a', '#ffe04a', '#6fe07a', '#4fd8f0', '#7a9aff', '#d87aff'];
+
 export const FINDS = {
-  bat: ['A sleeping bat', 'Bats find their way in the dark by squeaking and listening for the echo. Most of the squeaks are too high for people to hear.'], bone: ['An old bear bone', 'Bears have slept through winters in caves for a very long time. This one has gone out.'], cricket: ['A cave cricket', 'It feels its way with antennae longer than its whole body.'],
-  drip: ['A stalactite', 'It hangs from the ceiling, and grows one drip at a time. Ten centimetres can take a thousand years.'], pearl: ['Cave pearls', 'Drips roll a grain of sand round and round, and coat it in stone, until it is a pearl.'], spider: ['A shy spider', 'She has made her web by the door, where the flies are. She would like you to mind your head.'],
-  worm: ['Glow worms', 'In some caves in New Zealand the ceiling is covered in them. It looks like a night sky, and little flies think so too.'], moth: ['A herald moth', 'Herald moths come into caves to sleep through the winter.'], frog: ['A lost frog', 'He came in for the damp. He is not lost, he says. He is exploring.'],
-  fish: ['A cave fish', 'Some fish that live in the dark have no eyes at all. They feel the water moving instead.'], olm: ['An olm', 'A pale salamander that lives in caves in Europe. One was seen in the same spot for seven years. It was not in a hurry.'], boat: ['A paper boat', 'Somebody has been here before you. They had good paper.'],
-  lamp: ['A stone lamp', 'Cave painters burned animal fat in little stone lamps, so they could see what they were doing.'], ochre: ['A lump of ochre', 'Red and yellow earth, ground up to make paint. It has lasted for tens of thousands of years.'], print: ['A small footprint', 'Children went into painted caves too. Some of their footprints are still there.'],
-  geode: ['A geode', 'Dull on the outside. Full of crystals on the inside.'], moon: ['Moonmilk', 'A real thing. Soft white stone, a bit like cream cheese. Do not put it on toast.'], pup: ['A bat and her pup', 'A baby bat is called a pup. Mum can find hers among thousands, by its voice and its smell.'] };
-// Paintings to copy, on a 300 by 200 wall
+  // Original 18 preserved intact
+  bat: ['A sleeping bat', 'Bats find their way in the dark by squeaking and listening for the echo. Most of the squeaks are too high for people to hear.'],
+  bone: ['An old bear bone', 'Bears have slept through winters in caves for a very long time. This one has gone out.'],
+  cricket: ['A cave cricket', 'It feels its way with antennae longer than its whole body.'],
+  drip: ['A stalactite', 'It hangs from the ceiling, and grows one drip at a time. Ten centimetres can take a thousand years.'],
+  pearl: ['Cave pearls', 'Drips roll a grain of sand round and round, and coat it in stone, until it is a pearl.'],
+  spider: ['A shy spider', 'She has made her web by the door, where the flies are. She would like you to mind your head.'],
+  worm: ['Glow worms', 'In some caves in New Zealand the ceiling is covered in them. It looks like a night sky, and little flies think so too.'],
+  moth: ['A herald moth', 'Herald moths come into caves to sleep through the winter.'],
+  frog: ['A lost frog', 'He came in for the damp. He is not lost, he says. He is exploring.'],
+  fish: ['A cave fish', 'Some fish that live in the dark have no eyes at all. They feel the water moving instead.'],
+  olm: ['An olm', 'A pale salamander that lives in caves in Europe. One was seen in the same spot for seven years. It was not in a hurry.'],
+  boat: ['A paper boat', 'Somebody has been here before you. They had good paper.'],
+  lamp: ['A stone lamp', 'Cave painters burned animal fat in little stone lamps, so they could see what they were doing.'],
+  ochre: ['A lump of ochre', 'Red and yellow earth, ground up to make paint. It has lasted for tens of thousands of years.'],
+  print: ['A small footprint', 'Children went into painted caves too. Some of their footprints are still there.'],
+  geode: ['A geode', 'Dull on the outside. Full of crystals on the inside.'],
+  moon: ['Moonmilk', 'A real thing. Soft white stone, a bit like cream cheese. Do not put it on toast.'],
+  pup: ['A bat and her pup', 'A baby bat is called a pup. Mum can find hers among thousands, by its voice and its smell.'],
+  // 36 new cave, geology, biology & acoustics discoveries (total 54 = 3×)
+  tuning: ['A ringing stone', 'Some hollow stalactites ring like xylophone bars when tapped gently because they vibrate at a steady pitch.'],
+  wave: ['An echo ripple', 'Sound travels through cave air at about 343 metres per second, bouncing back off hard stone walls.'],
+  swift: ['A cave swiftlet', 'Cave swiftlets fly through pitch-black caves using sharp tongue clicks, listening for echoes like tiny feathery bats.'],
+  icicle: ['An ice stalactite', 'In ice caves, cold winter air sinks inside and stays trapped all summer, keeping frozen icicles intact.'],
+  hoar: ['Frost feathers', 'Hoarfrost grows straight from chilly damp air into feathery ice crystals without turning into liquid water first.'],
+  crystalball: ['Clear cave ice', 'Slowly frozen cave ice pushes tiny air bubbles outward, leaving ice as clear as glass.'],
+  amber: ['Golden amber', 'Amber is ancient tree resin hardened over millions of years, sometimes preserving tiny prehistoric insects inside.'],
+  millipede: ['A cave millipede', 'Cave millipedes often lose their colour over generations because nobody in the dark can see them anyway.'],
+  curtain: ['A rock curtain', 'When water trickles down a sloped ceiling, calcite builds up in wavy sheets called cave curtains.'],
+  fern: ['Maidenhair fern', 'Maidenhair ferns cling near cave entrances where cool damp air and gentle sunlight meet.'],
+  moss: ['Goblin gold moss', 'Luminous moss bends dim cave-mouth light through tiny lens-shaped cells so it shines emerald green.'],
+  newt: ['A cave salamander', 'Many cave salamanders have no lungs at all—they breathe gently right through their moist skin.'],
+  ammonite: ['An ammonite shell', 'Many caves form inside limestone made of ancient seabeds, so spiral ammonite fossils often peek from the walls.'],
+  trilobite: ['A trilobite fossil', 'Trilobites were armoured sea creatures that scuttled across ocean floors long before the first dinosaurs.'],
+  crinoid: ['A sea lily fossil', 'Sea lilies look like flowers, but they are ancient ocean animals related to starfish and sea urchins.'],
+  pumice: ['Floating pumice', 'Lava tubes form when molten rock drains under a hardened crust. Pumice is so full of air bubbles it floats on water!'],
+  obsidian: ['Volcanic glass', 'Obsidian is shiny natural glass formed when volcanic lava cools so quickly that mineral crystals have no time to grow.'],
+  pillar: ['Basalt columns', 'When thick basalt lava cools evenly, it shrinks and cracks into neat six-sided stone pillars.'],
+  selenite: ['Giant selenite', 'In Mexico\'s Cave of the Crystals, translucent gypsum beams grew over eleven metres long—longer than a bus!'],
+  rose: ['Rose quartz', 'Rose quartz gets its gentle pink colour from microscopic mineral traces locked inside the growing crystal.'],
+  prism: ['A crystal prism', 'Clear crystals split white torchlight into a rainbow because each colour of light bends at a slightly different angle.'],
+  crayfish: ['A pale crayfish', 'Cave crayfish can live for decades in chilly underground streams because food is scarce and their bodies run slowly.'],
+  shrimp: ['A cave shrimp', 'Transparent cave shrimp have no dark pigment, so you can see right through their tiny shells.'],
+  waterfall: ['A hidden cascade', 'Underground waterfalls carve deep round shafts called potholes by spinning pebbles in swirling water.'],
+  organ: ['A stone organ pipe', 'The Great Stalacpipe Organ in Virginia\'s Luray Caverns gently taps natural cave stones with rubber mallets to play music.'],
+  drum: ['A booming column', 'Sound waves bounce back and forth between hard rock walls, creating rich echoes that linger for seconds.'],
+  bell: ['Ringing calcite', 'Limestone caves are mostly made of calcite—the exact same crystal found in seashells and blackboard chalk.'],
+  shroom: ['Glowing mushrooms', 'Some cave and forest fungi shine soft green using bioluminescence, a natural glow that attracts helpful beetles.'],
+  beetle: ['A cave beetle', 'Blind cave beetles trade eyesight for super-long legs and sensitive bristles that feel the tiniest breeze.'],
+  druzy: ['Sparkling druzy', 'Druzy is a glittering blanket of thousands of microscopic quartz crystals lining the inside of a rock pocket.'],
+  halite: ['A salt cube', 'Rock salt naturally grows into neat square cubes because its atoms stack together in a tiny cubic grid.'],
+  gypsum: ['A gypsum flower', 'Gypsum crystals can curve outward from porous cave walls in delicate petals called cave flowers.'],
+  brine: ['A mirror pool', 'Ultra-still underground pools act like perfect mirrors, making the ceiling look like it goes down into the floor.'],
+  amethyst: ['Amethyst crown', 'Amethyst is purple quartz; trace amounts of iron inside the crystal give it its royal violet shade.'],
+  meteorite: ['Fallen space dust', 'Quiet deep caves act like time capsules, protecting ancient bones, pollen, and fallen meteorite specks from rain.'],
+  choir: ['Crystal chimes', 'Every crystal\'s note depends on its size—shorter, thinner crystals vibrate faster and sing higher pitches!'],
+};
+
+// Paintings to copy, on a 300 by 200 wall (18 total = 3× of original 6)
 export const PAINTINGS = {
+  // Original 6
   hand: ['A hand', 'People put a hand on the wall and blew paint round it. Some of these are more than 40,000 years old.', ['M112 176Q92 142 96 112L74 86Q66 72 80 72L110 98 108 44Q110 30 121 42L130 90 138 28Q146 16 153 30L152 90 172 38Q182 28 187 42L172 100 200 72Q214 66 212 80L184 124Q180 154 170 176']],
   fish: ['A fish', 'Fish turn up on cave walls less often than horses. Perhaps they would not keep still.', ['M52 104Q104 44 186 84L238 54Q230 98 242 148L186 120Q108 162 52 104', 'M112 78Q126 102 112 130', 'M84 96h4', 'M136 84Q144 102 136 122M158 84Q166 102 158 120']],
   deer: ['A deer', 'Look at the antlers. Whoever painted these had looked at a lot of deer.', ['M70 86Q92 70 100 88L176 86Q212 84 214 112L206 124 210 174M196 122L190 174M114 122L108 174M126 122L128 174M116 122Q160 132 196 122M70 86L58 98 74 104 96 100 114 122', 'M88 76Q70 48 80 20M80 52L58 34M76 38L92 22', 'M96 78Q106 48 128 26M106 54L128 52M114 40L112 18']],
   mammoth: ['A mammoth', 'The people who painted mammoths had really met some.', ['M78 86Q82 42 118 48 132 26 156 50 214 46 228 92L230 172M206 132L206 172M124 136L124 172M148 134L148 172M148 134Q178 148 206 132', 'M78 86Q54 116 66 154 74 168 82 156M124 136Q104 128 96 108', 'M88 122Q74 158 108 160', 'M100 80h3']],
   horse: ['A horse', 'Horses are the animal people painted most in the caves of France and Spain.', ['M58 74L82 48 90 34 98 48Q124 72 138 76L200 74Q232 78 226 110L240 172M212 122L204 172M118 122L104 172M132 124L136 172M118 122Q164 136 212 122M58 74L64 88 88 82Q100 98 118 122', 'M98 48Q118 50 136 74M104 54l8-10M112 60l9-9M122 66l8-8', 'M226 82Q252 92 248 132', 'M80 62h3']],
-  dance: ['Dancers', 'Nobody knows for certain what the paintings were for. Some look a great deal like a party.', ['M80 54A12 12 0 1 0 80 53M80 68L84 116 62 160M84 116L108 154M82 82L48 62M82 82L118 66', 'M150 40A12 12 0 1 0 150 39M150 54L150 108 128 150M150 108L176 148M150 72L118 66M150 72L184 56', 'M220 56A12 12 0 1 0 220 55M220 70L216 116 194 158M216 116L240 158M218 84L184 56M218 84L254 58']] };
-export const SHY = ['La', 'Oh! You are nice', 'Do it again', 'I live here', 'Hello, hello, hello', 'Mind the drips', 'Is it Tuesday outside?', 'You have warm hands'];
+  dance: ['Dancers', 'Nobody knows for certain what the paintings were for. Some look a great deal like a party.', ['M80 54A12 12 0 1 0 80 53M80 68L84 116 62 160M84 116L108 154M82 82L48 62M82 82L118 66', 'M150 40A12 12 0 1 0 150 39M150 54L150 108 128 150M150 108L176 148M150 72L118 66M150 72L184 56', 'M220 56A12 12 0 1 0 220 55M220 70L216 116 194 158M216 116L240 158M218 84L184 56M218 84L254 58']],
+  // 12 new cave paintings
+  owl: ['A cave owl', 'In Chauvet Cave in France, someone scratched a lively owl into soft cave clay over 30,000 years ago.', ['M114 48Q150 28 186 48Q204 96 186 152Q150 170 114 152Q96 96 114 48', 'M126 78A12 12 0 1 0 126 77M174 78A12 12 0 1 0 174 77', 'M144 92L150 106L156 92', 'M116 48L104 28L130 42M184 48L196 28L170 42']],
+  bear: ['A cave bear', 'Ice Age cave bears were bigger than modern grizzlies and left scratch marks high on cave walls.', ['M72 96Q90 52 146 56Q204 56 224 98L226 164M198 134L198 164M114 134L112 164M94 132L90 164M114 134Q156 142 198 134', 'M72 96L54 106L62 122L88 126', 'M86 68A9 9 0 1 0 86 67', 'M78 96h3']],
+  bison: ['A bison', 'Altamira Cave in Spain is famous for its huge painted bison, shaped to follow natural bumps in the rock.', ['M68 92Q84 36 140 44Q198 54 226 88L224 166M196 132L194 166M118 134L114 166M98 134L94 166M118 134Q158 144 196 132', 'M68 92Q50 114 70 132L98 134', 'M72 72Q56 54 70 40M84 70Q92 50 78 40']],
+  turtle: ['A turtle', 'Ancient rock artists by rivers and coasts painted sea turtles on canyon and cave walls.', ['M96 106Q150 48 204 106Q150 144 96 106', 'M204 106Q230 96 238 110Q226 122 204 114', 'M122 126L108 158M182 126L196 158M96 108L76 116', 'M132 86L168 86L178 112L122 112z']],
+  whale: ['A whale', 'Prehistoric coastal people carved and painted whales on shelter walls after watching them breach offshore.', ['M52 108Q108 42 198 86L244 62L232 100L252 132L198 116Q126 154 52 108', 'M76 114Q120 124 168 114', 'M92 92h4', 'M124 54Q120 34 106 28M128 54Q136 32 150 28']],
+  bird: ['A flying bird', 'Soaring birds appear in rock art across every inhabited continent.', ['M48 92Q102 44 150 96Q198 44 252 92', 'M150 96Q150 132 132 156L150 142L168 156Q150 132 150 96', 'M144 82Q150 64 162 72']],
+  lion: ['A cave lion', 'Prehistoric cave lions had little or no mane, as shown clearly in 30,000-year-old charcoal drawings.', ['M72 86Q104 68 156 76Q204 72 220 102L218 168M196 130L192 168M114 130L108 168M94 128L88 168M114 130Q154 136 196 130', 'M72 86L54 98L64 114L94 116', 'M220 96Q250 112 246 146', 'M78 90h3']],
+  dolphin: ['A leaping dolphin', 'Ancient artists loved capturing the graceful curve of leaping sea creatures.', ['M62 128Q114 48 202 88L244 74L228 106L248 128L198 114Q132 106 86 144Q66 150 62 128', 'M140 68Q152 44 164 72', 'M86 116h3']],
+  ibex: ['An ibex', 'Curved mountain ibex horns were a favourite motif of Ice Age cave painters.', ['M82 94L188 92L204 166M184 126L176 166M110 126L102 166M94 124L86 166M110 126Q148 134 184 126', 'M82 94L62 104L78 114L98 110', 'M84 88Q110 30 164 46M92 90Q118 42 158 56']],
+  fox: ['A fox', 'Quick, clever foxes left tracks in muddy cave floors right beside ancient human footprints.', ['M76 94L172 98Q218 82 246 108Q218 134 176 122', 'M172 122L178 166M156 122L152 166M108 122L104 166M92 122L86 166M108 122Q132 128 156 122', 'M76 94L52 108L80 114L94 122', 'M74 92L68 68L86 82M86 92L94 68L98 86']],
+  sun: ['A glowing sun', 'Spiral suns and rays were painted near cave mouths where sunrise lit the stone.', ['M150 64A36 36 0 1 0 150 136A36 36 0 1 0 150 64', 'M150 24V50M150 150V176M74 100H100M200 100H226M96 46L114 64M186 136L204 154M204 46L186 64M114 136L96 154']],
+  stars: ['Star map', 'Some archaeologists think dotted constellations in caves may be among the earliest sky maps ever painted.', ['M86 58L94 78L114 82L98 94L102 114L86 102L70 114L74 94L58 82L78 78z', 'M186 44L194 64L214 68L198 80L202 100L186 88L170 100L174 80L158 68L178 64z', 'M150 118L158 138L178 142L162 154L166 174L150 162L134 174L138 154L122 142L142 138z', 'M98 88L178 72L152 132']],
+};
+
+export const SHY = [
+  'La', 'Oh! You are nice', 'Do it again', 'I live here', 'Hello, hello, hello', 'Mind the drips', 'Is it Tuesday outside?', 'You have warm hands',
+  'Did you hear that echo?', 'Crystals love a good tune', 'Higher notes come from little crystals', 'Wait, let me hum that back',
+  'My ears are tingling', 'The bats liked that bit', 'Sound bounces best off hard rock', 'One more note, please',
+  'That one tickled the stalactites', 'Ooh, sparkly', 'We sound like a whole orchestra', 'Echoes never get tired',
+  'Do you think the lake heard us?', 'I saved that tune in my pocket', 'Softly now, the drips are listening', 'Bravo, bravo, bravo!',
+];

@@ -1,7 +1,7 @@
 import { h, ready as fort, stage, save, modal, sound, pick, shuffle, clamp, calm, sayButton, button } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { COL, PALE, DEEP, NAMES, E, box, line, text, star, bun, duck } from './bunnies.js';
-import { GAMES, stars } from './games.js';
+import { GAMES, CATS, stars } from './games.js';
 await fort; const opt = { kids: 1, join: true, teams: false, lv: 1, ...await save.get('sofa', {}) }, past = { seen: {}, wall: [], held: 0, ...await save.get('past', {}) };
 const KEYS = ['z', 'm', 'q', 'p'], main = document.getElementById('main'), hover = matchMedia('(any-hover: hover)').matches, by = (id) => GAMES.find((g) => g.id === id), bot = (i) => i >= opt.kids, count = () => (opt.teams || opt.join || opt.kids < 2 ? 4 : opt.kids), sides = (n) => Array.from({ length: n }, (_, i) => i % 2), TEAM = ['The Crumbs', 'The Fluff'], label = (i) => (opt.kids === 1 && i === 0 ? 'You' : NAMES[i]);
 let W = 10, H = 10, t = 0, mode = 'lobby', on = 0, room = null, g = null, S = null, A = null, demo = null, plan = [], at = 0, total = [0, 0, 0, 0], gain = [0, 0, 0, 0], shown = [0, 0, 0, 0], ready = [], P = [], bits = [], typed = false, last = -1, cere = null, single = false, hop = [0, 0, 0, 0], busy = 0;
@@ -24,9 +24,52 @@ const go = (m) => { mode = m; on = 0; press.fill(false); taps.fill(0); fingers.c
 function lobby() { go('lobby'); g = S = null; plan = []; const set = (o) => { Object.assign(opt, o); if (opt.kids === 1 && !opt.teams) opt.join = true; save.set('sofa', opt); sfx('squish', { vol: .5 }); lobby(); }, b = (txt, now, fn, cls = '') => h('button', { class: 'cush ' + cls, type: 'button', 'aria-pressed': String(now), onclick: fn }, txt);
   ui.replaceChildren(h('div', { class: 'lobby' }, h('div', { class: 'row2' }, h('b', 'How many of you?'), [1, 2, 3, 4].map((n) => h('button', { class: 'cush', type: 'button', 'aria-label': n + (n > 1 ? ' children' : ' child'), 'aria-pressed': String(opt.kids === n), onclick: () => { set({ kids: n }); for (let i = 0; i < n; i++) hop[i] = 1 - i * .12; } }, String(n)))),
     h('div', { class: 'row2' }, opt.kids > 1 && opt.kids < 4 && b(opt.join ? 'Bunnies fill the gaps' : 'No bunnies', opt.join, () => set({ join: !opt.join, teams: opt.join ? false : opt.teams }), 's'), b('Two teams', opt.teams, () => set({ teams: !opt.teams, join: opt.join || !opt.teams }), 's'), opt.kids < 4 && count() > opt.kids && h('div', { class: 'seg' }, ['Sleepy', 'Bouncy', 'Speedy'].map((q, i) => b(q, opt.lv === i, () => set({ lv: i }), 's')))),
-    h('div', { class: 'row2' }, h('button', { class: 'go', type: 'button', onclick: () => start(5) }, 'Little Olympics', h('small', '5 games')), h('button', { class: 'go b', type: 'button', onclick: () => start(GAMES.length) }, 'Big Olympics', h('small', `all ${GAMES.length} games`)), h('button', { class: 'go c', type: 'button', onclick: shelf }, 'Pick one', h('small', 'just a quick go'))))); }
-const snaps = {}; function snap(q) { if (snaps[q.id]) return snaps[q.id]; const c = document.createElement('canvas'); c.width = 360; c.height = 250; const d = c.getContext('2d'), a = { w: 640, h: 500 }, s = q.make(3, a, [0, 1, 0]); s.lv = 1; const ps = [0, 1, 2].map(() => ({ down: false, tap: false })); for (let i = 0, end = { shh: 260, sheep: 330, tower: 640, rope: 300, gum: 190, para: 130, toss: 160, sumo: 90, quack: 200, pancake: 145, quick: 0, tug: 200 }[q.id] ?? 200; i < end || (q.id === 'quick' && i < 900 && !(s.item === 'carrot' && s.on > .15)); i++) { tick(q, s, ps, 1 / 60, hush); if (s.done) break; } d.translate(180, 125); d.scale(.56, .56); sky(d, q, 700, 520, .5); q.draw(d, s, a); return (snaps[q.id] = c); }
-function shelf() { sfx('open'); const d = modal('Which game?', h('div', { class: 'shelf' }, GAMES.map((q) => h('button', { type: 'button', onclick: () => { d.close(); start(1, q.id); } }, snap(q), q.n, q.together && h('small', 'All on one side'), past.seen[q.id] && h('i', { svg: '<svg viewBox="0 0 40 40"><path d="m20 3 5 11 12 1.500-9 8.300 2.500 12L20 30 9.500 35.800l2.500-12-9-8.300L15 14z" fill="#ffd23f" stroke="#b87a10" stroke-width="2.500" stroke-linejoin="round"/></svg>' }))))); }
+    h('div', { class: 'row2' }, h('button', { class: 'go', type: 'button', onclick: () => start(5) }, 'Little Olympics', h('small', '5 games')), h('button', { class: 'go b', type: 'button', onclick: () => start(12) }, 'Big Olympics', h('small', '12 games')), h('button', { class: 'go c', type: 'button', onclick: shelf }, 'Pick & Playlists', h('small', `${GAMES.length} games`))))); }
+const snaps = {}; function snap(q) { if (snaps[q.id]) return snaps[q.id]; const c = document.createElement('canvas'); c.width = 360; c.height = 250; const d = c.getContext('2d'), a = { w: 640, h: 500 }, s = q.make(3, a, [0, 1, 0]); s.lv = 1; const ps = [0, 1, 2].map(() => ({ down: false, tap: false })); for (let i = 0, end = { shh: 260, sheep: 330, tower: 640, rope: 300, gum: 190, para: 130, toss: 160, sumo: 90, quack: 200, pancake: 145, quick: 0, tug: 200, cake: 280, tea: 110, mirror: 120, freeze: 110 }[q.id] ?? 150; i < end || (q.id === 'quick' && i < 900 && !(s.item === 'carrot' && s.on > .15)); i++) { tick(q, s, ps, 1 / 60, hush); if (s.done) break; } d.translate(180, 125); d.scale(.56, .56); sky(d, q, 700, 520, .5); q.draw(d, s, a); return (snaps[q.id] = c); }
+function shelf() {
+  sfx('open');
+  let cat = 'all', token = 0;
+  const tabs = h('div', { class: 'tabs', role: 'tablist' }), bar = h('div', { class: 'shelf-bar' }), grid = h('div', { class: 'shelf' });
+  const list = () => (cat === 'all' ? GAMES : GAMES.filter((q) => q.cat === cat));
+  const paintTabs = () => {
+    tabs.replaceChildren(...CATS.map((ct) => {
+      const n = ct.id === 'all' ? GAMES.length : GAMES.filter((q) => q.cat === ct.id).length;
+      return h('button', { class: 'tab', type: 'button', role: 'tab', 'aria-selected': String(cat === ct.id), onclick: () => { cat = ct.id; sfx('tap', { vol: .4 }); render(); } }, `${ct.n} (${n})`);
+    }));
+  };
+  const render = () => {
+    paintTabs();
+    const cur = list(), my = ++token;
+    bar.replaceChildren(
+      h('button', { class: 'cush s', type: 'button', onclick: () => { d.close(); startList(shuffle(cur.map((q) => q.id)).slice(0, Math.min(5, cur.length))); } }, `Play ${Math.min(5, cur.length)} from here`),
+      h('button', { class: 'cush s', type: 'button', onclick: () => { d.close(); startList(shuffle(cur.map((q) => q.id))); } }, cat === 'all' ? `Grand Marathon (${cur.length})` : `Play all ${cur.length}`)
+    );
+    const slots = [];
+    grid.replaceChildren(...cur.map((q) => {
+      const pic = h('div', { class: 'thumb' });
+      if (snaps[q.id]) pic.append(snaps[q.id]);
+      else slots.push([pic, q]);
+      return h('button', { type: 'button', onclick: () => { d.close(); start(1, q.id); } },
+        pic,
+        h('span', q.n),
+        q.together && h('small', 'All on one side'),
+        past.seen[q.id] && h('i', { svg: '<svg viewBox="0 0 40 40"><path d="m20 3 5 11 12 1.500-9 8.300 2.500 12L20 30 9.500 35.800l2.500-12-9-8.300L15 14z" fill="#ffd23f" stroke="#b87a10" stroke-width="2.500" stroke-linejoin="round"/></svg>' }));
+    }));
+    // Render uncached thumbnails a few per frame so opening all 39 games stays silky smooth.
+    const pump = () => {
+      if (my !== token || !d.open) return;
+      for (let k = 0; k < 4 && slots.length; k++) {
+        const [pic, q] = slots.shift();
+        pic.replaceChildren(snap(q));
+      }
+      if (slots.length) requestAnimationFrame(pump);
+    };
+    if (slots.length) requestAnimationFrame(pump);
+  };
+  const d = modal(`Which game? (${GAMES.length})`, tabs, bar, grid);
+  render();
+}
+function startList(ids) { single = ids.length === 1; total = [0, 0, 0, 0]; shown = [0, 0, 0, 0]; gain = [0, 0, 0, 0]; at = 0; plan = ids; sfx('whoosh'); how(); }
 function start(n, id) { single = n === 1; total = [0, 0, 0, 0]; shown = [0, 0, 0, 0]; gain = [0, 0, 0, 0]; at = 0; if (id) plan = [id]; else { const all = shuffle(GAMES.map((q) => q.id)).sort((a, b) => (past.seen[a] ?? 0) - (past.seen[b] ?? 0)), pals = all.filter((q) => by(q).together), foes = all.filter((q) => !by(q).together); plan = n >= GAMES.length ? shuffle(all) : shuffle([...foes.slice(0, n - 1), pals[0]]); } sfx('whoosh'); how(); }
 
 // ---------- one game, from the telly to the cheering
@@ -72,7 +115,7 @@ function draw(c, w, hh, dt) {
     sofa(c, y, s); for (let i = 0; i < 4; i++) { const X = W / 2 - sw / 2 + sw * (.166 + i * .222), out = i >= n, j = up(i) * 60 * s; if (out) { c.save(); c.globalAlpha = .9; star(c, X, y - 88 * s, 15 * s, '#ffffff44'); c.restore(); continue; } bun(c, X, y - 40 * s - j, s * .98, i, { t, sit: true, sq: j ? -.1 : 0, arms: j ? 1 : bot(i) ? .1 : .5 + Math.sin(t * 5 + i) * .25, mood: bot(i) ? (opt.lv === 0 ? 'sleep' : 'smile') : 'glad', shade: false }); if (!bot(i)) { const py = y - 196 * s - j + Math.sin(t * 3 + i) * 4; E(c, '#fff', X + 30 * s, py + 34 * s, 17 * s); E(c, COL[i], X + 30 * s, py + 36 * s, 8 * s, 7 * s); for (const [a, b] of [[-9, 26], [-3, 22], [4, 22], [10, 26]]) E(c, COL[i], X + (30 + a) * s, py + b * s, 3 * s, 4 * s); } } sofaFront(c, y, s); if (opt.teams) for (let i = 0; i < 4; i++) star(c, W / 2 - sw / 2 + sw * (.166 + i * .222), y - 6 * s, 13 * s, i % 2 ? '#bfe4ff' : '#ffb04a'); return; }
   if (mode === 'how') { const card = ui.firstChild?.offsetHeight ?? 170, foot = wide() ? card + 34 : card + pr() * 2 + 32, tp = !wide() && opt.kids > 2 ? pr() * 2 + 26 : 62, room2 = H - foot - tp, tw = Math.min(W - 26, wide() ? W - pr() * 4 - 110 : W, room2 * 1.5, 860), th = tw / 1.5, X = W / 2, Y = tp + room2 / 2; bunting(c, 2, 26, clamp(W / 16, 38, 74)); if (!demo || demo.s.done && (demo.wait += dt) > 1.6) { const n = count(), a = { w: 780, h: 520 }; demo = { a, s: g.make(n, a, sides(n)), P: Array.from({ length: n }, () => ({ down: false, tap: false })), wait: 0, k: 0 }; demo.s.lv = 1; } if (!demo.s.done) for (let k = 0; k < 2; k++) if (!demo.s.done) tick(g, demo.s, demo.P, dt / 2, hush); demo.k = Math.max(demo.P[0].down ? 1 : 0, demo.k - dt * 7);
     line(c, '#5a3040', 7, [X - 10, Y - th / 2], [X - 50, Y - th / 2 - 34]); line(c, '#5a3040', 7, [X + 10, Y - th / 2], [X + 50, Y - th / 2 - 34]); E(c, '#0003', X, Y + th / 2 + 12, tw * .5, 12); box(c, '#7a3a4c', X - tw / 2, Y - th / 2, tw, th, 34); box(c, '#a85a6a', X - tw / 2 + 5, Y - th / 2 + 4, tw - 10, th * .5, 30); box(c, '#7a3a4c', X - tw / 2 + 8, Y - th / 2 + 12, tw - 16, th - 20, 26); const z = (tw - 32) / 800; c.save(); c.beginPath(); c.roundRect(X - tw / 2 + 16, Y - th / 2 + 16, tw - 32, th - 32, 22); c.clip(); c.translate(X, Y); c.scale(z, z); sky(c, g, 804, 536); g.draw(c, demo.s, demo.a); c.fillStyle = '#ffffff14'; c.beginPath(); c.moveTo(-400, -268); c.lineTo(-120, -268); c.lineTo(-330, 268); c.lineTo(-400, 268); c.fill(); c.restore();
-    const px = X + tw / 2 - 58, py = Y + th / 2 - 40, pz = clamp(tw * .085, 34, 58); if (demo.k > .6) for (let i = 0; i < 7; i++) { const a = i * .9; line(c, '#fff', 5, [px + Math.cos(a) * pz * 1.12, py + Math.sin(a) * pz * 1.12], [px + Math.cos(a) * pz * 1.36, py + Math.sin(a) * pz * 1.36]); } paw(c, px, py, pz, 0, demo.k > .5, '', false); if (!single) { const n = plan.length, d = Math.min(30, (W - pr() * 4) / n - 2, 40); for (let i = 0; i < n; i++) E(c, i < at ? '#ffd23f' : i === at ? '#fff' : '#00000033', X + (i - (n - 1) / 2) * Math.max(12, d * .7), Y - th / 2 - (wide() ? -8 : -8), i === at ? 6 : 4); } drawPaws(c); return; }
+    const px = X + tw / 2 - 58, py = Y + th / 2 - 40, pz = clamp(tw * .085, 34, 58); if (demo.k > .6) for (let i = 0; i < 7; i++) { const a = i * .9; line(c, '#fff', 5, [px + Math.cos(a) * pz * 1.12, py + Math.sin(a) * pz * 1.12], [px + Math.cos(a) * pz * 1.36, py + Math.sin(a) * pz * 1.36]); } paw(c, px, py, pz, 0, demo.k > .5, '', false); if (!single) { const n = plan.length; if (n <= 15) { const d = Math.min(30, (tw - 40) / n); for (let i = 0; i < n; i++) E(c, i < at ? '#ffd23f' : i === at ? '#fff' : '#00000033', X + (i - (n - 1) / 2) * Math.max(10, d * .75), Y - th / 2 + 8, i === at ? 6 : 4); } else { text(c, `Game ${at + 1} of ${n}`, X, Y - th / 2 + 12, 18, '#fff', '#5a3040'); } } drawPaws(c); return; }
   // the cushion piles: how it stands, and then the medals
   const q = cols(), m = mode === 'medals', G = H - (m ? (W < 700 ? 196 : 122) : W < 700 ? 170 : 158) - (W < 700 && single ? 70 : 0), top = W < 700 ? 118 : 150; bunting(c, 2, 34, clamp(W / 16, 38, 74)); if (W > 1080) { flame(c, 80, F - 74, 1.1); flame(c, W - 80, F - 74, 1.1); } text(c, say2, W / 2, 84, Math.min(50, (W - 30) / Math.max(12, say2.length) * 1.75), '#fff3d0', '#a02a1a');
   if (m) { const step = 1.15, was = cere.up; cere.up = Math.min(q.n, Math.floor(Math.max(0, on - .8) / step)); if (cere.up > was) { const i = cere.order[was]; hop[i] = 1; sfx(['level-up', 'boing', 'bounce', 'jump'][cere.rank[i]] ?? 'jump', { vol: .7 }); sfx('coin', { vol: .5 }); if (cere.up < q.n && cere.rank[cere.order[cere.up]] === 0) sfx('drum-roll', { vol: .6 }); } if (cere.up === q.n && on > .8 + step * q.n + .3 && !cere.gold) gold(); if (cere.gold && !calm && bits.length < 90 && Math.random() < dt * 22) bits.push({ x: Math.random() * W, y: -10, vx: 0, vy: 110 + Math.random() * 90, l: 7, c: pick(['#ffd23f', '#ff8fb4', '#fff', ...COL]), r: 7, flat: true }); }

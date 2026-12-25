@@ -1,5 +1,6 @@
-// Five short films to watch, and to take apart. Each one is posed by a little script, exactly the way a child would do it by hand.
+// Fifteen short films to watch, and to take apart. Each one is posed by a little script, exactly the way a child would do it by hand.
 import { fresh, STAND } from './props.js';
+import { makeMoreFilms } from './films-more.js';
 const copy = (o) => ({ ...o, ...(o.p && { p: [...o.p] }) });
 function set(bg, l = 'day') { let i = 1; const s = { bg, l, o: [], shots: [], add(k, x, y, more) { const o = Object.assign(fresh(k, i++, x, y), more); s.o.push(o); return o; }, out(o) { s.o = s.o.filter((q) => q !== o); }, snap(z, n = 1) { for (let j = 0; j < n; j++) s.shots.push({ bg: s.bg, l: s.l, o: s.o.map(copy), ...(z && !j && { z }) }); } }; return s; }
 const walk = (h) => { const a = Math.sin(h), b = Math.cos(h); return [Math.sin(h * 2) * .05, -26 - b * 12, 22 - Math.abs(b) * 5, 26 - b * 12, 22 - Math.abs(b) * 5, -8 + a * 17, 62 - Math.max(0, b) * 11, 8 - a * 17, 62 - Math.max(0, -b) * 11]; };
@@ -33,5 +34,11 @@ function cake() {
   t.e = 6; s.snap('', 3); t.e = 2; for (let i = 0; i < 6; i++) { t.p = [i % 2 ? .1 : -.1, -36, i % 2 ? -30 : 10, 36, i % 2 ? 10 : -30, -14, 62, 14, 62]; s.snap(i ? '' : 'giggle'); } t.p = [...STAND]; t.e = 5; s.snap('', 3); for (let i = 0; i < 7; i++) { b.x -= 32; b.a = i % 2 ? .06 : -.06; s.snap(i % 3 ? '' : 'tick'); } b.a = 0; b.e = 7; s.snap('', 2); s.out(c); b.s = 1.15; b.w = 1.15; b.e = 1; s.snap('eat', 3); b.e = 2; s.snap('', 2);
   t.e = 6; t.p[0] = .2; s.snap('', 3); t.e = 3; t.p = [0, -40, -40, 40, -40, -14, 62, 14, 62]; t.y -= 14; s.snap('boing'); t.y += 14; s.snap('', 4); b.e = 3; s.snap('', 2); for (let i = 0; i < 5; i++) { b.e = 1; b.y = 330 - i % 2 * 5; s.snap(i === 0 ? 'frog' : ''); } t.e = 0; t.p = [...STAND]; s.snap('', 2); const say = s.add('say', 170, 120, { t: 'Any left?' }); s.snap('pop', 6); b.f = 1; s.out(say); for (let i = 0; i < 9; i++) { b.x += 28; b.a = i % 2 ? .1 : -.1; t.e = 6; s.snap(i % 3 ? '' : 'tick'); } t.e = 2; s.snap('giggle', 5); return s.shots;
 }
-export const FILMS = [['Boing', boing, 10, 'See how it goes flat when it lands and tall when it falls.'], ['Doughy Says Hello', hello, 9, 'Walking is just two feet taking turns.'], ['The Paper Cat', paper, 12, 'Every bit slides in from the edge, a little at a time.'], ['A Duck on the Moon', moon, 9, 'The set changes, and so does the light.'], ['Who Ate the Cake?', cake, 8, 'The cake is there. Click. The cake is not there. That is the oldest trick in films.']]
-  .map(([title, make, fps, tip]) => ({ title, by: 'the dust bunnies', fps, tip, get frames() { return make(); } }));
+export const FILMS = [
+  ['Boing', boing, 10, 'See how it goes flat when it lands and tall when it falls.'],
+  ['Doughy Says Hello', hello, 9, 'Walking is just two feet taking turns.'],
+  ['The Paper Cat', paper, 12, 'Every bit slides in from the edge, a little at a time.'],
+  ['A Duck on the Moon', moon, 9, 'The set changes, and so does the light.'],
+  ['Who Ate the Cake?', cake, 8, 'The cake is there. Click. The cake is not there. That is the oldest trick in films.'],
+  ...makeMoreFilms({ set, walk, STAND }),
+].map(([title, make, fps, tip]) => ({ title, by: 'the dust bunnies', fps, tip, get frames() { return make(); } }));

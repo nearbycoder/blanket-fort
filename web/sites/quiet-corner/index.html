@@ -5,11 +5,18 @@
 <title>The Quiet Corner</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
 <style>
 body{--page:#1c1f5a;--text:#fff;--act:#ffe9a8;--on-act:#1d2350;overflow:hidden}
-.rooms{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;z-index:4}.word{position:absolute;left:16px;right:16px;top:7%;text-align:center;font:400 clamp(1.6rem,5vw,2.7rem)/1.2 var(--puffy);pointer-events:none;text-shadow:0 2px 14px #0a0a3a;z-index:3}.word small{display:block;font:400 1.15rem/1.4 var(--plain);max-width:34em;margin:6px auto 0}
-.mix{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(560px,calc(100% - 28px));background:#ffffffee;color:#1d2350;border-radius:28px;padding:18px 24px;display:grid;gap:4px;z-index:3;--act:#5a6fd0}.mix label{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;font-weight:700;min-height:48px}.mix input{width:100%}
-.tell{position:absolute;left:50%;bottom:92px;translate:-50% 0;width:min(560px,calc(100% - 28px));display:flex;gap:10px;z-index:4}.tell .btn{flex:none}@media(max-width:600px){.tell{bottom:190px}.rooms .btn{min-height:46px;padding:.4em .8em;font-size:1rem}.mix{top:46%}.mix label{grid-template-columns:104px minmax(0,1fr)}}
-.rooms{max-width:900px;margin:0 auto}.short{display:none}.tell.mid{justify-content:center;pointer-events:none}.tell.mid .btn{pointer-events:auto}@media(min-width:601px){.rooms .btn{font-size:1rem;padding:.4em .85em;min-height:46px}.tell{bottom:132px}}
-@media(max-width:600px){.long{display:none}.short{display:inline}.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.rooms .btn{padding:.3em .2em}.tell{bottom:184px}.word small{font-size:1.02rem}}
+.rooms{position:absolute;left:50%;translate:-50% 0;bottom:max(10px,env(safe-area-inset-bottom));width:min(980px,calc(100% - 12px));display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;justify-content:flex-start;padding:4px 10px;scrollbar-width:thin;scrollbar-color:#ffe9a866 #0000;z-index:4;-webkit-overflow-scrolling:touch}
+.rooms .btn{flex:none;white-space:nowrap;font-size:.98rem;padding:.38em .85em;min-height:44px}
+.word{position:absolute;left:16px;right:16px;top:6%;text-align:center;font:400 clamp(1.5rem,4.6vw,2.6rem)/1.2 var(--puffy);pointer-events:none;text-shadow:0 2px 14px #0a0a3a;z-index:3}.word small{display:block;font:400 1.1rem/1.38 var(--plain);max-width:34em;margin:6px auto 0}
+.mix{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(560px,calc(100% - 28px));background:#ffffffee;color:#1d2350;border-radius:28px;padding:16px 22px;display:grid;gap:4px;z-index:3;--act:#5a6fd0}.mix label{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;font-weight:700;min-height:44px}.mix input{width:100%}
+.tell{position:absolute;left:50%;bottom:74px;translate:-50% 0;width:min(560px,calc(100% - 24px));display:flex;gap:8px;z-index:4}.tell .btn{flex:none}
+.tell.mid{justify-content:center;pointer-events:none}.tell.mid .btn{pointer-events:auto;min-height:42px;padding:.3em .8em;font-size:.98rem}
+.stack{position:absolute;left:50%;bottom:74px;translate:-50% 0;width:min(580px,calc(100% - 20px));display:grid;gap:6px;z-index:4}
+.stack .tell{position:static;left:auto;bottom:auto;translate:none;width:100%}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 2px 4px;scrollbar-width:thin;scrollbar-color:#ffe9a855 #0000;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:0;border-radius:999px;background:#ffffff24;color:#fff;font:700 .88rem/1.1 var(--plain);padding:7px 13px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(4px);transition:background .15s,transform .15s}.chip:hover{background:#ffe9a8;color:#1d2350;transform:translateY(-1px)}
+.short{display:none}
+@media(max-width:600px){.long{display:none}.short{display:inline}.rooms .btn{padding:.34em .72em;font-size:.95rem;min-height:42px}.tell,.stack{bottom:70px}.mix{top:46%}.mix label{grid-template-columns:104px minmax(0,1fr)}.word small{font-size:1rem}}
 </style>
 </head>
 <body><main id="main"></main><script type="module" src="site.js"></script></body>

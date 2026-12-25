@@ -1,5 +1,6 @@
 // Everybody you might meet. Each one stands on 0,0 and faces right. o: { t, walk 0-1, look 0-1 (at you), act 0-1 (their special thing) }
 import { c, P, O, B, L, put, eye, smile } from './ink.js';
+import { MORE_ANIMALS } from './animals-more.js';
 const S = Math.sin, bl = (o) => (o.t + (o.n ?? 0)) % 4.3 < .14;
 const legs = (o, xs, y, w, col, dark, foot) => xs.forEach((x, i) => put(x, -y, () => { B(-w / 2, -6, w, y + 6, w * .4, i % 2 ? col : dark); if (foot) B(-w / 2 - .5, y - 7, w + 1, 7, 3, foot); }, { r: S(o.t * 7 + (i % 2 ? 0 : 3.1) + (i > 1 ? 1.2 : 0)) * .32 * o.walk }));
 const tail = (o, x, y, len, col, tuft, w = 4) => put(x, y, () => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-len * .5, len * .1, -len * .35, len); c.stroke(); if (tuft) O(-len * .35, len, w * 1.3, w * 2, tuft); }, { r: S(o.t * 2.2) * .3 });
@@ -13,7 +14,7 @@ const quad = (o, { L: l, T, D, w = 9, col, dark, belly, foot, back, pat, head, h
   const b = Math.abs(S(o.t * 7)) * 2 * o.walk + S(o.t * 1.6) * .6; tail(o, -l + 2, -T - D * .35, tl, tc, tuft, tw); legs(o, [-l * .72, -l * .46, l * .44, l * .7], T, w, col, dark, foot); put(0, -b, () => { neck?.(); const body = () => { c.beginPath(); c.ellipse(0, -T - D * .32, l, D * .62, 0, 0, 7); c.fill(); }; c.fillStyle = col; body(); c.save(); c.clip(); if (belly) O(0, -T + D * .28, l * .9, D * .34, belly); pat?.(); c.restore(); back?.(); put(hx, hy, () => head(o.look > .5), { r: S(o.t * 1.7) * nod * (1 - o.act) }); });
 };
 const stripes = (list, col, w) => list.forEach(([a, b, x, y]) => L(a, b, x, y, col, w));
-export const ANIMALS = {
+const BASE_ANIMALS = {
   elephant: { zone: 0, name: 'Elephant', size: 175, act: 'waving hello', fact: 'There are no bones in an elephant\'s trunk. It is all muscle, and it can pick up one single peanut.', snd: 'elephant', draw(o) {
     quad(o, { L: 72, T: 52, D: 98, w: 25, col: '#8f97ab', dark: '#757d94', foot: '#d8d3dd', tl: 40, tuft: '#4a4f63', hx: 74, hy: -122, nod: .03, belly: '#7f879d', head: (front) => { const tr = (x, y) => { c.strokeStyle = '#8f97ab'; c.lineCap = 'round'; for (let i = 0; i < 12; i++) { const u = i / 12, v = (i + 1.4) / 12, up = o.act, X = (q) => x + (front ? S(o.t * 1.4 + q * 2) * 8 * q : 14 * q) + up * S(q * 2.6) * 50, Y = (q) => y + 78 * q * (1 - up) - up * (q * q * 104 - q * 34); c.lineWidth = 19 - i * .85; c.beginPath(); c.moveTo(X(u), Y(u)); c.lineTo(X(v), Y(v)); c.stroke(); } if (o.act > .7) for (let i = 0; i < 5; i++) { const q = (o.t * 1.5 + i / 5) % 1; c.globalAlpha = 1 - q; O(x + 26 + (i - 2) * 16 * q, y - 78 - 40 * S(q * 3), 5, 6, '#bfe8ff'); } c.globalAlpha = 1; }; const f = S(o.t * 2.4) * .1;
       if (front) { for (const s of [-1, 1]) put(s * 30, -6, () => { O(s * 26, 4, 32, 40, '#8088a0'); O(s * 26, 6, 22, 29, '#e0b3bd'); }, { r: f * s }); O(0, 0, 36, 39, '#9aa2b6'); tr(0, 14); for (const s of [-1, 1]) { P(`M${s * 15} 24q${s * 3} 24 ${s * 14} 25q${-s * 2}-12-${s > 0 ? 2 : -2}-25z`, '#fffaf0'); eye(s * 18, -4, 4.2, bl(o)); } }
@@ -94,3 +95,4 @@ function branch(o, y, wide = 1) { const x = -58 * wide; P(`M${x - 13} 4q6-${y * 
 // The water in front of anybody standing in it
 function wet(o, r) { for (let i = 0; i < 2; i++) { c.strokeStyle = i ? '#ffffff60' : '#ffffffa8'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 2, r * (.86 + i * .22 + S(o.t * 2 + i) * .04), 9 + i * 4, 0, .15, 3); c.stroke(); } }
 const notes = (o, x, y) => { for (let i = 0; i < 3; i++) { const u = (o.t * .9 + i / 3) % 1; c.globalAlpha = 1 - u; put(x + u * 26 + S(u * 9) * 5, y - u * 34, () => { O(0, 0, 5, 4, '#fff', -.4); L(4, -1, 4, -16, '#fff', 2.4); L(4, -16, 10, -12, '#fff', 2.4); }); } c.globalAlpha = 1; };
+export const ANIMALS = { ...BASE_ANIMALS, ...MORE_ANIMALS };

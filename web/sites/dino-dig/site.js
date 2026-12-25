@@ -2,10 +2,10 @@ import { sfx } from '/shared/sounds.js';
 import { h, $, ready, save, drag, button, modal, sound, sayButton, pick, rnd, party, shuffle } from '/shared/fort.js';
 import { DINOS, FINDS, skeleton } from './bones.js';
 await ready;
-const found = await save.get('found', []), pocket = await save.get('pocket', []); let little = [], turn = 0, now, soil, sx, box, done = false, bits = [];
-const top = h('canvas'), meter = h('i'), hall = h('div', { class: 'hall' }), drawer = h('div', { class: 'drawer' }), tally = h('span', { class: 'tally' }), tally2 = h('span', { class: 'tally' }), tell = h('b', { style: 'flex:1 1 100%' });
+const found = await save.get('found', []), pocket = await save.get('pocket', []); let little = [], turn = 0, now, soil, sx, box, done = false, bits = [], eraFilter = 'All';
+const top = h('canvas'), meter = h('i'), hall = h('div', { class: 'hall' }), filters = h('div', { class: 'filters', role: 'group', 'aria-label': 'Filter by era' }), drawer = h('div', { class: 'drawer' }), tally = h('span', { class: 'tally' }), tally2 = h('span', { class: 'tally' }), tell = h('b', { style: 'flex:1 1 100%' });
 const pit = h('div', { class: 'dig' }, top);
-$('#main').append(h('div', { class: 'wrap' }, h('h1', 'Dino Dig'), h('div', { class: 'row', style: 'margin-bottom:12px' }, tell, h('div', { class: 'meter' }, meter), button('Dig somewhere else', dig)), pit, h('h2', { style: 'margin-top:1.2em' }, 'Little finds ', tally2), h('p', { class: 'hint' }, 'Small things turn up in the dirt. When you see one, tap it.'), drawer, h('h2', 'My museum ', tally), hall));
+$('#main').append(h('div', { class: 'wrap' }, h('h1', 'Dino Dig'), h('div', { class: 'row', style: 'margin-bottom:12px' }, tell, h('div', { class: 'meter' }, meter), button('Dig somewhere else', dig)), pit, h('h2', { style: 'margin-top:1.2em' }, 'Little finds ', tally2), h('p', { class: 'hint' }, 'Small things turn up in the dirt. When you see one, tap it.'), drawer, h('h2', 'My museum ', tally), filters, hall));
 const c = top.getContext('2d');
 function dig() {
   const left = DINOS.filter((d) => !found.includes(d.name) && d !== now); now = pick(left.length ? left : DINOS.filter((d) => d !== now)); done = false; tell.textContent = 'Something is buried here. Rub the dirt to brush it away.'; meter.style.width = 0;
@@ -33,7 +33,13 @@ function finish() { done = true; soil.fade = 1.5; sound.win(); tell.textContent 
 function card(d) {
   const a = h('canvas', { width: 860, height: 440, style: 'width:100%;background:#f0dcb6;border-radius:14px;margin-bottom:14px' }); skeleton(a.getContext('2d'), d, 860, 440);
   const size = d.long < 2.5 ? `${d.long} metre${d.long === 1 ? '' : 's'} long. You could pick one up, if it let you.` : `${d.long} metres long. That is about ${Math.round(d.long / 1.3)} children lying head to toe.`;
-  modal(d.name, a, h('p', h('b', `Say it: ${d.say}`)), h('p', d.fact), h('p', `${size} It lived ${d.when} and ate ${d.ate}.`), h('div', { class: 'row' }, sayButton(`${d.name}. ${d.fact} It was ${size} It ate ${d.ate}.`), button('Dig again', (e) => { e.target.closest('dialog').close(); dig(); scrollTo({ top: 0, behavior: 'smooth' }); }), h('a', { class: 'btn soft', href: '/sites/rabbit-hole/#dinosaur' }, 'About dinosaurs')));
+  modal(d.name, a, h('p', h('b', `Say it: ${d.say}`)), h('p', d.fact), h('p', `${size} It lived ${d.when} (${d.era}) and ate ${d.ate}.`), h('div', { class: 'row' }, sayButton(`${d.name}. ${d.fact} It was ${size} It lived in the ${d.era} and ate ${d.ate}.`), button('Dig again', (e) => { e.target.closest('dialog').close(); dig(); scrollTo({ top: 0, behavior: 'smooth' }); }), h('a', { class: 'btn soft', href: '/sites/rabbit-hole/#dinosaur' }, 'About dinosaurs')));
 }
-function museum() { tally.textContent = `${found.length} of ${DINOS.length}`; hall.replaceChildren(...DINOS.map((d) => { const got = found.includes(d.name), a = h('canvas', { width: 420, height: 230 }); skeleton(a.getContext('2d'), d, 420, 230, got ? '#fffaf0' : '#dbc59c', got ? '#6b4a2c' : '#dbc59c'); return h('button', { type: 'button', class: got ? '' : 'un', disabled: !got, onclick: () => card(d) }, a, h('b', got ? d.name : 'Not found yet')); })); }
+const ERAS = ['All', 'Triassic', 'Jurassic', 'Cretaceous'];
+function museum() {
+  tally.textContent = `${found.length} of ${DINOS.length}`;
+  filters.replaceChildren(...ERAS.map((er) => h('button', { type: 'button', class: 'btn soft', 'aria-pressed': String(eraFilter === er), onclick: () => { eraFilter = er; sfx('tick'); museum(); } }, er === 'All' ? `All (${DINOS.length})` : `${er} (${DINOS.filter((d) => d.era.includes(er)).length})`)));
+  const shown = eraFilter === 'All' ? DINOS : DINOS.filter((d) => d.era.includes(eraFilter));
+  hall.replaceChildren(...shown.map((d) => { const got = found.includes(d.name), a = h('canvas', { width: 420, height: 230 }); skeleton(a.getContext('2d'), d, 420, 230, got ? '#fffaf0' : '#dbc59c', got ? '#6b4a2c' : '#dbc59c'); return h('button', { type: 'button', class: got ? '' : 'un', disabled: !got, onclick: () => card(d) }, a, h('b', got ? d.name : 'Not found yet'), got && h('small', d.era)); }));
+}
 museum(); treasures(); dig(); let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(pit.clientWidth - top.width) > 30) dig(); }, 400); });

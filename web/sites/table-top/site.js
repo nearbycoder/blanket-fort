@@ -7,7 +7,20 @@ import { BOARDS } from './boards.js';
 import { LESSONS } from './lessons.js';
 import { choose } from './brain.js';
 const me = (await ready).me; backdrop({ from: '#12332f', to: '#2f8a72', shapes: ['ring', 'dot', 'square', 'heart', 'star'], colours: ['#ffd66b', '#ff9d8a', '#8fe8ff', '#fff'], alpha: .22 });
-const main = $('#main'), INK = ['#dc3f38', '#3f9fdc'], NAMES = ['Red', 'Blue'], IDS = Object.keys(RULES), TINT = ['#f28bb2', '#3f9fdc', '#2fb98a', '#dc3f38', '#a8622e', '#c77b2a', '#7a64e0', '#4fae5e'];
+const main = $('#main'), INK = ['#dc3f38', '#3f9fdc'], NAMES = ['Red', 'Blue'], IDS = Object.keys(RULES);
+const TINT = [
+  '#f28bb2', '#3f9fdc', '#2fb98a', '#dc3f38', '#a8622e', '#c77b2a', '#7a64e0', '#4fae5e',
+  '#e06d53', '#f3ae22', '#5b6ee1', '#d97736', '#469ad4', '#56ab52', '#8f5536', '#d69f3a',
+  '#b56e3b', '#62b860', '#f09d38', '#7c4420', '#2fb98a', '#a8622e', '#d65a47', '#3f9fdc',
+];
+const CATS = [
+  { id: 'all', label: 'All (24)', ids: IDS },
+  { id: 'lines', label: 'Lines & Connect', ids: ['noughts', 'four', 'gomoku', 'hex', 'order', 'tama', 'sim'] },
+  { id: 'hop', label: 'Hop & Capture', ids: ['draughts', 'flapjacks', 'breakthrough', 'konane', 'seega', 'alquerque', 'halma'] },
+  { id: 'count', label: 'Count & Dice', ids: ['mancala', 'hop', 'snakes', 'oware', 'nim', 'kayles'] },
+  { id: 'classic', label: 'Strategy Classics', ids: ['boxes', 'morris', 'chomp', 'isola'] },
+];
+let cat = 'all';
 const PALS = [{ name: 'Snooze', how: 'Half asleep', svg: bunny({ fluff: '#a9bdf0', ears: 'flop' }) }, { name: 'Checkers', how: 'Wide awake', svg: bunny({ fluff: '#e88f8f', ears: 'short', wears: 'crown' }) }, { name: 'Pawsworth', how: 'Very clever', svg: bunny({ fluff: '#c9a2e8', ears: 'up', wears: 'glasses' }) }];
 const YAY = ['What a game!', 'Beautifully done!', 'Hooray!'], HMM = ['Hmm...', 'Let me think.', 'Ooh, sneaky.', 'My ears are thinking.'], any = (a) => a[Math.floor(Math.random() * a.length)];
 const beat = await save.get('beat', {}), learned = await save.get('learned', {}); // beat: which bunnies they have won against. learned: which games they have been shown
@@ -17,8 +30,25 @@ let game = 'four', online = null, token = 0;
 const tables = async (list, only) => { const mine = token, { tables: all } = await api('tables').catch(() => ({ tables: [] })); if (mine !== token) return; const l = all.filter((t) => !only || t.game === only), open = l.filter((t) => !t.seats[1] && t.seats[0]?.id !== me.id), back = l.filter((t) => t.seats.every(Boolean) && t.seats.some((s) => s.id === me.id)); list.replaceChildren(...open.map((t) => button([`${t.seats[0].name} wants to play ${RULES[t.game].name}`, h('b', 'Sit down')], () => sit(t.id), { class: 'btn' })), ...back.map((t) => button([`Your ${RULES[t.game].name} game`, h('b', 'Go back')], () => join(t.id), { class: 'btn soft' }))); };
 function lobby() {
   token++; online = null; if (location.hash) history.replaceState(null, '', location.pathname);
-  const list = h('div', { class: 'waiting' }), cards = IDS.map((id, i) => h('button', { class: 'gcard', type: 'button', style: `--i:${i};--c:${TINT[i]}`, onclick: () => { sfx('flip-card'); location.hash = id; } }, h('div', { svg: BOARDS[id].icon }), h('span', RULES[id].name), crowns(id)));
-  main.replaceChildren(h('div', { class: 'lobby' }, h('h1', 'Table Top'), h('p', { class: 'lead' }, 'Eight games in the box. Which one shall we get out?'), list, h('div', { class: 'fan' }, cards))); lobby.fill = () => tables(list); lobby.fill();
+  const list = h('div', { class: 'waiting' }), fan = h('div', { class: 'fan' }), tabs = h('div', { class: 'cats', role: 'tablist', 'aria-label': 'Game categories' });
+  const render = () => {
+    const active = CATS.find((c) => c.id === cat) ?? CATS[0];
+    tabs.replaceChildren(...CATS.map((c) => h('button', {
+      type: 'button', role: 'tab', 'aria-selected': String(c.id === active.id),
+      class: `cat ${c.id === active.id ? 'on' : ''}`,
+      onclick: () => { cat = c.id; sfx('tap', { vol: .4 }); render(); },
+    }, c.label)));
+    fan.replaceChildren(...active.ids.map((id, i) => {
+      const idx = IDS.indexOf(id);
+      return h('button', {
+        class: 'gcard', type: 'button', style: `--i:${i};--c:${TINT[idx % TINT.length]}`,
+        onclick: () => { sfx('flip-card'); location.hash = id; },
+      }, h('div', { svg: BOARDS[id].icon }), h('span', RULES[id].name), crowns(id));
+    }));
+  };
+  render();
+  main.replaceChildren(h('div', { class: 'lobby' }, h('h1', 'Table Top'), h('p', { class: 'lead' }, 'Twenty-four games in the box. Which one shall we get out?'), list, tabs, fan));
+  lobby.fill = () => tables(list); lobby.fill();
 }
 // One game, out of the box: who are you playing?
 function choosing(id) {
@@ -27,7 +57,8 @@ function choosing(id) {
     h('div', { class: 'rivals' }, PALS.map((p, l) => h('button', { class: 'rival', type: 'button', style: `--i:${l}`, onclick: () => { sound.pop(); go(() => local(l))(); } }, h('div', { svg: p.svg }), h('b', p.name), h('span', p.how), beat[id]?.includes(l) && h('i', { class: 'won', svg: CROWN(true), title: 'You have beaten this one' })))),
     h('h2', 'Or play a person'), h('div', { class: 'who' }, button('Two of us, one screen', go(() => local(-1)), { class: 'btn' }), button('Someone else in the fort', async () => { try { const t = await api('tables', { game: id }); join(t.id, t); } catch (e) { oops(e); } }, { class: 'btn' }), button('Back to the box', lobby, { class: 'btn soft' })), list)); lobby.fill = () => tables(list, id); lobby.fill(); scrollTo(0, 0);
 }
-const NEW = ['morris', 'mancala', 'flapjacks', 'hop'], route = () => { const id = location.hash.slice(1); if (IDS.includes(id)) choosing(id); else lobby(); }; addEventListener('hashchange', route);
+const NEW = IDS.filter((id) => !['noughts', 'four', 'boxes', 'draughts'].includes(id)), route = () => { const id = location.hash.slice(1); if (IDS.includes(id)) choosing(id); else lobby(); }; addEventListener('hashchange', route);
+const OWN_SFX = new Set(['hop', 'mancala', 'snakes', 'oware', 'chomp', 'kayles', 'nim', 'isola', 'sim']);
 
 // The first go: one small move at a time, with a paw showing where.
 function lesson(id, then) {
@@ -49,7 +80,7 @@ function setTable(id, sides, play, { again, leave }) {
   main.replaceChildren(h('div', { class: `game ${look.wide ? 'wide' : ''}` }, h('div', { class: 'sides' }, names), table, said, end));
   return {
     said, names, show(state, may, words) {
-      const r = G.result(state), fresh = !same(old, state), ms = fresh || !old ? board.show(state, may && !r.over ? G.moves(state) : [], old, r.line) || 0 : 0; if (old && fresh && !(id === 'hop' || id === 'mancala')) sfx('piece-place', { rate: old.turn ? .9 : 1.05 }); old = state; free = Math.max(free, performance.now() + ms); const my = token;
+      const r = G.result(state), fresh = !same(old, state), ms = fresh || !old ? board.show(state, may && !r.over ? G.moves(state) : [], old, r.line) || 0 : 0; if (old && fresh && !OWN_SFX.has(id)) sfx('piece-place', { rate: old.turn ? .9 : 1.05 }); old = state; free = Math.max(free, performance.now() + ms); const my = token;
       names.forEach((n, i) => { n.classList.toggle('go', !r.over && state.turn === i); }); if (!r.over) said.textContent = look.hint?.(state, may) ?? words;
       if (r.over && !over) setTimeout(() => { if (my !== token) return; const w = r.winner, mine = w !== null && sides[w].me, two = sides.every((s) => s.me); names.forEach((n, i) => n.classList.toggle('win', w === i)); said.textContent = w === null ? 'A draw. Shake hands!' : mine && !two ? `You win! ${any(YAY)}` : `${sides[w].name} ${two ? 'wins!' : 'wins this one.'}`; if (mine) sound.win(); else if (w === null) sound.good(); else sfx('lose-gently'); if (mine && sides[1 - w].level >= 0 && !beat[id]?.includes(sides[1 - w].level)) { (beat[id] ??= []).push(sides[1 - w].level); save.set('beat', beat); said.textContent = `You beat ${sides[1 - w].name}! That is a crown for you.`; } end.replaceChildren(button('Play again', again), button('Pack it away', leave, { class: 'btn soft' })); }, ms);
       else if (!r.over && (over || !end.childNodes.length)) end.replaceChildren(button('Pack it away', leave, { class: 'btn soft' })); over = r.over; return { ...r, ms };
@@ -61,7 +92,7 @@ function setTable(id, sides, play, { again, leave }) {
 function local(level, first = 0) {
   const my = ++token, G = RULES[game], id = game, look = BOARDS[id], ink = look.ink ?? INK, called = look.names ?? NAMES, bots = level >= 0; let s = G.start(), thinking = false; const you = { name: bots ? me.name : called[0], svg: face(me.face), me: true }, them = bots ? { ...PALS[level], level } : { name: called[1], svg: bunny({ fluff: ink[1], ears: 'up' }), me: true }; s.turn = first;
   const T = setTable(id, [you, them], (m) => { if (my !== token || thinking || !G.moves(s).some((x) => same(x, m))) return; s = G.play(s, m); step(); }, { again: () => local(level, 1 - first), leave: () => choosing(id) });
-  const step = () => { if (my !== token) return; const bot = bots && s.turn === 1, r = T.show(s, !bot, bot ? any(HMM) : bots ? 'Your go!' : `${called[s.turn]}, your go!`); if (r.over || !bot) return; thinking = true; setTimeout(() => { if (my !== token) return; s = G.play(s, choose(id, s, level)); thinking = false; step(); }, r.ms + (calm ? 200 : (id === 'hop' ? 350 : 700) + Math.random() * 400)); }; step();
+  const step = () => { if (my !== token) return; const bot = bots && s.turn === 1, r = T.show(s, !bot, bot ? any(HMM) : bots ? 'Your go!' : `${called[s.turn]}, your go!`); if (r.over || !bot) return; thinking = true; const quick = id === 'hop' || id === 'snakes' || s.step === 'melt' || (id === 'tama' && s.hand === null); setTimeout(() => { if (my !== token) return; s = G.play(s, choose(id, s, level)); thinking = false; step(); }, r.ms + (calm ? 200 : (quick ? 350 : 650) + Math.random() * 350)); }; step();
 }
 
 async function sit(id) { try { join(id, await api(`tables/${id}/sit`, {})); } catch (e) { oops(e); lobby.fill?.(); } }

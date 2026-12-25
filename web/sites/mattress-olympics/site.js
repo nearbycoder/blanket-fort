@@ -1,107 +1,565 @@
 import { h, $, ready, stage, button, save, sound, score, toast, rnd, pick, clamp, calm } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { sparks } from '/shared/scenery.js';
-import { EVENTS, JUDGES, POSES, EDGE, SLIP, TALL, pile, medal, MEDALS } from './sport.js';
-import { INK, OUTFITS, P, oval, box, poly, stroke, gym, judge, biscuit, bed, pillow, sock, wallpaper, frame } from './art.js';
+import { EVENTS, CUPS, JUDGE_MAP, POSES, POSE_LABELS, medal, MEDALS } from './sport.js';
+import { OUTFITS, QUILTS, P, box, gym, judge, biscuit } from './art.js';
+import { ROOMS, PREVIEWS, shade } from './rooms.js';
 
 const me = await ready, fluff = me?.bunny?.fluff ?? '#ffd6ea', DT = 1 / 120;
-let got = await save.get('got', {}), best = await save.get('best', {}), set = { easy: true, wear: 'stripes', ...(await save.get('set', {})) }, mode = 'gym', S, t = 0, acc = 0, e = EVENTS[0].make(true), E = EVENTS[0], fest = null, L = [...P.stand], face = '', faceT = 0, cam = { x: 0, y: 0, z: 1 }, press = new Map(), puffs = [], wasTop = 0, endT = 0, spin = 0, wiggle = 0, hits = [0, 0], joy = 0, say0 = 0;
-const fx = sparks(), biscuits = () => Object.values(got).reduce((a, b) => a + b, 0), can = (o) => OUTFITS[o][1] <= biscuits(), keepSet = () => save.set('set', set), TILES = {};
-if (!can(set.wear)) set.wear = 'stripes';
-const paper = (c, x0, y0, x1, y1, a, b, kind) => { const k = a + kind; if (!TILES[k]) { const cv = Object.assign(document.createElement('canvas'), { width: 148, height: 148 }), q = cv.getContext('2d'); wallpaper(q, -74, -74, 222, 222, a, b, kind); TILES[k] = c.createPattern(cv, 'repeat'); } c.fillStyle = TILES[k]; c.fillRect(x0, y0, x1 - x0, y1 - y0); };
+const EVENT_MAP = Object.fromEntries(EVENTS.map((ev) => [ev.id, ev]));
+
+let got = await save.get('got', {});
+let best = await save.get('best', {});
+let set = { easy: true, wear: 'stripes', quilt: 'rose', tab: 'all', ...(await save.get('set', {})) };
+let mode = 'gym', S, t = 0, acc = 0, e = EVENTS[0].make(true), E = EVENTS[0], fest = null;
+let L = [...P.stand], face = '', faceT = 0, cam = { x: 0, y: 0, z: 1 }, press = new Map();
+let puffs = [], endT = 0, hits = [0, 0], joy = 0, say0 = 0;
+
+const fx = sparks();
+const biscuits = () => Object.values(got).reduce((a, b) => a + b, 0);
+const can = (o) => (OUTFITS[o]?.[1] ?? 0) <= biscuits();
+const keepSet = () => save.set('set', set);
+if (!OUTFITS[set.wear] || !can(set.wear)) set.wear = 'stripes';
+if (!QUILTS[set.quilt]) set.quilt = 'rose';
+
+const roomCtx = {
+  wiggle: 0, laneX: 200, laneY: 0,
+};
 
 // ---------- in and out
-function begin(ev) { E = ev; e = ev.make(set.easy); mode = 'play'; gymEl.hidden = panel.hidden = true; top.hidden = say.hidden = false; endT = 0; acc = 0; puffs = []; L = [...P.stand]; face = ''; press.clear(); cam = { x: 0, y: 0, z: 0 }; spin = 0; joy = 0; tell(ev.say); moves.hidden = ev.id !== 'bounce'; lastTag = ''; tags(); sfx('drum-roll', { vol: .5 }); }
-function tell(s, n = 6) { say.replaceChildren(s ? h('span', s) : ''); say0 = t + n; }
-let lastTag = ''; function tags() { const A = E.id === 'bounce' ? [[Math.max(0, e.left), e.left === 1 ? 'bounce to go' : 'bounces to go'], [(e.best / 45).toFixed(1), 'pillows high']] : E.id === 'longjump' ? [[`Go ${e.go}`, 'of 3'], ...(e.jumps.length ? [[Math.max(...e.jumps).toFixed(1), 'slippers']] : [])] : E.id === 'skating' ? [[e.run, 'in a row'], [e.great + e.fine, `of ${e.notes.length}`]] : [[e.got, 'of 12 buttons'], [Math.max(0, e.h / 45).toFixed(0), 'pillows up']]; const k = JSON.stringify(A); if (k === lastTag) return; lastTag = k; tagEl.replaceChildren(...A.map(([a, b]) => h('span', h('b', String(a)), b))); }
+function begin(ev) {
+  E = ev; e = ev.make(set.easy); mode = 'play';
+  gymEl.hidden = panel.hidden = true; top.hidden = say.hidden = false;
+  endT = 0; acc = 0; puffs = []; L = [...P.stand]; face = ''; press.clear();
+  cam = { x: 0, y: 0, z: 0 }; joy = 0;
+  tell(ev.say);
+  moves.hidden = ev.id !== 'bounce' && ev.id !== 'dive';
+  lastTag = ''; tags();
+  sfx('drum-roll', { vol: .5 });
+}
+
+function tell(s, n = 6) {
+  say.replaceChildren(s ? h('span', s) : '');
+  say0 = t + n;
+}
+
+let lastTag = '';
+function tags() {
+  let A;
+  if (E.id === 'bounce') A = [[Math.max(0, e.left), e.left === 1 ? 'bounce left' : 'bounces left'], [(e.best / 45).toFixed(1), 'pillows high']];
+  else if (E.id === 'longjump') A = [[`Go ${e.go}`, 'of 3'], ...(e.jumps.length ? [[Math.max(...e.jumps).toFixed(1), 'slippers']] : [])];
+  else if (E.id === 'vault') A = [[`Vault ${e.go}`, 'of 3'], [e.clears, 'cleared']];
+  else if (E.id === 'dive') A = [[`Dive ${e.go}`, 'of 3'], [e.flips, 'flips'], [e.poses.length, 'poses']];
+  else if (E.id === 'skating') A = [[e.run, 'in a row'], [e.great + e.fine, `of ${e.notes.length}`]];
+  else if (E.id === 'balance') A = [[`${Math.round(e.dist)}%`, 'across'], [e.stack, 'cushions']];
+  else if (E.id === 'hurdles') A = [[e.cleared, 'of 12 hurdles'], [e.streak, 'streak']];
+  else if (E.id === 'curling') A = [[`Pillow ${e.go}`, 'of 4'], [e.bullseyes, 'bullseyes']];
+  else if (E.id === 'glide') A = [[e.got, 'of 12 buttons'], [Math.max(0, e.h / 45).toFixed(0), 'pillows up']];
+  else if (E.id === 'shotput') A = [[`Throw ${e.go}`, 'of 3'], ...(e.throws.length ? [[Math.max(...e.throws).toFixed(1), 'slippers']] : [])];
+  else if (E.id === 'tower') A = [[Math.max(0, e.left), 'pillows left'], [e.stacked, 'stacked']];
+  else A = [[`${Math.ceil(e.left)}s`, 'left'], [e.bounced, 'bounced'], [e.baskets, 'baskets']];
+
+  const k = JSON.stringify(A);
+  if (k === lastTag) return;
+  lastTag = k;
+  tagEl.replaceChildren(...A.map(([a, b]) => h('span', h('b', String(a)), b)));
+}
+
 const look = (f, n = .8) => { face = f; faceT = n; };
-function feathers(x, y, n) { if (calm) n = Math.min(n, 8); for (let i = 0; i < n && puffs.length < 160; i++) puffs.push({ x, y, vx: rnd(-260, 260), vy: rnd(-420, -80), a: rnd(0, 6), s: rnd(-4, 4), l: rnd(1.600, 3.400) }); }
+function feathers(x, y, n) {
+  if (calm) n = Math.min(n, 8);
+  for (let i = 0; i < n && puffs.length < 160; i++) {
+    puffs.push({ x, y, vx: rnd(-260, 260), vy: rnd(-420, -80), a: rnd(0, 6), s: rnd(-4, 4), l: rnd(1.6, 3.4) });
+  }
+}
+
+function lane(s) { return [(s === 'l' ? -1 : 1) * roomCtx.laneX, roomCtx.laneY]; }
+
 function hear() {
-  for (const [k, a, b] of e.news) { const id = E.id;
-    if (k === 'up') { sfx('boing', { rate: .75 + a / 1100, vol: .8 }); } else if (k === 'beat') { sound.chime(Math.min(8, e.onBeat)); fx.burst(0, 0, { n: 12, colours: ['#ffe27a', '#fff'], speed: 260 }); fx.words(0, -110, pick(['Boing!', 'Up!', 'Yes!', 'Higher!']), '#fff', 24); } else if (k === 'pose') { sfx('camera', { vol: .6 }); fx.words(0, -e.h - 110, b ? pick(['Lovely!', 'What style!', 'Hold it!', 'Ta-da!']) : a === 'star' ? 'Star' : a === 'twirl' ? 'Twirl' : 'Teapot', b ? '#ffe27a' : '#fff', b ? 30 : 20); if (b) { sound.chime(7); joy = 1; fx.burst(0, -e.h - 40, { n: 14 }); } }
-    else if (k === 'land' && id === 'bounce') { sfx('squish', { vol: .4 }); if (a) { fx.words(0, -70, a > 1 ? `${a} somersaults!` : 'Somersault!', '#ffe27a', 30); sfx('sparkle'); joy = 1; } if (b === 2) { look('dizzy', 1.200); sfx('giggle'); feathers(0, -20, 30); fx.words(0, -60, pick(['Flump', 'Face first', 'Hello, duvet']), '#fff', 28); } else if (b) { look('wow'); fx.words(0, -50, 'Bottom bounce', '#fff', 22); } else look('happy', .5); }
-    else if (k === 'step') sfx('felt-step', { vol: .6, rate: rnd(.9, 1.200) }); else if (k === 'jump') { sfx('jump'); sfx('whoosh', { vol: .5 }); if (id === 'longjump') { fx.words(e.x, -120, !b ? 'Oops, the edge' : a > .8 ? 'Perfect!' : a > .4 ? 'Good jump' : 'A bit early', '#e0305c', 28); if (a > .8) sound.chime(8); look(b ? 'happy' : 'wow', 1.500); } } else if (k === 'flap') sfx('flipper', { vol: .3, rate: 1.400 }); else if (k === 'flump') { sfx('squish'); sfx('explode-soft', { vol: .5 }); fx.shake(7); feathers(e.x, -30, 60); look('happy', 2); if (a > 2) sound.good(); fx.words(e.x, -140, a < .5 ? 'Down the gap' : `${a.toFixed(1)} slippers`, '#e0305c', 34); if (a > 12) joy = 2; } else if (k === 'again') tell(`Go ${e.go}. Tap the left to run.`, 3);
-    else if (k === 'tock') sfx('clock-tick', { vol: .25, rate: a % 4 ? 1 : 1.400 }); else if (k === 'hit') { sound.chime(a.n); sfx('slide-ice', { vol: .18, rate: 1.300 }); hits[a.side === 'l' ? 0 : a.side === 'r' ? 1 : e.foot < 0 ? 0 : 1] = 1; const [x, y] = lane(a.side === 'b' ? (e.foot < 0 ? 'l' : 'r') : a.side); fx.burst(x, y, { n: b > 1 ? 14 : 6, speed: 220 }); fx.words(x, y - 50, b > 1 ? pick(['Lovely', 'Smooth', 'Swish']) : 'Nice', b > 1 ? '#ffe27a' : '#fff', 22); if (e.twirl === 1) { sfx('sparkle'); joy = 1; } look('happy', .7); } else if (k === 'miss') { look('wow', .5); sfx('squeak', { vol: .4 }); } else if (k === 'slip') sfx('felt-step', { vol: .3 });
-    else if (k === 'open') { sfx('whoosh', { vol: .4, rate: .7 }); } else if (k === 'button') { sound.chime(e.got % 9); fx.burst(a.x, -a.h, { n: 10, shapes: ['button', 'star'], speed: 190 }); } else if (k === 'bonk') { sfx('bump'); look('dizzy', .8); fx.words(a.now, -a.h - 40, pick(['Bonk', 'Oof', 'Sorry, shelf']), '#fff', 24); fx.shake(5); } else if (k === 'land' && id === 'glide') { sfx('land'); sfx('squish'); feathers(e.x, -10, a < 60 ? 40 : 10); look('happy', 3); fx.words(e.x, -130, a < 24 ? 'Right in the middle!' : a < 80 ? 'On the cushion' : 'On the rug', '#ffe27a', 30); if (a < 80) { sound.good(); joy = 2; } } else if (k === 'end') { endT = .001; sfx('applause', { vol: .6 }); }
+  for (const [k, a, b] of e.news) {
+    const id = E.id;
+    if (k === 'up') { sfx('boing', { rate: .75 + a / 1100, vol: .8 }); }
+    else if (k === 'beat') {
+      sound.chime(Math.min(8, e.onBeat));
+      fx.burst(0, 0, { n: 12, colours: ['#ffe27a', '#fff'], speed: 260 });
+      fx.words(0, -110, pick(['Boing!', 'Up!', 'Yes!', 'Higher!']), '#fff', 24);
+    } else if (k === 'pose') {
+      sfx('camera', { vol: .6 });
+      const idx = POSES.indexOf(a);
+      const lbl = POSE_LABELS[idx] ?? a;
+      fx.words(0, -e.h - 110, b ? pick(['Lovely!', 'What style!', `${lbl}!`, 'Ta-da!']) : lbl, b ? '#ffe27a' : '#fff', b ? 28 : 20);
+      if (b) { sound.chime(7); joy = 1; fx.burst(0, -e.h - 40, { n: 14 }); }
+    } else if (k === 'land' && id === 'bounce') {
+      sfx('squish', { vol: .4 });
+      if (a) { fx.words(0, -70, a > 1 ? `${a} somersaults!` : 'Somersault!', '#ffe27a', 30); sfx('sparkle'); joy = 1; }
+      if (b === 2) { look('dizzy', 1.2); sfx('giggle'); feathers(0, -20, 30); fx.words(0, -60, pick(['Flump', 'Face first', 'Hello, duvet']), '#fff', 28); }
+      else if (b) { look('wow'); fx.words(0, -50, 'Bottom bounce', '#fff', 22); }
+      else look('happy', .5);
+    } else if (k === 'step') {
+      sfx('felt-step', { vol: .6, rate: rnd(.9, 1.2) });
+    } else if (k === 'jump') {
+      sfx('jump'); sfx('whoosh', { vol: .5 });
+      if (id === 'longjump') {
+        fx.words(e.x, -120, !b ? 'Oops, the edge' : a > .8 ? 'Perfect!' : a > .4 ? 'Good jump' : 'A bit early', '#e0305c', 28);
+        if (a > .8) sound.chime(8);
+        look(b ? 'happy' : 'wow', 1.5);
+      } else if (id === 'dive') {
+        sfx('dive', { vol: .5 });
+        fx.words(16, -e.h - 90, a > .8 ? 'Sky high!' : 'Off we go!', '#ffe27a', 26);
+        look('happy', 1);
+      } else if (id === 'hurdles') {
+        if (a) { sound.chime(7); fx.words(e.x, -85, 'Clean leap!', '#ffe27a', 24); }
+        look('happy', .5);
+      }
+    } else if (k === 'flap') {
+      sfx('flipper', { vol: .3, rate: 1.4 });
+    } else if (k === 'flump') {
+      sfx('squish'); sfx('explode-soft', { vol: .5 }); fx.shake(7);
+      const fxX = id === 'shotput' ? e.px : e.x;
+      feathers(fxX, -30, 55); look('happy', 2);
+      if (a > 2) sound.good();
+      fx.words(fxX, -140, a < .5 ? 'Down the gap' : `${a.toFixed(1)} slippers`, '#ffe27a', 32);
+      if (a > 12) joy = 2;
+    } else if (k === 'again') {
+      if (id === 'longjump') tell(`Go ${e.go}. Tap the left to run.`, 3);
+      else if (id === 'vault') tell(`Vault ${e.go} — higher bunk! Tap left to sprint.`, 3);
+      else if (id === 'dive') tell(`Dive ${e.go} — higher shelf! Tap to spring off.`, 3);
+      else if (id === 'curling') tell(`Pillow ${e.go} of 4. Tap to launch!`, 3);
+      else if (id === 'shotput') tell(`Throw ${e.go} of 3. Tap left and right to spin!`, 3);
+    } else if (k === 'vault') {
+      sfx('boing', { vol: .8 }); sfx('whoosh', { vol: .5 });
+      fx.words(e.x, -110, a > .75 ? 'Super spring!' : 'Up and over!', '#ffe27a', 28);
+      look('happy', 1);
+    } else if (k === 'twist') {
+      sfx('sparkle'); sound.chime(Math.min(8, 4 + a));
+      fx.words(e.x, -e.h - 90, 'Fancy twist!', '#ffe27a', 24); joy = 1;
+    } else if (k === 'clear') {
+      sfx('star'); sound.chime(8);
+      const cx = id === 'hurdles' ? a.x : e.x;
+      fx.burst(cx, -e.h - 20, { n: 12, colours: ['#ffe27a', '#fff'], speed: 220 });
+      fx.words(cx, -e.h - 90, id === 'vault' ? 'Cleared the bunk!' : pick(['Hop!', 'Zoom!', 'Clear!']), '#ffe27a', 26);
+      joy = 1; look('happy', .7);
+    } else if (k === 'land' && id === 'vault') {
+      sfx('squish'); feathers(e.x, -10, 35);
+      if (a) { sound.good(); joy = 1.5; }
+    } else if (k === 'splash') {
+      sfx('splash', { vol: .6 }); sfx('squish', { vol: .6 }); fx.shake(a === 0 ? 8 : 3);
+      feathers(16, 10, a === 0 ? 55 : a === 1 ? 24 : 10);
+      const msg = a === 2 ? 'Zero-Feather Entry!' : a === 1 ? 'Fluffy Entry!' : 'Giant Belly Flop!';
+      fx.words(16, -90, b > 0 ? `${msg} (${b} flip${b > 1 ? 's' : ''})` : msg, a === 2 ? '#ffe27a' : '#fff', 28);
+      if (a === 2) { sound.good(); sfx('sparkle'); joy = 2; look('happy', 1.8); }
+      else look(a === 0 ? 'dizzy' : 'wow', 1.2);
+    } else if (k === 'tock') {
+      sfx('clock-tick', { vol: .25, rate: a % 4 ? 1 : 1.4 });
+    } else if (k === 'hit') {
+      sound.chime(a.n); sfx('slide-ice', { vol: .18, rate: 1.3 });
+      hits[a.side === 'l' ? 0 : a.side === 'r' ? 1 : e.foot < 0 ? 0 : 1] = 1;
+      const [x, y] = lane(a.side === 'b' ? (e.foot < 0 ? 'l' : 'r') : a.side);
+      fx.burst(x, y, { n: b > 1 ? 14 : 6, speed: 220 });
+      fx.words(x, y - 50, b > 1 ? pick(['Lovely', 'Smooth', 'Swish']) : 'Nice', b > 1 ? '#ffe27a' : '#fff', 22);
+      if (e.twirl === 1) { sfx('sparkle'); joy = 1; }
+      look('happy', .7);
+    } else if (k === 'miss') {
+      look('wow', .5); sfx('squeak', { vol: .4 });
+    } else if (k === 'slip') {
+      sfx('felt-step', { vol: .3 });
+    } else if (k === 'star') {
+      sfx('twinkle'); sound.chime(Math.min(8, b));
+      fx.burst(-240 + (e.dist / 100) * 480, -40, { n: 12, colours: ['#ffe27a', '#fff'], speed: 200 });
+      fx.words(-240 + (e.dist / 100) * 480, -90, `+1 Cushion!`, '#ffe27a', 24);
+      joy = 1; look('happy', .7);
+    } else if (k === 'wobble') {
+      sfx('giggle'); sfx('squish', { vol: .4 }); look('dizzy', .9);
+      feathers(-240 + (e.dist / 100) * 480, 40, 20);
+      fx.words(-240 + (e.dist / 100) * 480, -20, 'Whoa! Steady!', '#fff', 26);
+    } else if (k === 'finish') {
+      sfx('applause', { vol: .6 }); sound.good(); joy = 2; look('happy', 2);
+      fx.words(id === 'hurdles' ? e.x : 0, -100, 'Finish!', '#ffe27a', 34);
+    } else if (k === 'slide') {
+      sfx('piece-slide', { vol: .7 });
+    } else if (k === 'sweep') {
+      sfx('brush-dust', { vol: .35, rate: rnd(.95, 1.2) });
+      if (e.cur) fx.burst(e.cur.x, -e.cur.y - 38, { n: 4, colours: ['#fff', '#ffe27a'], speed: 120 });
+    } else if (k === 'bump') {
+      sfx('bump', { vol: .5 });
+    } else if (k === 'ring') {
+      const msg = a < 46 ? 'Bullseye!' : a < 110 ? 'Cosy ring!' : a < 165 ? 'On the rug!' : 'Off the rug!';
+      if (a < 46) { sound.good(); sfx('sparkle'); joy = 2; } else if (a < 165) sound.chime(5); else sfx('squeak');
+      fx.words(b.x, -b.y - 50, msg, a < 46 ? '#ffe27a' : '#fff', 28);
+    } else if (k === 'open') {
+      sfx('whoosh', { vol: .4, rate: .7 });
+    } else if (k === 'button') {
+      sound.chime(e.got % 9); fx.burst(a.x, -a.h, { n: 10, shapes: ['button', 'star'], speed: 190 });
+    } else if (k === 'bonk') {
+      sfx('bump'); look('dizzy', .8); fx.shake(5);
+      const bx = id === 'glide' ? (a.now ?? 0) : id === 'hurdles' ? a.x : e.x;
+      const by = id === 'glide' ? -a.h - 40 : -70;
+      feathers(bx, by + 30, 18);
+      fx.words(bx, by, pick(['Bonk!', 'Oof!', 'Pardon me!']), '#fff', 24);
+    } else if (k === 'land' && id === 'glide') {
+      sfx('land'); sfx('squish'); feathers(e.x, -10, a < 60 ? 40 : 10); look('happy', 3);
+      fx.words(e.x, -130, a < 24 ? 'Right in the middle!' : a < 80 ? 'On the cushion' : 'On the rug', '#ffe27a', 30);
+      if (a < 80) { sound.good(); joy = 2; }
+    } else if (k === 'spin') {
+      sfx('whoosh', { vol: .3, rate: .8 + a * .8 });
+    } else if (k === 'aim') {
+      sfx('pop', { vol: .6 }); tell('Tap now to launch the bolster!', 3);
+    } else if (k === 'throw') {
+      sfx('whoosh', { vol: .8 }); sfx('boing', { vol: .6 }); look('happy', 1.2);
+    } else if (k === 'lantern') {
+      sfx('twinkle'); sound.chime(Math.min(8, 3 + e.hits));
+      fx.burst(a.x, -a.h, { n: 14, colours: ['#ffe27a', '#ff8eb0', '#fff'], speed: 240 });
+      fx.words(a.x, -a.h - 40, 'Lantern Boost!', '#ffe27a', 24); joy = 1;
+    } else if (k === 'bounce') {
+      sfx('bounce', { vol: .6 }); feathers(a, -10, 18);
+    } else if (k === 'drop') {
+      sfx('whoosh', { vol: .45 });
+    } else if (k === 'stack') {
+      sfx('piece-place', { vol: .6 }); sfx('squish', { vol: .4 });
+      const topY = -(e.blocks.length - 1) * 44 - 40;
+      if (a === 2) {
+        sound.chime(Math.min(8, 2 + e.streak)); sfx('sparkle', { vol: .5 });
+        fx.burst(e.blocks.at(-1).x, topY, { n: 12, colours: ['#ffe27a', '#fff'], speed: 200 });
+        fx.words(e.blocks.at(-1).x, topY - 40, pick(['Plump!', 'Square!', 'Cosy!']), '#ffe27a', 26);
+        joy = 1; look('happy', .8);
+      } else {
+        fx.words(e.blocks.at(-1).x, topY - 35, 'Wobbly!', '#fff', 22);
+      }
+    } else if (k === 'tumble') {
+      sfx('giggle'); sfx('squish', { vol: .5 }); look('wow', .9);
+      feathers(e.cur.x, -(e.blocks.length) * 44, 24);
+      fx.words(0, -(e.blocks.length) * 44 - 40, 'Oops, pillow overboard!', '#fff', 24);
+    } else if (k === 'catch') {
+      sfx('boing', { vol: .6, rate: rnd(.95, 1.25) });
+      sound.chime(Math.min(8, e.combo));
+      fx.burst(a.x, -56, { n: 10, colours: ['#ffe27a', '#fff'], speed: 200 });
+      if (a.kind === 'star') fx.words(a.x, -95, 'Dream Star!', '#ffe27a', 24);
+      look('happy', .6);
+    } else if (k === 'basket') {
+      sfx('power-up', { vol: .6 }); sfx('star');
+      fx.burst(e.basketX, -430, { n: 16, colours: ['#ffe27a', '#ff8eb0', '#fff'], speed: 240 });
+      fx.words(e.basketX, -470, 'Moon Swish!', '#ffe27a', 28); joy = 1.5;
+    } else if (k === 'alarm') {
+      sfx('clock', { vol: .65 }); sfx('bell-bike', { vol: .4 }); fx.shake(6);
+      look('dizzy', .9); fx.words(e.x, -95, 'Brrrriiiing!', '#ff8eb0', 26);
+    } else if (k === 'end') {
+      endT = .001; sfx('applause', { vol: .6 });
+    }
   }
 }
 
 // ---------- drawing
-const FAR = { l: -1, r: 1 }; let laneX = 200, laneY = 0, Z2 = 1; const lane = (s) => [FAR[s] * laneX, laneY];
-const pose = (k, n = .3) => { const q = P[k]; for (let i = 0; i < 6; i++) L[i] += (q[i] - L[i]) * n; }, person = (c, x, y, s = 1, o = {}) => { c.save(); c.translate(x, y); c.rotate(o.rot ?? 0); c.scale((o.sx ?? 1) * s, (o.sy ?? 1) * s); gym(c, L, { fluff, wear: set.wear, t, face, flap: o.flap ?? 0 }); c.restore(); }, shade = (c, x, y, r) => oval(c, x, y, r, r * .2, '#2a235026');
+const pose = (k, n = .3) => {
+  const q = P[k] ?? P.stand;
+  for (let i = 0; i < 6; i++) L[i] += (q[i] - L[i]) * n;
+};
+const person = (c, x, y, s = 1, o = {}) => {
+  c.save(); c.translate(x, y); c.rotate(o.rot ?? 0); c.scale((o.sx ?? 1) * s, (o.sy ?? 1) * s);
+  gym(c, L, { fluff, wear: set.wear, t, face, flap: o.flap ?? 0 });
+  c.restore();
+};
+const fluffs = (c, dt) => {
+  for (const p of puffs) {
+    p.l -= dt; p.vy += (p.vy < 40 ? 620 : 0) * dt; p.vx *= 1 - 2 * dt;
+    p.x += (p.vx + Math.sin(t * 3 + p.a) * 30) * dt; p.y += Math.min(p.vy, 60) * dt; p.a += p.s * dt;
+    c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.globalAlpha = clamp(p.l, 0, 1);
+    c.fillStyle = '#fff'; c.beginPath(); c.ellipse(0, 0, 9, 3.6, 0, 0, 7); c.fill();
+    c.strokeStyle = '#d4cce8'; c.lineWidth = 1; c.beginPath(); c.moveTo(-10, 0); c.lineTo(8, 0); c.stroke();
+    c.restore();
+  }
+  puffs = puffs.filter((p) => p.l > 0);
+};
+
 function draw(c, w, hh, dt) {
-  t += dt; if (mode === 'gym') { c.fillStyle = '#8a63d2'; c.fillRect(0, 0, w, hh); return; } if (mode === 'play') { acc += Math.min(dt, .05); while (acc >= DT) { acc -= DT; e.tick(DT); if (e.news.length) hear(); } if (endT) { endT += dt; if (endT > 1.300) judging(); } tags(); } faceT -= dt; if (faceT < 0) face = ''; if (say0 && t > say0) { tell(''); say0 = 0; } joy = Math.max(0, joy - dt); hits = hits.map((v) => Math.max(0, v - dt * 4)); fx.before(c); ({ bounce: room1, longjump: room2, skating: room3, glide: room4 })[E.id](c, w, hh, dt); fx.after(c);
-}
-const view1 = (c, w, hh, z, x, y) => { c.save(); c.translate(w / 2, hh / 2); c.scale(z, z); c.translate(-x, -y); }, fluffs = (c, dt) => { for (const p of puffs) { p.l -= dt; p.vy += (p.vy < 40 ? 620 : 0) * dt; p.vx *= 1 - 2 * dt; p.x += (p.vx + Math.sin(t * 3 + p.a) * 30) * dt; p.y += Math.min(p.vy, 60) * dt; p.a += p.s * dt; c.save(); c.translate(p.x, p.y); c.rotate(p.a); c.globalAlpha = clamp(p.l, 0, 1); oval(c, 0, 0, 9, 3.600, '#fff'); stroke(c, '#d4cce8', 1, () => { c.moveTo(-10, 0); c.lineTo(8, 0); }); c.restore(); } puffs = puffs.filter((p) => p.l > 0); };
-const audience = (c, xs, y, s) => xs.forEach((x, i) => { c.save(); c.translate(x, y); c.scale(s, s); judge(c, JUDGES[i].id, t, joy > 0 ? 1 : 0, i); c.restore(); });
-function room1(c, w, hh, dt) {
-  const z = clamp(Math.min(w / 500, hh / 720), .6, 1.300), H = hh / z, W = w / z, floor = 86, y0 = floor + (w < 600 ? 178 : 158) - H / 2; const lift = Math.max(0, e.h - (H * .64 - 160)); cam.y += (lift - cam.y) * Math.min(1, dt * 8); view1(c, w, hh, z, 0, y0 - cam.y); const l = -W / 2, r = W / 2, T = y0 - cam.y - H / 2;
-  paper(c, l, T - 10, r, floor, '#b79bea', '#c6aef0', 'stars'); c.fillStyle = '#9b7bd6'; c.fillRect(l, floor - 26, W, 26); c.fillStyle = '#e0a878'; c.fillRect(l, floor, W, 400); c.fillStyle = '#d09664'; for (let i = 0; i < 5; i++) c.fillRect(l, floor + 26 + i * 42, W, 4); oval(c, 0, floor + 32, 290, 34, '#ff9ab8'); oval(c, 0, floor + 32, 250, 26, '#ffc4d6');
-  box(c, -118, -560, 236, 210, 18, '#fff'); box(c, -106, -548, 212, 186, 10, '#23306e'); oval(c, 50, -490, 26, 26, '#ffeaa0'); oval(c, 40, -496, 23, 23, '#23306e'); for (let i = 0; i < 12; i++) oval(c, -92 + (i * i * 37 + i * 61) % 184, -536 + (i * i * 23 + i * 31) % 150, 1.500 + (i % 3), 1.500 + (i % 3), '#fff'); c.fillStyle = '#fff'; c.fillRect(-4, -548, 8, 186); for (const s of [-1, 1]) { c.fillStyle = '#ff7a9a'; c.beginPath(); c.moveTo(s * 70, -572); c.quadraticCurveTo(s * 128 + Math.sin(t) * 3, -450, s * 112, -336); c.lineTo(s * 168, -336); c.lineTo(s * 162, -572); c.fill(); } if (W > 760) { frame(c, -330, -330, 0, t); frame(c, 330, -350, 1, t); frame(c, 440, -230, 3, t); }
-  for (let i = 1; i < 14; i++) { const y = -i * 45 * 1; c.fillStyle = i % 5 ? '#ffffff70' : '#fff'; c.fillRect(-222, y - 1.500, i % 5 ? 14 : 28, 3); } const by = -(best.high ?? 0) * 45; if (best.high) { poly(c, '#ffd23a', -222, by, -196, by - 9, -196, by + 9); } poly(c, '#ff4f7a', -190, -e.best, -168, -e.best - 8, -168, -e.best + 8);
-  const js = w < 600 ? [-120, 0, 120] : [Math.min(r - 260, 330), Math.min(r - 170, 420), Math.min(r - 80, 510)]; const near = w < 600; if (!near) { box(c, js[0] - 56, floor - 30, 292, 64, 12, '#7a4ab8'); audience(c, js, floor - 38, .72); box(c, js[0] - 60, floor - 34, 300, 18, 9, '#9468dc'); }
-  c.save(); c.translate(0, 0); shade(c, 0, floor + 12, 210); bed(c, 330, e.squash); c.restore(); const d = e.squash * 34, air = !e.down; let rot = -e.a; if (e.done || e.left <= 0 && e.down) pose('cheer'); else if (e.pose) pose(e.pose, .35); else if (e.hold && e.h > 30) pose('tuck', .3); else if (!air) pose(e.flop === 2 ? 'flat' : e.flop ? 'sit' : 'stand', .4); else pose(e.v > 100 ? 'up' : 'fall', .12); const tw = e.pose === 'twirl' ? Math.cos(t * 22) : 1, hgt = 50 - L[5] * 8;
-  if (!e.down && e.v < 0 && e.h < 420) { const T2 = e.h / 420; c.globalAlpha = 1 - T2; stroke(c, e.h < 90 ? '#ffe27a' : '#fff', 6, () => c.ellipse(0, 6, 60 + T2 * 150, 15 + T2 * 30, 0, 0, 7)); c.globalAlpha = 1; } person(c, 0, -e.h - (e.flop === 2 && e.down ? 24 : hgt) + d, 1.080, { rot: e.down && e.flop === 2 ? 1.500 : rot, sx: tw * (1 + e.squash * .16 - (e.v > 300 ? .06 : 0)), sy: 1 - e.squash * .18 + (e.v > 300 ? .07 : 0), flap: clamp(-e.v / 700, -.2, 1) });
-  fluffs(c, dt); fx.draw(c, dt); c.restore();
-}
-function room2(c, w, hh, dt) {
-  const tall = hh > w, z = clamp(Math.min(w / 620, hh / 640), .56, 1.300), H = hh / z, W = w / z, tx = clamp(e.x + W * .16, W / 2 - 170, 1650 - W / 2 + 200), ty = -Math.max(0, e.h - 180) * .6 + (tall ? -70 : -60); cam.x += (tx - cam.x) * Math.min(1, dt * (e.mode === 'ready' ? 4 : 9)); cam.y += (ty - cam.y) * Math.min(1, dt * 5); view1(c, w, hh, z, cam.x, cam.y); const l = cam.x - W / 2 - 10, r = cam.x + W / 2 + 10, T = cam.y - H / 2, floor = 78;
-  paper(c, l, T, r, floor, '#ffd98a', '#ffe3a4', 'dots'); c.fillStyle = '#f0b860'; c.fillRect(l, floor - 24, W + 20, 24); c.fillStyle = '#7ab8c8'; c.fillRect(l, floor, W + 20, 700); for (let x = Math.floor(l / 60) * 60; x < r; x += 60) for (let y = 0; y < 5; y++) oval(c, x + (y & 1) * 30, floor + 28 + y * 40, 9, 6, '#8fcad8'); for (let i = Math.floor(l / 300); i < r / 300 + 1; i++) { if (i % 3 === 2) { const x = i * 300; box(c, x - 58, -240, 116, 318, [16, 16, 0, 0], '#fff'); box(c, x - 48, -230, 96, 308, [10, 10, 0, 0], '#c88a5a'); box(c, x - 34, -212, 68, 100, 6, '#b87848'); box(c, x - 34, -96, 68, 120, 6, '#b87848'); oval(c, x + 34, -66, 6, 6, '#ffd23a'); } else frame(c, i * 300, -230 - (i & 1) * 50, ((i % 4) + 4) % 4, t); }
-  for (let i = 0; i < 4; i++) { const x = 5 + i * 170 - 90; box(c, x, 0, 164, 62, 14, ['#fff', '#e8e0fa', '#fff', '#e8e0fa'][i]); box(c, x, 30, 164, 34, 12, ['#ff7a9a', '#4fb8d8', '#6cc25a', '#ff9a4a'][i]); for (let k = 0; k < 4; k++) oval(c, x + 24 + k * 38, 47, 6, 6, '#ffffff80'); } const q = 1 - clamp(Math.abs(EDGE - e.x) / 190, 0, 1); box(c, EDGE - 46, -3, 48, 10, 5, e.mode === 'run' && q > .4 ? '#ffe27a' : '#ff4f7a'); if (e.mode !== 'air' && e.mode !== 'landed') { const y = -62 + Math.sin(t * 6) * 6; poly(c, '#ff4f7a', EDGE - 38, y - 18, EDGE - 6, y - 18, EDGE - 22, y + 8); }
-  for (let j = 0; j < 3; j++) for (let i = 0; i < 26; i++) { const x = EDGE + 78 + i * 40 + (j & 1) * 20, y = -pile(x) + 24 + (2 - j) * -4 + j * 22; const dent = e.mode === 'landed' ? Math.max(0, 1 - Math.abs(x - e.x) / 70) * 22 : 0; if (x > l - 50 && x < r + 50) pillow(c, x, y + dent, 32, i * 7 + j * 5, Math.sin(i * 3 + j) * .3); } for (let i = 5; i < 30; i += 5) { const x = EDGE + i * SLIP; stroke(c, '#a86c48', 5, () => { c.moveTo(x, 40); c.lineTo(x, -pile(x) - 76); }); poly(c, ['#4fb8d8', '#6cc25a', '#ff9a4a', '#ff7a9a', '#a77be8'][i / 5 - 1], x, -pile(x) - 78, x + 44, -pile(x) - 62 + Math.sin(t * 4 + i) * 3, x, -pile(x) - 46); c.fillStyle = '#fff'; c.font = '400 17px "Bagel Fat One"'; c.textAlign = 'left'; c.fillText(i, x + 5, -pile(x) - 56); } if (best.jump) { const x = EDGE + best.jump * SLIP; c.save(); c.translate(x, -pile(x) - 34); biscuit(c, 3, 13); c.restore(); }
-  const run = e.mode === 'run', k = Math.floor(e.x / 34) % 2; if (e.mode === 'ready') pose('stand', .2); else if (run) pose(k ? 'runa' : 'runb', .45); else if (e.mode === 'air') pose(e.hold && e.flap > 0 ? 'glide' : e.vy > 0 ? 'up' : 'sit', .2); else pose('sit', .3); const y = e.mode === 'landed' ? -pile(e.x) - 16 : -e.h - 52 - (run ? Math.abs(Math.sin(e.x / 34 * 3.140)) * 9 : 0); if (e.mode !== 'air') shade(c, e.x, -1, 24); person(c, e.x, y, 1, { rot: run ? .16 : e.mode === 'air' ? clamp(-e.vy / 1400, -.2, .3) : 0, flap: e.hold && e.flap > 0 && e.mode === 'air' ? .5 + Math.sin(t * 40) * .7 : clamp(e.v / 460, 0, 1) * .8 }); if (run && e.v > 330) { c.strokeStyle = '#ffffffb0'; c.lineWidth = 4; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(e.x - 46 - i * 12, -30 - i * 22); c.lineTo(e.x - 84 - i * 12, -30 - i * 22); c.stroke(); } } fluffs(c, dt); fx.draw(c, dt); c.restore(); pads(c, w, hh, 'Run', 'Jump', run || e.mode === 'ready', run); if (run || e.mode === 'ready') meter(c, w, hh, e.v / 460);
-}
-const text = (c, s, x, y, z, col = '#fff') => { c.font = `400 ${z}px "Bagel Fat One"`; c.textAlign = 'center'; c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = z * .18; c.strokeText(s, x, y); c.fillStyle = col; c.fillText(s, x, y); };
-function pads(c, w, hh, a, b, on1, on2) { const d = Math.min(w * .25, 190); [[w / 2 - d, a, on1, '#4fb8d8', 'left'], [w / 2 + d, b, on2, '#ff6f91', 'right']].forEach(([x, s, on, col, k]) => { const down = [...press.values()].includes(k), y = hh - 74 + (down ? 5 : 0), rw = Math.min(w * .22, 130); c.globalAlpha = on ? 1 : .55; box(c, x - rw, hh - 108 + 8, rw * 2, 68, 30, '#2a235050'); box(c, x - rw, y - 34, rw * 2, 68, 30, col); c.globalAlpha = 1; text(c, s, x, y + 10, 28); }); }
-const meter = (c, w, hh, v) => { const W = Math.min(260, w * .6); box(c, w / 2 - W / 2, hh - 148, W, 20, 10, '#2a235060'); box(c, w / 2 - W / 2 + 3, hh - 145, Math.max(14, (W - 6) * clamp(v, 0, 1)), 14, 7, v > .85 ? '#ffe27a' : '#fff'); };
-function room3(c, w, hh, dt) {
-  const z = clamp(Math.min(w / 520, hh / 760), .6, 1.250), W = w / z, H = hh / z; Z2 = z; view1(c, w, hh, z, 0, 0); const l = -W / 2, T = -H / 2, hz = -H * .12; wiggle += dt * (e.run > 0 ? 190 : 110); laneX = Math.min(W * .34, 215); laneY = H / 2 - 128; const m = wiggle % 740;
-  c.save(); c.translate(-m, 0); paper(c, l, T, l + W + 750, hz, '#5fb8b0', '#70c6bc', 'stripe'); c.restore(); for (let i = -1; i < W / 370 + 2; i++) frame(c, l + i * 370 - wiggle % 370 + 100, hz - 150, Math.abs(Math.floor(wiggle / 370) + i) % 4, t); c.fillStyle = '#3f948e'; c.fillRect(l, hz - 22, W, 22); const G = c.createLinearGradient(0, hz, 0, H / 2); G.addColorStop(0, '#d99a5c'); G.addColorStop(1, '#f2c68c'); c.fillStyle = G; c.fillRect(l, hz, W, H); for (let i = -14; i < 15; i++) stroke(c, '#c4864a80', 3, () => { c.moveTo(i * 40, hz); c.lineTo(i * 110, H / 2); }); for (let i = 0; i < 6; i++) { const k = ((i / 6 + wiggle / 1400) % 1) ** 2; c.fillStyle = '#ffffff20'; c.fillRect(l, hz + k * (H / 2 - hz), W, 6 + k * 22); }
-  if (w > 760) audience(c, [W / 2 - 250, W / 2 - 160, W / 2 - 70], hz + 60, .8);
-  for (const s of ['l', 'r']) { const [x, y] = lane(s), hit = hits[s === 'l' ? 0 : 1]; const A = c.createLinearGradient(0, T + 90, 0, y); A.addColorStop(0, '#ffffff00'); A.addColorStop(1, '#ffffff50'); c.fillStyle = A; c.beginPath(); c.roundRect(x - 48, T + 60, 96, y - T, 40); c.fill(); oval(c, x, y, 48 + hit * 12, 48 + hit * 12, s === 'l' ? '#4fb8d8' : '#ff6f91'); oval(c, x, y, 38 + hit * 10, 38 + hit * 10, hit ? '#fff6c0' : '#fff'); c.globalAlpha = .28; c.save(); c.translate(x, y); c.scale(.8, .8); sock(c, s, false); c.restore(); c.globalAlpha = 1; }
-  const speed = set.easy ? 230 : 330; for (const n of e.notes) { if (n.got > 0) continue; const d = n.at - e.t; if (d > 4 || d < -.5) continue; for (const s of n.side === 'b' ? ['l', 'r'] : [n.side]) { const [x, y] = lane(s), Y = y - d * speed; if (Y < T + 40) continue; c.globalAlpha = n.got < 0 ? .3 : clamp((Y - T - 40) / 80, 0, 1); c.save(); c.translate(x, Y); c.rotate(Math.sin(t * 5 + n.at) * .12); c.scale(1.080, 1.080); sock(c, s, n.side === 'b', t); c.restore(); c.globalAlpha = 1; } }
-  const sway = e.foot * 34 * (e.run ? 1 : .4); e.x += (sway - e.x) * Math.min(1, dt * 5); const y = hz + (H / 2 - hz) * .34; pose(e.done ? 'cheer' : e.twirl > 0 ? 'twirl' : e.wob > 0 ? 'fall' : e.foot < 0 ? 'skl' : 'skr', .13); const tw = e.twirl > 0 ? Math.cos(e.twirl * 19) : 1; c.save(); c.translate(e.x, y + 112); c.scale(1, -.7); c.globalAlpha = .16; person(c, 0, 0, 1.350, { sx: tw }); c.restore(); c.globalAlpha = 1; shade(c, e.x, y + 62, 40); person(c, e.x, y - Math.abs(Math.sin(t * 3)) * 4, 1.350, { rot: e.wob > 0 ? Math.sin(t * 26) * .2 : e.x / 34 * .16, sx: tw, flap: .3 }); if (e.run >= 5) text(c, `${e.run} in a row`, 0, y - 128, 26, '#ffe27a'); fx.draw(c, dt); c.restore();
-}
-function room4(c, w, hh, dt) {
-  const z = clamp(Math.min(w / 660, hh / 760), .55, 1.200), W = w / z, H = hh / z, floor = -H / 2 + (w < 600 ? 150 : 96), ty = Math.min(floor, -e.h + H * .16); cam.y = cam.z ? cam.y + (ty - cam.y) * Math.min(1, dt * 8) : ty; cam.z = 1; view1(c, w, hh, z, 0, cam.y); const l = -W / 2, r = W / 2, T = cam.y - H / 2, B = cam.y + H / 2; paper(c, l, T, r, 40, '#7fb2ea', '#92c0f0', 'dots'); c.fillStyle = '#5c93d4'; for (const s of [-1, 1]) c.fillRect(s > 0 ? 350 : l, T, s > 0 ? r - 350 : -350 - l, H);
-  for (let i = 0; i < TALL / 350; i++) { const y = -i * 350 - 200, s = i & 1 ? 1 : -1; if (y > T - 200 && y < B + 200) { frame(c, s * 200, y, i % 4, t); c.fillStyle = '#ffffffc0'; c.font = '400 20px "Bagel Fat One"'; c.textAlign = 'center'; for (let k = 0; k < 7; k++) { const Y = y - k * 50 + 100; c.fillRect(-s * 338 - (s < 0 ? 26 : 0), Y, 26, 4); } } }
-  c.fillStyle = '#e0a878'; c.fillRect(l, 14, W, 600); c.fillStyle = '#d09664'; for (let i = 0; i < 4; i++) c.fillRect(l, 44 + i * 40, W, 4); c.fillStyle = '#fff'; c.fillRect(l, -8, W, 22); { box(c, -350, -TALL + 4, 92, TALL + 20, 10, '#a86c48'); for (let y = -TALL + 24; y < -80; y += 415) if (y < B && y > T - 420) { box(c, -342, y, 76, 395, 8, '#c98a5a'); box(c, -332, y + 14, 56, 170, 6, '#b87a4c'); box(c, -332, y + 204, 56, 170, 6, '#b87a4c'); oval(c, -276, y + 195, 6, 6, '#ffd23a'); } if (-TALL > T - 60) { box(c, -362, -TALL - 8, 440, 22, 10, '#8a5638'); poly(c, '#8a5638', -260, -TALL + 12, -120, -TALL + 12, -260, -TALL + 90); } }
-  oval(c, e.target, 16, 128, 22, '#ff9ab8'); oval(c, e.target, 14, 84, 15, '#fff'); oval(c, e.target, 9, 58, 17, '#c8385a'); oval(c, e.target, 3, 58, 17, '#ff6f91'); oval(c, e.target, 2, 11, 4, '#ffd23a'); if (e.mode !== 'down') { const y = -96 + Math.sin(t * 5) * 9; poly(c, '#ffe27a', e.target - 17, y - 18, e.target + 17, y - 18, e.target, y + 8); }
-  for (const b of e.bar) { const x = b.now ?? b.x, y = -b.h; if (y < T - 80 || y > B + 80) continue; if (b.k === 0) { stroke(c, '#ffffff90', 2, () => { c.moveTo(x, y); c.lineTo(x, y - 240); }); oval(c, x, y, 26, 26, '#ffb04a'); stroke(c, '#fff0c8', 5, () => c.ellipse(0 + x, y, 42, 11, -.3, 0, 7)); } else if (b.k === 1) { box(c, x - 46, y, 92, 14, 6, '#a86c48'); box(c, x - 32, y - 34, 14, 34, 3, '#ff7a9a'); box(c, x - 16, y - 40, 14, 40, 3, '#6cc25a'); box(c, x, y - 32, 14, 32, 3, '#ffd23a'); oval(c, x + 28, y - 12, 13, 13, '#8fd8f0'); } else { stroke(c, '#ffffff90', 2, () => { c.moveTo(x, y - 20); c.lineTo(x, y - 240); }); poly(c, '#ff6a5a', x - 38, y + 16, x - 16, y - 20, x + 16, y - 20, x + 38, y + 16); oval(c, x, y + 17, 15, 9, '#fff6c0'); } }
-  e.btn.forEach((b, i) => { if (b.got || -b.h < T - 40 || -b.h > B + 40) return; c.save(); c.translate(b.x, -b.h + Math.sin(t * 2.500 + i) * 6); c.rotate(t + i); const col = ['#ff6f91', '#ffd23a', '#6cc25a', '#ff9a4a'][i % 4]; oval(c, 0, 0, 25, 25, '#ffffff50'); oval(c, 0, 0, 19, 19, col); stroke(c, '#ffffffa0', 3, () => c.arc(0, 0, 14, 0, 7)); for (let k = 0; k < 4; k++) oval(c, Math.cos(k * 1.570 + .78) * 5.500, Math.sin(k * 1.570 + .78) * 5.500, 2.500, 2.500, INK); c.restore(); });
-  const y = -e.h - 50, o = e.mode === 'fall' ? e.open : 0; pose(e.mode === 'ready' ? 'stand' : e.mode === 'down' ? 'cheer' : o > .4 ? 'glide' : 'fall', .2); if (e.mode === 'down') shade(c, e.x, 0, 30); c.save(); c.translate(e.x, y); c.rotate(e.tilt * .28 * o); const fl = Math.sin(t * 16) * 3 * o, g = o * 46; c.fillStyle = '#d8384a'; c.beginPath(); c.moveTo(-13, -16); c.quadraticCurveTo(-22 - g, -16 - g * .5 + fl, -28 - g * 1.100, 12 - g * .2 + fl); c.quadraticCurveTo(-18 - g * .5, 22 - g * .1, -15, 44); c.lineTo(15, 44); c.quadraticCurveTo(18 + g * .5, 22 - g * .1, 28 + g * 1.100, 12 - g * .2 - fl); c.quadraticCurveTo(22 + g, -16 - g * .5 - fl, 13, -16); c.fill(); for (const s of [-1, 1]) for (let i = 1; i < 4; i++) oval(c, s * (16 + g * .28 * i), 2 - g * .06 * i + (i & 1) * 9, 4, 4, '#ffb0ba'); c.restore(); person(c, e.x, y, 1.050, { rot: e.dizzy > 0 ? Math.sin(t * 20) * .5 : e.tilt * .28 * o, flap: clamp(-e.vh / 420, 0, 1) }); fluffs(c, dt); fx.draw(c, dt); c.restore(); if (e.mode === 'ready') text(c, 'Tap to step off', w / 2, hh * .74, 30, '#ffe27a');
+  t += dt;
+  if (mode === 'gym') { c.fillStyle = '#8a63d2'; c.fillRect(0, 0, w, hh); return; }
+  if (mode === 'play') {
+    acc += Math.min(dt, .05);
+    while (acc >= DT) { acc -= DT; e.tick(DT); if (e.news.length) hear(); }
+    if (endT) { endT += dt; if (endT > 1.3) judging(); }
+    tags();
+  }
+  faceT -= dt; if (faceT < 0) face = '';
+  if (say0 && t > say0) { tell(''); say0 = 0; }
+  joy = Math.max(0, joy - dt);
+  hits = hits.map((v) => Math.max(0, v - dt * 4));
+  fx.before(c);
+  Object.assign(roomCtx, { c, w, hh, dt, t, e, E, set, best, cam, L, face, joy, hits, press, puffs, fx, fluff, pose, person, fluffs });
+  ROOMS[E.id](roomCtx);
+  fx.after(c);
 }
 
-// ---------- the judges
+// ---------- the judges & ceremony
 let toys = [];
 function judging() {
-  mode = 'judge'; endT = 0; top.hidden = say.hidden = moves.hidden = true; panel.hidden = false; const J = e.judge(), sum = J.reduce((a, b) => a + b, 0), m = medal(sum), was = biscuits(), old = got[E.id] ?? 0; if (m > old) { got[E.id] = m; save.set('got', got); } if (E.id === 'bounce') best.high = Math.max(best.high ?? 0, e.best / 45); if (E.id === 'longjump') best.jump = Math.max(best.jump ?? 0, ...e.jumps); best[E.id] = Math.max(best[E.id] ?? 0, sum); save.set('best', best); if (fest) fest.total += sum; const fresh = Object.keys(OUTFITS).filter((o) => OUTFITS[o][1] > was && can(o));
-  toys = JUDGES.map((q, i) => ({ q, n: J[i], cv: h('canvas', { width: 480, height: 500 }), up: 0, in: false })); const total = h('div', { class: 'total' }), row = h('div', { class: 'row', style: 'justify-content:center;visibility:hidden' }), my = E, bench = h('div', { class: 'bench' }, toys.map((k) => (k.el = h('div', { class: 'toy' }, k.cv, h('b', k.q.name), h('div', { class: 'q' }, pick(k.n >= 8 ? k.q.up : k.n >= 5 ? k.q.mid : k.q.low)))))); panel.replaceChildren(h('div', h('h1', E.name), bench, total, row)); sfx('drum-roll');
-  toys.forEach((k, i) => setTimeout(() => { if (mode !== 'judge' || E !== my) return; k.in = true; k.el.classList.add('in'); sfx('flip-card'); sound.chime(Math.round(k.n) - 1); }, 700 + i * (calm ? 500 : 850)));
-  setTimeout(() => { if (mode !== 'judge' || E !== my) return; const cv = h('canvas', { width: 168, height: 168 }), c = cv.getContext('2d'); c.scale(2, 2); c.translate(42, 40); biscuit(c, m, 34); total.replaceChildren(cv, h('div', `${sum} out of 30`, h('div', { style: 'font:700 1.1rem/1.3 var(--plain)' }, `${MEDALS[m]}. ${m > 2 ? 'The best biscuit there is.' : `${(m > 1 ? 25 : 17) - sum} more points for a ${MEDALS[m + 1]}.`}`), fresh.length > 0 && h('div', { style: 'font:700 1.1rem/1.3 var(--plain);color:#ffe27a' }, `New pyjamas: ${fresh.map((o) => OUTFITS[o][0]).join(', ')}`))); if (m > 1) { sound.win(); sfx('applause'); } else sound.good(); row.style.visibility = ''; const i = EVENTS.indexOf(E); row.replaceChildren(...(fest ? [button(i < 3 ? `Next: ${EVENTS[i + 1].name}` : 'To the ceremony', () => (i < 3 ? begin(EVENTS[i + 1]) : ceremony()), { class: 'btn big' })] : [button('Again', () => begin(E), { class: 'btn big' }), button('Back to the bedroom', bedroom, { class: 'btn soft' })])); }, 900 + 3 * (calm ? 500 : 850));
+  mode = 'judge'; endT = 0; top.hidden = say.hidden = moves.hidden = true; panel.hidden = false;
+  const J = e.judge(), sum = J.reduce((a, b) => a + b, 0), m = medal(sum);
+  const was = biscuits(), old = got[E.id] ?? 0;
+  if (m > old) { got[E.id] = m; save.set('got', got); }
+  if (E.id === 'bounce') best.high = Math.max(best.high ?? 0, e.best / 45);
+  if (E.id === 'longjump' && e.jumps.length) best.jump = Math.max(best.jump ?? 0, ...e.jumps);
+  best[E.id] = Math.max(best[E.id] ?? 0, sum);
+  save.set('best', best);
+  if (fest) fest.total += sum;
+  const fresh = Object.keys(OUTFITS).filter((o) => OUTFITS[o][1] > was && can(o));
+  const panelJudges = E.judges.map((id) => JUDGE_MAP[id]);
+  toys = panelJudges.map((q, i) => ({ q, n: J[i], cv: h('canvas', { width: 480, height: 500 }), up: 0, in: false }));
+  const total = h('div', { class: 'total' });
+  const row = h('div', { class: 'row', style: 'justify-content:center;visibility:hidden' });
+  const my = E;
+  const bench = h('div', { class: 'bench' }, toys.map((k) => (
+    k.el = h('div', { class: 'toy' }, k.cv, h('b', k.q.name), h('div', { class: 'q' }, pick(k.n >= 8 ? k.q.up : k.n >= 5 ? k.q.mid : k.q.low)))
+  )));
+  panel.replaceChildren(h('div', h('h1', E.name), bench, total, row));
+  sfx('drum-roll');
+  toys.forEach((k, i) => setTimeout(() => {
+    if (mode !== 'judge' || E !== my) return;
+    k.in = true; k.el.classList.add('in'); sfx('flip-card'); sound.chime(Math.round(k.n) - 1);
+  }, 700 + i * (calm ? 500 : 850)));
+  setTimeout(() => {
+    if (mode !== 'judge' || E !== my) return;
+    const cv = h('canvas', { width: 168, height: 168 }), c = cv.getContext('2d');
+    c.scale(2, 2); c.translate(42, 40); biscuit(c, m, 34);
+    total.replaceChildren(cv, h('div',
+      `${sum} out of 30`,
+      h('div', { style: 'font:700 1.05rem/1.3 var(--plain)' }, `${MEDALS[m]}. ${m > 2 ? 'The best biscuit there is.' : `${(m > 1 ? 25 : 17) - sum} more points for a ${MEDALS[m + 1]}.`}`),
+      fresh.length > 0 && h('div', { style: 'font:700 1.05rem/1.3 var(--plain);color:#ffe27a' }, `New pyjamas: ${fresh.map((o) => OUTFITS[o][0]).join(', ')}`),
+    ));
+    if (m > 1) { sound.win(); sfx('applause'); } else sound.good();
+    row.style.visibility = '';
+    if (fest) {
+      const nextIdx = fest.idx + 1;
+      const more = nextIdx < fest.cup.ids.length;
+      row.replaceChildren(button(
+        more ? `Next (${nextIdx + 1}/${fest.cup.ids.length}): ${EVENT_MAP[fest.cup.ids[nextIdx]].name}` : 'To the ceremony',
+        () => {
+          if (more) { fest.idx = nextIdx; begin(EVENT_MAP[fest.cup.ids[nextIdx]]); }
+          else ceremony();
+        },
+        { class: 'btn big' },
+      ));
+    } else {
+      row.replaceChildren(
+        button('Again', () => begin(E), { class: 'btn big' }),
+        button('Back to the bedroom', bedroom, { class: 'btn soft' }),
+      );
+    }
+  }, 900 + 3 * (calm ? 500 : 850));
 }
+
 async function ceremony() {
-  mode = 'end'; const n = fest.total, top3 = n > (best.all ?? 0), cv = h('canvas', { width: 800, height: 560, style: 'width:min(560px,96%);height:auto' }), was = biscuits(), m = n >= 100 ? 3 : n >= 68 ? 2 : 1; got.all = Math.max(got.all ?? 0, m); save.set('got', got); if (top3) { best.all = n; save.set('best', best); } toys = [{ podium: true, cv, m }]; const fresh = Object.keys(OUTFITS).filter((o) => OUTFITS[o][1] > was && can(o)); panel.replaceChildren(h('div', h('h1', 'The ceremony'), cv, h('div', { class: 'total' }, h('div', `${n} out of 120`, h('div', { style: 'font:700 1.1rem/1.3 var(--plain)' }, top3 ? 'Your best yet. Mind the crumbs.' : 'Please do not eat the medal until after the song.'), fresh.length > 0 && h('div', { style: 'font:700 1.1rem/1.3 var(--plain);color:#ffe27a' }, `New pyjamas: ${fresh.map((o) => OUTFITS[o][0]).join(', ')}`))), h('div', { class: 'row', style: 'justify-content:center' }, button('Back to the bedroom', bedroom, { class: 'btn big' })))); sfx('applause'); sound.win(); fest = null; score('mattress-olympics', Math.round(n));
+  mode = 'end';
+  const cup = fest.cup, n = fest.total, saveKey = cup.id === 'all' ? 'all' : `cup_${cup.id}`;
+  const top3 = n > (best[saveKey] ?? 0);
+  const cv = h('canvas', { width: 800, height: 560, style: 'width:min(560px,96%);height:auto' });
+  const was = biscuits();
+  const ratio = n / cup.max;
+  const m = ratio >= .82 ? 3 : ratio >= .56 ? 2 : 1;
+  got[saveKey] = Math.max(got[saveKey] ?? 0, m); save.set('got', got);
+  if (top3) { best[saveKey] = n; save.set('best', best); }
+  toys = [{ podium: true, cv, m, jL: cup.id === 'air' ? 'boom' : cup.id === 'balance' ? 'barnaby' : 'ted', jR: cup.id === 'dream' ? 'pip' : cup.id === 'balance' ? 'biscuit' : 'olly' }];
+  const fresh = Object.keys(OUTFITS).filter((o) => OUTFITS[o][1] > was && can(o));
+  panel.replaceChildren(h('div',
+    h('h1', `${cup.name} Ceremony`),
+    cv,
+    h('div', { class: 'total' }, h('div',
+      `${n} out of ${cup.max}`,
+      h('div', { style: 'font:700 1.05rem/1.3 var(--plain)' }, top3 ? 'Your best yet. Mind the crumbs.' : 'Please do not eat the medal until after the song.'),
+      fresh.length > 0 && h('div', { style: 'font:700 1.05rem/1.3 var(--plain);color:#ffe27a' }, `New pyjamas: ${fresh.map((o) => OUTFITS[o][0]).join(', ')}`),
+    )),
+    h('div', { class: 'row', style: 'justify-content:center' }, button('Back to the bedroom', bedroom, { class: 'btn big' })),
+  ));
+  sfx('applause'); sound.win(); fest = null;
+  score('mattress-olympics', Math.round(n));
 }
+
 setInterval(() => {
-  if (document.hidden) return; if (mode === 'gym') { for (const [c, k] of pics) k(c); return; } if (mode !== 'judge' && mode !== 'end') return;
-  for (const k of toys) { const c = k.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, k.cv.width, k.cv.height); if (k.podium) { c.translate(400, 470); [[0, 150, '#ffd23a'], [-190, 96, '#dfe6f2'], [190, 66, '#e8a86a']].forEach(([x, y, f]) => { box(c, x - 90, -y, 180, y + 60, 14, f); box(c, x - 90, -y, 180, 18, 9, '#ffffff80'); }); c.save(); c.translate(-190, -110); c.scale(1.300, 1.300); judge(c, 'ted', t, 1); c.restore(); c.save(); c.translate(190, -92); c.scale(1.300, 1.300); judge(c, 'olly', t, 1, 2); c.restore(); pose('cheer', .2); person(c, 0, -245 - Math.abs(Math.sin(t * 5)) * 22, 1.800, { flap: .3 }); c.save(); c.translate(0, -205 - Math.abs(Math.sin(t * 5)) * 22); biscuit(c, k.m, 25); c.restore(); continue; } k.up += ((k.in ? 1 : 0) - k.up) * .2; c.translate(240, 440); c.scale(2.050, 2.050); judge(c, k.q.id, t, k.in && k.n >= 8 ? 1 : 0, k.n); if (k.up > .03) { const y = -128 - k.up * 38 + (k.q.id === 'olly' ? 26 : 0), s = Math.min(1, k.up * 1.200); c.save(); c.translate(0, y + 30 - (k.q.id === 'ted' ? 6 : 0)); c.scale(s, s); c.rotate(Math.sin(t * 2 + k.n) * .05); box(c, -36, -33, 72, 60, 12, '#2a235040'); box(c, -36, -37, 72, 60, 12, '#fff'); c.fillStyle = '#ff4f7a'; c.font = '400 40px "Bagel Fat One"'; c.textAlign = 'center'; c.fillText(String(k.n), 0, 8); c.restore(); } }
+  if (document.hidden) return;
+  if (mode === 'gym') { for (const [c, k] of pics) k(c); return; }
+  if (mode !== 'judge' && mode !== 'end') return;
+  for (const k of toys) {
+    const c = k.cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, k.cv.width, k.cv.height);
+    if (k.podium) {
+      c.translate(400, 470);
+      [[0, 150, '#ffd23a'], [-190, 96, '#dfe6f2'], [190, 66, '#e8a86a']].forEach(([x, y, f]) => {
+        box(c, x - 90, -y, 180, y + 60, 14, f); box(c, x - 90, -y, 180, 18, 9, '#ffffff80');
+      });
+      c.save(); c.translate(-190, -110); c.scale(1.3, 1.3); judge(c, k.jL ?? 'ted', t, 1); c.restore();
+      c.save(); c.translate(190, -92); c.scale(1.3, 1.3); judge(c, k.jR ?? 'olly', t, 1, 2); c.restore();
+      pose('cheer', .2);
+      person(c, 0, -245 - Math.abs(Math.sin(t * 5)) * 22, 1.8, { flap: .3 });
+      c.save(); c.translate(0, -205 - Math.abs(Math.sin(t * 5)) * 22); biscuit(c, k.m, 25); c.restore();
+      continue;
+    }
+    k.up += ((k.in ? 1 : 0) - k.up) * .2;
+    c.translate(240, 440); c.scale(2.05, 2.05);
+    judge(c, k.q.id, t, k.in && k.n >= 8 ? 1 : 0, k.n);
+    if (k.up > .03) {
+      const y = -128 - k.up * 38 + (k.q.id === 'olly' ? 26 : 0), s = Math.min(1, k.up * 1.2);
+      c.save(); c.translate(0, y + 30 - (k.q.id === 'ted' ? 6 : 0)); c.scale(s, s); c.rotate(Math.sin(t * 2 + k.n) * .05);
+      box(c, -36, -33, 72, 60, 12, '#2a235040'); box(c, -36, -37, 72, 60, 12, '#fff');
+      c.fillStyle = '#ff4f7a'; c.font = '400 40px "Bagel Fat One"'; c.textAlign = 'center';
+      c.fillText(String(k.n), 0, 8); c.restore();
+    }
+  }
 }, 33);
 
-// ---------- hands
-const main = $('#main'), view = h('div', { class: 'full' }), tagEl = h('div', { class: 'tags' }), top = h('div', { class: 'top', hidden: true }, tagEl, button('Stop', () => { fest = null; bedroom(); })), say = h('div', { class: 'say', role: 'status' }), moves = h('div', { class: 'moves', hidden: true }), panel = h('div', { class: 'panel', hidden: true }), gymEl = h('div', { class: 'gym' }); main.append(view); S = stage(view, draw); view.append(top, say, moves, panel, gymEl);
-const mini = (k, z = 1, wear = set.wear) => { const cv = h('canvas', { width: 160, height: 160 }), c = cv.getContext('2d'); c.translate(80, 92); c.scale(1.250 * z, 1.250 * z); gym(c, P[k], { fluff, wear, face: 'happy' }); return cv; };
-const buildMoves = () => moves.replaceChildren(...POSES.map((k, i) => h('button', { type: 'button', class: 'move', onpointerdown: (ev) => { ev.preventDefault(); if (mode === 'play') e.press(i); }, onclick: (ev) => { if (ev.detail === 0 && mode === 'play') e.press(i); } }, mini(k), ['Star', 'Teapot', 'Twirl'][i])));
-const at = (ev) => { const r = S.canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }, side = (ev) => (at(ev)[0] < S.w / 2 ? 'left' : 'right'), aim = (ev) => { if (E.id === 'glide') { const z = clamp(Math.min(S.w / 660, S.h / 760), .55, 1.200); e.aim = (at(ev)[0] - S.w / 2) / z; } };
-S.canvas.addEventListener('pointerdown', (ev) => { if (mode !== 'play') return; ev.preventDefault(); S.canvas.setPointerCapture(ev.pointerId); const k = side(ev); press.set(ev.pointerId, k); aim(ev); e.press(k); }); S.canvas.addEventListener('pointermove', (ev) => { if (press.has(ev.pointerId) && mode === 'play') aim(ev); }); for (const n of ['pointerup', 'pointercancel']) S.canvas.addEventListener(n, (ev) => { if (!press.delete(ev.pointerId)) return; e.aim = null; const k = [...press.values()].at(-1); if (!k) e.let(); });
-const KEY = { ArrowLeft: 'left', ArrowRight: 'right', a: 'left', d: 'right', ' ': 'space', 1: 0, 2: 1, 3: 2, ArrowUp: 0, ArrowDown: 1 }; addEventListener('keydown', (ev) => { let k = KEY[ev.key]; if (k === undefined || mode !== 'play' || ev.target.closest?.('button') && ev.key === ' ') return; ev.preventDefault(); if (ev.repeat) return; if (k === 'space') k = E.id === 'longjump' ? 'right' : E.id === 'bounce' ? 2 : 'left'; press.set('k' + ev.key, k); e.press(k); }); addEventListener('keyup', (ev) => { if (press.delete('k' + ev.key) && !press.size) e.let(); });
+// ---------- hands (pointer + touch + keyboard)
+const main = $('#main'), view = h('div', { class: 'full' }), tagEl = h('div', { class: 'tags' });
+const top = h('div', { class: 'top', hidden: true }, tagEl, button('Stop', () => { fest = null; bedroom(); }));
+const say = h('div', { class: 'say', role: 'status' }), moves = h('div', { class: 'moves', hidden: true });
+const panel = h('div', { class: 'panel', hidden: true }), gymEl = h('div', { class: 'gym' });
+main.append(view); S = stage(view, draw); view.append(top, say, moves, panel, gymEl);
+
+const mini = (k, z = 1, wear = set.wear) => {
+  const cv = h('canvas', { width: 160, height: 160 }), c = cv.getContext('2d');
+  c.translate(80, 92); c.scale(1.25 * z, 1.25 * z);
+  gym(c, P[k] ?? P.stand, { fluff, wear, face: 'happy' });
+  return cv;
+};
+
+const buildMoves = () => moves.replaceChildren(...POSES.map((k, i) => h('button', {
+  type: 'button', class: 'move', title: `${POSE_LABELS[i]} (key ${i + 1})`,
+  onpointerdown: (ev) => { ev.preventDefault(); if (mode === 'play') e.press(i); },
+  onclick: (ev) => { if (ev.detail === 0 && mode === 'play') e.press(i); },
+}, mini(k, .92), h('span', POSE_LABELS[i]))));
+
+const at = (ev) => { const r = S.canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
+const side = (ev) => (at(ev)[0] < S.w / 2 ? 'left' : 'right');
+const aim = (ev) => {
+  if (E.id === 'glide' || E.id === 'catch' || E.id === 'balance') {
+    const baseW = E.id === 'balance' ? 560 : E.id === 'catch' ? 620 : 660;
+    const z = clamp(Math.min(S.w / baseW, S.h / 760), .55, 1.2);
+    e.aim = (at(ev)[0] - S.w / 2) / z;
+  }
+};
+
+S.canvas.addEventListener('pointerdown', (ev) => {
+  if (mode !== 'play') return;
+  ev.preventDefault(); S.canvas.setPointerCapture(ev.pointerId);
+  const k = side(ev); press.set(ev.pointerId, k); aim(ev); e.press(k);
+});
+S.canvas.addEventListener('pointermove', (ev) => { if (press.has(ev.pointerId) && mode === 'play') aim(ev); });
+for (const n of ['pointerup', 'pointercancel']) {
+  S.canvas.addEventListener(n, (ev) => {
+    if (!press.delete(ev.pointerId)) return;
+    if ('aim' in e) e.aim = null;
+    const k = [...press.values()].at(-1);
+    if (!k) e.let();
+  });
+}
+
+const KEY = {
+  ArrowLeft: 'left', ArrowRight: 'right', a: 'left', A: 'left', d: 'right', D: 'right',
+  ' ': 'space', ArrowUp: 'up', ArrowDown: 1,
+  1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8,
+};
+addEventListener('keydown', (ev) => {
+  let k = KEY[ev.key];
+  if (k === undefined || mode !== 'play' || (ev.target.closest?.('button') && ev.key === ' ')) return;
+  ev.preventDefault(); if (ev.repeat) return;
+  if (k === 'up') k = (E.id === 'hurdles' || E.id === 'longjump' || E.id === 'vault') ? 'right' : 0;
+  else if (k === 'space') k = (E.id === 'longjump' || E.id === 'vault' || E.id === 'hurdles') ? 'right' : E.id === 'bounce' ? 2 : 'space';
+  press.set('k' + ev.key, k); e.press(k);
+});
+addEventListener('keyup', (ev) => { if (press.delete('k' + ev.key) && !press.size) e.let(); });
 
 // ---------- the bedroom
 let pics = [];
-function bedroom() {
-  mode = 'gym'; fest = null; gymEl.hidden = false; panel.hidden = top.hidden = say.hidden = moves.hidden = true; pics = []; buildMoves(); const n = biscuits(), meCv = h('canvas', { class: 'me', width: 600, height: 460 }); pics.push([meCv.getContext('2d'), (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 600, 460); c.translate(300, 290); const K = ['stand', 'star', 'teapot', 'cheer', 'skl'][Math.floor(Math.abs(t) / 1.800) % 5]; pose(K, .15); shade(c, 0, 128, 70); person(c, 0, Math.sin(t * 3) * 4 - 10, 2.700, { flap: .1 }); }]);
-  const art = { bounce: (c) => { c.fillStyle = '#b79bea'; c.fillRect(0, 0, 600, 300); c.save(); c.translate(300, 236); c.scale(.95, .95); const s = Math.abs(Math.sin(t * 2.600)); bed(c, 330, Math.max(0, .3 - s) * 3); c.restore(); c.save(); c.translate(300, 190 - s * 96); c.rotate(Math.floor(t * 2.600 / 3.140) % 3 === 2 ? t * 5.200 : 0); gym(c, P[s > .6 ? 'star' : 'up'], { fluff, wear: set.wear, t, face: 'happy' }); c.restore(); }, longjump: (c) => { c.fillStyle = '#ffd98a'; c.fillRect(0, 0, 600, 300); c.fillStyle = '#7ab8c8'; c.fillRect(0, 252, 600, 60); box(c, -20, 190, 190, 70, 14, '#fff'); box(c, -20, 220, 190, 40, 12, '#ff7a9a'); for (let j = 0; j < 2; j++) for (let i = 0; i < 8; i++) pillow(c, 330 + i * 40 + j * 18, 216 + j * 28, 32, i * 7 + j * 5, Math.sin(i * 3) * .3); const k = (t * .55) % 1.300, q = Math.min(1, k); c.save(); c.translate(130 + q * 300, 150 - Math.sin(q * 3.140) * 80 + q * 14); gym(c, P[q < 1 ? 'glide' : 'sit'], { fluff, wear: set.wear, t, face: 'happy', flap: .6 + Math.sin(t * 30) * .4 }); c.restore(); }, skating: (c) => { c.fillStyle = '#5fb8b0'; c.fillRect(0, 0, 600, 160); c.fillStyle = '#e8b478'; c.fillRect(0, 160, 600, 150); const f = Math.floor(t * 1.500) % 2; for (const [s, x] of [['l', 110], ['r', 490]]) { oval(c, x, 236, 42, 42, s === 'l' ? '#4fb8d8' : '#ff6f91'); oval(c, x, 236, 33, 33, '#fff'); c.save(); c.translate(x, 236 - (1 - ((t * 1.500 + (s === 'l' ? 0 : 1)) % 2) / 2) * 260); sock(c, s); c.restore(); } shade(c, 300, 262, 40); c.save(); c.translate(300 + (f ? 22 : -22), 190); c.scale(1.200, 1.200); gym(c, P[f ? 'skr' : 'skl'], { fluff, wear: set.wear, t, face: 'happy', flap: .3 }); c.restore(); }, glide: (c) => { c.fillStyle = '#7fb2ea'; c.fillRect(0, 0, 600, 300); c.fillStyle = '#e0a878'; c.fillRect(0, 262, 600, 50); oval(c, 420, 262, 90, 16, '#ff9ab8'); oval(c, 420, 254, 48, 14, '#ff6f91'); const q = (t * .3) % 1, x = 160 + q * 240 + Math.sin(t * 2) * 16, y = 40 + q * 150; c.save(); c.translate(x, y); c.scale(.9, .9); poly(c, '#d8384a', -12, -16, -74, 4 + Math.sin(t * 14) * 4, -14, 44, 14, 44, 74, 4 - Math.sin(t * 14) * 4, 12, -16); gym(c, P.glide, { fluff, wear: set.wear, t, face: 'happy', flap: .8 }); c.restore(); } };
-  const tile = (ev) => { const cv = h('canvas', { class: 'pic', width: 600, height: 300 }), k = art[ev.id]; pics.push([cv.getContext('2d'), k]); cv.style.objectFit = 'cover'; const b = h('canvas', { class: 'bis', width: 128, height: 128 }), c = b.getContext('2d'); c.translate(64, 60); if (got[ev.id]) biscuit(c, got[ev.id], 50); return h('button', { type: 'button', class: 'ev', onclick: () => begin(ev) }, cv, h('h2', ev.name), h('p', best[ev.id] ? `Best: ${best[ev.id]} out of 30` : ev.say), b); };
-  gymEl.replaceChildren(h('div', h('h1', 'Mattress Olympics'), h('div', { class: 'robe' }, meCv, h('div', { class: 'seg' }, [[true, 'Gentle'], [false, 'Bouncy']].map(([v, s]) => h('button', { type: 'button', 'aria-pressed': String(set.easy === v), onclick: () => { set.easy = v; keepSet(); bedroom(); } }, s))), h('h2', 'Pyjamas'), h('div', { class: 'wear' }, Object.entries(OUTFITS).map(([o, q]) => h('button', { type: 'button', 'aria-label': q[0], title: q[0], class: can(o) ? '' : 'shut', 'aria-pressed': String(set.wear === o), onclick: () => { if (!can(o)) return toast(`${q[1] - n} more biscuit ${q[1] - n === 1 ? 'point' : 'points'} for ${q[0]}.`); set.wear = o; keepSet(); sfx('zip'); bedroom(); } }, mini('stand', .9, o), !can(o) && h('em', String(q[1])))))), h('div', { class: 'evs' }, h('button', { type: 'button', class: 'all', onclick: () => { fest = { total: 0 }; begin(EVENTS[0]); } }, 'The whole Olympics', h('small', best.all ? `All four events and a ceremony. Your best is ${best.all} out of 120.` : 'All four events, one after another, and then a ceremony.')), EVENTS.map(tile))));
+function startCup(cup) {
+  fest = { cup, idx: 0, total: 0 };
+  begin(EVENT_MAP[cup.ids[0]]);
 }
+
+function bedroom() {
+  mode = 'gym'; fest = null; gymEl.hidden = false; panel.hidden = top.hidden = say.hidden = moves.hidden = true;
+  pics = []; buildMoves();
+  const n = biscuits();
+  const unlockedCount = Object.keys(OUTFITS).filter(can).length;
+  const eventsWon = EVENTS.filter((ev) => got[ev.id]).length;
+  const meCv = h('canvas', { class: 'me', width: 600, height: 420 });
+  const demoPoses = ['stand', 'star', 'teapot', 'splits', 'hero', 'flamingo', 'crown', 'cheer', 'skl'];
+  pics.push([meCv.getContext('2d'), (c) => {
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 600, 420); c.translate(300, 265);
+    const K = demoPoses[Math.floor(Math.abs(t) / 1.7) % demoPoses.length];
+    pose(K, .15); shade(c, 0, 120, 68);
+    person(c, 0, Math.sin(t * 3) * 4 - 8, 2.55, { flap: .1 });
+  }]);
+
+  const tile = (ev) => {
+    const cv = h('canvas', { class: 'pic', width: 600, height: 300 });
+    const k = PREVIEWS[ev.id];
+    pics.push([cv.getContext('2d'), (c) => k(c, t, fluff, set)]);
+    cv.style.objectFit = 'cover';
+    const b = h('canvas', { class: 'bis', width: 128, height: 128 }), c = b.getContext('2d');
+    c.translate(64, 60); if (got[ev.id]) biscuit(c, got[ev.id], 50);
+    return h('button', { type: 'button', class: 'ev', onclick: () => begin(ev) },
+      cv,
+      h('h2', ev.name),
+      h('p', best[ev.id] ? `Best: ${best[ev.id]} / 30` : ev.say),
+      b,
+    );
+  };
+
+  const tabDefs = [
+    ['all', `All (${EVENTS.length})`],
+    ['air', 'Air (4)'],
+    ['balance', 'Balance (4)'],
+    ['dream', 'Dream (4)'],
+  ];
+  const shownEvents = set.tab === 'all' ? EVENTS : EVENTS.filter((ev) => ev.cup === set.tab);
+  const wholeCup = CUPS.find((c) => c.id === 'all');
+  const wingCups = CUPS.filter((c) => c.id !== 'all');
+
+  gymEl.replaceChildren(h('div',
+    h('div', { class: 'hdr' },
+      h('h1', 'Mattress Olympics'),
+      h('div', { class: 'stats' }, `${n} biscuit${n === 1 ? '' : 's'} · ${eventsWon}/${EVENTS.length} events`),
+    ),
+    h('div', { class: 'robe' },
+      meCv,
+      h('div', { class: 'seg' }, [[true, 'Gentle'], [false, 'Bouncy']].map(([v, s]) => h('button', {
+        type: 'button', 'aria-pressed': String(set.easy === v),
+        onclick: () => { set.easy = v; keepSet(); sfx('tap'); bedroom(); },
+      }, s))),
+      h('div', { class: 'sec-hd' }, h('h2', 'Pyjamas'), h('span', `${unlockedCount}/${Object.keys(OUTFITS).length}`)),
+      h('div', { class: 'wear' }, Object.entries(OUTFITS).map(([o, q]) => h('button', {
+        type: 'button', 'aria-label': q[0], title: `${q[0]}${can(o) ? '' : ` (${q[1]} biscuits)`}`,
+        class: can(o) ? '' : 'shut', 'aria-pressed': String(set.wear === o),
+        onclick: () => {
+          if (!can(o)) return toast(`${q[1] - n} more biscuit ${q[1] - n === 1 ? 'point' : 'points'} for ${q[0]}.`);
+          set.wear = o; keepSet(); sfx('zip'); bedroom();
+        },
+      }, mini('stand', .9, o), !can(o) && h('em', String(q[1]))))),
+      h('div', { class: 'sec-hd' }, h('h2', 'Bed Quilt'), h('span', QUILTS[set.quilt][0])),
+      h('div', { class: 'quilts' }, Object.entries(QUILTS).map(([qk, qv]) => h('button', {
+        type: 'button', 'aria-label': qv[0], title: qv[0], 'aria-pressed': String(set.quilt === qk),
+        style: `background:linear-gradient(135deg,${qv[1]} 55%,${qv[2]} 55%)`,
+        onclick: () => { set.quilt = qk; keepSet(); sfx('pop'); bedroom(); },
+      }))),
+    ),
+    h('div', { class: 'evcol' },
+      h('div', { class: 'cups' },
+        h('button', { type: 'button', class: 'all', onclick: () => startCup(wholeCup) },
+          'The Whole Mattress Olympics',
+          h('small', best.all ? `All 12 events & ceremony · Best: ${best.all} / ${wholeCup.max}` : 'All 12 bedtime events, one after another, and then the grand ceremony!'),
+        ),
+        h('div', { class: 'cup-row' }, wingCups.map((cup) => {
+          const bk = `cup_${cup.id}`;
+          return h('button', { type: 'button', class: `cup c-${cup.id}`, onclick: () => startCup(cup) },
+            h('strong', cup.short),
+            h('small', best[bk] ? `Best ${best[bk]}/${cup.max}` : '4 events'),
+          );
+        })),
+      ),
+      h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Event wings' }, tabDefs.map(([id, label]) => h('button', {
+        type: 'button', role: 'tab', 'aria-selected': String(set.tab === id),
+        onclick: () => { set.tab = id; keepSet(); sfx('tap'); bedroom(); },
+      }, label))),
+      h('div', { class: 'evs' }, shownEvents.map(tile)),
+    ),
+  ));
+}
+
 bedroom();

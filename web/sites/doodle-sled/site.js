@@ -88,10 +88,18 @@ const wipe = () => { run = null; home = null; undo = []; trail = []; show = 0; }
 const leave = () => { if (!play) return; play = null; ({ lines, things, made } = mine); wipe(); kit(); fit(); say(); label(); };
 function start_job(i) { if (!play) mine = { lines, things, made }; play = { i, ...JOBS[i] }; lines = []; things = []; wipe(); kit(); fit(); told(); label(); sfx('open'); }
 const grid = (list) => h('div', { class: 'grid' }, list), card = (name, ls, ths, f, won) => h('button', { type: 'button', class: won ? 'won' : '', onclick: f }, sketch(ls, ths), name);
-function jobs() { const box = modal('Puzzles', h('p', done.size ? `You have finished ${done.size} of ${JOBS.length}.` : 'Hills that somebody forgot to finish. Draw what is missing, and get the bunny to the flag.'), grid(JOBS.map((q, i) => card(`${i + 1}. ${q.name}`, q.lines, q.things, () => { box.close(); start_job(i); }, done.has(i))))); }
+const HILL_SETS = ['Classic', 'Stunts', 'Grand Runs'], JOB_SETS = ['Warm-Up', 'Tricky', 'Master'];
+function paged(items, sets, render, count) {
+  let page = 0; const bar = h('div', { class: 'tabs', role: 'tablist' }), body = h('div');
+  const draw = () => {
+    bar.replaceChildren(...sets.map((s, p) => { const n = count?.(p); return h('button', { type: 'button', class: 'tab', role: 'tab', 'aria-selected': String(p === page), onclick: () => { page = p; sound.tick(); draw(); } }, `${s} (${p * 10 + 1}–${Math.min(items.length, (p + 1) * 10)})`, n !== undefined ? h('em', `${n}/10`) : ''); }));
+    body.replaceChildren(grid(items.slice(page * 10, (page + 1) * 10).map((q, k) => render(q, page * 10 + k))));
+  }; draw(); return [bar, body];
+}
+function jobs() { const box = modal('Puzzles', h('p', done.size ? `You have finished ${done.size} of ${JOBS.length}.` : 'Hills that somebody forgot to finish. Draw what is missing, and get the bunny to the flag.'), ...paged(JOBS, JOB_SETS, (q, i) => card(`${i + 1}. ${q.name}`, q.lines, q.things, () => { box.close(); start_job(i); }, done.has(i)), (p) => JOBS.slice(p * 10, (p + 1) * 10).filter((_, k) => done.has(p * 10 + k)).length)); }
 function hills() {
   const use = (ls, ths, name) => { leave(); mark(); lines = copy(ls); things = copy(ths); run = home = null; trail = []; undo.splice(0, undo.length - 1); made = { id: null, title: '' }; box.close(); fit(); label(); tell(); say(name, name === 'A clean page' ? 'Draw a hill under the sled, then press Go.' : 'Press Go. Then change anything you like.'); sfx('flip-card'); };
-  const box = modal('Hills', h('p', 'Your own hill goes away when you pick a new one, unless you keep it. Undo brings it back too.'), h('div', { class: 'row' }, button('Open one of mine', async () => { box.close(); const m = await open('sled'); if (m) load(m); }), button('A clean page', () => use([[0, 0, 160, 40, 'line']], [], 'A clean page'), { class: 'btn soft' })), grid(HILLS.map((q) => card(q.name, q.lines, q.things, () => use(q.lines, q.things, q.name)))));
+  const box = modal('Hills', h('p', 'Your own hill goes away when you pick a new one, unless you keep it. Undo brings it back too.'), h('div', { class: 'row' }, button('Open one of mine', async () => { box.close(); const m = await open('sled'); if (m) load(m); }), button('A clean page', () => use([[0, 0, 160, 40, 'line']], [], 'A clean page'), { class: 'btn soft' })), ...paged(HILLS, HILL_SETS, (q, i) => card(`${i + 1}. ${q.name}`, q.lines, q.things, () => use(q.lines, q.things, q.name))));
 }
 const load = (m) => { leave(); lines = m.data.lines; things = m.data.things ?? []; made = { id: m.mine ? m.id : null, title: m.title }; wipe(); label(); fit(); say(m.title); };
 const back = button('Undo', () => { if (!undo.length) return toast('Nothing to undo yet.'); [lines, things] = undo.pop(); sfx('undo'); tell(); }, { class: 'btn soft' }), rest = h('div', { class: 'acts' }), tray = h('div', { class: 'tray tools' }, h('div', { class: 'pens' }, pens), rest);

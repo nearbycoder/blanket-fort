@@ -1,7 +1,9 @@
-// The whole adventure as a list of things that can happen, each only once. A thing is used up only by the one step that needs it,
-// so there is no way to waste anything, and no way to get stuck.
+// Three full 5-room escape adventures, each a list of steps that happen once.
+// A thing is used up only by the step that needs it, so there is no way to waste anything or get stuck.
+import { TALE2, TALE3 } from './tales.js';
 export const ROOMS = ['coats', 'tailor', 'kitchen', 'glass', 'clock'];
-export const ITEMS = { worm: 'a glow-worm', brolly: 'an umbrella', key: 'a brass key', needle: 'a needle', thread: 'a ball of thread', threaded: 'a needle with thread in it', buttons: 'three gold buttons', pull: 'the handle of a zip', jug: 'an empty jug', water: 'a jug of water', tea: 'a tin of tea', cup: 'a teacup', brew: 'a nice cup of tea', ladder: 'a rope ladder', mirror: 'a mirror', seed: 'a moon seed', can: 'an empty watering can', rain: 'a full watering can', leafkey: 'a leaf-shaped key', winder: 'a winding key', cog: 'a brass cog' };
+const TALE1_ITEMS = { worm: 'a glow-worm', brolly: 'an umbrella', key: 'a brass key', needle: 'a needle', thread: 'a ball of thread', threaded: 'a needle with thread in it', buttons: 'three gold buttons', pull: 'the handle of a zip', jug: 'an empty jug', water: 'a jug of water', tea: 'a tin of tea', cup: 'a teacup', brew: 'a nice cup of tea', ladder: 'a rope ladder', mirror: 'a mirror', seed: 'a moon seed', can: 'an empty watering can', rain: 'a full watering can', leafkey: 'a leaf-shaped key', winder: 'a winding key', cog: 'a brass cog' };
+export const ITEMS = { ...TALE1_ITEMS, ...TALE2.items, ...TALE3.items };
 // at: what you tap. need: what you must be holding. after: steps that must come first. code: a lock to crack. wait: what is said if you are not ready.
 export const STEPS = [
   { id: 'pocket', room: 0, at: 'red', give: 'worm', snd: 'zip', say: 'Something is glowing in the pocket. It is a glow-worm, fast asleep.', hint: ['One of the coats has a glowing pocket.', 'Tap the red coat.'] },
@@ -45,21 +47,64 @@ export const STEPS = [
   { id: 'wind', room: 4, at: 'works', need: 'winder', after: ['cog'], snd: 'clock-tick', say: 'Tick. Tock. Tick. The big clock shakes off its dust, and somebody in the little house wakes up.', wait: 'It needs winding. There is a square hole for a winding key.', hint: ['The clock wants winding. Was there a winding key with the frog?', 'Tap the winding key in your bag, then the big clock. If you have not got it, copy the frog\'s tune in the glasshouse.'] },
   { id: 'door4', room: 4, at: 'door', code: 'hour', after: ['wind'], door: true, snd: 'unlock', say: 'The little clock chimes, and the last door opens. You know that carpet.', wait: 'A door with a clock instead of a handle. Its hand is stuck, and so is the big clock.', hint: ['The last door wants to know what time it is. The cuckoo knows.', 'Tap the cuckoo and count the cuckoos. Then set the little clock on the door.'] },
 ];
+
+const TALE1 = {
+  id: 0,
+  title: 'The Coat Wardrobe',
+  blurb: 'Behind the winter coats: a tiny mouse tailor, an upside-down kitchen, a night glasshouse, and a quiet clock tower.',
+  badge: '#8a4a30',
+  rooms: ROOMS,
+  place: ['The coats', 'The tailor\'s room', 'The upside-down kitchen', 'The glasshouse at night', 'The clock tower'],
+  arrive: ['It is very dark, and it smells of coats. Hello, I am Mothilda. I live in here. Something is glowing over there.', 'Somebody very small has been sewing.', 'Oh dear. Everything has fallen up.', 'Hush. The flowers are practising.', 'Nothing is ticking. Clocks are not supposed to be this quiet.'],
+  rest: { red: 'A red coat with an empty pocket. Sorry, little pocket.', lantern: 'The glow-worm waves. It is reading.', hook: 'Just a hook now.', hedgehog: 'The hedgehog is fine, thank you. It has lots left.', basket: 'More wool. I nibbled a bit. Only a bit.', drawers: 'The drawer is empty, apart from a very small moth, who is my cousin.', dummy: 'The smartest waistcoat I have ever wanted to eat.', mouse: '"Lovely work," says the tailor. "Do you do trousers?"', tap: 'Plip. Plip. Up it goes.', larder: 'An apple and a cabbage, both on the ceiling.', kettle: 'The kettle hums a little tune.', bat: '"Perfect," says the cook, and drinks it upside down.', stand: 'The mirror is holding the moonlight very carefully.', flower: 'It smells of pears and midnight.', pot: 'What a tall plant. It was a seed a minute ago.', pond: 'The pond is full of stars. You put one back.', chest: 'Empty, and proud of it.', works: 'Tick, says the clock. Tock, it adds.' },
+  mothAt: [[58, 20], [37, 41], [62, 82], [46, 26], [64, 90]],
+  lockText: {
+    spools: ['Four coloured locks', 'Tap a circle to change its colour.'],
+    note: ['Three numbers', 'Tap a number to change it.'],
+    stars: ['Four pictures', 'Tap a picture to change it.'],
+    hour: ['What time is it?', 'Tap the clock to move its hand.'],
+  },
+  codeKinds: { spools: 'colour', note: 'number', stars: 'shape', hour: 'hour' },
+  tuneCode: 'tune',
+  skyCode: 'stars',
+  hourCode: 'hour',
+  windStep: 'wind',
+  frogStep: 'frog',
+  lampStep: 'lamp',
+  noteMsg: 'It is a number, written upside down. Or perhaps you are.',
+  frogDone: '"Ribbit," says the frog, which means thank you.',
+  frogHint: 'The frog hums four notes. Watch which flowers light up.',
+  cuckooSleep: 'Fast asleep. It only wakes up when the big clock is going.',
+  cuckooAsk: 'Count the cuckoos.',
+  cuckooWord: 'Cuckoo. ',
+  skyTitle: 'Through the telescope',
+  skyDesc: 'Four things in the sky, all in a row.',
+  endSay: '"There you are," says Hanger. "I looked everywhere. You were gone for four whole minutes."',
+  items: TALE1_ITEMS,
+  steps: STEPS,
+  socks: [[0, 232, 512, 60, .9], [0, 684, 84, 170, .8], [0, 978, 300, 0, .8], [1, 118, 536, 80, .9], [1, 640, 92, 10, .75], [1, 962, 508, -20, .9], [2, 40, 474, 200, .8], [2, 566, 70, 180, .85], [2, 716, 452, 180, .8], [3, 40, 250, 20, .8], [3, 556, 530, 80, .85], [3, 760, 128, 160, .75], [4, 250, 76, 5, .75], [4, 360, 528, 70, .85], [4, 818, 176, 20, .8]],
+  makeCodes(mix) {
+    return { spools: mix(4, [0, 1, 2, 3, 4], true), note: mix(3, [2, 3, 4, 5, 7], true), tune: mix(4, [0, 1, 2, 3]), stars: mix(4, [0, 1, 2, 3, 4], true), hour: mix(1, [3, 4, 5, 6, 7, 8]) };
+  },
+};
+
+export const TALES = [TALE1, TALE2, TALE3];
 export const COLOURS = ['#e2453f', '#ffc22e', '#3fae5a', '#3d8be0', '#b061d6'], SHAPES = ['moon', 'star', 'planet', 'comet', 'sun'];
-export const HOLDS = { spools: [4, 5], note: [3, 10], stars: [4, 5], hour: [1, 12] };
-export function fresh(R = Math.random) {
+export const HOLDS = { spools: [4, 5], note: [3, 10], stars: [4, 5], hour: [1, 12], paints: [4, 5], books: [3, 10], constel: [4, 5], belfry: [1, 12], wings: [4, 5], pipes: [3, 10], botany: [4, 5], sundial: [1, 12] };
+export function fresh(R = Math.random, tale = 0) {
   const mix = (n, from, up) => { const o = []; while (o.length < n) { const v = from[Math.floor(R() * from.length)]; if (o[o.length - 1] !== v && !(up && o.includes(v))) o.push(v); } return o; };
-  return { room: 0, done: [], bag: [], codes: { spools: mix(4, [0, 1, 2, 3, 4], true), note: mix(3, [2, 3, 4, 5, 7], true), tune: mix(4, [0, 1, 2, 3]), stars: mix(4, [0, 1, 2, 3, 4], true), hour: mix(1, [3, 4, 5, 6, 7, 8]) } };
+  return { tale, room: 0, done: [], bag: [], codes: TALES[tale].makeCodes(mix) };
 }
+const stepsOf = (s) => TALES[s.tale ?? 0].steps;
 const ready = (s, r) => !s.done.includes(r.id) && (r.after ?? []).every((a) => s.done.includes(a)), take = (s, i) => { s.bag.splice(s.bag.indexOf(i), 1); };
 export const reach = (s) => { let n = 0; while (n < 4 && s.done.includes(`door${n}`)) n++; return n; }, over = (s) => s.done.includes('door4');
 function fire(s, r) { if (r.need) take(s, r.need); r.mix?.forEach((i) => take(s, i)); if (r.give) s.bag.push(r.give); s.done.push(r.id); return { step: r, say: r.say }; }
 /** Tap a thing, perhaps holding something. Says what happened: a step done, a lock to crack, or just some words. */
 export function tap(s, at, held) {
-  const here = STEPS.filter((r) => r.room === s.room && r.at === at && !r.mix && ready(s, r)), r = here.find((q) => q.need && q.need === held && s.bag.includes(held)) ?? here.find((q) => !q.need && !q.tune); if (held && !(r && r.need === held)) { if (r && !r.need && !r.code) return fire(s, r); return { no: true, say: here[0]?.wait }; }
-  if (r?.code) return { code: r.code, step: r }; if (r) return fire(s, r); const w = here[0] ?? STEPS.find((q) => q.room === s.room && q.at === at && !s.done.includes(q.id)); return { say: w?.wait };
+  const S = stepsOf(s), here = S.filter((r) => r.room === s.room && r.at === at && !r.mix && ready(s, r)), r = here.find((q) => q.need && q.need === held && s.bag.includes(held)) ?? here.find((q) => !q.need && !q.tune); if (held && !(r && r.need === held)) { if (r && !r.need && !r.code) return fire(s, r); return { no: true, say: here[0]?.wait }; }
+  if (r?.code) return { code: r.code, step: r }; if (r) return fire(s, r); const w = here[0] ?? S.find((q) => q.room === s.room && q.at === at && !s.done.includes(q.id)); return { say: w?.wait };
 }
-export function mix(s, a, b) { const r = STEPS.find((q) => q.mix && q.mix.includes(a) && q.mix.includes(b) && a !== b && ready(s, q) && s.bag.includes(a) && s.bag.includes(b)); return r ? fire(s, r) : { no: true }; }
-export function crack(s, name, tried) { const r = STEPS.find((q) => (q.code === name || q.tune === name) && ready(s, q)); return r && r.room === s.room && tried.join() === s.codes[name].join() ? fire(s, r) : null; }
+export function mix(s, a, b) { const r = stepsOf(s).find((q) => q.mix && q.mix.includes(a) && q.mix.includes(b) && a !== b && ready(s, q) && s.bag.includes(a) && s.bag.includes(b)); return r ? fire(s, r) : { no: true }; }
+export function crack(s, name, tried) { const r = stepsOf(s).find((q) => (q.code === name || q.tune === name) && ready(s, q)); return r && r.room === s.room && tried.join() === s.codes[name].join() ? fire(s, r) : null; }
 /** The next useful thing to do, starting with the room you are standing in. */
-export function next(s) { const can = STEPS.filter((r) => r.room <= reach(s) && ready(s, r) && (!r.need || s.bag.includes(r.need)) && (!r.mix || r.mix.every((i) => s.bag.includes(i)))); return can.find((r) => r.room === s.room && !r.door) ?? can.find((r) => r.room === s.room) ?? can[0]; }
+export function next(s) { const can = stepsOf(s).filter((r) => r.room <= reach(s) && ready(s, r) && (!r.need || s.bag.includes(r.need)) && (!r.mix || r.mix.every((i) => s.bag.includes(i)))); return can.find((r) => r.room === s.room && !r.door) ?? can.find((r) => r.room === s.room) ?? can[0]; }

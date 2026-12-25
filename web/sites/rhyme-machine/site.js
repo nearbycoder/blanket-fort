@@ -1,10 +1,10 @@
 import { h, $, $$, ready, button, iconButton, save, keep, open, api, sound, say, canSay, rnd, pick, shuffle, clamp, calm, toast, party } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { bunny } from '/shared/art.js';
-import { FAMILIES, HEROES, OPEN, MIDDLE, END, LIMERICKS, SHORT, FINISH, LETTERS } from './verses.js';
+import { FAMILIES, HEROES, OPEN, MIDDLE, END, ABAB_PACKS, ABBA_PACKS, TRIPLET_PACKS, LIMERICKS, SHORT, FINISH, LETTERS } from './verses.js';
 import { machine, lever, bottle } from './machine.js';
 const me = (await ready)?.me, wait = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 60) : ms));
-const S = await save.get('machine', { made: 0, aloud: true, name: '', draft: [] }), keepIt = () => save.set('machine', S);
+const S = await save.get('machine', { made: 0, aloud: true, name: '', draft: [], scheme: 'mix' }), keepIt = () => save.set('machine', S);
 const last = (s) => (s.toLowerCase().replace(/[’']/g, '\'').match(/[a-z'-]+/g) ?? []).at(-1)?.replace(/^[-']+|[-']+$/g, '') ?? '', family = (word) => FAMILIES.find((f) => f.some((x) => x.toLowerCase() === word)), cap = (s) => s[0].toUpperCase() + s.slice(1), an = (s) => s.replace(/\ba (?=[aeiou])/g, 'an ').replace(/\bA (?=[aeiou])/g, 'An ');
 const works = h('div', { class: 'works' }), box = h('div', { class: 'boiler', svg: machine }), slip = h('div', { class: 'slip' }), levers = h('div', { class: 'levers' }), room = h('div', { class: 'full factory' }, works, slip); works.append(box, levers); $('#main').append(room); $('.port', box).innerHTML = bunny({ fluff: '#ffe0a8', ears: 'one', wears: 'goggles' }).replace('<svg', '<svg x="262" y="196" width="116" height="116"');
 let run = 0, poem = null, busy = false;
@@ -15,24 +15,47 @@ async function chug(ms = 1300) { busy = true; const mine = ++run; works.classLis
 setInterval(() => { if (!document.hidden && !calm && !$('.show')) steam(1); }, 1500);
 const paper = (...x) => { slip.replaceChildren(h('div', { class: 'sheet' }, ...x.flat().filter(Boolean))); slip.scrollTop = 0; slip.classList.remove('out'); void slip.offsetWidth; slip.classList.add('out'); };
 
-// ---------- making verses
+// ---------- making verses (4 rhyme schemes: AABB couplets, ABAB criss-cross, ABBA sandwich, AAA triplets)
+const SCHEMES = [
+  { id: 'mix', label: 'Mix' },
+  { id: 'aabb', label: 'AABB' },
+  { id: 'abab', label: 'ABAB' },
+  { id: 'abba', label: 'ABBA' },
+  { id: 'aaa', label: 'AAA' },
+];
 const key = (b) => FAMILIES.indexOf(family(last(b[0][0].replace('{H}', 'x'))) ?? family(last(b[1][0]))), couplet = (set, hero, not = []) => { const b = pick(set.filter((q) => !not.includes(key(q)))) ?? pick(set); return { set, k: key(b), lines: [pick(b[0]), pick(b[1])].map((l) => an(l.replaceAll('{H}', hero))) }; };
-function silly() { const hero = pick(HEROES), parts = [], used = () => parts.map((p) => p.k); parts.push(couplet(OPEN, hero)); parts.push(couplet(MIDDLE, hero, used())); if (Math.random() < .55) parts.push(couplet(MIDDLE, hero, used())); parts.push(couplet(END, hero, used())); return { kind: 'silly', title: `The ${cap(hero)}`, hero, parts, lines: parts.flatMap((p) => p.lines) }; }
+const packStanza = (packs, hero, notIdx = []) => { const idx = pick(packs.map((_, i) => i).filter((i) => !notIdx.includes(i))) ?? 0; return { idx, packs, lines: packs[idx].map((l) => an(l.replaceAll('{H}', hero))) }; };
+function silly(wantScheme = S.scheme || 'mix') {
+  const hero = pick(HEROES), scheme = wantScheme === 'mix' ? pick(['aabb', 'abab', 'abba', 'aaa']) : wantScheme;
+  if (scheme === 'aabb') {
+    const parts = [], used = () => parts.map((p) => p.k);
+    parts.push(couplet(OPEN, hero)); parts.push(couplet(MIDDLE, hero, used()));
+    if (Math.random() < .55) parts.push(couplet(MIDDLE, hero, used()));
+    parts.push(couplet(END, hero, used()));
+    return { kind: 'silly', scheme, title: `The ${cap(hero)}`, hero, parts, lines: parts.flatMap((p) => p.lines) };
+  }
+  const bank = scheme === 'abab' ? ABAB_PACKS : scheme === 'abba' ? ABBA_PACKS : TRIPLET_PACKS;
+  const parts = [];
+  parts.push(packStanza(bank, hero));
+  parts.push(packStanza(bank, hero, parts.map((p) => p.idx)));
+  return { kind: 'silly', scheme, title: `The ${cap(hero)}`, hero, parts, lines: parts.flatMap((p) => p.lines) };
+}
 function limerick() { const b = pick(LIMERICKS), k = family(last(b[0][0])), first = pick(b[0]), used = new Set([last(first)]), get = (list) => { const l = pick(list.filter((x) => !used.has(last(x)))) ?? pick(list); used.add(last(l)); return l; }, two = get(b[1]), short = pick(SHORT.filter((s) => family(last(s[0])) !== k)), five = get(b[2]); return { kind: 'limerick', title: limerickTitle(first), lines: [first, two, short[0], short[1], five] }; }
 const letters = (name) => name.normalize('NFD').replace(/[^a-z]/gi, '').toUpperCase().slice(0, 12);
 function acrostic(name) { const used = new Set(); return { kind: 'name', title: name, lines: [...letters(name)].map((c) => { const l = pick(LETTERS[c].filter((x) => !used.has(x))) ?? pick(LETTERS[c]); used.add(l); return l; }) }; }
 
 // ---------- showing one on the paper
 async function show(p, print = true) {
-  poem = p; const mine = run, list = h('div', { class: `poem ${p.kind}` }), swap = p.kind === 'silly' || p.kind === 'limerick' || p.kind === 'name';
+  poem = p; const mine = run, list = h('div', { class: `poem ${p.kind}${p.scheme ? ` sc-${p.scheme}` : ''}` }), swap = p.kind === 'silly' || p.kind === 'limerick' || p.kind === 'name';
   const row = (l, i) => h(swap ? 'button' : 'div', { class: `line${p.kind === 'limerick' && (i === 2 || i === 3) ? ' in' : ''}`, type: swap ? 'button' : null, 'aria-label': swap ? `${l} Tap to swap.` : null, onclick: swap ? () => { if (!busy) change(i); } : null }, p.kind === 'name' ? [h('b', { class: 'big' }, l[0]), l.slice(1)] : tint(l, i, p)), tools = h('div', { class: 'row tools' });
-  paper(h('h2', p.title), list, tools); if (print) for (let i = 0; i < p.lines.length; i++) { if (run !== mine || poem !== p) return; list.append(row(p.lines[i], i)); sfx('type-key', { vol: .6, rate: 1 + i * .05 }); slip.scrollTop = 1e4; await wait(330); } else list.append(...p.lines.map(row)); if (poem !== p || run !== mine) return;
+  const schemeBar = p.kind === 'silly' ? h('div', { class: 'schemes', role: 'group', 'aria-label': 'Rhyme scheme' }, h('small', 'Scheme:'), ...SCHEMES.map((sc) => h('button', { type: 'button', class: `btn soft chip${(S.scheme || 'mix') === sc.id ? ' on' : ''}`, 'aria-pressed': String((S.scheme || 'mix') === sc.id), onclick: async () => { if (busy) return; S.scheme = sc.id; keepIt(); sfx('click-switch'); if (await chug(650)) show(silly(sc.id)); } }, sc.label))) : null;
+  paper(h('h2', p.title, p.scheme ? h('small', ` · ${p.scheme.toUpperCase()}`) : null), schemeBar, list, tools); if (print) for (let i = 0; i < p.lines.length; i++) { if (run !== mine || poem !== p) return; list.append(row(p.lines[i], i)); sfx('type-key', { vol: .6, rate: 1 + i * .05 }); slip.scrollTop = 1e4; await wait(330); } else list.append(...p.lines.map(row)); if (poem !== p || run !== mine) return;
   tools.append(button('Perform it', () => perform(p), { class: 'btn big' }), button('Keep it', store, { class: 'btn soft' })); if (swap) tools.after(h('p', { class: 'tip' }, 'Tap any line to swap it for another.')); else tools.append(button('Change it', () => own(p.lines), { class: 'btn soft' }));
   if (print) { S.made++; keepIt(); sound.good(); } slip.scrollTop = 1e4;
-  function change(i) { sfx('piece-slide'); const old = p.lines[i]; if (p.kind === 'name') { const o = LETTERS[old[0].toUpperCase()].filter((x) => !p.lines.includes(x)); if (o.length) p.lines[i] = pick(o); } else if (p.kind === 'silly') { let n = 0; for (const q of p.parts) { if (i < n + q.lines.length) { let c; let t = 0; do c = couplet(q.set, p.hero, p.parts.filter((z) => z !== q).map((z) => z.k)); while (c.lines.join() === q.lines.join() && t++ < 9); Object.assign(q, c); break; } n += q.lines.length; } p.lines = p.parts.flatMap((q) => q.lines); } else { const b = LIMERICKS.find((x) => x.flat().includes(p.lines[0])); if (i === 2 || i === 3) { const s = pick(SHORT.filter((x) => family(last(x[0])) !== family(last(p.lines[0])) && x[0] !== p.lines[2])); p.lines[2] = s[0]; p.lines[3] = s[1]; } else { const at = i === 4 ? 2 : i, rest = [0, 1, 4].filter((k) => k !== i).map((k) => last(p.lines[k])), o = b[at].filter((x) => x !== old && !rest.includes(last(x))); if (o.length) p.lines[i] = pick(o); if (i === 0) p.title = limerickTitle(p.lines[0]); } }
-    $('h2', slip).textContent = p.title; list.replaceChildren(...p.lines.map(row)); $$('.line', list).forEach((el, k) => { if (p.lines[k] !== undefined && (k === i || p.kind !== 'name')) el.classList.add('new'); }); steam(2); }
+  function change(i) { sfx('piece-slide'); const old = p.lines[i]; if (p.kind === 'name') { const o = LETTERS[old[0].toUpperCase()].filter((x) => !p.lines.includes(x)); if (o.length) p.lines[i] = pick(o); } else if (p.kind === 'silly') { let n = 0; for (const q of p.parts) { if (i < n + q.lines.length) { if (q.packs) { const usedIdx = p.parts.map((z) => z.idx); Object.assign(q, packStanza(q.packs, p.hero, usedIdx)); } else { let c; let t = 0; do c = couplet(q.set, p.hero, p.parts.filter((z) => z !== q).map((z) => z.k)); while (c.lines.join() === q.lines.join() && t++ < 9); Object.assign(q, c); } break; } n += q.lines.length; } p.lines = p.parts.flatMap((q) => q.lines); } else { const b = LIMERICKS.find((x) => x.flat().includes(p.lines[0])); if (i === 2 || i === 3) { const s = pick(SHORT.filter((x) => family(last(x[0])) !== family(last(p.lines[0])) && x[0] !== p.lines[2])); p.lines[2] = s[0]; p.lines[3] = s[1]; } else { const at = i === 4 ? 2 : i, rest = [0, 1, 4].filter((k) => k !== i).map((k) => last(p.lines[k])), o = b[at].filter((x) => x !== old && !rest.includes(last(x))); if (o.length) p.lines[i] = pick(o); if (i === 0) p.title = limerickTitle(p.lines[0]); } }
+    $('h2', slip).replaceChildren(p.title, p.scheme ? h('small', ` · ${p.scheme.toUpperCase()}`) : ''); list.replaceChildren(...p.lines.map(row)); $$('.line', list).forEach((el, k) => { if (p.lines[k] !== undefined && (k === i || p.kind !== 'name')) el.classList.add('new'); }); steam(2); }
 }
-const limerickTitle = (l) => l.replace(/^There once was an? /, 'The ').replace(/ (called|who|with|on|in) .*/, '').replace(/\b[a-z]/g, (c) => c.toUpperCase());
+const limerickTitle = (l) => l.replace(/^There once was an? /, 'The ').replace(/ (called|named|who|with|on|in|quite) .*/, '').replace(/\b[a-z]/g, (c) => c.toUpperCase());
 const INK = ['#d8452a', '#2a7ac8', '#2f9a4a', '#a848b8', '#c87a10', '#16888a']; // lines that rhyme end in the same colour
 function colour(i, p) { const fs = p.lines.map((l) => family(last(l)) ?? last(l)), seen = [...new Set(fs)]; return INK[seen.indexOf(fs[i]) % INK.length]; }
 function tint(l, i, p) { const m = /^(.*?)([\w'’-]+)([^\w]*)$/.exec(l); return m ? [m[1], h('b', { style: `color:${colour(i, p)}` }, m[2]), m[3]] : l; }
@@ -63,15 +86,22 @@ function popper() {
 function finish() {
   run++; poem = null; const qs = shuffle(FINISH).slice(0, 4), lines = [], sheet = h('div', { class: 'poem' }), ask = h('div', { class: 'picks' }), tip = h('p', { class: 'tip', role: 'status' }, 'Pick a word for the gap. More than one will do.'); let i = 0;
   const next = () => { const q = qs[i]; if (!q) { const p = { kind: 'finish', title: 'Bits and Bobs', lines }; return show(p, false).then(() => { S.made++; keepIt(); sound.win(); }); }
-    const gap = h('span', { class: 'gap' }, '?'); sheet.replaceChildren(h('div', { class: 'line' }, q.a), h('div', { class: 'line' }, `${q.b} `, gap, '.')); ask.replaceChildren(...shuffle([...q.good, q.bad]).map((w) => h('button', { type: 'button', class: 'btn cog', onclick: (e) => { if (gap.classList.contains('in')) return; if (q.good.includes(w)) { gap.textContent = w; gap.classList.add('in'); lines.push(q.a, `${q.b} ${w}.`); sfx('piece-place'); sound.good(); steam(4); tip.textContent = pick(['Lovely. It clicks.', 'That runs like oil.', 'Perfect. What a picture.', 'The cogs like that one.']); if (S.aloud && canSay) { say.last = ''; say(`${q.a} ${q.b} ${w}.`); } i++; const mine = run; setTimeout(() => { if (mine === run && sheet.isConnected) next(); }, calm ? 500 : 2300); } else { sfx('bumper'); works.classList.remove('jolt'); void works.offsetWidth; works.classList.add('jolt'); steam(3); e.currentTarget.classList.add('clonk'); tip.textContent = `Clonk. It makes sense, but ${w} does not rhyme with ${last(q.a)}.`; } } }, w))); $('h2 small', slip).textContent = ` ${i + 1} of ${qs.length}`; if (S.aloud && canSay && i) return; };
+    const gap = h('span', { class: 'gap' }, '?'); sheet.replaceChildren(h('div', { class: 'line' }, q.a), h('div', { class: 'line' }, `${q.b} `, gap, '.')); ask.replaceChildren(...shuffle([...q.good, q.bad]).map((w) => h('button', { type: 'button', class: 'btn cog', onclick: (e) => { if (gap.classList.contains('in')) return; if (q.good.includes(w)) { gap.textContent = w; gap.classList.add('in'); lines.push(q.a, `${q.b} ${w}.`); sfx('piece-place'); sound.good(); steam(4); tip.textContent = pick(['Lovely. It clicks.', 'That runs like oil.', 'Perfect. What a picture.', 'The cogs like that one.', 'Smooth as custard!', 'Pure poetry power!']); if (S.aloud && canSay) { say.last = ''; say(`${q.a} ${q.b} ${w}.`); } i++; const mine = run; setTimeout(() => { if (mine === run && sheet.isConnected) next(); }, calm ? 500 : 2300); } else { sfx('bumper'); works.classList.remove('jolt'); void works.offsetWidth; works.classList.add('jolt'); steam(3); e.currentTarget.classList.add('clonk'); tip.textContent = `Clonk. It makes sense, but ${w} does not rhyme with ${last(q.a)}.`; } } }, w))); $('h2 small', slip).textContent = ` ${i + 1} of ${qs.length}`; if (S.aloud && canSay && i) return; };
   paper(h('div', { class: 'row top' }, h('h2', 'Finish the line', h('small')), canSay && iconButton('speak', 'Read this to me', () => { const q = qs[i]; if (q) { say.last = ''; say(`${q.a} ${q.b}, what?`); } }, { class: 'btn round soft' })), sheet, ask, tip); next();
 }
 
 // ---------- lever four: a poem out of a name
 function naming() { run++; poem = null; const i = h('input', { type: 'text', maxlength: 12, value: S.name || me?.name || '', 'aria-label': 'A name', placeholder: 'A name' }), go = async () => { const n = i.value.trim(); if (!letters(n)) { toast('It needs a name with some letters in it.'); i.focus(); return; } S.name = n; keepIt(); if (await chug()) show(acrostic(n)); }; i.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }); paper(h('h2', 'Whose name shall we use?'), i, h('div', { class: 'row' }, button('Pull', go, { class: 'btn big' })), h('p', { class: 'tip' }, 'Yours, a friend\'s, your cat\'s. Every letter gets a line.')); }
 
-// ---------- lever six: your own words, with rhymes on tap
-const STARTS = ['There was a pickle in my shoe', 'I saw a sheep up in a tree', 'At night my teddy likes to dance', 'My nose is very fond of cheese', 'The rain came down inside the house', 'A crocodile sat on my bed', 'I made a rocket out of cake', 'Nobody knows about my goat'];
+// ---------- lever six: your own words, with rhymes on tap (24 starters — 3× the original 8)
+const STARTS = [
+  'There was a pickle in my shoe', 'I saw a sheep up in a tree', 'At night my teddy likes to dance', 'My nose is very fond of cheese',
+  'The rain came down inside the house', 'A crocodile sat on my bed', 'I made a rocket out of cake', 'Nobody knows about my goat',
+  'A penguin waddled down the hall', 'I found a dragon in a pot', 'My granny sailed a wooden boat', 'A tiny mouse fell in the snow',
+  'I packed a rainbow in my bag', 'A cheeky badger wore my hat', 'The moon came tapping at the door', 'A jellyfish was playing drums',
+  'I taught a frog to ride a bike', 'A walrus bounced into the park', 'My slipper zoomed off into space', 'A puffin poured a cup of tea',
+  'I hid a trumpet in the sand', 'A hedgehog climbed a grassy hill', 'The kettle started singing loud', 'A robot balanced on a star',
+];
 function own(lines = S.draft, f = null) {
   run++; poem = null; const n = clamp(lines.length + (lines.length < 4 ? 4 - lines.length : 0), 4, 12), list = h('div', { class: 'own' }), chips = h('div', { class: 'chips' }), tip = h('p', { class: 'tip' }); let at = null;
   const add = (v = '') => { const i = h('input', { type: 'text', maxlength: 80, value: v, 'aria-label': `Line ${list.children.length + 1}`, placeholder: list.children.length ? '' : 'Write a line here' }); i.addEventListener('focus', () => { at = i; help(); }); i.addEventListener('input', () => { S.draft = read(); help(); }); i.addEventListener('change', keepIt); i.addEventListener('keydown', (e) => { sfx('type-key', { vol: .3 }); if (e.key === 'Enter') { const nx = i.nextSibling ?? (list.children.length < 12 ? add() : null); nx?.focus(); } }); list.append(i); return i; }, read = () => $$('input', list).map((x) => x.value.trim()).filter(Boolean);

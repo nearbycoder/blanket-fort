@@ -1,6 +1,8 @@
 // Rules for the two-player games. Used by the browser (to show moves) and by
 // the server (to check them). A state is plain JSON: { board, turn, ... }.
 // Every game has: start(), moves(state), play(state, move), result(state), rate(state, me)
+import { MORE_RULES, HEX_NEAR, ALQ_NEAR, SIM_EDGES, SIM_TRIS, LADDERS, SLIDES, HALMA_GOALS, QUARTO_LINES } from '../sites/table-top/rules-more.js';
+export { HEX_NEAR, ALQ_NEAR, SIM_EDGES, SIM_TRIS, LADDERS, SLIDES, HALMA_GOALS, QUARTO_LINES };
 
 const clone = (s) => JSON.parse(JSON.stringify(s));
 const lines = (w, h, n) => {
@@ -203,6 +205,7 @@ export const RULES = {
     },
     depth: 1,
   },
+  ...MORE_RULES,
 };
 
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

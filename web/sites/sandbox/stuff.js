@@ -1,14 +1,120 @@
 // What everything is, what colour it is, and the things there are to find out
 export const E = 0, SAND = 1, WATER = 2, ROCK = 3, FIRE = 4, PLANT = 5, SEED = 6, LAVA = 7, ICE = 8, STEAM = 9, WOOD = 10, SMOKE = 11, SNOW = 12, RAINBOW = 13, SALT = 14, FIZZ = 15, OIL = 16, HONEY = 17, VINEGAR = 18, METAL = 19, BOLT = 20, POWDER = 21, GRUB = 22, GLASS = 23, FOAM = 24, WINGS = 25, ROCKET = 26, SPARKLE = 27;
+// 38 brand-new interactive elements & reaction products (57 selectable elements total!)
+export const SUGAR = 28, ASH = 29, MAGNET = 30, GLITTER = 31, SYRUP = 32, SOAP = 33, SLIME = 34, MUD = 35, DEW = 36, JELLY = 37;
+export const OBSIDIAN = 38, CLAY = 39, SPONGE = 40, CRYSTAL = 41, RUST = 42, BUTTER = 43, ICECREAM = 44, WAX = 45, KERNEL = 46, CHARCOAL = 47;
+export const CORAL = 48, DIRT = 49, CHALK = 50, MOSS = 51, VINE = 52, FLOWER = 53, CLOUD = 54, HAIL = 55, CONFETTI = 56, EMBER = 57;
+export const SPARKS = 58, FISH = 59, POPCORN = 60, MELTWAX = 61, BRICK = 62;
+
 export const COL = {
-  [E]: ['#1b1a22'], [SAND]: ['#e8c26a', '#dcb25a', '#f0cf80'], [WATER]: ['#3d8fe0', '#4698ea'], [ROCK]: ['#8b8a94', '#7d7c87', '#96959f'], [FIRE]: ['#ff8a1f', '#ffc12e', '#ff5a1f'], [PLANT]: ['#3fae49', '#349a40', '#54c05c'], [SEED]: ['#d9a5e8'], [LAVA]: ['#ff4b1f', '#ff6a20', '#e63a14'], [ICE]: ['#bfeaff', '#aee0fa'], [STEAM]: ['#c9d3df', '#b8c4d3'], [WOOD]: ['#8a5a34', '#7a4d2b'], [SMOKE]: ['#55535f'], [SNOW]: ['#ffffff', '#eef6ff'],
-  [RAINBOW]: ['#ff6b7d', '#ff9a4a', '#ffd84a', '#8fdc5a', '#4fd0c0', '#5fa8ff', '#a583ff', '#ff8fd0'], [SALT]: ['#f4f0ea', '#dcd6d0', '#ffffff'], [FIZZ]: ['#ffd9ec', '#ffc4e2'], [OIL]: ['#b8963a', '#a98730'], [HONEY]: ['#f0a01e', '#f5ad30', '#e89416'], [VINEGAR]: ['#d8e8a0', '#ccdf8e'], [METAL]: ['#a9b8cc', '#9cacc2', '#b8c6d8'], [BOLT]: ['#fff7b0', '#ffffff'], [POWDER]: ['#e0457b', '#5f7cf0', '#f2b632'], [GRUB]: ['#b8f04a', '#9ddc34'], [GLASS]: ['#9fe8dc', '#8adccf', '#b4f0e6'], [FOAM]: ['#ffffff', '#ffeaf5', '#ffd9ec'], [WINGS]: ['#ff8fd0', '#ffb14a', '#8fd0ff', '#e8a8ff'], [ROCKET]: ['#fff3b0'], [SPARKLE]: ['#ff6b7d', '#ffb14a', '#ffe45c', '#8fe86a', '#5fe0d8', '#6fb4ff', '#c08fff', '#ffffff'],
+  [E]: ['#1b1a22'],
+  [SAND]: ['#e8c26a', '#dcb25a', '#f0cf80'],
+  [WATER]: ['#3d8fe0', '#4698ea'],
+  [ROCK]: ['#8b8a94', '#7d7c87', '#96959f'],
+  [FIRE]: ['#ff8a1f', '#ffc12e', '#ff5a1f'],
+  [PLANT]: ['#3fae49', '#349a40', '#54c05c'],
+  [SEED]: ['#d9a5e8'],
+  [LAVA]: ['#ff4b1f', '#ff6a20', '#e63a14'],
+  [ICE]: ['#bfeaff', '#aee0fa'],
+  [STEAM]: ['#c9d3df', '#b8c4d3'],
+  [WOOD]: ['#8a5a34', '#7a4d2b'],
+  [SMOKE]: ['#55535f', '#646270'],
+  [SNOW]: ['#ffffff', '#eef6ff'],
+  [RAINBOW]: ['#ff6b7d', '#ff9a4a', '#ffd84a', '#8fdc5a', '#4fd0c0', '#5fa8ff', '#a583ff', '#ff8fd0'],
+  [SALT]: ['#f4f0ea', '#dcd6d0', '#ffffff'],
+  [FIZZ]: ['#ffd9ec', '#ffc4e2'],
+  [OIL]: ['#b8963a', '#a98730'],
+  [HONEY]: ['#f0a01e', '#f5ad30', '#e89416'],
+  [VINEGAR]: ['#d8e8a0', '#ccdf8e'],
+  [METAL]: ['#a9b8cc', '#9cacc2', '#b8c6d8'],
+  [BOLT]: ['#fff7b0', '#ffffff'],
+  [POWDER]: ['#e0457b', '#5f7cf0', '#f2b632'],
+  [GRUB]: ['#b8f04a', '#9ddc34'],
+  [GLASS]: ['#9fe8dc', '#8adccf', '#b4f0e6'],
+  [FOAM]: ['#ffffff', '#ffeaf5', '#ffd9ec'],
+  [WINGS]: ['#ff8fd0', '#ffb14a', '#8fd0ff', '#e8a8ff'],
+  [ROCKET]: ['#fff3b0'],
+  [SPARKLE]: ['#ff6b7d', '#ffb14a', '#ffe45c', '#8fe86a', '#5fe0d8', '#6fb4ff', '#c08fff', '#ffffff'],
+  // New colours
+  [SUGAR]: ['#fff6e8', '#f5ebd8', '#ffffff'],
+  [ASH]: ['#9c9ba6', '#8a8994', '#b0afb8'],
+  [MAGNET]: ['#4c4d63', '#3b3c50', '#60617a'],
+  [GLITTER]: ['#ff77c8', '#ffe46b', '#75f0ff', '#c39bff', '#ffffff', '#ff9f6b', '#8effa4', '#ffd0f0'],
+  [SYRUP]: ['#a64b1a', '#943e14', '#ba5822'],
+  [SOAP]: ['#5ee0c4', '#4cd2b6', '#76ead2'],
+  [SLIME]: ['#76f048', '#60dc34', '#92fa64'],
+  [MUD]: ['#6e4a2c', '#5e3e24', '#7d5634'],
+  [DEW]: ['#96e8ff', '#aef0ff', '#7fdaf6'],
+  [JELLY]: ['#ff6b98', '#f05886', '#ff85aa'],
+  [OBSIDIAN]: ['#2f2644', '#241c36', '#3d3358'],
+  [CLAY]: ['#c97b5a', '#ba6c4c', '#d88b6a'],
+  [SPONGE]: ['#f2cf5c', '#e4be48', '#fad970'],
+  [CRYSTAL]: ['#8ce4ff', '#a8c8ff', '#d4b8ff'],
+  [RUST]: ['#b85228', '#a2441e', '#cc6234'],
+  [BUTTER]: ['#ffe678', '#f7da62', '#ffef96'],
+  [ICECREAM]: ['#ffc4dc', '#fff3cf', '#baf0d4'],
+  [WAX]: ['#f2a0c8', '#e68cb8', '#fcb6d8'],
+  [KERNEL]: ['#f0b224', '#dfa018', '#f8c23a'],
+  [CHARCOAL]: ['#34343c', '#282830', '#42424c'],
+  [CORAL]: ['#ff7a6b', '#ff9a7a', '#ff6488'],
+  [DIRT]: ['#8a623c', '#7a5432', '#9c724a'],
+  [CHALK]: ['#ebe8f5', '#f5e4ee', '#e2f2f5'],
+  [MOSS]: ['#4f9a3a', '#428a30', '#62ae4a'],
+  [VINE]: ['#2e8b48', '#247a3c', '#3ea058'],
+  [FLOWER]: ['#ff6b8b', '#ffd84a', '#b68aff', '#ff9a4a'],
+  [CLOUD]: ['#eef4fc', '#dde8f6', '#ffffff'],
+  [HAIL]: ['#d8f2ff', '#c2e6fa', '#eefaff'],
+  [CONFETTI]: ['#ff5e7e', '#ffbe3d', '#4ce08a', '#4aa8ff', '#c07aff', '#ff8fd0', '#ffe85c', '#5ce8dc'],
+  [EMBER]: ['#ff581a', '#d83210', '#ff8828'],
+  [SPARKS]: ['#fff078', '#ffc83a', '#ffffff'],
+  [FISH]: ['#ff8830', '#ffaa44', '#ff6424'],
+  [POPCORN]: ['#fff8e0', '#f7ebba', '#ffffff'],
+  [MELTWAX]: ['#f8b8d6', '#eda2c6'],
+  [BRICK]: ['#b84632', '#a63a28', '#c8543e'],
 };
+
 export const GROUPS = {
-  Powders: [[SAND, 'Sand'], [RAINBOW, 'Rainbow sand'], [SALT, 'Salt'], [SNOW, 'Snow'], [FIZZ, 'Fizz powder'], [SEED, 'Seeds']], Runny: [[WATER, 'Water'], [OIL, 'Oil'], [HONEY, 'Honey'], [VINEGAR, 'Vinegar']],
-  Solid: [[ROCK, 'Rock'], [WOOD, 'Wood'], [ICE, 'Ice'], [METAL, 'Metal']], Lively: [[FIRE, 'Fire'], [LAVA, 'Lava'], [BOLT, 'Lightning'], [POWDER, 'Fireworks'], [GRUB, 'Caterpillars']],
+  Powders: [
+    [SAND, 'Sand'], [RAINBOW, 'Rainbow sand'], [SALT, 'Salt'], [SUGAR, 'Sugar'], [SNOW, 'Snow'],
+    [FIZZ, 'Fizz powder'], [SEED, 'Seeds'], [ASH, 'Wood ash'], [MAGNET, 'Magnet sand'], [GLITTER, 'Glitter'],
+  ],
+  Runny: [
+    [WATER, 'Water'], [OIL, 'Oil'], [HONEY, 'Honey'], [VINEGAR, 'Vinegar'], [SYRUP, 'Syrup'],
+    [SOAP, 'Soap'], [SLIME, 'Slime'], [MUD, 'Mud'], [DEW, 'Dew'], [JELLY, 'Jelly'],
+  ],
+  Solids: [
+    [ROCK, 'Rock'], [WOOD, 'Wood'], [ICE, 'Ice'], [METAL, 'Metal'], [GLASS, 'Glass'],
+    [OBSIDIAN, 'Obsidian'], [CLAY, 'Clay'], [SPONGE, 'Sponge'], [CRYSTAL, 'Crystal'], [RUST, 'Rust'],
+  ],
+  Kitchen: [
+    [BUTTER, 'Butter'], [ICECREAM, 'Ice cream'], [WAX, 'Wax'], [KERNEL, 'Popcorn'], [CHARCOAL, 'Charcoal'],
+    [FOAM, 'Foam'], [CORAL, 'Coral'], [DIRT, 'Soil'], [CHALK, 'Chalk'],
+  ],
+  Nature: [
+    [PLANT, 'Leaves'], [MOSS, 'Moss'], [VINE, 'Vine'], [FLOWER, 'Flowers'], [CLOUD, 'Clouds'],
+    [STEAM, 'Steam'], [SMOKE, 'Smoke'], [HAIL, 'Hail'], [CONFETTI, 'Confetti'],
+  ],
+  Lively: [
+    [FIRE, 'Fire'], [LAVA, 'Lava'], [BOLT, 'Lightning'], [POWDER, 'Fireworks'], [GRUB, 'Caterpillars'],
+    [EMBER, 'Embers'], [SPARKS, 'Sparks'], [WINGS, 'Butterflies'], [FISH, 'Fish'],
+  ],
 };
-export const SOUND = { [SAND]: 'brush-dust', [RAINBOW]: 'brush-dust', [SALT]: 'brush-dust', [SNOW]: 'felt-step', [FIZZ]: 'brush-dust', [SEED]: 'pop', [WATER]: 'splash', [OIL]: 'bubble', [HONEY]: 'squish', [VINEGAR]: 'splash', [ROCK]: 'knock', [WOOD]: 'knock', [ICE]: 'piece-place', [METAL]: 'piece-place', [FIRE]: 'whoosh', [LAVA]: 'bubble', [POWDER]: 'brush-dust', [GRUB]: 'squeak' };
+
+export const SOUND = {
+  [SAND]: 'brush-dust', [RAINBOW]: 'brush-dust', [SALT]: 'brush-dust', [SUGAR]: 'brush-dust', [SNOW]: 'felt-step',
+  [FIZZ]: 'brush-dust', [SEED]: 'pop', [ASH]: 'brush-dust', [MAGNET]: 'brush-dust', [GLITTER]: 'sparkle',
+  [WATER]: 'splash', [OIL]: 'bubble', [HONEY]: 'squish', [VINEGAR]: 'splash', [SYRUP]: 'squish',
+  [SOAP]: 'bubbles', [SLIME]: 'squish', [MUD]: 'squish', [DEW]: 'bubble', [JELLY]: 'boing',
+  [ROCK]: 'knock', [WOOD]: 'knock', [ICE]: 'piece-place', [METAL]: 'piece-place', [GLASS]: 'chime',
+  [OBSIDIAN]: 'knock', [CLAY]: 'squish', [SPONGE]: 'squish', [CRYSTAL]: 'chime', [RUST]: 'dig',
+  [BUTTER]: 'squish', [ICECREAM]: 'squish', [WAX]: 'tap', [KERNEL]: 'tick', [CHARCOAL]: 'knock',
+  [FOAM]: 'bubbles', [CORAL]: 'piece-place', [DIRT]: 'dig', [CHALK]: 'pencil',
+  [PLANT]: 'felt-step', [MOSS]: 'felt-step', [VINE]: 'felt-step', [FLOWER]: 'pop', [CLOUD]: 'whoosh',
+  [STEAM]: 'whoosh', [SMOKE]: 'whoosh', [HAIL]: 'tick', [CONFETTI]: 'page',
+  [FIRE]: 'whoosh', [LAVA]: 'bubble', [POWDER]: 'brush-dust', [GRUB]: 'squeak',
+  [EMBER]: 'fire', [SPARKS]: 'sparkle', [WINGS]: 'twinkle', [FISH]: 'splash',
+};
+
 // id: [title, what it says, hint, colours for the picture]
 export const FINDS = {
   steam: ['Hiss!', 'Lava that meets water cools into rock, and the water puffs off as steam. New islands are made this way.', 'What if lava met water?', [LAVA, WATER]],
@@ -20,11 +126,28 @@ export const FINDS = {
   fizz: ['Fizz!', 'Baking soda and vinegar make a gas called carbon dioxide, and the gas makes the bubbles. You can try this one in a real kitchen, with a grown-up and a tray underneath.', 'Fizz powder and something sour.', [FIZZ, VINEGAR]],
   float: ['Oil on top', 'Oil is lighter than water and will not mix with it, so it floats. Look at the salad dressing.', 'Pour oil and water together.', [OIL, WATER]],
   honey: ['Down it goes', 'Honey is heavier than water, so it sinks. It is in no hurry about it.', 'Pour honey into water.', [HONEY, WATER]],
-  sprout: ['It is growing!', 'Seeds want water, and somewhere to put their roots.', 'Seeds on sand, and then a drink.', [SEED, PLANT]],
+  sprout: ['It is growing!', 'Seeds want water, and somewhere to put their roots.', 'Seeds on sand or soil, and then a drink.', [SEED, PLANT]],
   freeze: ['Creeping ice', 'Water that sits beside ice gets cold too, and little by little it freezes.', 'Leave water next to ice.', [ICE, WATER]],
   melt: ['Drip drip', 'Ice is only water that is very cold. Warm it up and it runs away.', 'Warm up some ice or snow.', [ICE, FIRE]],
   wire: ['A wire!', 'Electricity runs along metal ever so easily. That is why there is metal inside the wires at home.', 'Draw a line of metal, then lightning.', [METAL, BOLT]],
   bang: ['Ooh. Aah.', 'Real firework colours come from metals. Copper burns blue and sodium burns yellow. Only grown-ups light the real ones.', 'Fireworks need a spark.', [POWDER, SPARKLE]],
   flutter: ['Off it goes', 'A caterpillar eats and eats, and then turns into a butterfly. Real ones have a long rest in the middle.', 'Give a caterpillar some leaves.', [GRUB, WINGS]],
-  charcoal: ['Smoke gets up', 'Hot smoke is lighter than the cool air round it, so up it goes.', 'Set light to some wood.', [WOOD, FIRE]],
+  charcoal: ['Smoke gets up', 'Hot smoke is lighter than the cool air round it, so up it goes, leaving charcoal behind.', 'Set light to some wood.', [WOOD, FIRE]],
+  // 16 new discoveries!
+  popcorn: ['Pop! Pop! Pop!', 'A tiny drop of water trapped inside each corn kernel turns to steam and explodes it into fluffy popcorn!', 'Warm up some popcorn kernels.', [KERNEL, POPCORN]],
+  obsidian: ['Volcanic glass', 'When red-hot lava cools super fast on ice, it freezes into glossy black obsidian.', 'Drop lava onto ice.', [LAVA, OBSIDIAN]],
+  mudpie: ['Mud pie!', 'Mix water into garden soil and you get gloriously squishy mud—plants love it!', 'Pour water onto soil.', [DIRT, MUD]],
+  pottery: ['Kiln baked!', 'Heating soft clay bakes it into hard terracotta brick. That is how pots and tiles are made!', 'Bake clay with fire or lava.', [CLAY, BRICK]],
+  rust: ['Rusty iron', 'Water and salt slowly turn shiny iron metal into crumbly orange rust.', 'Leave water or salt sitting on metal.', [METAL, RUST]],
+  bubbles: ['Bubble bath!', 'Soap lowers water’s surface tension so air gets trapped in foamy, floating bubbles.', 'Mix soap with water.', [SOAP, FOAM]],
+  sponge: ['Thirsty sponge', 'A sponge is full of tiny tunnels that pull water right inside by capillary action.', 'Pour water onto a sponge.', [SPONGE, WATER]],
+  candle: ['Melting wax', 'Warm candle wax turns runny and drips down, then hardens solid again as soon as it cools.', 'Warm some wax with fire or embers.', [WAX, FIRE]],
+  icecream: ['Brain freeze!', 'Ice cream melts fast when warm—unless you keep it cosy next to ice or snow!', 'Warm up a scoop of ice cream.', [ICECREAM, FIRE]],
+  crystal: ['Growing crystals', 'Dissolved minerals lock together in neat shapes, growing sparkling crystals little by little.', 'Give a crystal some water and salt or sugar.', [CRYSTAL, SALT]],
+  reef: ['Living reef', 'Real coral reefs are built by millions of tiny sea animals growing skeletons underwater.', 'Give coral plenty of water.', [CORAL, WATER]],
+  chalkfizz: ['Fizzy chalk', 'Chalk is made of limestone, which reacts with sour vinegar to bubble out carbon dioxide gas!', 'Pour vinegar onto chalk.', [CHALK, VINEGAR]],
+  bloom: ['In full bloom', 'Watered plants and vines burst into colourful flowers—and butterflies love visiting them!', 'Water some leaves or vines.', [PLANT, FLOWER]],
+  cloudrain: ['Cloudburst', 'Clouds are huge bunches of tiny water droplets. When they get heavy, rain or snow falls back down!', 'Put some clouds up in the sky.', [CLOUD, WATER]],
+  magnet: ['Magnetic pull', 'Tiny grains of iron-rich sand feel magnetic forces and creep straight toward metal.', 'Pour magnet sand near metal.', [MAGNET, METAL]],
+  fishreef: ['Happy fish', 'Fish breathe dissolved oxygen from water using gills and love swimming past coral reefs.', 'Drop fish into a pool of water.', [FISH, WATER]],
 };

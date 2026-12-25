@@ -2,14 +2,36 @@ import { h, $, ready, stage, drag, button, iconButton, modal, save, sound, say, 
 import { sfx } from '/shared/sounds.js';
 import { sparks } from '/shared/scenery.js';
 import { SMALL, BIG } from './menu.js';
-import { POTS, WORDS, RARE } from './words.js';
+import { POTS, POT_GROUPS, WORDS, RARE } from './words.js';
 await ready;
 const FOLK = [ // the Slurps: who they are, how big, what they are after
-  { id: 'pip', name: 'Pip', wants: 'little words', body: '#ff9ac0', dark: '#e0608e', tummy: '#ffd6e4', size: .74, soup: ['#ff7a3a', '#e8502a'] },
-  { id: 'mo', name: 'Mo', wants: 'longer words', body: '#58c4b8', dark: '#2f938a', tummy: '#c4f0e8', size: .92, soup: ['#8fd04a', '#5fa82f'] },
-  { id: 'grandpa', name: 'Grandpa', wants: 'every word there is', body: '#9a7ae0', dark: '#6a4cb8', tummy: '#dccfff', size: 1.12, soup: ['#ffc23a', '#ee9420'] }];
-const YUM = ['Mmmm.', 'Slurp!', 'More, please.', 'Tasty. A bit chewy.', 'That one tickled.', 'Oh, that is a good one.', 'I could eat that all day.', 'Delicious. Is there any more?', 'My compliments to the chef.'], NOPE = ['Hic! That one went down the wrong way. Try it again.', 'Hmm. I have never eaten one of those.', 'That is a very interesting noise, but is it a word?', 'It slid off the spoon. Have another go.', 'Grandpa says it might be a word on the moon.'], KEYWORD = { a: 'ant', b: 'bus', c: 'cat', d: 'dog', e: 'egg', f: 'fan', g: 'goat', h: 'hat', i: 'igloo', j: 'jam', k: 'king', l: 'log', m: 'map', n: 'nut', o: 'orange', p: 'pig', q: 'queen', r: 'rabbit', s: 'sun', t: 'tap', u: 'umbrella', v: 'van', w: 'web', x: 'box', y: 'yak', z: 'zip' };
-let lv = clamp(await save.get('level', 0), 0, 2), made = new Set(await save.get('made', [])), potWords = await save.get('pots', {}), potAt = await save.get('pot', 0), fed = await save.get('fed', [0, 0, 0]), voice = await save.get('voice', true), caps = await save.get('caps', false);
+  { id: 'pip', name: 'Pip', wants: 'little words', body: '#ff9ac0', dark: '#e0608e', tummy: '#ffd6e4', size: .74, soup: ['#ff7a3a', '#e8502a'], bits: ['#ff9a3a', '#6ac04a', '#ffffff50'] },
+  { id: 'mo', name: 'Mo', wants: 'longer words', body: '#58c4b8', dark: '#2f938a', tummy: '#c4f0e8', size: .92, soup: ['#8fd04a', '#5fa82f'], bits: ['#c8f06a', '#ffe08a', '#ffffff50'] },
+  { id: 'grandpa', name: 'Grandpa', wants: 'every word there is', body: '#9a7ae0', dark: '#6a4cb8', tummy: '#dccfff', size: 1.12, soup: ['#ffc23a', '#ee9420'], bits: ['#ff9a3a', '#6ac04a', '#ffffff50'] }];
+export const FLAVOURS = [
+  { id: 'tomato', name: 'Tomato Alphabet', note: 'Warm & tangy', soup: ['#ff7a3a', '#e04224'], bits: ['#ffa64a', '#6ac04a', '#ffffff55'] },
+  { id: 'pea', name: 'Pea & Mint', note: 'Bright & fresh', soup: ['#8fd04a', '#529a2a'], bits: ['#c8f46a', '#3f8a34', '#ffffff55'] },
+  { id: 'pumpkin', name: 'Butternut Gold', note: 'Cosy & velvety', soup: ['#ffc23a', '#e88a18'], bits: ['#ffe89a', '#8fd04a', '#ffffff55'] },
+  { id: 'berry', name: 'Berry Magic', note: 'Sweet & sparkly', soup: ['#c05ae0', '#7e2fa8'], bits: ['#ff9ad0', '#ffd23a', '#ffffff60'] },
+  { id: 'rainbow', name: 'Rainbow Broth', note: 'Party confetti', soup: ['#ff6e8c', '#dc3a68'], bits: ['#ffd23a', '#6fc8f8', '#8be04a'] },
+  { id: 'mushroom', name: 'Creamy Mushroom', note: 'Toasty & snug', soup: ['#e8cf9a', '#c29e62'], bits: ['#8a5a34', '#6ac04a', '#ffffff66'] },
+  { id: 'ocean', name: 'Ocean Noodle', note: 'Cool & wavy', soup: ['#4fc8c8', '#228fa0'], bits: ['#a8f8e8', '#ffd66b', '#ffffff60'] },
+  { id: 'lemon', name: 'Honey Lemon', note: 'Zingy & sunny', soup: ['#ffe04a', '#e6b21a'], bits: ['#fff6c0', '#ff9a3a', '#ffffff66'] },
+  { id: 'starlight', name: 'Midnight Star', note: 'Dreamy & cosmic', soup: ['#5a54c8', '#2d287a'], bits: ['#ffd23a', '#bfe9ff', '#ff9ad0'] },
+];
+const YUM = [
+  'Mmmm.', 'Slurp!', 'More, please.', 'Tasty. A bit chewy.', 'That one tickled.', 'Oh, that is a good one.', 'I could eat that all day.', 'Delicious. Is there any more?', 'My compliments to the chef.',
+  'Ooh, crunchy letters!', 'That went down a treat.', 'Grandpa is waving his spoon!', 'Best broth in the fort.', 'Pip did a happy wiggle.', 'Warm, cosy, and spelt just right.', 'Now that is a proper mouthful.', 'Seconds, please! And thirds!', 'Extra stars for the soup chef.',
+  'Scrumptious from A to Z.', 'Mo says that tastes like Tuesday.', 'A spoonful of pure brilliance.', 'Sizzling hot and extra clever.', 'My tummy just applauded.', 'Could I have that on toast?', 'Bubble, bubble, yum and double!', 'That letter had a lovely crunch.', 'You have the magic ladle today.',
+];
+const NOPE = [
+  'Hic! That one went down the wrong way. Try it again.', 'Hmm. I have never eaten one of those.', 'That is a very interesting noise, but is it a word?', 'It slid off the spoon. Have another go.', 'Grandpa says it might be a word on the moon.',
+  'Oops! Those letters got tangled in the ladle.', 'Pip giggled, because that sounded like a sneeze.', 'Almost! Give the soup a tiny stir and try again.', 'Not in the recipe book yet — have another fish.', 'Mo sniffed it and said it needs a different letter.',
+  'That spelled a wobble! Have another go.', 'Splash! The letters hopped back in for another try.', 'Sounds like a dragon clearing its throat.', 'Close, chef! Let us rearrange the noodles.', 'Even Grandpa cannot chew that one yet.',
+];
+const KEYWORD = { a: 'ant', b: 'bus', c: 'cat', d: 'dog', e: 'egg', f: 'fan', g: 'goat', h: 'hat', i: 'igloo', j: 'jam', k: 'king', l: 'log', m: 'map', n: 'nut', o: 'orange', p: 'pig', q: 'queen', r: 'rabbit', s: 'sun', t: 'tap', u: 'umbrella', v: 'van', w: 'web', x: 'box', y: 'yak', z: 'zip' };
+let lv = clamp(await save.get('level', 0), 0, 2), made = new Set(await save.get('made', [])), potWords = await save.get('pots', {}), potAt = await save.get('pot', 0), fed = await save.get('fed', [0, 0, 0]), voice = await save.get('voice', true), caps = await save.get('caps', false), flavourId = await save.get('flavour', null);
+const currentSoup = () => FLAVOURS.find((x) => x.id === flavourId) ?? FOLK[lv];
 let S, t = 0, bits = [], chain = [], target = '', clue = '', busy = false, flying = [], hint = 0, tries = 0, roundN = 0, hopping = null, mouth = [0, 0, 0], chew = [0, 0, 0], leanIn = [0, 0, 0], look = [0, 0], steam = [], ripples = [], blink = 3, lastPic = [], lastClue = []; const fx = sparks(), pot = () => POTS[potAt % POTS.length], can = (w, from) => { const a = [...from]; return [...w].every((q) => { const i = a.indexOf(q); if (i < 0) return false; a.splice(i, 1); return true; }); }, inPot = new Map(), all = (p) => { if (!inPot.has(p)) inPot.set(p, [...WORDS].filter((w) => w.length > 2 && can(w, p))); return inPot.get(p); }, isWord = (w) => w.length > 2 && (WORDS.has(w) || RARE.has(w)), word = () => chain.map((b) => b.ch).join('');
 const speak = (s) => { if (!voice || !canSay) return; say.last = ''; say(s); };
 
@@ -40,7 +62,7 @@ function ask() {
   if (lv === 2) { target = ''; pour(pot()); tell(); list(); }
 }
 function tell(line, extra) {
-  order.replaceChildren(...[lv === 0 && h('span', { class: 'pic', svg: SMALL[target] }), h('span', line ?? (lv === 0 ? (fed[0] ? pick(['Ooh, one of these, please.', 'Can I have this one?', 'This one looks tasty.']) : 'I am hungry! Can I have this?') : lv === 1 ? clue : 'Seven letters. How many words?'), h('small', extra ?? (lv === 0 ? 'Slide from letter to letter, or tap them.' : lv === 1 ? `It has ${target.length} letters.` : 'Three letters or more. One word uses all seven.'))), canSay && iconButton('speak', 'Say it to me', () => { say.last = ''; say(lv === 0 ? target : lv === 1 ? clue : order.textContent); })].filter(Boolean));
+  order.replaceChildren(...[lv === 0 && h('span', { class: 'pic', svg: SMALL[target] }), h('span', line ?? (lv === 0 ? (fed[0] ? pick(['Ooh, one of these, please.', 'Can I have this one?', 'This one looks tasty.', 'Pass the ladle! I want this one.', 'Mmm, this looks good!']) : 'I am hungry! Can I have this?') : lv === 1 ? clue : 'Seven letters. How many words?'), h('small', extra ?? (lv === 0 ? 'Slide from letter to letter, or tap them.' : lv === 1 ? `It has ${target.length} letters.` : 'Three letters or more. One word uses all seven.'))), canSay && iconButton('speak', 'Say it to me', () => { say.last = ''; say(lv === 0 ? target : lv === 1 ? clue : order.textContent); })].filter(Boolean));
 }
 function list() {
   const p = pot(), mine = potWords[p] ?? [], n = all(p).length, got = mine.filter((w) => WORDS.has(w)).length, goals = [Math.max(3, Math.round(n * .18)), Math.round(n * .4), Math.round(n * .7)], next = goals.find((g) => got < g), top = goals[2];
@@ -52,7 +74,7 @@ async function submit() {
   const w = word(); if (busy || w.length < 2) return; const wish = lv < 2 && w === target, ok = isWord(w), mine = potWords[pot()] ?? [];
   if (lv === 2 && ok && mine.includes(w)) { tell(`We have had "${w}" already.`, 'It was so nice he would eat it twice, but let us find a new one.'); sfx('bump', { vol: .5 }); chain = []; setSpoon(); return; }
   if (!wish && !ok) { tries++; const warm = lv < 2 && tries > 1; sound.bad(); fx.shake(3); chain.forEach((b) => { b.vx += rnd(-90, 90); b.vy += rnd(-60, 60); ripple(b); }); chain = []; setSpoon(); tell(pick(NOPE), lv < 2 ? (warm ? 'Watch the letter that hops.' : undefined) : 'Try another one.'); if (warm) nudge(); return; }
-  busy = true; const first = !made.has(w); made.add(w); if (made.size < 1900) save.set('made', [...made]); const m = lv, s = seat(m), b0 = bowl(); mouth[m] = 1; const eaten = chain.slice(); chain = []; feedB.style.visibility = clearB.style.visibility = 'hidden';
+  busy = true; const first = !made.has(w); made.add(w); if (made.size < 5000) save.set('made', [...made]); const m = lv, s = seat(m), b0 = bowl(); mouth[m] = 1; const eaten = chain.slice(); chain = []; feedB.style.visibility = clearB.style.visibility = 'hidden';
   eaten.forEach((b, i) => flying.push({ b, t: -i * .16, x0: b0.x + b.x, y0: b0.y + b.y, x1: s.x, y1: s.y - s.s * FOLK[m].size * .42, m, last: i === eaten.length - 1 })); bits = bits.filter((b) => !eaten.includes(b)); sfx('splash', { vol: .35 });
   await new Promise((r) => setTimeout(r, calm ? 300 : 700 + eaten.length * 160)); speak(w); mouth[m] = 0; spoon.classList.remove('yes');
   if (m !== lv) return;
@@ -68,12 +90,34 @@ function help() { if (busy) return; if (lv < 2) { nudge(); return tell(lv === 0 
 const ripple = (b, s = 1) => { const q = bowl(); if (ripples.length < 24) ripples.push({ x: q.x + b.x, y: q.y + b.y, l: 1, s }); };
 
 function mix() { sfx('bubbles'); const b = bowl(); bits.forEach((q) => { q.vx += rnd(-1, 1) * b.rx * 1.4; q.vy += rnd(-1, 1) * b.ry * 1.6; }); chain = []; setSpoon(); }
-function potChoice() { const d = modal('Which pot tonight?', h('div', { class: 'pots' }, POTS.map((p, i) => { const mine = potWords[p] ?? [], gold = mine.includes(p); return h('button', { type: 'button', class: gold ? 'done' : '', onclick: () => { potAt = i; save.set('pot', i); d.close(); sfx('splash'); ask(); } }, gold ? p : `Pot ${i + 1}`, h('small', mine.length ? `${mine.length} found` : `${all(p).length} words hiding`)); }))); }
-const RANK = [[0, 'Potato peeler'], [10, 'Soup stirrer'], [30, 'Pepper shaker'], [70, 'Soup chef'], [140, 'Head chef'], [260, 'Souper chef'], [450, 'Legend of the ladle']];
+function potChoice() {
+  let group = 'all';
+  const tabs = h('div', { class: 'ptabs' }), grid = h('div', { class: 'pots' });
+  const render = () => {
+    tabs.replaceChildren(...POT_GROUPS.map((g) => h('button', { type: 'button', class: group === g.id ? 'on' : '', onclick: () => { group = g.id; sfx('pop'); render(); } }, g.name)));
+    const cur = POT_GROUPS.find((g) => g.id === group) ?? POT_GROUPS[0];
+    grid.replaceChildren(...POTS.slice(cur.from, cur.to).map((p, k) => {
+      const i = cur.from + k, mine = potWords[p] ?? [], gold = mine.includes(p);
+      return h('button', { type: 'button', class: `${gold ? 'done' : ''}${i === potAt ? ' now' : ''}`, onclick: () => { potAt = i; save.set('pot', i); d.close(); sfx('splash'); ask(); } }, gold ? p : `Pot ${i + 1}`, h('small', mine.length ? `${mine.length} found` : `${all(p).length} words hiding`));
+    }));
+  };
+  const d = modal('Which pot tonight?', tabs, grid);
+  render();
+}
+function flavourChoice() {
+  const d = modal('Pick a soup flavour', h('div', { class: 'flavs' },
+    h('button', { type: 'button', class: !flavourId ? 'on' : '', onclick: () => { flavourId = null; save.set('flavour', null); sfx('bubbles'); d.close(); } }, h('i', { style: `background:linear-gradient(135deg,${FOLK[lv].soup[0]},${FOLK[lv].soup[1]})` }), h('span', `${FOLK[lv].name}'s usual`, h('small', 'Matches who is eating'))),
+    ...FLAVOURS.map((fl) => h('button', { type: 'button', class: flavourId === fl.id ? 'on' : '', onclick: () => { flavourId = fl.id; save.set('flavour', fl.id); sfx('bubbles'); d.close(); } }, h('i', { style: `background:linear-gradient(135deg,${fl.soup[0]},${fl.soup[1]})` }), h('span', fl.name, h('small', fl.note))))));
+}
+const RANK = [
+  [0, 'Potato peeler'], [10, 'Soup stirrer'], [25, 'Crouton dropper'], [50, 'Pepper shaker'], [85, 'Broth taster'], [130, 'Soup chef'],
+  [190, 'Noodle wrangler'], [260, 'Head chef'], [360, 'Golden spooner'], [480, 'Souper chef'], [650, 'Cauldron captain'], [850, 'Grand ladler'],
+  [1100, 'Legend of the ladle'], [1500, 'Master of the Magic Soup'],
+];
 function book() { const list = [...made].sort((a, b) => b.length - a.length || a.localeCompare(b)), r = [...RANK].reverse().find(([n]) => list.length >= n), next = RANK.find(([n]) => n > list.length), gold = POTS.filter((p) => potWords[p]?.includes(p)).length; modal('Recipe book', h('p', h('b', r[1] + '. '), `You have cooked ${list.length} different ${list.length === 1 ? 'word' : 'words'}${next ? `. At ${next[0]} you become ${next[1]}` : ''}. Golden words: ${gold} of ${POTS.length}.`), h('div', { class: 'chips' }, list.map((w) => h('span', { class: POTS.includes(w) ? 'gold' : RARE.has(w) ? 'rare' : '' }, w)))); }
 function kit() {
   who.replaceChildren(...FOLK.map((f, i) => h('button', { type: 'button', 'aria-pressed': String(i === lv), onclick: () => { if (i === lv) return; lv = i; save.set('level', i); roundN = 0; flying = []; mouth = [0, 0, 0]; sfx('swoosh-in'); kit(); ask(); } }, badge(i), h('span', f.name, h('small', f.wants)))));
-  tools.replaceChildren(...[button('Help', help, { class: 'btn soft' }), button('Stir', mix, { class: 'btn soft' }), lv === 2 && button('Another pot', potChoice, { class: 'btn soft' }), lv < 2 && button('Skip', () => { if (!busy) { sfx('swoosh-in'); ask(); } }, { class: 'btn soft' }), button('Recipe book', book, { class: 'btn soft' }), button(caps ? 'ABC' : 'abc', (e) => { caps = !caps; save.set('caps', caps); e.currentTarget.textContent = caps ? 'ABC' : 'abc'; sfx('flip-card'); setSpoon(); }, { class: 'btn soft', 'aria-label': 'Big or small letters' }), canSay && button(voice ? 'Voice on' : 'Voice off', (e) => { voice = !voice; save.set('voice', voice); e.currentTarget.textContent = voice ? 'Voice on' : 'Voice off'; if (!voice) speechSynthesis.cancel(); }, { class: 'btn soft' })].filter(Boolean));
+  tools.replaceChildren(...[button('Help', help, { class: 'btn soft' }), button('Stir', mix, { class: 'btn soft' }), button('Flavour', flavourChoice, { class: 'btn soft' }), lv === 2 && button('Another pot', potChoice, { class: 'btn soft' }), lv < 2 && button('Skip', () => { if (!busy) { sfx('swoosh-in'); ask(); } }, { class: 'btn soft' }), button('Recipe book', book, { class: 'btn soft' }), button(caps ? 'ABC' : 'abc', (e) => { caps = !caps; save.set('caps', caps); e.currentTarget.textContent = caps ? 'ABC' : 'abc'; sfx('flip-card'); setSpoon(); }, { class: 'btn soft', 'aria-label': 'Big or small letters' }), canSay && button(voice ? 'Voice on' : 'Voice off', (e) => { voice = !voice; save.set('voice', voice); e.currentTarget.textContent = voice ? 'Voice on' : 'Voice off'; if (!voice) speechSynthesis.cancel(); }, { class: 'btn soft' })].filter(Boolean));
 }
 
 // ---------- drawing
@@ -99,7 +143,7 @@ function kitchen(w, hh) { // the wall and shelves never move, so they are painte
   return room;
 }
 function draw(c, w, hh, dt) {
-  t += dt; blink -= dt; if (blink < 0) blink = rnd(2, 5); const b = bowl(), f = FOLK[lv]; fx.before(c); c.drawImage(kitchen(w, hh), 0, 0, w, hh);
+  t += dt; blink -= dt; if (blink < 0) blink = rnd(2, 5); const b = bowl(), broth = currentSoup(); fx.before(c); c.drawImage(kitchen(w, hh), 0, 0, w, hh);
   const order2 = [0, 1, 2].sort((p, q) => (p === lv) - (q === lv)), good = lv < 2 ? (chain.length && target.startsWith(word()) ? chain.length / target.length : 0) : isWord(word()) ? 1 : 0;
   for (const i of order2) { const s = seat(i); leanIn[i] += ((i === lv ? 1 : 0) - leanIn[i]) * Math.min(1, dt * 6); chew[i] = Math.max(0, chew[i] - dt); const want = Math.max(mouth[i], i === lv ? good * .75 : 0, chew[i] > 0 ? .25 + .25 * Math.sin(t * 22) : 0); s.o = (s.o ?? 0); slurp.o ??= [0, 0, 0]; slurp.o[i] += (want - slurp.o[i]) * Math.min(1, dt * 14); const up = leanIn[i] * s.s * .1 + (calm ? 0 : Math.abs(Math.sin(t * (1.6 + i * .3) + i)) * 5) + (chew[i] > 1.2 ? Math.abs(Math.sin(t * 9)) * 34 : 0), dx = look[0] - s.x, dy = look[1] - (s.y - s.s * .6), l = Math.hypot(dx, dy) || 1; slurp(c, s.x, s.y + s.s * .16 - up, s.s, i, slurp.o[i], Math.sin(t * 2.2 + i * 2) * .35 + (chew[i] > 0 ? Math.sin(t * 22) * .4 : 0), [dx / l, dy / l]); }
   // table and cloth
@@ -107,11 +151,11 @@ function draw(c, w, hh, dt) {
   // the bowl
   const deep = Math.min(b.rx * .62, hh - b.y - 26); c.fillStyle = '#5a1a1040'; c.beginPath(); c.ellipse(b.x + 10, b.y + deep * .98, b.rx * .74, b.ry * .32, 0, 0, 7); c.fill(); const gb = c.createLinearGradient(b.x - b.rx, 0, b.x + b.rx, 0); gb.addColorStop(0, '#2f6fc4'); gb.addColorStop(.35, '#5fa8f0'); gb.addColorStop(1, '#2a58a8'); c.fillStyle = gb; c.beginPath(); c.moveTo(b.x - b.rx * 1.08, b.y); c.bezierCurveTo(b.x - b.rx * 1.02, b.y + deep * .8, b.x - b.rx * .6, b.y + deep, b.x, b.y + deep); c.bezierCurveTo(b.x + b.rx * .6, b.y + deep, b.x + b.rx * 1.02, b.y + deep * .8, b.x + b.rx * 1.08, b.y); c.fill();
   c.fillStyle = '#fff'; for (let k = -4; k <= 4; k++) { const a = k * .19, x = b.x + Math.sin(a) * b.rx * 1.05, y = b.y + b.ry * 1.05 + Math.cos(a) * deep * .16 - Math.abs(k) * b.ry * .085 + deep * .12, z = b.rx * .034 * Math.cos(a); if (y < b.y + deep * .86) { c.globalAlpha = .85; c.beginPath(); c.arc(x, y, z, 0, 7); c.fill(); } } c.globalAlpha = 1;
-  c.fillStyle = '#d6e8ff'; c.beginPath(); c.ellipse(b.x, b.y, b.rx * 1.09, b.ry * 1.12, 0, 0, 7); c.fill(); c.fillStyle = '#8fbcf0'; c.beginPath(); c.ellipse(b.x, b.y + b.ry * .03, b.rx * 1.02, b.ry * 1.03, 0, 0, 7); c.fill(); const gs = c.createRadialGradient(b.x - b.rx * .3, b.y - b.ry * .4, 10, b.x, b.y, b.rx); gs.addColorStop(0, f.soup[0]); gs.addColorStop(1, f.soup[1]); c.fillStyle = gs; c.beginPath(); c.ellipse(b.x, b.y + b.ry * .05, b.rx, b.ry, 0, 0, 7); c.fill();
-  c.save(); c.beginPath(); c.ellipse(b.x, b.y + b.ry * .05, b.rx, b.ry, 0, 0, 7); c.clip(); c.lineWidth = 3; for (let k = 0; k < 9; k++) { const a = k * 2.4 + t * .07 * (k % 2 ? 1 : -1), r = .3 + (k * .37 % .62), x = b.x + Math.cos(a) * b.rx * r, y = b.y + Math.sin(a) * b.ry * r; c.fillStyle = k % 3 === 0 ? '#ff9a3a' : k % 3 === 1 ? '#6ac04a' : '#ffffff50'; c.beginPath(); c.ellipse(x, y, k % 3 === 2 ? 11 : 8, k % 3 === 2 ? 6 : 5.5, a, 0, 7); c.fill(); } ripples = ripples.filter((r) => (r.l -= dt * 1.4) > 0); for (const r of ripples) { c.strokeStyle = `rgba(255,255,255,${r.l * .6})`; c.beginPath(); c.ellipse(r.x, r.y, (1 - r.l) * 70 * r.s + 12, ((1 - r.l) * 70 * r.s + 12) * b.ry / b.rx * 1.2, 0, 0, 7); c.stroke(); } c.restore();
+  c.fillStyle = '#d6e8ff'; c.beginPath(); c.ellipse(b.x, b.y, b.rx * 1.09, b.ry * 1.12, 0, 0, 7); c.fill(); c.fillStyle = '#8fbcf0'; c.beginPath(); c.ellipse(b.x, b.y + b.ry * .03, b.rx * 1.02, b.ry * 1.03, 0, 0, 7); c.fill(); const gs = c.createRadialGradient(b.x - b.rx * .3, b.y - b.ry * .4, 10, b.x, b.y, b.rx); gs.addColorStop(0, broth.soup[0]); gs.addColorStop(1, broth.soup[1]); c.fillStyle = gs; c.beginPath(); c.ellipse(b.x, b.y + b.ry * .05, b.rx, b.ry, 0, 0, 7); c.fill();
+  c.save(); c.beginPath(); c.ellipse(b.x, b.y + b.ry * .05, b.rx, b.ry, 0, 0, 7); c.clip(); c.lineWidth = 3; for (let k = 0; k < 9; k++) { const a = k * 2.4 + t * .07 * (k % 2 ? 1 : -1), r = .3 + (k * .37 % .62), x = b.x + Math.cos(a) * b.rx * r, y = b.y + Math.sin(a) * b.ry * r; c.fillStyle = broth.bits[k % 3]; c.beginPath(); c.ellipse(x, y, k % 3 === 2 ? 11 : 8, k % 3 === 2 ? 6 : 5.5, a, 0, 7); c.fill(); } ripples = ripples.filter((r) => (r.l -= dt * 1.4) > 0); for (const r of ripples) { c.strokeStyle = `rgba(255,255,255,${r.l * .6})`; c.beginPath(); c.ellipse(r.x, r.y, (1 - r.l) * 70 * r.s + 12, ((1 - r.l) * 70 * r.s + 12) * b.ry / b.rx * 1.2, 0, 0, 7); c.stroke(); } c.restore();
   letters(c, b, dt);
   // things on their way to a mouth
-  flying = flying.filter((q) => { q.t += dt * 1.9; if (q.t < 0) { glyph(c, q.b, q.x0, q.y0, 1.2); return true; } const u = Math.min(1, q.t), x = q.x0 + (q.x1 - q.x0) * u, y = q.y0 + (q.y1 - q.y0) * u - Math.sin(u * 3.14) * 120; glyph(c, q.b, x, y, 1.25 - u * .7, u * 6); if (u >= 1) { sfx('eat', { vol: .6, rate: rnd(.9, 1.2) }); chew[q.m] = Math.max(chew[q.m], q.last ? .9 : .4); fx.burst(q.x1, q.y1, { n: 6, speed: 130, colours: [f.soup[0], '#fff3cf'], shapes: ['dot'], size: 4 }); return false; } return true; });
+  flying = flying.filter((q) => { q.t += dt * 1.9; if (q.t < 0) { glyph(c, q.b, q.x0, q.y0, 1.2); return true; } const u = Math.min(1, q.t), x = q.x0 + (q.x1 - q.x0) * u, y = q.y0 + (q.y1 - q.y0) * u - Math.sin(u * 3.14) * 120; glyph(c, q.b, x, y, 1.25 - u * .7, u * 6); if (u >= 1) { sfx('eat', { vol: .6, rate: rnd(.9, 1.2) }); chew[q.m] = Math.max(chew[q.m], q.last ? .9 : .4); fx.burst(q.x1, q.y1, { n: 6, speed: 130, colours: [broth.soup[0], '#fff3cf'], shapes: ['dot'], size: 4 }); return false; } return true; });
   if (!calm && Math.random() < dt * 3.5 && steam.length < 16) steam.push({ x: b.x + rnd(-.7, .7) * b.rx, y: b.y - b.ry * .3, l: 1, s: rnd(18, 38), p: rnd(0, 6) }); steam = steam.filter((s) => (s.l -= dt * .45) > 0); for (const s of steam) { c.fillStyle = `rgba(255,255,255,${.12 * Math.sin(s.l * 3.14)})`; c.beginPath(); c.arc(s.x + Math.sin(t * 1.4 + s.p) * 12, s.y - (1 - s.l) * 150, s.s * (1.5 - s.l * .6), 0, 7); c.fill(); }
   fx.draw(c, dt); fx.after(c); spoon.style.top = `${b.y + b.ry * 1.12 + (w < 700 ? low.matches ? 16 : 22 : 30)}px`; spoon.style.left = `${b.x}px`; if (!isWide()) { const s = seat(lv), r = order.offsetWidth; order.style.setProperty('--tail', `${clamp(r / 2 + s.x - b.x, 34, r - 34)}px`); }
 }

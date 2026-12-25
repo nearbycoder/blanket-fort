@@ -1,8 +1,9 @@
 // Each potion is so many drops of each colour. Any multiple works, so two red and two yellow is the same as one of each.
 export const DROPS = { red: ['Dragon ketchup', [230, 40, 50]], yellow: ['Bottled sunshine', [255, 214, 30]], blue: ['Midnight juice', [40, 90, 225]], white: ['Cloud milk', [255, 255, 255]], black: ['Liquid night', [30, 24, 48]] };
-// Two jars that arrive later. One pinch is enough, and more does no harm.
+// Two jars that arrive later. One pinch is enough, and more does no harm. Try either, or both together!
 export const PINCHES = { star: ['Stardust', [255, 226, 122]], fizz: ['Hiccup fizz', [150, 245, 225]] };
 export const POTIONS = [
+  // --- 32 Base Potions (no pinch) ---
   { name: 'Zoom Juice', mix: { red: 1, yellow: 1 }, does: 'zoom', wish: 'I am late for everything. Make me fast!', about: 'Makes you extremely quick.' },
   { name: 'Frog Tea', mix: { blue: 1, yellow: 1 }, does: 'frog', wish: 'I have always wanted to be a frog.', about: 'You will like flies.' },
   { name: 'Floaty Fizz', mix: { blue: 1, red: 1 }, does: 'float', wish: 'My feet are tired. Could I float home?', about: 'Hold on to something heavy.' },
@@ -19,6 +20,24 @@ export const POTIONS = [
   { name: 'Mint Copy', mix: { blue: 1, yellow: 1, white: 2 }, does: 'copies', wish: 'I need more of me to tidy my room.', about: 'There will be five of you.' },
   { name: 'Violet Party', mix: { blue: 1, red: 1, white: 2 }, does: 'party', wish: 'It is my birthday and nobody noticed!', about: 'A whole party in a cup.' },
   { name: 'Mud Magic', mix: { red: 1, yellow: 1, blue: 1 }, does: 'mud', wish: 'I am far too clean.', about: 'Brown, sticky and wonderful.' },
+  { name: 'Ruby Whiskers', mix: { red: 1 }, does: 'cat', wish: 'I want to nap in sunbeams and knock pens off desks.', about: 'Instant whiskers and a dignified purr.' },
+  { name: 'Sunny Sunflower', mix: { yellow: 1 }, does: 'sunshine', wish: 'It has been cloudy all week. Make me bright!', about: 'Your very own pocket sunbeam.' },
+  { name: 'Ocean Splash', mix: { blue: 1 }, does: 'whale_splash', wish: 'I miss the seaside. Bring me a wave!', about: 'Comes with friendly sea spray.' },
+  { name: 'Cloud Cuddle', mix: { white: 1 }, does: 'cloud_hug', wish: 'I want to feel as soft as a giant pillow.', about: 'Fluffy enough to nap on.' },
+  { name: 'Shadow Ninja', mix: { black: 1 }, does: 'shadow_hat', wish: 'I want to tiptoe past the biscuit tin unseen.', about: 'Very sneaky. Mostly.' },
+  { name: 'Strawberry Crown', mix: { red: 1, white: 1 }, does: 'king', wish: 'I have decided I am ruler of the cushions.', about: 'All hail the Monarch of Snacks.' },
+  { name: 'Frosty Penguin', mix: { blue: 1, white: 1 }, does: 'penguin', wish: 'Walking is slow. I want to slide on my tummy!', about: 'Waddle, slide, repeat.' },
+  { name: 'Pirate Pepper', mix: { red: 1, black: 1 }, does: 'pirate', wish: 'Ahoy! I need to look seaworthy by teatime.', about: 'Comes with a hat and a fondness for treasure.' },
+  { name: 'Bumble Brew', mix: { yellow: 1, black: 1 }, does: 'bee', wish: 'I want to hum at flowers all afternoon.', about: 'Stripy, fuzzy, and politely buzzy.' },
+  { name: 'Midnight Owl', mix: { blue: 1, black: 1 }, does: 'owl', wish: 'I want to stay up past bedtime and look wise.', about: 'Hoo? You!' },
+  { name: 'Tuxedo Tea', mix: { white: 1, black: 1 }, does: 'moustache', wish: 'I want to look terribly distinguished.', about: 'A magnificent moustache appears immediately.' },
+  { name: 'Tiger Tonic', mix: { red: 2, yellow: 1 }, does: 'tiger_stripes', wish: 'I want to practise my bravest little roar.', about: 'Bold stripes and extra pounce.' },
+  { name: 'Seaweed Soup', mix: { blue: 2, yellow: 1 }, does: 'jellyfish', wish: 'I want to bob around like a glowing sea creature.', about: 'Wobbly, glowy, and very relaxed.' },
+  { name: 'Berry Boomerang', mix: { blue: 2, red: 1 }, does: 'boomerang', wish: 'Every time I leave a room I forget why. Help!', about: 'Always loops right back where you started.' },
+  { name: 'Apricot Wings', mix: { red: 1, yellow: 1, white: 1 }, does: 'butterfly', wish: 'I want to flutter from flower to flower.', about: 'Flappy wings in sunny colours.' },
+  { name: 'Clover Hop', mix: { blue: 1, yellow: 1, white: 1 }, does: 'spring', wish: 'My shoes are not nearly springy enough.', about: 'Boing! Boing! Mind the lampshade.' },
+
+  // --- 24 Stardust Potions (star: 1) ---
   { name: 'Rocket Fuel', mix: { red: 1, yellow: 1, star: 1 }, does: 'rocket', wish: 'The bus takes ages. Something quicker?', about: 'Comes with its own parachute.' },
   { name: 'Dragon Drops', mix: { blue: 1, yellow: 1, star: 1 }, does: 'dragon', wish: 'My toast is cold and I need wings.', about: 'Do not sneeze near curtains.' },
   { name: 'Wizard Water', mix: { blue: 1, red: 1, star: 1 }, does: 'wizard', wish: 'I have lost my wand. And my hat. And my confidence.', about: 'Magic for as long as the bubbles last.' },
@@ -27,6 +46,24 @@ export const POTIONS = [
   { name: 'Disco Drink', mix: { yellow: 1, white: 1, star: 1 }, does: 'disco', wish: 'My knees want to dance.', about: 'The music is inside you now.' },
   { name: 'Midas Mix', mix: { yellow: 1, star: 1 }, does: 'gold', wish: 'I would like to be extremely shiny.', about: 'A statue of yourself, by yourself.' },
   { name: 'Comet Cocoa', mix: { blue: 2, black: 1, star: 1 }, does: 'orbit', wish: 'Everybody says the world revolves around me. Does it?', about: 'You have your own planets now. Feed them.' },
+  { name: 'Shooting Star Soda', mix: { red: 1, star: 1 }, does: 'shooting_star', wish: 'I missed a shooting star last night. Catch me one!', about: 'Leaves a trail of wishes everywhere.' },
+  { name: 'Astronaut Elixir', mix: { blue: 1, star: 1 }, does: 'astronaut', wish: 'I want to bounce about like I am on the Moon.', about: 'Includes one shiny space helmet.' },
+  { name: 'Unicorn Dew', mix: { white: 1, star: 1 }, does: 'unicorn', wish: 'My forehead feels suspiciously plain today.', about: 'Adds one glittering horn and a rainbow mane.' },
+  { name: 'Firefly Nectar', mix: { black: 1, star: 1 }, does: 'fireflies', wish: 'I want tiny glowing lanterns to dance round me.', about: 'Dozens of polite fireflies follow you home.' },
+  { name: 'Fairy Dust Tea', mix: { red: 1, white: 1, star: 1 }, does: 'fairy_wings', wish: 'I have always wanted shimmery fairy wings.', about: 'Hovering three feet off the rug.' },
+  { name: 'Crystal Spark', mix: { blue: 1, white: 1, star: 1 }, does: 'crystals', wish: 'I want to sparkle like a cave full of jewels.', about: 'Chimes softly whenever you wiggle.' },
+  { name: 'Magic Carpet Cider', mix: { red: 1, black: 1, star: 1 }, does: 'carpet', wish: 'My rug just lies there. Make it fly!', about: 'No steering wheel required.' },
+  { name: 'Lightning Lemonade', mix: { yellow: 1, black: 1, star: 1 }, does: 'lightning', wish: 'I need a bolt of bright ideas for my drawing!', about: 'Zappy, sparkly, and completely ticklish.' },
+  { name: 'Dreamy Moonbeam', mix: { blue: 1, black: 1, star: 1 }, does: 'moonbeam', wish: 'I want to sit on a crescent moon and wave.', about: 'Rocks gently like a hammock in the sky.' },
+  { name: 'Silver Mirror Mix', mix: { white: 1, black: 1, star: 1 }, does: 'mirror', wish: 'I need a dancing partner who knows all my moves.', about: 'Your reflection hops out to copy you.' },
+  { name: 'Phantom Lantern', mix: { white: 2, black: 1, star: 1 }, does: 'lantern_glow', wish: 'I want to float with friendly glowing lanterns.', about: 'Warm golden light for spooky-cute adventures.' },
+  { name: 'Treasure Chest Tea', mix: { red: 1, yellow: 1, blue: 1, star: 1 }, does: 'treasure', wish: 'I dug in the garden and only found a carrot. Give me treasure!', about: 'Rains shiny chocolate coins.' },
+  { name: 'Peach Halo', mix: { red: 1, yellow: 1, white: 2, star: 1 }, does: 'halo_glow', wish: 'I have been extra good all morning. Prove it!', about: 'A glowing golden ring floats right above your ears.' },
+  { name: 'Aurora Apple', mix: { blue: 1, yellow: 1, white: 2, star: 1 }, does: 'aurora', wish: 'I want to see the Northern Lights in my kitchen.', about: 'Ribbons of green and violet shimmer overhead.' },
+  { name: 'Starlight Ballet', mix: { blue: 1, red: 1, white: 2, star: 1 }, does: 'tutu_spin', wish: 'I want to twirl like a star on stage!', about: 'Comes with an automatic starry tutu.' },
+  { name: 'Volcano Sparkler', mix: { red: 1, yellow: 1, black: 1, star: 1 }, does: 'sparkler_burst', wish: 'Make me fizz like a miniature fireworks show!', about: 'Zero bang, maximum twinkle.' },
+
+  // --- 24 Hiccup Fizz Potions (fizz: 1) ---
   { name: 'Popcorn Pop', mix: { red: 1, yellow: 1, fizz: 1 }, does: 'popcorn', wish: 'The film starts in a minute and I forgot the snacks.', about: 'Comes out of your ears, warm.' },
   { name: 'Garden Gulp', mix: { blue: 1, yellow: 1, fizz: 1 }, does: 'plants', wish: 'I wish I had a garden.', about: 'Water your head twice a week.' },
   { name: 'Octopus Punch', mix: { blue: 1, red: 1, fizz: 1 }, does: 'tentacles', wish: 'Two arms are not enough for all this shopping.', about: 'High eight.' },
@@ -35,8 +72,42 @@ export const POTIONS = [
   { name: 'Duck Soda', mix: { yellow: 1, white: 1, fizz: 1 }, does: 'duck', wish: 'I want people to give me bread.', about: 'Peas are better for you.' },
   { name: 'Sheep Shake', mix: { white: 2, black: 1, fizz: 1 }, does: 'sheep', wish: 'I am cold and I cannot find my jumper.', about: 'You are the jumper.' },
   { name: 'Dino Fizz', mix: { red: 1, yellow: 1, blue: 1, fizz: 1 }, does: 'dino', wish: 'My brother does not take me seriously.', about: 'He will now.' },
+  { name: 'Balloon Berry', mix: { red: 1, fizz: 1 }, does: 'balloon_float', wish: 'I want a bunch of party balloons to lift me up!', about: 'Mind the ceiling fan.' },
+  { name: 'Cheese Whiz Fizz', mix: { yellow: 1, fizz: 1 }, does: 'cheese', wish: 'I am dreaming of giant Swiss cheese.', about: 'Every mouse in the fort will applaud.' },
+  { name: 'Submarine Fizz', mix: { blue: 1, fizz: 1 }, does: 'submarine', wish: 'I want to explore the bottom of the bathtub!', about: 'Periscope up! Ping!' },
+  { name: 'Marshmallow Pop', mix: { white: 1, fizz: 1 }, does: 'marshmallow', wish: 'Make me squishy and sweet like a marshmallow!', about: 'Extremely huggable.' },
+  { name: 'Tornado Tonic', mix: { black: 1, fizz: 1 }, does: 'tornado', wish: 'I want to whirl like a tiny friendly cyclone!', about: 'Spins your socks right around.' },
+  { name: 'Cotton Candy Fizz', mix: { red: 1, white: 1, fizz: 1 }, does: 'cottoncandy', wish: 'I want a giant pink fairground cloud to wear!', about: 'Sticky, fluffy, and delightfully sweet.' },
+  { name: 'Ice Cube Pop', mix: { blue: 1, white: 1, fizz: 1 }, does: 'icecube', wish: 'It is far too hot today. Cool me down!', about: 'Chilly cube with built-in wiggle room.' },
+  { name: 'Pizza Fizz', mix: { red: 1, black: 1, fizz: 1 }, does: 'pizza', wish: 'Is it dinner time yet? I am thinking of pizza.', about: 'Floating cheesy slices orbit your ears.' },
+  { name: 'Hedgehog Fizz', mix: { yellow: 1, black: 1, fizz: 1 }, does: 'hedgehog', wish: 'I want to curl into a cute spiky ball!', about: 'Friendly prickles only.' },
+  { name: 'Snail Speed Soda', mix: { blue: 1, black: 1, fizz: 1 }, does: 'snail', wish: 'Everybody rushes. I want a cosy shell to carry!', about: 'Slow, steady, and never forgets home.' },
+  { name: 'Robot Beep Brew', mix: { white: 1, black: 1, fizz: 1 }, does: 'robot', wish: 'Beep boop! I want to do the robot dance!', about: 'Powered by giggles and gears.' },
+  { name: 'Cupcake Fizz', mix: { red: 1, yellow: 1, white: 2, fizz: 1 }, does: 'cupcake', wish: 'I wish I had a cherry on top of my head.', about: 'Frosted, sprinkled, and adorable.' },
+  { name: 'Mushroom Fizz', mix: { blue: 1, yellow: 1, white: 2, fizz: 1 }, does: 'mushrooms', wish: 'I want a woodland toadstool roof of my own.', about: 'Spotty red cap keeps the drizzle off.' },
+  { name: 'Music Box Fizz', mix: { blue: 1, red: 1, white: 2, fizz: 1 }, does: 'music', wish: 'I want cheerful notes to float out whenever I hop!', about: 'You are now a walking melody.' },
+  { name: 'Choo-Choo Fizz', mix: { red: 1, yellow: 1, black: 1, fizz: 1 }, does: 'train', wish: 'All aboard! Turn me into a steam train!', about: 'Toot toot! Puffing cosy clouds.' },
+  { name: 'Slime Splash', mix: { blue: 2, black: 1, fizz: 1 }, does: 'slime', wish: 'I want to be gloriously gooey and wobbly!', about: 'Jiggles like neon jelly.' },
+
+  // --- 16 Double Magic Potions (star: 1, fizz: 1) ---
+  { name: 'Superhero Cape Soda', mix: { red: 1, star: 1, fizz: 1 }, does: 'cape_hero', wish: 'I need a swooshy cape to rescue lost socks!', about: 'Flutters dramatically even indoors.' },
+  { name: 'Golden Trumpet Tea', mix: { yellow: 1, star: 1, fizz: 1 }, does: 'trumpet', wish: 'Every entrance I make needs a fanfare!', about: 'Ta-da! Brass band included.' },
+  { name: 'Umbrella Sky Fizz', mix: { blue: 1, star: 1, fizz: 1 }, does: 'umbrella', wish: 'I want to drift through the sky under an umbrella!', about: 'Like a very polite dandelion seed.' },
+  { name: 'Snowman Shimmer', mix: { white: 1, star: 1, fizz: 1 }, does: 'snowman', wish: 'Turn me into a jolly frosty snowman!', about: 'Carrot nose sold included.' },
+  { name: 'Giant Top Hat', mix: { black: 1, star: 1, fizz: 1 }, does: 'giant_hat', wish: 'I want the tallest magician hat in the universe!', about: 'Rabbits and stars keep popping out.' },
+  { name: 'Juggling Juice', mix: { red: 1, yellow: 1, star: 1, fizz: 1 }, does: 'juggle', wish: 'I keep dropping my juggling balls. Help!', about: 'Five glowing balls orbit your paws.' },
+  { name: 'Trampoline Fizz', mix: { blue: 1, yellow: 1, star: 1, fizz: 1 }, does: 'trampoline', wish: 'I want to bounce higher than the chimney!', about: 'Boing-boing-boing all afternoon.' },
+  { name: 'Cool Shades Cooler', mix: { blue: 1, red: 1, star: 1, fizz: 1 }, does: 'sunglasses', wish: 'I want to look like a mega pop star!', about: 'Star-shaped shades and instant sparkle.' },
+  { name: 'Ice Cream Float', mix: { red: 1, white: 2, star: 1, fizz: 1 }, does: 'icecream', wish: 'I want three scoops of floating ice cream!', about: 'Never melts, always swirls.' },
+  { name: 'Flying Kite Fizz', mix: { blue: 1, white: 2, star: 1, fizz: 1 }, does: 'kite', wish: 'I want a bright kite dancing right above me!', about: 'Comes with its own gentle breeze.' },
+  { name: 'Sleepy Lullaby', mix: { yellow: 1, white: 1, star: 1, fizz: 1 }, does: 'zzz', wish: 'I had a huge day and want cosy floating Zzzs.', about: 'Instant nightcap and starry yawns.' },
+  { name: 'Skateboard Zoom', mix: { red: 1, black: 1, star: 1, fizz: 1 }, does: 'skateboard', wish: 'I want to kickflip across the potion shop!', about: 'Sparkly wheels and radical balance.' },
+  { name: 'Clockwork Cuckoo', mix: { yellow: 1, black: 1, star: 1, fizz: 1 }, does: 'clock', wish: 'I want spinning gears and a friendly cuckoo!', about: 'Ticks on the dot every time.' },
+  { name: 'Galaxy Confetti', mix: { blue: 2, black: 1, star: 1, fizz: 1 }, does: 'confetti', wish: 'I want a non-stop carnival of cosmic confetti!', about: 'Endless stars and streamers.' },
+  { name: 'Magnet Mix', mix: { white: 2, black: 1, star: 1, fizz: 1 }, does: 'magnet', wish: 'I keep losing spoons. Make them stick to me!', about: 'Attracts spoons, keys, and compliments.' },
+  { name: 'Grand Finale Brew', mix: { red: 1, yellow: 1, blue: 1, star: 1, fizz: 1 }, does: 'grand_finale', wish: 'Mix EVERYTHING and show me the ultimate magic!', about: 'Rainbows, stars, crowns, and pure wonder.' },
 ];
-export const sparkly = (d) => (d.star ? 'star' : d.fizz ? 'fizz' : null);
+export const sparkly = (d) => (d.star && d.fizz ? 'both' : d.star ? 'star' : d.fizz ? 'fizz' : null);
 // Paint mixes darker, light mixes brighter. This is a rough kind of paint: colours multiply, so blue and yellow make green.
 export function blend(d) { const n = Object.keys(DROPS).reduce((a, k) => a + (d[k] ?? 0), 0); if (!n) return [120, 200, 235]; const { red: r = 0, yellow: y = 0, blue: b = 0, white: w = 0, black: k = 0 } = d, col = r + y + b; let out = [255, 255, 255]; if (col) { const R = r / col, Y = y / col, B = b / col, m = [[230, 40, 50, R * (1 - Y) * (1 - B)], [255, 214, 30, Y * (1 - R) * (1 - B)], [40, 90, 225, B * (1 - R) * (1 - Y)], [255, 130, 20, R * Y * (1 - B) * 3], [60, 180, 70, Y * B * (1 - R) * 3.4], [140, 50, 190, R * B * (1 - Y) * 3.4], [110, 66, 34, R * Y * B * 26]], s = m.reduce((a, q) => a + q[3], 0); out = [0, 1, 2].map((i) => m.reduce((a, q) => a + q[i] * q[3], 0) / s); } const W = w / n, K = k / n; return out.map((v, i) => { if (!col && !w) v = [30, 24, 48][i]; v = v + (255 - v) * Math.min(1, W * 1.02) * (col ? .96 : 1); return Math.round(v * (1 - K * .8) + [30, 24, 48][i] * K * .8); }); }
 export const same = (d, m) => { const keys = Object.keys(DROPS), a = keys.map((k) => d[k] ?? 0), b = keys.map((k) => m[k] ?? 0), sa = a.reduce((x, y) => x + y, 0), sb = b.reduce((x, y) => x + y, 0); return sa > 0 && Object.keys(PINCHES).every((k) => !d[k] === !m[k]) && a.every((v, i) => Math.abs(v / sa - b[i] / sb) < .001); };

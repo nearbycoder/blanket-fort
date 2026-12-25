@@ -2,14 +2,16 @@ import { sfx } from '/shared/sounds.js';
 import { h, $, ready, save, stage, drag, keys, pad, button, modal, toast, sound, sayButton, rnd, clamp } from '/shared/fort.js';
 import { SEA as FIRST, sketch } from './creatures.js';
 import { MORE } from './more.js';
-const SEA = [...FIRST, ...MORE].sort((a, b) => a.at - b.at);
+import { MORE2 } from './more2.js';
+import { MORE3 } from './more3.js';
+const SEA = [...FIRST, ...MORE, ...MORE2, ...MORE3].sort((a, b) => a.at - b.at);
 await ready;
 // Real depths are squeezed so the trip takes a few minutes: [metres, pixels]
 const SCALE = [[0, 0], [200, 1500], [1000, 3400], [4000, 5600], [6000, 7000], [10935, 9200]];
 const toY = (m) => { const i = SCALE.findIndex((s) => s[0] >= m) || 1, a = SCALE[i - 1], b = SCALE[i]; return a[1] + (m - a[0]) / (b[0] - a[0]) * (b[1] - a[1]); };
 const toM = (y) => { const k = SCALE.findIndex((s) => s[1] >= y), i = k < 1 ? (k < 0 ? 5 : 1) : k, a = SCALE[i - 1], b = SCALE[i]; return Math.max(0, a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); };
 const ZONES = [[200, 'Sunlight zone', 'Plants can grow here because sunlight reaches them.'], [1000, 'Twilight zone', 'A little blue light gets this far, but not enough for plants.'], [4000, 'Midnight zone', 'No sunlight at all. Many animals here make their own light.'], [6000, 'The abyss', 'It is nearly freezing, and the water presses down very hard.'], [99999, 'The trenches', 'The deepest cracks in the sea floor. Few people have been here.']];
-const W = 2600, found = new Set(await save.get('album', [])), sub = { x: W / 2, y: 60, vx: 0, vy: 0, face: 1 }; let aim = null, flash = 0, zone = '', t = 0;
+const W = 3200, found = new Set(await save.get('album', [])), sub = { x: W / 2, y: 60, vx: 0, vy: 0, face: 1 }; let aim = null, flash = 0, zone = '', t = 0;
 const life = SEA.map((c, i) => ({ ...c, x: 200 + (i * 977) % (W - 400), y: toY(c.at), dir: i % 2 ? 1 : -1, s: rnd(12, 34) * (c.slow ?? 1), p: rnd(0, 9) })); for (const a of life) if (a.rock) a.home = a.x = clamp(a.x, 420, W - 420);
 const snow = Array.from({ length: 150 }, () => [Math.random(), Math.random(), rnd(.5, 2)]);
 const view = h('div', { class: 'full' }), gauge = h('div', { class: 'gauge' }), count = h('span');

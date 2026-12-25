@@ -3,8 +3,15 @@ import { h, button, clamp, rnd, sound } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { THINGS, show, under, dot, box, line } from './things.js';
 const IDS = Object.keys(THINGS);
+const SHELF_GROUPS = [
+  ['All', IDS],
+  ['Food', ['apple', 'potato', 'pumpkin', 'grape', 'orange', 'naked', 'egg', 'oldegg', 'lemon', 'lime', 'fizz', 'nosugar', 'carrot', 'coconut', 'watermelon', 'banana', 'avocado', 'avopit', 'cherry', 'strawberry', 'blueberry', 'pineapple', 'mushroom', 'walnut', 'peanut', 'butter', 'cheese', 'marshmallow', 'popcorn', 'kernel', 'pasta', 'pretzel']],
+  ['Toys & balls', ['duck', 'whale', 'ball', 'bowling', 'heavyball', 'golf', 'pingpong', 'tennis', 'basketball', 'baseball', 'billiard', 'puck', 'dice', 'lego', 'shuttle', 'marble', 'balsa', 'toy', 'elephant']],
+  ['Nature', ['pebble', 'pumice', 'obsidian', 'ice', 'cork', 'log', 'ebony', 'oak', 'bamboo', 'acorn', 'pinecone', 'feather', 'leaf', 'shell', 'seastar', 'brick', 'chalk']],
+  ['Metal & home', ['coin', 'penny', 'spoon', 'woodspoon', 'key', 'goldbar', 'silverring', 'foilball', 'bolt', 'magnet', 'bell', 'paperclip', 'crown', 'battery', 'candle', 'crayon', 'sponge', 'soapfloat', 'soapsink', 'bottleempty', 'bottlefull', 'teacup', 'eraser', 'button', 'boot']],
+];
 export function bath(app) {
-  const { fx, save, who } = app; let W = 960, H = 560, k = 1, t = 0, L = 90, R = 870, T = 150, B = 420, vol = 0, full = 0, items = [], hang = null, grab = null, knew = {}, right = 0, drip = 0, waves = [];
+  const { fx, save, who } = app; let W = 960, H = 560, k = 1, t = 0, L = 90, R = 870, T = 150, B = 420, vol = 0, full = 0, items = [], hang = null, grab = null, knew = {}, right = 0, drip = 0, waves = [], tab = 0;
   save.get('knew', {}).then((v) => { knew = v; right = Object.values(v).filter((x) => x === 1).length; app.tray(); });
   const put = (id, x, y) => { const [, rho, r] = THINGS[id], q = { id, x, y, r: r * (W < 700 ? .82 : 1), rho, vx: 0, vy: 60, a: 0, va: rnd(-1, 1), age: 0 }; items.push(q); if (items.length > 9) { const o = items.shift(); fx.burst(o.x * k, o.y * k, { n: 8, colours: ['#fff', '#bfeaff'] }); sfx('pop', { vol: .4 }); } return q; };
   const size = () => { const low = app.low() / k; if (W < 700) { L = 26; R = W - 26; B = H - low - 62; T = Math.max(210, B - 380); } else { L = 90; R = W - 90; B = H - low - 48; T = Math.max(150, B - 290); } full = (B - T - 50) * (R - L); if (!vol) vol = full; };
@@ -39,6 +46,6 @@ export function bath(app) {
     },
     down(x, y) { x /= k; y /= k; const q = items.map((i) => [Math.hypot(i.x - x, i.y - y) - i.r, i]).sort((a, b) => a[0] - b[0])[0]; if (q && q[0] < 14) { grab = { q: q[1], x, y }; sfx('pop', { vol: .3 }); } else if (y > top() && y < B) { waves.push({ x, a: 7, t: 0 }); sfx('bubble', { vol: .5 }); fx.burst(x * k, y * k, { n: 5, shapes: ['ring'], colours: ['#fff'], gravity: -200, speed: 50, size: 4 }); } }, move(x, y) { if (grab) { grab.x = x / k; grab.y = y / k; } }, up() { grab = null; }, open() {},
     test: { items: () => items, top, step, put, get vol() { return vol; } },
-    tray: () => hang ? [h('p', h('b', THINGS[hang.id][0]), ' What will it do?'), h('div', { class: 'row tight' }, button('It floats', () => guess(true)), button('It sinks', () => guess(false), { class: 'btn sink' }))] : [h('div', { class: 'strip' }, [...IDS].sort((a, b) => (a in knew) - (b in knew)).map((id) => h('button', { type: 'button', class: `bit ${id in knew ? 'old' : ''}`, 'aria-label': THINGS[id][0], title: THINGS[id][0], onclick: () => { app.say(''); hang = { id, x: W / 2 + rnd(-60, 60), y: -60 }; sfx('gears', { vol: .3 }); app.tray(); } }, app.pic(id)))), h('div', { class: 'row tight' }, h('p', h('b', `${Object.keys(knew).length} of ${IDS.length}`), ' tested'), button('Pull the plug', () => { items = []; vol = full * .3; sfx('water-flush'); }, { class: 'btn soft' }))],
+    tray: () => hang ? [h('p', h('b', THINGS[hang.id][0]), ' What will it do?'), h('div', { class: 'row tight' }, button('It floats', () => guess(true)), button('It sinks', () => guess(false), { class: 'btn sink' }))] : [h('div', { class: 'tabs' }, SHELF_GROUPS.map(([label], i) => h('button', { type: 'button', class: 'tab', 'aria-pressed': String(tab === i), onclick: () => { tab = i; sfx('tick', { vol: .4 }); app.tray(); } }, label))), h('div', { class: 'strip' }, [...SHELF_GROUPS[tab][1]].sort((a, b) => (a in knew) - (b in knew)).map((id) => h('button', { type: 'button', class: `bit ${id in knew ? 'old' : ''}`, 'aria-label': THINGS[id][0], title: THINGS[id][0], onclick: () => { app.say(''); hang = { id, x: W / 2 + rnd(-60, 60), y: -60 }; sfx('gears', { vol: .3 }); app.tray(); } }, app.pic(id)))), h('div', { class: 'row tight' }, h('p', h('b', `${Object.keys(knew).length} of ${IDS.length}`), ' tested'), button('Pull the plug', () => { items = []; vol = full * .3; sfx('water-flush'); }, { class: 'btn soft' }))],
   };
 }

@@ -1,4 +1,4 @@
-{ "name": "The Card Shop", "wing": "make", "order": 39.47, "blurb": "Make a card that pops up when you open it. Pull the tab and see who is hiding.", "patch": "#1f8a86",
-  "words": ["card", "birthday", "pop-up", "thank you", "sorry", "get well", "christmas", "eid", "diwali", "easter", "hanukkah", "new year", "post", "message", "print"], "links": ["badge-workshop", "potato-prints", "paper-folds"], "song": null,
+{ "name": "The Card Shop", "wing": "make", "order": 39.47, "blurb": "Make a pop-up card for 57 occasions, from birthdays to blanket-fort invites. Pull the tab and see who is hiding.", "patch": "#1f8a86",
+  "words": ["card", "birthday", "pop-up", "thank you", "sorry", "get well", "good luck", "celebration", "christmas", "eid", "diwali", "easter", "hanukkah", "new year", "halloween", "thanksgiving", "valentines", "songkran", "seasons", "greeting", "post", "message", "print"], "links": ["badge-workshop", "potato-prints", "paper-folds"], "song": null,
   "makes": { "popcard": ["Card", "a pop-up card"] },
   "bunny": { "name": "Envelope", "fluff": "#ffd9c2", "ears": "short", "wears": "glasses", "about": "Has licked four thousand stamps. Says the blue ones taste best." } }

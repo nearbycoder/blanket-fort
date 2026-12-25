@@ -1,7 +1,11 @@
 // Three bunnies to play against: 0 is half asleep, 1 is wide awake, 2 is clever. Even the clever one must answer in a blink.
 import { RULES, think } from '/shared/table-rules.js';
-const any = (a) => a[Math.floor(Math.random() * a.length)], OLD = ['noughts', 'four', 'boxes', 'draughts'];
-const DEEP = { noughts: 9, four: 9, boxes: 8, draughts: 10, morris: 8, mancala: 12, flapjacks: 8, hop: 1 };
+const any = (a) => a[Math.floor(Math.random() * a.length)], OLD = ['noughts', 'four', 'boxes', 'draughts'], DICE = ['hop', 'snakes'];
+const DEEP = {
+  noughts: 9, four: 9, boxes: 8, draughts: 10, morris: 8, mancala: 12, flapjacks: 8, hop: 1,
+  gomoku: 3, hex: 3, order: 3, tama: 4, sim: 6, breakthrough: 4, konane: 5, seega: 4,
+  alquerque: 4, halma: 2, snakes: 1, chomp: 8, nim: 4, oware: 6, kayles: 6, isola: 4,
+};
 
 // Look `deep` moves ahead, but give up when the time is gone and keep the best answer so far.
 function look(id, state, deep, ms) {
@@ -27,7 +31,7 @@ function look(id, state, deep, ms) {
 
 export function choose(id, state, level = 1) {
   const g = RULES[id], moves = g.moves(state); if (moves.length === 1) return moves[0];
-  if (level === 2) return look(id, state, DEEP[id], 170);
+  if (level === 2) return look(id, state, DEEP[id] ?? g.depth ?? 2, 170);
   if (OLD.includes(id)) return level ? think(id, state, id === 'noughts' ? .3 : .18) : Math.random() < .5 ? any(moves) : look(id, state, 1, 60);
-  return Math.random() < (id === 'hop' ? [.85, .45] : [.65, .12])[level] ? any(moves) : look(id, state, level ? g.depth : 1, 120);
+  return Math.random() < (DICE.includes(id) ? [.85, .45] : [.65, .12])[level] ? any(moves) : look(id, state, level ? g.depth : 1, 120);
 }

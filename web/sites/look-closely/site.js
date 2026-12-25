@@ -5,10 +5,57 @@ import { ITEMS, SCENES, COLOURS } from './scenes.js';
 await ready; backdrop({ from: '#3a1a4e', to: '#c03a78', shapes: ['ring', '?', 'star', 'button'], colours: ['#fff', '#ffd66b', '#ff9ec4'], n: 30, size: [8, 26], alpha: .2 });
 const W = 800, H = 600, cache = new Map(), art = (k, col) => { const id = k + col; if (!cache.has(id)) cache.set(id, picture(`<svg viewBox="-2 -6 68 72">${ITEMS[k][0](col)}</svg>`, 220)); return cache.get(id); };
 let scene, left = [], right = [], diffs = [], found = 0, clicks = 0, solved = await save.get('solved', 0), album = await save.get('album', {}), mice = await save.get('mice', 0), mouse = null, bag = [], t = 0, nudge = 0, done = false, wrong = []; const fx = [sparks(), sparks()];
-const far = (a, list) => list.every((b) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.1) > (a.s + b.s) * .46);
+const far = (a, list) => list.every((b) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.1) > (a.s + b.s) * .54);
 function make(want = null) { // every picture gets a turn before any comes round again
-  if (!bag.length) bag = shuffle(SCENES.filter((s) => s !== scene)); scene = want ?? bag.pop(); if (want) bag = bag.filter((s) => s !== want); const N = solved < 3 ? 5 : solved < 9 ? 6 : 7; left = []; const per = [4, 4 + (solved > 4 ? 1 : 0), 5 + Math.min(2, Math.floor(solved / 4))]; scene.bands.forEach((b, i) => { let g = 0, n = 0; while (n < per[i] && g++ < 160) { const q = { k: pick(b.kinds), c: pick(COLOURS), s: rnd(b.a, b.b), f: Math.random() < .5 ? -1 : 1, x: rnd(64, W - 64), y: rnd(b.y1, b.y2) }; if (q.k === 'cloud') q.c = '#ffffff'; if (q.k === 'tree' || q.k === 'pine') q.c = pick(['#4fb85a', '#2f9a62', '#8fc84a', '#ff9a4a']); if (left.filter((z) => z.k === q.k).length < 3 && far(q, left)) { left.push(q); n++; } } }); left.sort((a, b) => a.y - b.y);
-  right = left.map((q) => ({ ...q })); diffs = []; const order = shuffle([...left.keys()]), kinds = shuffle(['colour', 'gone', 'flip', 'size', 'swap', 'colour', 'gone', 'size', 'colour', 'swap', 'gone', 'size']); if (solved > 1) kinds.splice(1, 0, 'tilt', 'move'); for (const kind of kinds) { if (diffs.length === N) break; const i = order.find((j) => !diffs.some((d) => d.i === j) && (kind !== 'flip' || ITEMS[left[j].k][1]) && (kind !== 'colour' || !['cloud', 'penguin', 'spaceman'].includes(left[j].k))); if (i === undefined) continue; const q = right[i], l = left[i]; if (kind === 'colour') { const at = COLOURS.indexOf(l.c); q.c = at < 0 ? pick(['#ff8fc4', '#a86ae8']) : COLOURS[(at + 3 + Math.floor(rnd(0, 3))) % 8]; } if (kind === 'gone') (Math.random() < .5 ? q : l).off = true; if (kind === 'flip') q.f *= -1; if (kind === 'size') { if (l.s > 95) q.s = l.s * .62; else q.s = l.s * 1.5; q.y = l.y + (l.s - q.s) * .32; } if (kind === 'tilt') q.rot = l.f * .55; if (kind === 'move') { const step = [1, -1].map((v) => v * l.s * .62).filter((v) => l.x + v > 50 && l.x + v < W - 50 && far({ ...l, x: l.x + v }, left.filter((z) => z !== l))); if (!step.length) continue; q.x += pick(step); } if (kind === 'swap') { const all = scene.bands.find((b) => b.kinds.includes(l.k)).kinds.filter((k) => k !== l.k); q.k = pick(all); if (q.k === 'cloud') q.c = '#fff'; } diffs.push({ i, x: (l.x + q.x) / 2, y: l.y, r: Math.max(l.s, q.s) * .5 + 12 + Math.abs(l.x - q.x) * .4, on: 0 }); }
+  if (!bag.length) bag = shuffle(SCENES.filter((s) => s !== scene)); scene = want ?? bag.pop(); if (want) bag = bag.filter((s) => s !== want); const N = solved < 3 ? 5 : solved < 9 ? 6 : 7; left = []; const per = [4, 4 + (solved > 4 ? 1 : 0), 5 + Math.min(2, Math.floor(solved / 4))];
+  scene.bands.forEach((b, i) => {
+    let g = 0, n = 0; const pad = Math.max(76, b.b * .62);
+    while (n < per[i] && g++ < 220) {
+      const q = { k: pick(b.kinds), c: pick(COLOURS), s: rnd(b.a, b.b), f: Math.random() < .5 ? -1 : 1, x: rnd(pad, W - pad), y: rnd(b.y1, b.y2) };
+      if (q.k === 'cloud') q.c = '#ffffff';
+      if (q.k === 'tree' || q.k === 'pine') q.c = pick(['#4fb85a', '#2f9a62', '#8fc84a', '#ff9a4a']);
+      if (left.filter((z) => z.k === q.k).length < 3 && far(q, left)) { left.push(q); n++; }
+    }
+  });
+  left.sort((a, b) => a.y - b.y);
+  right = left.map((q) => ({ ...q })); diffs = [];
+  const order = shuffle([...left.keys()]), kinds = shuffle(['colour', 'gone', 'flip', 'size', 'swap', 'colour', 'gone', 'size', 'colour', 'swap', 'gone', 'size', 'colour', 'gone', 'swap']);
+  if (solved > 1) kinds.splice(1, 0, 'tilt', 'move');
+  const fitsDiff = (dx, dy, dr) => dx - dr >= 4 && dx + dr <= W - 4 && dy - dr >= 4 && dy + dr <= H - 4 && diffs.every((od) => Math.hypot(dx - od.x, dy - od.y) > dr + od.r + 2);
+  for (const kind of kinds) {
+    if (diffs.length === N) break;
+    const i = order.find((j) => {
+      if (diffs.some((d) => d.i === j)) return false;
+      if (kind === 'flip' && !ITEMS[left[j].k][1]) return false;
+      if (kind === 'colour' && ['cloud', 'penguin', 'spaceman'].includes(left[j].k)) return false;
+      const l = left[j], baseR = l.s * .5 + 12;
+      return fitsDiff(l.x, l.y, baseR);
+    });
+    if (i === undefined) continue;
+    const q = right[i], l = left[i];
+    if (kind === 'colour') { const at = COLOURS.indexOf(l.c); q.c = at < 0 ? pick(['#ff8fc4', '#a86ae8']) : COLOURS[(at + 3 + Math.floor(rnd(0, 3))) % 8]; }
+    if (kind === 'gone') (Math.random() < .5 ? q : l).off = true;
+    if (kind === 'flip') q.f *= -1;
+    if (kind === 'size') {
+      const ns = l.s > 92 ? l.s * .64 : l.s * 1.38, ny = l.y + (l.s - ns) * .32, nr = Math.max(l.s, ns) * .5 + 12;
+      if (fitsDiff(l.x, l.y, nr)) { q.s = ns; q.y = ny; } else { const at = COLOURS.indexOf(l.c); q.c = at < 0 ? '#ff8fc4' : COLOURS[(at + 3) % 8]; }
+    }
+    if (kind === 'tilt') q.rot = l.f * .55;
+    if (kind === 'move') {
+      const step = [1, -1].map((v) => v * l.s * .55).filter((v) => {
+        const dx = l.x + v / 2, dr = l.s * .5 + 12 + Math.abs(v) * .4;
+        return l.x + v > 64 && l.x + v < W - 64 && far({ ...l, x: l.x + v }, left.filter((z) => z !== l)) && fitsDiff(dx, l.y, dr);
+      });
+      if (!step.length) continue;
+      q.x += pick(step);
+    }
+    if (kind === 'swap') {
+      const all = scene.bands.find((b) => b.kinds.includes(l.k)).kinds.filter((k) => k !== l.k);
+      if (!all.length) continue;
+      q.k = pick(all); if (q.k === 'cloud') q.c = '#fff';
+    }
+    diffs.push({ i, x: (l.x + q.x) / 2, y: l.y, r: Math.max(l.s, q.s) * .5 + 12 + Math.abs(l.x - q.x) * .4, on: 0 });
+  }
   const spots = left.filter((q, i) => !diffs.some((d) => d.i === i) && q.y > 200); mouse = spots.length ? { q: pick(spots), side: pick([-1, 1]), on: 0 } : null;
   found = 0; clicks = 0; done = false; nudge = 0; wrong = []; tell();
 }

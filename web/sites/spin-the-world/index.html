@@ -6,9 +6,12 @@
 <style>
 body{--page:#f7e9c6;--text:#14384a;--act:#0f6e7c;--on-act:#fff}
 .full{background:radial-gradient(circle at 50% 45%,#fff6dd,#eed79e)}
-.card{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:#fffdf4;border-radius:20px;padding:18px 20px;max-height:52%;overflow:auto}.card h2{margin-right:56px}.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}.card dt{font-weight:700}.card dd{margin:0}
+.card{position:absolute;left:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:#fffdf4;border-radius:20px;padding:18px 20px;max-height:54%;overflow:auto;box-shadow:0 8px 24px #14384a28}.card h2{margin:4px 56px 10px 0}.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}.card dt{font-weight:700}.card dd{margin:0}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font:700 .8rem/1.2 var(--plain);background:var(--c,#ffd24a);color:#14384a}
 .ask{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#14384a;color:#fff;padding:12px 20px;border-radius:16px;font:400 1.4rem/1.1 var(--puffy);text-align:center;width:max-content;max-width:calc(100% - 32px)}
-.tools{position:absolute;right:16px;top:14px;display:grid;gap:10px;justify-items:end}.find{position:relative;width:210px}@media(max-width:640px){.tools{top:auto;bottom:0;right:0;left:0;padding:10px;display:flex;background:#fffdf4}.find{flex:1}.card{bottom:80px;max-height:40%}}
+.tools{position:absolute;right:16px;top:14px;display:grid;gap:8px;justify-items:end;max-width:min(310px,calc(100% - 32px))}.find{position:relative;width:240px;max-width:100%}.btnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.layers{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.pill{border:0;border-radius:99px;padding:5px 10px;font:700 .82rem/1 var(--plain);background:#fffdf4dd;color:#14384a;box-shadow:inset 0 0 0 1.5px #14384a28;cursor:pointer;display:inline-flex;align-items:center;gap:5px}.pill[aria-pressed=true]{background:#14384a;color:#fff;box-shadow:none}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid #14384a66}
+@media(max-width:640px){.tools{top:auto;bottom:0;right:0;left:0;max-width:none;padding:8px 10px;background:#fffdf4ee;justify-items:stretch;gap:6px}.find{width:100%}.btnrow{justify-content:space-between}.layers{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.pill{flex:none}.card{bottom:136px;max-height:38%}}
 </style>
 </head>
 <body><main id="main"></main><script type="module" src="site.js"></script></body>

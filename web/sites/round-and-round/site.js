@@ -1,8 +1,8 @@
 import { h, $, ready, stage, drag, button, keep, open, save, api, audio, sound, toast, modal, oops, rnd, pick, clamp, calm, beforeSleep, sure } from '/shared/fort.js';
 import { sfx, level } from '/shared/sounds.js';
 import { sparks } from '/shared/scenery.js';
-import { PALETTES, BRUSHES, paint, sheet, surprise, tune } from './glow.js';
-import { PAPERS, PUNCHES, wedgePath, cutPath, wedge, drawFlake, flakeImage, folds, surpriseFlake } from './snow.js';
+import { PALETTES, BRUSHES, PRESETS, paint, sheet, surprise, tune } from './glow.js';
+import { PAPERS, PUNCHES, TEMPLATES, wedgePath, cutPath, wedge, drawFlake, flakeImage, folds, surpriseFlake } from './snow.js';
 await ready;
 const TAU = Math.PI * 2, main = $('#main'), sky = h('div', { id: 'sky' }), room = h('div', { class: 'room' }), bowl = h('div', { class: 'bowl' }), fx = sparks(), COUNTS = [2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24];
 main.append(sky, room);
@@ -106,33 +106,117 @@ const fold = () => { opening = -1; sfx('page'); tools(); }, unfold = () => { if 
 
 // ---------- the trays
 const icons = {}; for (const b of Object.keys(BRUSHES)) { const s = sheet(120); s.c.setTransform(.06, 0, 0, .06, 60, 60); const p = []; for (let i = 0; i <= 26; i++) p.push(-720 + i * 55, Math.round(Math.sin(i / 26 * 6.28) * -420)); if (b !== 'rub') paint(s.c, { b, c: ['#ff5fb0', '#5ff0ff'], w: 105, n: 1, m: false, p }); else { s.c.fillStyle = '#ff9ec4'; s.c.rotate(-.5); s.c.beginPath(); s.c.roundRect(-560, -330, 1120, 660, 150); s.c.fill(); s.c.fillStyle = '#fff'; s.c.beginPath(); s.c.roundRect(140, -330, 420, 660, 150); s.c.fill(); } icons[b] = s.cv; }
-const PI = { snip: '<path d="M14 10l26 34M50 10L24 44" stroke="#dfe6ff" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="51" r="7.500" fill="none" stroke="#ff5f7a" stroke-width="6"/><circle cx="46" cy="51" r="7.500" fill="none" stroke="#ff5f7a" stroke-width="6"/>', dot: '<circle cx="32" cy="32" r="17" fill="#9fd8ff"/>', diamond: '<path d="M32 8l17 24-17 24-17-24z" fill="#9dffc8"/>', star: '<path d="M32 7l8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 26l18-2z" fill="#ffe25f"/>', heart: '<path d="M32 56C2 36 10 8 32 22 54 8 62 36 32 56z" fill="#ff86b8"/>' };
+const PI = {
+  snip: '<path d="M14 10l26 34M50 10L24 44" stroke="#dfe6ff" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="51" r="7.500" fill="none" stroke="#ff5f7a" stroke-width="6"/><circle cx="46" cy="51" r="7.500" fill="none" stroke="#ff5f7a" stroke-width="6"/>',
+  dot: '<circle cx="32" cy="32" r="17" fill="#9fd8ff"/>',
+  diamond: '<path d="M32 8l17 24-17 24-17-24z" fill="#9dffc8"/>',
+  star: '<path d="M32 7l8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 26l18-2z" fill="#ffe25f"/>',
+  heart: '<path d="M32 56C2 36 10 8 32 22 54 8 62 36 32 56z" fill="#ff86b8"/>',
+  tri: '<path d="M32 9l23 42H9z" fill="#ffbe6b"/>',
+  moon: '<path d="M38 11a21 21 0 1 0 12 38 17 17 0 1 1-12-38z" fill="#ffe88a"/>',
+  drop: '<path d="M32 8C48 28 50 54 32 54S16 28 32 8z" fill="#7ce4ff"/>',
+  petal: '<path d="M32 8q20 24 0 48Q12 32 32 8z" fill="#ffa8d4"/>',
+  hex: '<path d="M32 9l20 11.5v23L32 55 12 43.5v-23z" fill="#9ef6d4"/>',
+  cross: '<path d="M24 10h16v14h14v16H40v14H24V40H10V24h14z" fill="#c4b0ff"/>',
+  bell: '<path d="M32 10c12 0 15 16 19 32H13c4-16 7-32 19-32z" fill="#ffd66b"/><circle cx="32" cy="48" r="5" fill="#ffd66b"/>',
+  tree: '<path d="M32 8l14 18h-7l14 18H37v10H27V44H11l14-18h-7z" fill="#7ef0a8"/>',
+  clover: '<circle cx="32" cy="20" r="10" fill="#82f29c"/><circle cx="32" cy="44" r="10" fill="#82f29c"/><circle cx="20" cy="32" r="10" fill="#82f29c"/><circle cx="44" cy="32" r="10" fill="#82f29c"/>',
+  bolt: '<path d="M36 7L14 35h15l-4 22 25-29H34z" fill="#ffe25f"/>',
+};
 const sizes = (r) => h('div', { class: 'sizes' }, [0, 1, 2].map((i) => h('button', { type: 'button', 'aria-label': ['Thin', 'Middling', 'Fat'][i], 'aria-pressed': String(size === i), onclick: () => { size = size === i ? (i + 1) % 3 : i; sfx('tick'); tools(); } }, h('i', { style: `width:${r[i]}px;height:${r[i]}px` }))));
 const swap = (m) => { if (mode === m) return; mode = m; show = false; opening = m === 'snow' && flake.cuts.length ? 0 : -1; sfx('whoosh'); tools(); draft(); };
+function pickPalette() {
+  const d = modal('Pick a colour palette', h('div', { class: 'pal-grid' }, PALETTES.map(([name, cols], i) => h('button', {
+    class: 'pal-card', type: 'button', 'aria-pressed': String(i === art.pal),
+    onclick: () => { art.pal = i; sfx('shuffle'); tools(); draft(); d.close(); },
+  }, h('span', { class: 'pal-swatches' }, cols.map((c) => h('i', { style: `background:${c}` }))), h('b', name)))));
+}
+function pickPreset() {
+  if (mode === 'glow') {
+    const d = modal('Symmetry presets', h('p', 'Tap a starter pattern to paint on top of, or bloom it right away.'), h('div', { class: 'preset-grid' }, PRESETS.map(([name, make]) => button(name, () => {
+      const s = make(); art = { strokes: s.strokes, n: s.n, m: s.m, pal: s.pal }; redo = []; made = { id: null, title: '', shared: false }; redraw(); sfx('magic'); fx.burst(cx, cy, { n: 36, colours: PALETTES[s.pal][1], speed: 360, gravity: 0 }); tools(); draft(); d.close();
+    }, { class: 'btn soft' }))));
+  } else {
+    const d = modal('Snowflake templates', h('p', 'Pick a folded pattern, then unfold it or snip a bit more!'), h('div', { class: 'preset-grid' }, TEMPLATES.map(([name, make]) => button(name, () => {
+      flake = make(); fredo = []; fmade = { id: null, title: '', shared: false }; recut(); opening = 0; sfx('page'); tools(); draft(); d.close();
+    }, { class: 'btn soft' }))));
+  }
+}
 function tools() {
   room.classList.toggle('show', show); room.classList.toggle('snowy', mode === 'snow');
   const tabs = h('div', { class: 'tabs' }, h('button', { type: 'button', 'aria-pressed': String(mode === 'glow'), onclick: () => swap('glow') }, 'Glow'), h('button', { type: 'button', 'aria-pressed': String(mode === 'snow'), onclick: () => swap('snow') }, 'Paper snow'));
   let left, right, foot;
   if (mode === 'glow') {
     left = h('div', { class: 'side left' }, Object.entries(BRUSHES).map(([b, n]) => h('button', { class: 'tool', type: 'button', 'aria-pressed': String(b === brush), onclick: () => { brush = b; ping(hz(4), .1, 0, b); tools(); } }, cloneCanvas(icons[b]), n)));
-    right = h('div', { class: 'side right' }, h('div', { class: 'dots' }, PALETTES[art.pal][1].map((c, i) => h('button', { class: 'dot', type: 'button', style: `--c:${c}`, 'aria-label': `Colour ${i + 1}`, 'aria-pressed': String(i === col), onclick: () => { col = i; ping(hz(i + 2), .1); if (brush === 'rub') brush = 'glow'; tools(); } }))), h('button', { class: 'next pal', type: 'button', style: `--a:${PALETTES[art.pal][1][0]};--b:${PALETTES[art.pal][1][2]};--c:${PALETTES[art.pal][1][4]}`, 'aria-label': `Colours: ${PALETTES[art.pal][0]}. Change them`, onclick: () => { art.pal = (art.pal + 1) % PALETTES.length; sfx('shuffle'); tools(); draft(); } }, h('i'), h('span', PALETTES[art.pal][0])),
+    right = h('div', { class: 'side right' }, h('div', { class: 'dots' }, PALETTES[art.pal][1].map((c, i) => h('button', { class: 'dot', type: 'button', style: `--c:${c}`, 'aria-label': `Colour ${i + 1}`, 'aria-pressed': String(i === col), onclick: () => { col = i; ping(hz(i + 2), .1); if (brush === 'rub') brush = 'glow'; tools(); } }))),
+      h('div', { class: 'pal-row' },
+        h('button', { class: 'next pal', type: 'button', style: `--a:${PALETTES[art.pal][1][0]};--b:${PALETTES[art.pal][1][2]};--c:${PALETTES[art.pal][1][4]}`, 'aria-label': `Colours: ${PALETTES[art.pal][0]}. Next palette`, onclick: () => { art.pal = (art.pal + 1) % PALETTES.length; sfx('shuffle'); tools(); draft(); } }, h('i'), h('span', PALETTES[art.pal][0])),
+        h('button', { class: 'next pal-all', type: 'button', 'aria-label': 'All colour palettes', title: 'All palettes', onclick: pickPalette }, 'All')),
       h('div', { class: 'dial' }, h('button', { type: 'button', 'aria-label': 'Fewer mirrors', onclick: () => turn(-1) }, '-'), h('b', art.n), h('button', { type: 'button', 'aria-label': 'More mirrors', onclick: () => turn(1) }, '+'), h('small', art.m && art.n % 2 === 0 ? 'mirrors' : 'turns')), art.n % 2 === 0 && h('button', { class: 'next', type: 'button', onclick: () => { art.m = !art.m; sfx('flip-card'); tools(); draft(); } }, art.m ? 'Mirror' : 'Pinwheel'), sizes([8, 16, 26]));
   } else {
     left = h('div', { class: 'side left' }, Object.entries(PUNCHES).map(([k, n]) => h('button', { class: 'tool', type: 'button', 'aria-pressed': String(k === punch), onclick: () => { punch = k; sfx(k === 'snip' ? 'snip' : 'stamp', { vol: .6 }); tools(); } }, h('span', { svg: `<svg viewBox="0 0 64 64">${PI[k]}</svg>` }), n)), punch !== 'snip' && sizes([10, 18, 27]));
     right = h('div', { class: 'side right' }, h('div', { class: 'papers' }, PAPERS.map(([n, a, b], i) => h('button', { type: 'button', 'aria-label': n, title: n, 'aria-pressed': String(i === flake.paper), style: `background-image:linear-gradient(135deg,${a} 55%,${b})`, onclick: () => { flake.paper = i; recut(); sfx('page'); tools(); draft(); } }))), h('div', { class: 'dial' }, h('button', { type: 'button', 'aria-label': 'Fewer points', onclick: () => points(-2) }, '-'), h('b', flake.n), h('button', { type: 'button', 'aria-label': 'More points', onclick: () => points(2) }, '+'), h('small', flake.n === 6 ? 'like real snow' : 'points')));
   }
-  const more = [button('Undo', undo, { class: 'btn dim' }), button('Surprise me', surpriseMe, { class: 'btn dim' })], keeps = [button('Keep', keepIt, { class: 'btn dim' })];
+  const more = [button('Undo', undo, { class: 'btn dim' }), button('Surprise me', surpriseMe, { class: 'btn dim' }), button(mode === 'glow' ? 'Presets' : 'Templates', pickPreset, { class: 'btn dim' })], keeps = [button('Keep', keepIt, { class: 'btn dim' })];
   if (show) foot = h('div', { class: 'foot' }, button(mode === 'glow' ? 'Back to painting' : 'Back to snipping', () => { sfx('close'); stop(); }), ...keeps, button('Another one', () => { surpriseMe(); start(); }, { class: 'btn dim' }));
   else if (mode === 'glow') foot = h('div', { class: 'foot' }, ...more, button('Make it bloom', start, { class: 'btn big' }), ...keeps, button('More', extras, { class: 'btn dim' }));
   else foot = h('div', { class: 'foot' }, ...more, opening >= 0 ? button('Let it snow', start, { class: 'btn big' }) : button('Unfold it', unfold, { class: 'btn big' }), opening >= 0 && button('Fold it up', fold, { class: 'btn dim' }), ...keeps, button('More', extras, { class: 'btn dim' }));
-  const at = $('.left', room)?.scrollLeft; room.replaceChildren(h('div', { class: 'top' }, h('h1', { 'aria-label': 'Round and Round' }, h('span', 'Round and Round')), tabs), left, bowl, right, foot); if (at) left.scrollLeft = at;
+  const prevL = $('.left', room), atX = prevL?.scrollLeft, atY = prevL?.scrollTop, prevP = $('.papers', room), pX = prevP?.scrollLeft, pY = prevP?.scrollTop;
+  room.replaceChildren(h('div', { class: 'top' }, h('h1', { 'aria-label': 'Round and Round' }, h('span', 'Round and Round')), tabs), left, bowl, right, foot);
+  if (atX) left.scrollLeft = atX; if (atY) left.scrollTop = atY;
+  const newP = $('.papers', room); if (newP) { if (pX) newP.scrollLeft = pX; if (pY) newP.scrollTop = pY; }
 }
 const cloneCanvas = (c) => { const q = h('canvas', { width: c.width, height: c.height }); q.getContext('2d').drawImage(c, 0, 0); return q; };
-const turn = (d) => { art.n = COUNTS[clamp(COUNTS.indexOf(art.n) + d, 0, COUNTS.length - 1)]; sfx('clock-tick'); ping(hz(COUNTS.indexOf(art.n) % 10), .1); tools(); draft(); }, points = (d) => { flake.n = clamp(flake.n + d, 4, 8); recut(); sfx('page'); tools(); draft(); };
-const IDEAS = ['Use only one colour, but every brush.', 'Paint a peacock\'s tail. Start with long petals.', 'Make a round window for a castle. Churches have them too, and they are called rose windows.', 'In India people make rangoli on the ground outside their front door, with coloured powder, flowers or rice. Make one that says come in.', 'Paint one tiny squiggle right at the edge, and look what the others do.', 'Turn the mirrors down to 2 and paint a butterfly.', 'Make a pizza. A very fancy one.', 'David Brewster invented the kaleidoscope in 1816, with mirrors in a tube. Paint what he might have seen.', 'Use the rubber to paint with darkness.', 'Paint a jellyfish from underneath.', 'Real snowflakes have six sides, because of the way water joins up when it freezes. Try six mirrors.', 'Switch to Pinwheel and make something that looks as if it is already spinning.'];
-function extras() { const d = modal('More', h('p', { style: 'font:400 1.25rem/1.35 var(--puffy)' }, pick(IDEAS)), h('div', { class: 'row' }, button('Do that one again', () => { again(); }, { class: 'btn soft' }), button('Open one of mine', async () => { d.close(); const r = await open(mode === 'glow' ? 'mandala' : 'snowflake'); if (r) load(r, true); }, { class: 'btn soft' }), button('Start a fresh one', async () => { d.close(); const a = mode === 'glow' ? art.strokes : flake.cuts; if (a.length && a.length > 3 && !await sure('Start again?', 'This one goes away unless you kept it. Undo brings it back.', 'Fresh one')) return; fresh(); }, { class: 'btn soft' }))); }
+const turn = (d) => { art.n = COUNTS[clamp(COUNTS.indexOf(art.n) + d, 0, COUNTS.length - 1)]; sfx('clock-tick'); ping(hz(COUNTS.indexOf(art.n) % 10), .1); tools(); draft(); }, points = (d) => { flake.n = clamp(flake.n + d, 4, 12); recut(); sfx('page'); tools(); draft(); };
+const IDEAS = [
+  'Use only one colour, but every brush.',
+  'Paint a peacock\'s tail. Start with long petals.',
+  'Make a round window for a castle. Churches have them too, and they are called rose windows.',
+  'In India people make rangoli on the ground outside their front door, with coloured powder, flowers or rice. Make one that says come in.',
+  'Paint one tiny squiggle right at the edge, and look what the others do.',
+  'Turn the mirrors down to 2 and paint a butterfly.',
+  'Make a pizza. A very fancy one.',
+  'David Brewster invented the kaleidoscope in 1816, with mirrors in a tube. Paint what he might have seen.',
+  'Use the rubber to paint with darkness.',
+  'Paint a jellyfish from underneath.',
+  'Real snowflakes have six sides, because of the way water joins up when it freezes. Try six mirrors.',
+  'Switch to Pinwheel and make something that looks as if it is already spinning.',
+  'Draw a crown made entirely out of Diamonds and Stars.',
+  'Use Vines and Leaves to weave a magical woodland wreath.',
+  'Try the Aurora brush on Northern lights colours for a glowing arctic sky.',
+  'Paint tiny Hearts in a ring, then put Flames bursting out behind them.',
+  'Switch to 24 mirrors and draw just one straight line from the middle to the edge.',
+  'Make a secret garden pond with Bubbles, Rings and Petals.',
+  'Draw a swirling galaxy with Pinwheel mode and the Spirals brush.',
+  'Use only Dots and Beads to make a cosy stitched cushion pattern.',
+  'Try the Braid brush in a circle to make a glowing golden rope.',
+  'Paint a fireworks finale using Confetti and Sparks on Galaxy Neon.',
+  'Draw a sleepy moon ring using Moons and Stars on Starlight colours.',
+  'Paint a giant glowing dandelion clock with Feathers radiating out.',
+  'Try the Crystals brush on Ice Crystal colours to make a frozen jewel.',
+  'Make a sunlit sunflower with Bonfire colours and thick Petals.',
+  'Start from a preset, then erase tunnels through it with the Rubber!',
+  'Draw a rainbow carousel using 10 turns in Pinwheel mode.',
+  'Cut a 12-point paper snowflake on Starry indigo paper for a starry doily.',
+  'Use only the Heart punch on Rose paper to make a valentine snowflake.',
+  'Try the Pine punch along the middle of your paper wedge for a snowy forest.',
+  'Make a 4-point snowflake with Clover punches like a patchwork quilt.',
+  'Snip tiny jagged triangles all down both sides for frosty fern lace.',
+  'Punch Bell shapes near the edge of Gold foil paper for winter chimes.',
+  'Try a 10-point snowflake with Moon and Star punches on Midnight star paper.',
+  'Paint just three slow circles at different sizes, then press Make it bloom to hear its song.',
+];
+function extras() {
+  const d = modal('More', h('p', { style: 'font:400 1.25rem/1.35 var(--puffy)' }, pick(IDEAS)), h('div', { class: 'row' },
+    button(mode === 'glow' ? 'Symmetry presets' : 'Snowflake templates', () => { d.close(); pickPreset(); }, { class: 'btn soft' }),
+    mode === 'glow' && button('All 18 palettes', () => { d.close(); pickPalette(); }, { class: 'btn soft' }),
+    button('Do that one again', () => { again(); }, { class: 'btn soft' }),
+    button('Open one of mine', async () => { d.close(); const r = await open(mode === 'glow' ? 'mandala' : 'snowflake'); if (r) load(r, true); }, { class: 'btn soft' }),
+    button('Start a fresh one', async () => { d.close(); const a = mode === 'glow' ? art.strokes : flake.cuts; if (a.length && a.length > 3 && !await sure('Start again?', 'This one goes away unless you kept it. Undo brings it back.', 'Fresh one')) return; fresh(); }, { class: 'btn soft' }),
+  ));
+}
 function fresh() { if (mode === 'glow') { gone.glow = art.strokes; art = { ...art, strokes: [] }; redo = []; made = { id: null, title: '', shared: false }; redraw(); } else { gone.snow = flake.cuts; flake = { ...flake, cuts: [] }; fredo = []; fmade = { id: null, title: '', shared: false }; opening = -1; recut(); } sfx('whoosh'); tools(); draft(); }
-function surpriseMe() { sfx('magic'); if (mode === 'glow') { const s = surprise(rnd, pick); art = { strokes: s.strokes, n: s.n, m: true, pal: s.pal }; redo = []; made = { id: null, title: '', shared: false }; redraw(); fx.burst(cx, cy, { n: 50, colours: PALETTES[s.pal][1], speed: 420, gravity: 0 }); } else { flake = surpriseFlake(rnd, pick); fredo = []; fmade = { id: null, title: '', shared: false }; recut(); if (!show) { opening = 0; } } tools(); draft(); }
+function surpriseMe() { sfx('magic'); if (mode === 'glow') { const s = surprise(rnd, pick); art = { strokes: s.strokes, n: s.n, m: s.m ?? true, pal: s.pal }; redo = []; made = { id: null, title: '', shared: false }; redraw(); fx.burst(cx, cy, { n: 50, colours: PALETTES[s.pal][1], speed: 420, gravity: 0 }); } else { flake = surpriseFlake(rnd, pick); fredo = []; fmade = { id: null, title: '', shared: false }; recut(); if (!show) { opening = 0; } } tools(); draft(); }
 function thumb() { const c = h('canvas', { width: 240, height: 240 }), x = c.getContext('2d'), g = x.createRadialGradient(120, 120, 10, 120, 120, 170); g.addColorStop(0, mode === 'glow' ? '#2a1168' : '#3f62b8'); g.addColorStop(1, mode === 'glow' ? '#0c0426' : '#16245c'); x.fillStyle = g; x.fillRect(0, 0, 240, 240); if (mode === 'glow') { x.globalCompositeOperation = 'lighter'; x.drawImage(art0.cv, 2, 2, 236, 236); } else x.drawImage(whole, 10, 10, 220, 220); return c.toDataURL('image/webp', .86); }
 async function keepIt() {
   if (mode === 'glow') { if (!art.strokes.length) return toast('Paint something first. Anything at all.'); const r = await keep('mandala', { data: art, thumb: thumb(), ...made }); if (r) made = r; }
@@ -141,5 +225,5 @@ async function keepIt() {
 function load(r) { const o = { id: r.mine === false ? null : r.id, title: r.title, shared: !!r.shared }; show = false; if (r.kind === 'snowflake') { mode = 'snow'; flake = r.data; fmade = o; fredo = []; recut(); opening = 0; } else { mode = 'glow'; art = r.data; made = o; redo = []; redraw(); } tools(); if (r.kind !== 'snowflake') start(); }
 const fromHash = async () => { const id = /^#open\/(\d+)/.exec(location.hash)?.[1]; if (!id) return false; try { load(await api(`made/${id}`)); return true; } catch (e) { oops(e); return false; } }; addEventListener('hashchange', fromHash);
 addEventListener('keydown', (e) => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); } else if (e.key === 'Escape' && show) stop(); });
-if (old) { mode = old.mode; art = old.art; flake = old.flake; made = old.made ?? made; fmade = old.fmade ?? fmade; } else { const s = surprise(rnd, pick); art = { strokes: s.strokes, n: s.n, m: true, pal: s.pal }; flake = surpriseFlake(rnd, pick); }
+if (old) { mode = old.mode; art = old.art; flake = old.flake; made = old.made ?? made; fmade = old.fmade ?? fmade; } else { const s = surprise(rnd, pick); art = { strokes: s.strokes, n: s.n, m: s.m ?? true, pal: s.pal }; flake = surpriseFlake(rnd, pick); }
 redraw(); recut(); tools(); if (mode === 'snow' && flake.cuts.length) opening = 0; tools(); fromHash();

@@ -1,5 +1,6 @@
 // Cardboard sets and the lamps that light them, all drawn 640 by 400.
 import { W, H, thing } from './props.js';
+import { makeMoreSets, makeMoreLights } from './sets-more.js';
 const shade = (c, k) => { c.shadowColor = k ? '#1a083055' : 'transparent'; c.shadowBlur = k; c.shadowOffsetY = k ? -2 : 0; };
 const sky = (c, ...cols) => { const g = c.createLinearGradient(0, 0, 0, H); cols.forEach((q, i) => g.addColorStop(i / (cols.length - 1), q)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
 const hill = (c, col, y, amp, f, ph) => { shade(c, 8); c.fillStyle = col; c.beginPath(); c.moveTo(-9, H + 9); for (let x = -10; x <= W + 10; x += 10) c.lineTo(x, y + Math.sin(x * f + ph) * amp); c.lineTo(W + 9, H + 9); c.fill(); shade(c, 0); };
@@ -18,6 +19,7 @@ export const SETS = {
   desert: ['Dino desert', (c) => { sky(c, '#ff9a6a', '#ffc98a', '#ffe8b8'); spot(c, '#fff0b0', 170, 96, 44); c.fillStyle = '#c4623f'; for (const [x, w, h] of [[430, 120, 130], [560, 90, 96], [20, 90, 78]]) { shade(c, 6); c.beginPath(); c.moveTo(x - 14, 290); c.lineTo(x + 6, 290 - h); c.lineTo(x + w - 6, 290 - h); c.lineTo(x + w + 14, 290); c.fill(); shade(c, 0); } hill(c, '#e89a54', 270, 10, .013, 2); hill(c, '#f0b46a', 312, 12, .011, 0); for (const [x, s] of [[86, 1], [540, .8]]) { c.strokeStyle = '#3f9b6a'; c.lineCap = 'round'; c.lineWidth = 18 * s; c.beginPath(); c.moveTo(x, 330); c.lineTo(x, 330 - 84 * s); c.moveTo(x, 330 - 34 * s); c.lineTo(x + 26 * s, 330 - 34 * s); c.lineTo(x + 26 * s, 330 - 58 * s); c.moveTo(x, 330 - 24 * s); c.lineTo(x - 24 * s, 330 - 24 * s); c.lineTo(x - 24 * s, 330 - 46 * s); c.stroke(); } }],
   green: ['Plain card', (c) => { sky(c, '#4fc4b0', '#38a898'); c.strokeStyle = '#ffffff14'; c.lineWidth = 1; for (let i = 0; i < 60; i++) { c.beginPath(); c.moveTo(i * 71 % W, i * 37 % H); c.lineTo(i * 71 % W + 26, i * 37 % H + (i % 9) - 4); c.stroke(); } const g = c.createLinearGradient(0, 240, 0, 320); g.addColorStop(0, '#0000'); g.addColorStop(.5, '#ffffff22'); g.addColorStop(1, '#0000'); c.fillStyle = g; c.fillRect(0, 240, W, 80); }],
 };
+Object.assign(SETS, makeMoreSets({ W, H, shade, sky, hill, spot, box, pine }));
 const wash = (c, mode, fill) => { c.globalCompositeOperation = mode; c.fillStyle = fill; c.fillRect(-9, -9, W + 18, H + 18); c.globalCompositeOperation = 'source-over'; };
 const glow = (c, x, y, r, a, b) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, a); g.addColorStop(1, b); return g; };
 export const LIGHTS = {
@@ -25,6 +27,7 @@ export const LIGHTS = {
   night: ['Night', '#3b4fc0', (c) => { wash(c, 'multiply', '#5a68c8'); wash(c, 'screen', glow(c, 150, 20, 380, '#8fb4ff66', '#0000')); }], lamp: ['One lamp', '#fff3c0', (c) => wash(c, 'multiply', glow(c, 320, 250, 300, '#fff6dc', '#1c1440'))],
   disco: ['Disco', '#f07ac0', (c, n) => { wash(c, 'multiply', '#8a7ad0'); ['#ff4f9a99', '#4fd0ff99', '#ffd23f88', '#7aff8a88'].forEach((q, i) => wash(c, 'screen', glow(c, 90 + (n * 67 + i * 170) % 520, 130 + (n * 41 + i * 90) % 220, 150, q, '#0000'))); }], spooky: ['Green glow', '#6fe08a', (c) => { wash(c, 'multiply', '#5aa88a'); wash(c, 'screen', glow(c, 320, 420, 380, '#7affb066', '#0000')); }],
 };
+Object.assign(LIGHTS, makeMoreLights({ W, H, wash, glow }));
 // A whole photo: the set, everything standing on it, then the light. n is the number of the photo, so the light can flicker like the real thing.
 export function photo(c, f, n = 0, flicker = false) {
   c.save(); if (flicker) c.translate(Math.sin(n * 91.7) * .8, Math.cos(n * 47.3) * .6); (SETS[f.bg] ?? SETS.bedroom)[1](c);

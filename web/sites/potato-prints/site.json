@@ -1,4 +1,4 @@
-{ "name": "Potato Prints", "wing": "make", "order": 39.45, "blurb": "Carve a potato, dunk it in paint and print a whole pair of curtains.", "patch": "#e2703a",
+{ "name": "Potato Prints", "wing": "make", "order": 39.45, "blurb": "Carve a potato, fruit or wooden block, dunk it in paint and print curtains, quilts, rockets and more.", "patch": "#e2703a",
   "words": ["potato", "print", "stamp", "pattern", "repeat", "paint", "fabric", "curtains", "dress", "wrapping paper", "leaf", "sponge", "carve"], "links": ["big-quilt", "round-and-round", "dress-up"], "song": null,
   "makes": { "potatoprint": ["Pattern", "a potato print"] },
   "bunny": { "name": "Spud", "fluff": "#e3c08a", "ears": "short", "wears": "scarf", "about": "Has blue feet from standing in the paint. Insists it is a pattern." } }

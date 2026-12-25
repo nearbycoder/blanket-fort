@@ -10,8 +10,31 @@ export function floats(b, wave, dt) { // wave(x) is how high the water is there
 }
 // name, what to carry, widest, highest, waves, what to say
 export const JOBS = [
-  ['Five ducks', 'ddddd', 0, 0, 0, 'Five ducks would like a lift. They could swim, but they have just had their feathers done.'], ['One big teapot', 't', 0, 0, 0, 'A teapot is heavy. Where will you put it?'], ['Ten ducks', 'dddddddddd', 0, 0, 0, 'Spread them out, or it will tip.'], ['The low bridge', 'dddddd', 0, 1.6, 0, 'The sides have to be low enough to go under.'],
-  ['The little lock', 'dddddddddd', 3.4, 0, 0, 'Fold it in until it fits between the lock gates.'], ['Choppy', 'dddddddddddd', 0, 0, .3, 'There are waves today. Leave plenty of side above the water.'], ['Tea for ten', 'ttdddddddddd', 0, 0, .1, 'Two teapots. Mind the balance.'], ['Rush hour', 'dddddddddddddddddddddd', 0, 0, 0, 'Twenty-two ducks. You will need the roomiest boat you can fold.'],
+  ['Five ducks', 'ddddd', 0, 0, 0, 'Five ducks would like a lift. They could swim, but they have just had their feathers done.'],
+  ['One big teapot', 't', 0, 0, 0, 'A teapot is heavy. Where will you put it?'],
+  ['Ten ducks', 'dddddddddd', 0, 0, 0, 'Spread them out, or it will tip.'],
+  ['The low bridge', 'dddddd', 0, 1.6, 0, 'The sides have to be low enough to go under.'],
+  ['The little lock', 'dddddddddd', 3.4, 0, 0, 'Fold it in until it fits between the lock gates.'],
+  ['Choppy', 'dddddddddddd', 0, 0, .3, 'There are waves today. Leave plenty of side above the water.'],
+  ['Tea for ten', 'ttdddddddddd', 0, 0, .1, 'Two teapots. Mind the balance.'],
+  ['Rush hour', 'dddddddddddddddddddddd', 0, 0, 0, 'Twenty-two ducks. You will need the roomiest boat you can fold.'],
+  // 16 brand-new ferry jobs (24 total!)
+  ['Tea and a duck', 'tddd', 0, 0, 0, 'Balance one heavy teapot with three cheerful ducks!'],
+  ['Narrow canal', 'tdddddd', 3.6, 0, 0, 'Squeeze a teapot and six ducks through a narrow canal lock.'],
+  ['Duckling bridge', 'dddddddddd', 0, 1.8, 0, 'Ten ducks ducking low beneath the stone arch!'],
+  ['Breezy bay', 'dddddddd', 0, 0, .35, 'Bouncy waves! Tall sides keep the spray outside where it belongs.'],
+  ['Two teapots', 'tt', 0, 0, .15, 'Two heavy teapots on a gentle swell—place them evenly on both sides!'],
+  ['Tight squeeze', 'dddddddddddd', 3.2, 0, 0, 'Twelve ducks through an extra-narrow lock gate.'],
+  ['Low tide arch', 'tdddd', 0, 1.7, 0, 'One teapot and four ducks under a low bridge—spread the hull wide!'],
+  ['Whitecaps', 'tdddddd', 0, 0, .32, 'A teapot on choppy water! Keep the weight dead centre.'],
+  ['Three teapots', 'ttt', 0, 0, 0, 'Three giant teapots! Fold a roomy hull and balance them carefully.'],
+  ['School bus', 'dddddddddddddddd', 0, 0, .12, 'Sixteen ducks heading to swimming lessons on a gently rolling river.'],
+  ['Canal tea party', 'ttdddd', 3.8, 0, 0, 'Two teapots and four ducks gliding through the lock.'],
+  ['Stormy ducks', 'dddddddddd', 0, 0, .38, 'Big rolling waves! Fold high walls so the sea cannot splash in.'],
+  ['Bridge of teapots', 'ttdd', 0, 1.9, 0, 'Two teapots under a low bridge—wide and flat is the trick!'],
+  ['Harbour swell', 'ttdddddddd', 0, 0, .25, 'Two teapots and eight ducks riding a brisk harbour swell.'],
+  ['Grand tea service', 'tttdddd', 0, 0, .08, 'Three teapots and four ducks! Every gram counts.'],
+  ['Captain’s armada', 'tdddddddddddddd', 0, 0, .18, 'One grand teapot and fourteen ducks on a lively swell—a true naval architect’s test!'],
 ];
 export const wave = (amp, t) => (x) => (amp + .03) * (Math.sin(x * .9 - t * 2.1) * .7 + Math.sin(x * 1.7 + t * 1.3) * .3);
 // where the next thing sits: in the lowest gap near x
@@ -27,6 +50,23 @@ export const SEAS = [
   ['Strong current', ['....................', '..S.................', '....................', '####>>>>>>>>####....', '..o.>>>>>>>>...o....', '####>>>>>>>>####....', '....................', '..o......o.......o..', '......<<<<<<<.......', '####################']],
   ['The keyhole', ['....................', '..S.................', '.........##.........', '.......######.......', '......###..###......', '..o...##.o..##...o..', '......###..###......', '.......##..##.......', '......###..###......', '..o..............o..', '####################']],
   ['Old shipwreck', ['....................', 'S...................', '......#.............', '......#......#......', '......#......#.....o', '..#############.....', '..#.o......o..#.....', '..#....#......#..o..', '...o...#..o.........', '#####..####..#######', '....................', '.o................o.', '####################']],
+  // 16 brand-new submarine dives (24 total!)
+  ['Coral steps', ['..................', '.S................', '......o...........', '....####..........', '..........o.......', '........####......', '..............o...', '............####..', '###..............#', '##################']],
+  ['Twin pillars', ['....................', '..S.................', '.....###....###.....', '..o..###.o..###..o..', '.....###....###.....', '....................', '.....###....###.....', '....o###....###o....', '####################']],
+  ['Kelp tunnel', ['....................', '.S..................', '....############....', '....................', '######........######', '..o............o....', '......######........', '.........o..........', '####################']],
+  ['Gentle drift', ['....................', '..S.................', '....>>>>>>>>>>>>....', '...............o....', '....############....', '..o.................', '....<<<<<<<<<<<<....', '...............o....', '####################']],
+  ['Estuary', ['.....::::::.........', '.S...::::::.........', '.....::o:::....##...', '.....::::::...####..', '..o..::::::........o', '#####::::::...######', '####################']],
+  ['Sunken bridge', ['....................', '..S.................', '....###..###..###...', '....#.#..#.#..#.#...', '..o.#.#.o#.#.o#.#...', '....#.#..#.#..#.#...', '....................', '..........o.........', '####################']],
+  ['The chimney', ['................', '..S.............', '.....######.....', '.....#....#.....', '.....#.o..#.....', '.....#....#.....', '.....#..o.#.....', '....##....##....', '..o..........o..', '################']],
+  ['Whirlpool bay', ['....................', '.S..................', '...>>>>>>>>>>>>>>...', '...................o', '....############....', 'o...................', '...<<<<<<<<<<<<<<...', '.........o..........', '####################']],
+  ['Freshwater spring', ['..........::::......', '..S.......::::......', '..........::o:......', '####......::::..####', '..o.......::::...o..', '####......::::..####', '..........::o:......', '####################']],
+  ['Three rooms', ['....................', '.S..................', '#####..######..#####', '#...#..#....#..#...#', '#.o......o......o..#', '#...#..#....#..#...#', '#####..######..#####', '.........o..........', '####################']],
+  ['Current canyon', ['....................', '..S.................', '#####..........#####', '####..>>>>>>>>..####', '.o....>>>>>>>>....o.', '####..<<<<<<<<..####', '#####....o.....#####', '....................', '..o..............o..', '####################']],
+  ['Twin rivers', ['....::::....::::....', '.S..::::....::::....', '....::o:....::o:....', '....::::.##.::::....', '....::::.##.::::..o.', '###.::::.##.::::.###', '####################']],
+  ['Sunken castle', ['....................', '.S..................', '....#..#..#..#..#...', '....#############...', '....#...........#...', '..o.#..o.....o..#.o.', '....#....###....#...', '........#####.......', '####################']],
+  ['The hourglass', ['..................', '..S...............', '####..........####', '#####...o....#####', '######......######', '#######....#######', '######......######', '#####...o....#####', '####..........####', '..o............o..', '##################']],
+  ['Deep currents', ['....................', '.S..................', '.....>>>>>>>>>>.....', '....####....####....', '..o.#..#....#..#.o..', '....#..#....#..#....', '....#..##..##..#....', '....#....o.....#....', '.....<<<<<<<<<<.....', '..o..............o..', '####################']],
+  ['Abyssal treasure', ['......................', '.S....................', '....::::......>>>>....', '....::::..##..>>>>..o.', '..o.::::..##..........', '....########..######..', '....#..o..........o#..', '....#....<<<<<<....#..', '....#..o........o..#..', '######################']],
 ];
 export const solid = (m, x, y) => y < 0 ? false : (m[Math.floor(y)]?.[Math.floor(x)] ?? '#') === '#';
 export function subStep(s, m, push, tank, dt) { // push -1..1 across, tank -1 blows air in, 1 lets water in

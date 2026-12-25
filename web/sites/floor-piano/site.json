@@ -1,4 +1,4 @@
-{ "name": "The Floor Piano", "wing": "make", "order": 39.44, "blurb": "A piano big enough to hop on. Follow the lights, or let the cats sing it.", "patch": "#1f7fb8",
-  "words": ["piano", "keyboard", "xylophone", "organ", "music box", "cat", "tune", "learn", "notes", "nursery rhyme", "chords", "record"], "links": ["song-maker", "quiet-corner", "toy-box"], "song": null,
+{ "name": "The Floor Piano", "wing": "make", "order": 39.44, "blurb": "A piano big enough to hop on. Follow the lights through 75 tunes across 18 voices, or let the cats, frogs, and birds sing it.", "patch": "#1f7fb8",
+  "words": ["piano", "keyboard", "xylophone", "marimba", "celesta", "harp", "kalimba", "flute", "organ", "accordion", "brass", "banjo", "steel drum", "chimes", "music box", "cat", "frog", "bird", "tune", "learn", "notes", "nursery rhyme", "folk", "classical", "chords", "record"], "links": ["song-maker", "quiet-corner", "toy-box"], "song": null,
   "makes": { "floortune": ["Tune", "a tune"] },
   "bunny": { "name": "Middle C", "fluff": "#fff3d6", "ears": "up", "wears": "bow", "about": "Sits exactly in the middle of everything. Hums one note, very well." } }

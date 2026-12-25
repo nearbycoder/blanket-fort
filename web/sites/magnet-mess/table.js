@@ -2,14 +2,37 @@
 import { h, button, pick, rnd, clamp, calm, toast, modal } from '/shared/fort.js';
 import { sfx } from '/shared/sounds.js';
 import { KIND, poles, field, line, balls, drawMagnet } from './field.js';
-const T = { // [name, is it iron or steel, size, what it is]
-  clip: ['Paper clip', 1, 17, 'Steel. It sticks.'], nail: ['Nail', 1, 24, 'Iron. It sticks.'], nut: ['Steel nut', 1, 16, 'Steel. It sticks.'], key: ['Brass key', 0, 22, 'Brass is shiny, but it is not magnetic.'], foil: ['Foil ball', 0, 17, 'Foil is aluminium. Magnets take no notice.'], peg: ['Wooden peg', 0, 22, 'Wood never sticks.'], duck: ['Rubber duck', 0, 24, 'Rubber never sticks. Quack.'], ring: ['Gold ring', 0, 16, 'Gold does not stick either.'],
+export const T = { // [name, is it iron or steel, size, what it is]
+  clip: ['Paper clip', 1, 17, 'Steel. It sticks.'],
+  nail: ['Nail', 1, 24, 'Iron. It sticks.'],
+  nut: ['Steel nut', 1, 16, 'Steel. It sticks.'],
+  bolt: ['Steel bolt', 1, 22, 'Steel. Its spiral thread zooms straight to the magnet.'],
+  washer: ['Iron washer', 1, 17, 'Iron. A flat ring that loves to stick.'],
+  pin: ['Safety pin', 1, 20, 'Steel wire. Snaps right on.'],
+  spoon: ['Steel spoon', 1, 24, 'Steel with iron in it. It sticks.'],
+  bell: ['Tiny bell', 1, 18, 'Steel shell. It sticks with a little jingle.'],
+  nickel: ['Nickel coin', 1, 17, 'Nickel is one of the few metals that magnets love.'],
+  spring: ['Steel spring', 1, 21, 'Coiled steel. Bouncy and magnetic.'],
+  thimble: ['Iron thimble', 1, 17, 'Iron. Keeps fingers safe and sticks to magnets.'],
+  gear: ['Clockwork gear', 1, 20, 'Steel teeth. Ready to spin and stick.'],
+  key: ['Brass key', 0, 22, 'Brass is shiny, but it is not magnetic.'],
+  foil: ['Foil ball', 0, 17, 'Foil is aluminium. Magnets take no notice.'],
+  peg: ['Wooden peg', 0, 22, 'Wood never sticks.'],
+  duck: ['Rubber duck', 0, 24, 'Rubber never sticks. Quack.'],
+  ring: ['Gold ring', 0, 16, 'Gold does not stick either.'],
+  penny: ['Copper penny', 0, 17, 'Copper is a shiny metal, but magnets do not pull it.'],
+  marble: ['Glass marble', 0, 17, 'Glass is melted sand. Magnets ignore it.'],
+  btn: ['Plastic button', 0, 17, 'Plastic never sticks to a magnet.'],
+  cork: ['Bottle cork', 0, 19, 'Cork comes from tree bark. Not magnetic.'],
+  die: ['Wooden die', 0, 18, 'Wood never sticks, even if you roll a six.'],
+  pebble: ['River pebble', 0, 19, 'Ordinary smooth stone does not stick.'],
+  tab: ['Aluminium tab', 0, 18, 'Aluminium is a light metal, not a magnetic one.'],
 };
 const v = [0, 0], g1 = [0, 0], g2 = [0, 0], K = 4.2e6;
 export function table(app) {
-  const { fx, did, save } = app; let items = [], held = null, dust = [], lines = true, showDust = false, W = 1, H = 1, t = 0, P = [], dragged = 0, tried = new Set(), hunt = null, booted = false, still = 0;
+  const { fx, did, save } = app; let items = [], held = null, dust = [], lines = true, showDust = false, W = 1, H = 1, t = 0, P = [], dragged = 0, tried = new Set(), hunt = null, booted = false;
   const mags = () => items.filter((m) => KIND[m.k]), rad = (m) => (m.k === 'compass' ? 34 : T[m.k]?.[2] ?? 40);
-  save.get('tried', []).then((l) => { tried = new Set(l); });
+  save.get('tried', []).then((l) => { tried = new Set(l.filter((k) => T[k])); });
   const add = (k, x, y, a = 0) => { const m = { k, x, y, a, vx: 0, vy: 0, w: 0, to: null, turns: 0 }; items.push(m); return m; };
   function first() { items = []; add('bar', W * .36, H * .4, -.3); add('bar', W * .68, H * .56, 2.3); add('compass', W * .5, H * .24); add('clip', W * .22, H * .66); add('nail', W * .8, H * .3); }
   const pour = () => { const n = W < 600 ? 800 : 1500; dust = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), a: rnd(0, 3), z: rnd(20, 260), s: rnd(3.5, 6.5) })); };
@@ -30,7 +53,7 @@ export function table(app) {
     // nobody stands on anybody
     const B = items.map((m) => (KIND[m.k] ? balls(m) : [[m.x, m.y, rad(m)]])); for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) { const a = items[i], b = items[j]; if (Math.hypot(a.x - b.x, a.y - b.y) > 150) continue; for (const p of B[i]) for (const q of B[j]) { const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || .1, o = p[2] + q[2] - d; if (o <= 0) continue; const X = dx / d, Y = dy / d, ma = a.held ? 0 : b.held ? 1 : KIND[a.k] && !KIND[b.k] ? .1 : KIND[b.k] && !KIND[a.k] ? .9 : .5, e = o * .5; if (ma) { a.x -= X * e * ma; a.y -= Y * e * ma; if (KIND[a.k]) a.a -= ((p[0] - a.x) * Y - (p[1] - a.y) * X) * e * ma / 2400; } if (ma < 1) { const mb = 1 - ma; b.x += X * e * mb; b.y += Y * e * mb; if (KIND[b.k]) b.a += ((q[0] - b.x) * Y - (q[1] - b.y) * X) * e * mb / 2400; } const k = (b.vx - a.vx) * X + (b.vy - a.vy) * Y; if (k < 0) { a.vx += X * k * ma; a.vy += Y * k * ma; b.vx -= X * k * (1 - ma); b.vy -= Y * k * (1 - ma); } } }
     if (held && KIND[held.k] && Math.random() < dt * 8) { const seen = new Set([held]), go = [held]; while (go.length) { const a = go.pop(); for (const p of P) if (p.m === a) for (const q of P) if (q.m !== a && !seen.has(q.m) && p.q * q.q < 0 && Math.hypot(p.x - q.x, p.y - q.y) < 46) { seen.add(q.m); go.push(q.m); } } if (seen.size >= 4) did('train'); }
-    for (const m of items) if (T[m.k] && !tried.has(m.k) && P.some((p) => Math.hypot(p.x - m.x, p.y - m.y) < rad(m) + 34)) { tried.add(m.k); save.set('tried', [...tried]); fx.words(m.x, m.y - 40, T[m.k][1] ? 'It sticks!' : 'Nope', T[m.k][1] ? '#d8323e' : '#5a6488', 18); sfx(T[m.k][1] ? 'good' : 'bump', { vol: .5 }); app.say(`${T[m.k][0]}. ${T[m.k][3]}`); if (tried.size === Object.keys(T).length) did('sort'); }
+    for (const m of items) if (T[m.k] && !tried.has(m.k) && P.some((p) => Math.hypot(p.x - m.x, p.y - m.y) < rad(m) + 34)) { tried.add(m.k); save.set('tried', [...tried]); fx.words(m.x, m.y - 40, T[m.k][1] ? 'It sticks!' : 'Nope', T[m.k][1] ? '#d8323e' : '#5a6488', 18); sfx(T[m.k][1] ? 'good' : 'bump', { vol: .5 }); app.say(`${T[m.k][0]}. ${T[m.k][3]}`); if (tried.size >= 8) did('sort'); if (tried.size === Object.keys(T).length) did('sortAll'); }
   }
   function filings(c, dt) {
     c.strokeStyle = '#2b2a33'; c.lineCap = 'round'; c.lineWidth = 1.9; const near = held && KIND[held.k] ? 1 : 0; c.beginPath();
@@ -39,10 +62,30 @@ export function table(app) {
   }
   function thing(c, m) {
     c.save(); c.translate(m.x, m.y); c.rotate(m.a); c.lineCap = c.lineJoin = 'round'; c.shadowColor = '#3a240045'; c.shadowBlur = 4; c.shadowOffsetY = m.held ? 9 : 3;
-    if (m.k === 'clip') { c.strokeStyle = '#5b6aa8'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(-9, 4); c.lineTo(11, 4); c.arc(11, -1.5, 5.5, 1.57, -1.57, true); c.lineTo(-13, -7); c.arc(-13, .5, 7.5, -1.57, 1.57, true); c.lineTo(13, 8); c.stroke(); } else if (m.k === 'nail') { c.strokeStyle = '#8b93ad'; c.lineWidth = 6; c.beginPath(); c.moveTo(-22, 0); c.lineTo(20, 0); c.stroke(); c.fillStyle = '#6b7390'; c.beginPath(); c.roundRect(-26, -9, 6, 18, 2); c.fill(); c.beginPath(); c.moveTo(19, -3); c.lineTo(29, 0); c.lineTo(19, 3); c.fill(); }
-    else if (m.k === 'nut') { c.fillStyle = '#8b93ad'; c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(Math.cos(i * 1.047) * 17, Math.sin(i * 1.047) * 17); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#c9cfe2'; c.beginPath(); c.arc(0, -1, 12, 0, 7); c.fill(); c.fillStyle = '#5a4a3a'; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill(); } else if (m.k === 'key') { c.strokeStyle = '#d99a1c'; c.lineWidth = 6; c.beginPath(); c.arc(-13, 0, 9, 0, 7); c.moveTo(-4, 0); c.lineTo(23, 0); c.moveTo(22, 0); c.lineTo(22, 9); c.moveTo(13, 0); c.lineTo(13, 7); c.stroke(); }
-    else if (m.k === 'foil') { c.fillStyle = '#d5dbe8'; c.beginPath(); for (let i = 0; i < 13; i++) c.lineTo(Math.cos(i * .483) * (15 + i * 7 % 4), Math.sin(i * .483) * (15 + i * 5 % 4)); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(-8, -6); c.lineTo(0, 0); c.lineTo(7, -8); c.moveTo(0, 0); c.lineTo(-3, 9); c.stroke(); } else if (m.k === 'peg') { c.fillStyle = '#e0b070'; c.beginPath(); c.roundRect(-25, -10, 48, 8, 4); c.roundRect(-25, 2, 48, 8, 4); c.fill(); c.strokeStyle = '#8b93ad'; c.lineWidth = 3; c.strokeRect(-5, -11, 8, 22); }
-    else if (m.k === 'duck') { c.fillStyle = '#ffcf2e'; c.beginPath(); c.ellipse(-3, 6, 21, 14, 0, 0, 7); c.fill(); c.beginPath(); c.arc(11, -10, 12, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#ff8a2a'; c.beginPath(); c.ellipse(24, -8, 7, 4, 0, 0, 7); c.fill(); c.fillStyle = '#1d2350'; c.beginPath(); c.arc(14, -13, 2.4, 0, 7); c.fill(); c.strokeStyle = '#e0a010'; c.lineWidth = 3; c.beginPath(); c.arc(-6, 4, 8, .2, 2.4); c.stroke(); } else { c.strokeStyle = '#f0b52e'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 13, 0, 7); c.stroke(); c.shadowColor = 'transparent'; c.strokeStyle = '#fff1b8'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 13, 3.6, 4.8); c.stroke(); }
+    if (m.k === 'clip') { c.strokeStyle = '#5b6aa8'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(-9, 4); c.lineTo(11, 4); c.arc(11, -1.5, 5.5, 1.57, -1.57, true); c.lineTo(-13, -7); c.arc(-13, .5, 7.5, -1.57, 1.57, true); c.lineTo(13, 8); c.stroke(); }
+    else if (m.k === 'nail') { c.strokeStyle = '#8b93ad'; c.lineWidth = 6; c.beginPath(); c.moveTo(-22, 0); c.lineTo(20, 0); c.stroke(); c.fillStyle = '#6b7390'; c.beginPath(); c.roundRect(-26, -9, 6, 18, 2); c.fill(); c.beginPath(); c.moveTo(19, -3); c.lineTo(29, 0); c.lineTo(19, 3); c.fill(); }
+    else if (m.k === 'nut') { c.fillStyle = '#8b93ad'; c.beginPath(); for (let i = 0; i < 6; i++) c.lineTo(Math.cos(i * 1.047) * 17, Math.sin(i * 1.047) * 17); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#c9cfe2'; c.beginPath(); c.arc(0, -1, 12, 0, 7); c.fill(); c.fillStyle = '#5a4a3a'; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.fill(); }
+    else if (m.k === 'bolt') { c.fillStyle = '#7e88a6'; c.beginPath(); c.roundRect(-24, -10, 12, 20, 3); c.fill(); c.fillStyle = '#9aa4c2'; c.beginPath(); c.roundRect(-12, -5, 34, 10, 3); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#5b6480'; c.lineWidth = 2; for (let x = -6; x <= 18; x += 5) { c.beginPath(); c.moveTo(x, -5); c.lineTo(x - 2, 5); c.stroke(); } }
+    else if (m.k === 'washer') { c.strokeStyle = '#8a93ad'; c.lineWidth = 7; c.beginPath(); c.arc(0, 0, 13, 0, 7); c.stroke(); c.shadowColor = 'transparent'; c.strokeStyle = '#dfe4f2'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 13, 3.4, 5.2); c.stroke(); }
+    else if (m.k === 'pin') { c.strokeStyle = '#9ba4c0'; c.lineWidth = 3.2; c.beginPath(); c.moveTo(-14, -5); c.lineTo(14, -5); c.moveTo(-14, 5); c.lineTo(14, 5); c.arc(-14, 0, 5, 1.57, -1.57); c.stroke(); c.fillStyle = '#7b85a4'; c.beginPath(); c.roundRect(10, -8, 10, 16, 4); c.fill(); }
+    else if (m.k === 'spoon') { c.fillStyle = '#aeb6cf'; c.beginPath(); c.ellipse(-15, 0, 11, 7, 0, 0, 7); c.fill(); c.beginPath(); c.roundRect(-6, -2.5, 30, 5, 2.5); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#e4e9f6'; c.beginPath(); c.ellipse(-16, -1.5, 6, 3, 0, 0, 7); c.fill(); }
+    else if (m.k === 'bell') { c.fillStyle = '#adb5ce'; c.beginPath(); c.arc(0, 2, 14, Math.PI, 0); c.lineTo(17, 11); c.lineTo(-17, 11); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#ffd23a'; c.beginPath(); c.arc(0, 12, 4, 0, 7); c.fill(); c.strokeStyle = '#6f7894'; c.lineWidth = 3; c.beginPath(); c.arc(0, -14, 4, 0, 7); c.stroke(); }
+    else if (m.k === 'nickel') { c.fillStyle = '#b4bdd4'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#7e88a4'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.stroke(); c.fillStyle = '#5a6480'; c.font = '700 13px Andika, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('5', 0, 1); }
+    else if (m.k === 'spring') { c.strokeStyle = '#7b86a8'; c.lineWidth = 3.6; c.beginPath(); for (let i = 0; i <= 36; i++) c.lineTo(-18 + i, Math.sin(i * .65) * 9); c.stroke(); }
+    else if (m.k === 'thimble') { c.fillStyle = '#9aa3bd'; c.beginPath(); c.moveTo(-12, 14); c.lineTo(-9, -10); c.arc(0, -10, 9, Math.PI, 0); c.lineTo(12, 14); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#6b7492'; for (let y = -7; y <= 6; y += 5) for (let x = -5; x <= 5; x += 5) { c.beginPath(); c.arc(x, y, 1.3, 0, 7); c.fill(); } c.fillStyle = '#d8dee8'; c.fillRect(-13, 11, 26, 4); }
+    else if (m.k === 'gear') { c.fillStyle = '#7f89a8'; c.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = i % 2 ? 19 : 13; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#fff8e6'; c.beginPath(); c.arc(0, 0, 6, 0, 7); c.fill(); }
+    else if (m.k === 'key') { c.strokeStyle = '#d99a1c'; c.lineWidth = 6; c.beginPath(); c.arc(-13, 0, 9, 0, 7); c.moveTo(-4, 0); c.lineTo(23, 0); c.moveTo(22, 0); c.lineTo(22, 9); c.moveTo(13, 0); c.lineTo(13, 7); c.stroke(); }
+    else if (m.k === 'foil') { c.fillStyle = '#d5dbe8'; c.beginPath(); for (let i = 0; i < 13; i++) c.lineTo(Math.cos(i * .483) * (15 + i * 7 % 4), Math.sin(i * .483) * (15 + i * 5 % 4)); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(-8, -6); c.lineTo(0, 0); c.lineTo(7, -8); c.moveTo(0, 0); c.lineTo(-3, 9); c.stroke(); }
+    else if (m.k === 'peg') { c.fillStyle = '#e0b070'; c.beginPath(); c.roundRect(-25, -10, 48, 8, 4); c.roundRect(-25, 2, 48, 8, 4); c.fill(); c.strokeStyle = '#8b93ad'; c.lineWidth = 3; c.strokeRect(-5, -11, 8, 22); }
+    else if (m.k === 'duck') { c.fillStyle = '#ffcf2e'; c.beginPath(); c.ellipse(-3, 6, 21, 14, 0, 0, 7); c.fill(); c.beginPath(); c.arc(11, -10, 12, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#ff8a2a'; c.beginPath(); c.ellipse(24, -8, 7, 4, 0, 0, 7); c.fill(); c.fillStyle = '#1d2350'; c.beginPath(); c.arc(14, -13, 2.4, 0, 7); c.fill(); c.strokeStyle = '#e0a010'; c.lineWidth = 3; c.beginPath(); c.arc(-6, 4, 8, .2, 2.4); c.stroke(); }
+    else if (m.k === 'penny') { c.fillStyle = '#d47442'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#f2a472'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.stroke(); c.fillStyle = '#8a3e1a'; c.font = '700 13px Andika, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('1', 0, 1); }
+    else if (m.k === 'marble') { c.fillStyle = '#3fb8e8'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#ffdf5a'; c.lineWidth = 4; c.beginPath(); c.moveTo(-9, 8); c.quadraticCurveTo(0, -6, 10, -4); c.stroke(); c.fillStyle = '#ffffffcc'; c.beginPath(); c.arc(-5, -6, 4, 0, 7); c.fill(); }
+    else if (m.k === 'btn') { c.fillStyle = '#ff6b9a'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#d94878'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 12, 0, 7); c.stroke(); c.fillStyle = '#fff8e6'; for (const [x, y] of [[-4, -4], [4, -4], [-4, 4], [4, 4]]) { c.beginPath(); c.arc(x, y, 2.2, 0, 7); c.fill(); } }
+    else if (m.k === 'cork') { c.fillStyle = '#c8925a'; c.beginPath(); c.moveTo(-11, -15); c.lineTo(11, -15); c.lineTo(14, 15); c.lineTo(-14, 15); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#9a683a'; for (const [x, y] of [[-4, -6], [5, -3], [-6, 5], [4, 8], [0, 0]]) { c.beginPath(); c.arc(x, y, 1.7, 0, 7); c.fill(); } }
+    else if (m.k === 'die') { c.fillStyle = '#f2d4a0'; c.beginPath(); c.roundRect(-15, -15, 30, 30, 6); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#5a3a22'; for (const [x, y] of [[-7, -7], [7, -7], [-7, 0], [7, 0], [-7, 7], [7, 7]]) { c.beginPath(); c.arc(x, y, 2.3, 0, 7); c.fill(); } }
+    else if (m.k === 'pebble') { c.fillStyle = '#9aa69e'; c.beginPath(); c.ellipse(0, 0, 19, 13, .2, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#c2cec6'; c.beginPath(); c.ellipse(-5, -4, 7, 4, .2, 0, 7); c.fill(); c.fillStyle = '#6f7c74'; c.beginPath(); c.arc(6, 4, 2, 0, 7); c.arc(2, 6, 1.5, 0, 7); c.fill(); }
+    else if (m.k === 'tab') { c.fillStyle = '#d5dbe8'; c.beginPath(); c.roundRect(-12, -16, 24, 32, 8); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = '#fff8e6'; c.beginPath(); c.roundRect(-7, -11, 14, 9, 4); c.roundRect(-6, 3, 12, 8, 4); c.fill(); }
+    else { c.strokeStyle = '#f0b52e'; c.lineWidth = 6; c.beginPath(); c.arc(0, 0, 13, 0, 7); c.stroke(); c.shadowColor = 'transparent'; c.strokeStyle = '#fff1b8'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 13, 3.6, 4.8); c.stroke(); }
     c.restore();
   }
   function compass(c, m) {
@@ -70,7 +113,7 @@ export function table(app) {
     key(e) { const m = held ?? mags().at(-1); if (m && /Arrow(Left|Right)/.test(e.key)) m.to = (m.to ?? m.a) + (e.key === 'ArrowRight' ? 1 : -1) * Math.PI / 8; },
     tray() {
       if (hunt) return [button(hunt.found ? 'Hide it again' : 'New hiding place', () => { hide(); app.tray(); }), button('Back to the table', () => { hunt = null; first(); app.tray(); }, { class: 'btn soft' })];
-      const put = (k) => h('button', { class: 'bit', type: 'button', 'aria-label': k === 'compass' ? 'Compass' : KIND[k] ? { bar: 'Bar magnet', mini: 'Small magnet', shoe: 'Horseshoe magnet' }[k] : T[k][0], onclick: () => { if (items.length > 26) return toast('The table is full. Drag something down here to put it away.'); add(k, W / 2 + rnd(-W * .3, W * .3), H * .42 + rnd(-H * .22, H * .22), KIND[k] ? pick([0, .8, 1.6, 3.1]) : rnd(-1, 1)); sfx('piece-place'); if (KIND[k]) dragged += 0; } }, icon(k));
+      const put = (k) => h('button', { class: 'bit', type: 'button', title: k === 'compass' ? 'Compass' : KIND[k] ? { bar: 'Bar magnet', mini: 'Small magnet', shoe: 'Horseshoe magnet' }[k] : T[k][0], 'aria-label': k === 'compass' ? 'Compass' : KIND[k] ? { bar: 'Bar magnet', mini: 'Small magnet', shoe: 'Horseshoe magnet' }[k] : T[k][0], onclick: () => { if (items.length > 36) return toast('The table is full. Drag something down here to put it away.'); add(k, W / 2 + rnd(-W * .3, W * .3), H * .42 + rnd(-H * .22, H * .22), KIND[k] ? pick([0, .8, 1.6, 3.1]) : rnd(-1, 1)); sfx('piece-place'); if (KIND[k]) dragged += 0; } }, icon(k));
       return [h('div', { class: 'strip' }, ['bar', 'mini', 'shoe', 'compass', ...Object.keys(T)].map(put)), h('div', { class: 'row tight' }, button('Lines', () => { lines = !lines; sfx('pop'); app.tray(); }, { 'aria-pressed': String(lines) }), button('Iron dust', () => { showDust = !showDust; if (showDust) { pour(); dragged = 0; sfx('brush-dust'); } else sfx('undo'); app.tray(); }, { 'aria-pressed': String(showDust) }), showDust && button('Shake', () => { pour(); sfx('shuffle'); }, { class: 'btn soft' }), button('Hide and seek', () => { hide(); app.tray(); }, { class: 'btn soft' }), button('Tidy up', () => { first(); showDust = false; sfx('shuffle'); app.tray(); }, { class: 'btn soft' }))];
     },
   };

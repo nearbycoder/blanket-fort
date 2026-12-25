@@ -7,14 +7,24 @@ import { ROOMS, WHERE } from './rooms.js';
 await ready; const main = $('#main'), done = new Set(await save.get('solved', [])); let extra = await save.get('extra', 0), alive = null;
 backdrop({ from: '#2b1f4e', to: '#7a5ac0', shapes: ['dot', 'star'], colours: ['#ffc23a', '#fff'], n: 34, drift: [3, -8], size: [2, 9], alpha: .3 });
 const draw = (id, m) => toy(id, TOYS[id].fluff, m), img = (svg, w, hh) => { const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', `<svg width="${w}" height="${hh}" xmlns="http://www.w3.org/2000/svg" `)); return i; }, roomPic = {};
-const scene = (el) => { alive = null; main.replaceChildren(el); scrollTo(0, 0); }, cap = (s) => s[0].toUpperCase() + s.slice(1), O = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const scene = (el) => { alive = null; main.replaceChildren(el); scrollTo(0, 0); }, cap = (s) => s[0].toUpperCase() + s.slice(1), O = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const HEAD = { feet: 'Feet', fluff: 'Fluff', size: 'How tall', bite: 'Bite', hand: 'Hand', wears: 'Wearing', time: 'When', with: 'With' };
 const PRINTS = { paws: 'Paw prints', boots: 'Boot prints', wheels: 'Wheel tracks', webbed: 'Webbed footprints', claws: 'Prints with claws', round: 'Big round prints with toenails' };
 const found = { feet: (v) => `${PRINTS[v]}! Look at everybody's feet.`, fluff: (v) => `A bit of ${v} fluff, caught on something. Who is ${v}?`, size: (v) => ({ tall: 'A sticky mark, very high up. Only somebody tall could reach.', middle: 'A sticky mark, halfway up. Somebody middle-sized leaned here.', small: 'A sticky mark, low down, behind something narrow. Only somebody small fits in there.' }[v]), bite: (v) => (v === 'big' ? 'A leftover, with one big bite in it. That was a big mouth.' : 'A leftover, with lots of tiny nibbles. That was a little mouth.'), hand: (v) => `A sticky print of a ${v} hand. Whoever did it uses their ${v}.`, wears: (v) => (v === 'nothing' ? 'A photo of a shadow! Nothing on its head, no scarf, no bow, no glasses.' : `A photo of a shadow! The shadow is wearing ${v === 'glasses' ? 'glasses' : `a ${v}`}.`), time: (v) => `The clock was knocked, and it stopped at ${O[v - 1]}. Who was in here at ${O[v - 1]}?` };
 
+const DRAWERS = [
+  { name: 'Drawer 1 (1–16)', a: 0, b: 16 },
+  { name: 'Drawer 2 (17–32)', a: 16, b: 32 },
+  { name: 'Drawer 3 (33–48)', a: 32, b: 48 },
+  { name: 'All 48', a: 0, b: 48 },
+];
+let drawerTab = null;
 function office() {
   history.replaceState(null, '', location.pathname); const top = Math.max(-1, ...done);
-  scene(h('div', { class: 'desk' }, h('h1', 'Who Ate the Biscuit?'), h('p', 'You are the detective. Constable Crumb is the snail. There are crumbs everywhere.'), h('div', { class: 'files pop-in' }, CASES.map((c, i) => h('button', { class: 'file', type: 'button', style: `--i:${i}`, disabled: i > top + 3, onclick: () => { sfx('page'); open(c, i); } }, h('i', { svg: plate(c.gone, done.has(i)) }), h('span', `${i + 1}. ${c.name}`), done.has(i) && [h('span', { class: 'done' }, 'Solved'), h('i', { class: 'who', svg: draw(c.who, 1) })]))), h('div', { style: 'text-align:center' }, button('A brand new case', () => open(invent(Math.random, clamp(Math.floor(extra / 3) + 1, 1, 3)), null), { class: 'btn big' }), h('p', { style: 'margin:14px auto' }, extra ? `New cases solved: ${extra}. There is always another biscuit.` : 'There is always another biscuit.'))));
+  if (drawerTab === null) drawerTab = Math.min(2, Math.floor(Math.min(CASES.length - 1, top + 1) / 16));
+  const cur = DRAWERS[drawerTab], list = CASES.slice(cur.a, cur.b);
+  const tabs = h('div', { class: 'drawers' }, DRAWERS.map((d, idx) => h('button', { class: 'btn soft', type: 'button', 'aria-pressed': String(drawerTab === idx), onclick: () => { sfx('tap'); drawerTab = idx; office(); } }, d.name)));
+  scene(h('div', { class: 'desk' }, h('h1', 'Who Ate the Biscuit?'), h('p', `You are the detective. Constable Crumb is the snail. ${done.size ? `${done.size} of ${CASES.length} cases solved.` : `${CASES.length} cases in the filing cabinet, and crumbs everywhere.`}`), tabs, h('div', { class: 'files pop-in' }, list.map((c, k) => { const i = cur.a + k; return h('button', { class: 'file', type: 'button', style: `--i:${k % 16}`, disabled: i > top + 3, onclick: () => { sfx('page'); open(c, i); } }, h('i', { svg: plate(c.gone, done.has(i)) }), h('span', `${i + 1}. ${c.name}`), done.has(i) && [h('span', { class: 'done' }, 'Solved'), h('i', { class: 'who', svg: draw(c.who, 1) })]); })), h('div', { style: 'text-align:center' }, button('A brand new case', () => open(invent(Math.random, clamp(Math.floor(extra / 3) + 1, 1, 3)), null), { class: 'btn big' }), h('p', { style: 'margin:14px auto' }, extra ? `New cases solved: ${extra}. There is always another biscuit.` : 'There is always another biscuit.'))));
 }
 
 function open(c, n) {

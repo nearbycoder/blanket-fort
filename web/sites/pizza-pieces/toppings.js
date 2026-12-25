@@ -1,11 +1,13 @@
-// Toppings, drawn about r big at 0,0. The first five are there from the start. The rest are presents.
+// Toppings, drawn about r big at 0,0. Fifteen are there from the start, and twenty-one more are presents.
 const blob = (c, f, r, sy = 1) => { c.fillStyle = f; c.beginPath(); c.ellipse(0, 0, r, r * sy, 0, 0, 7); c.fill(); };
 export const TOPS = {
+  // Original 5 starters
   tomato: ['Tomato', (c, r) => { blob(c, '#c92f22', r); blob(c, '#ec5540', r * .84); c.fillStyle = '#ffd9a0'; for (let i = 0; i < 6; i++) { const a = i * 1.047; c.beginPath(); c.ellipse(Math.cos(a) * r * .5, Math.sin(a) * r * .5, r * .16, r * .09, a, 0, 7); c.fill(); } }],
   mushroom: ['Mushroom', (c, r) => { c.fillStyle = '#e8d8bc'; c.beginPath(); c.roundRect(-r * .28, -r * .1, r * .56, r, r * .22); c.fill(); c.fillStyle = '#c9ab82'; c.beginPath(); c.arc(0, 0, r, Math.PI, 0); c.quadraticCurveTo(r * .6, r * .32, 0, r * .2); c.quadraticCurveTo(-r * .6, r * .32, -r, 0); c.fill(); c.fillStyle = '#fff3dc'; c.beginPath(); c.arc(0, -r * .06, r * .74, Math.PI, 0); c.fill(); }],
   olive: ['Olives', (c, r) => { blob(c, '#2b2440', r * .8); c.strokeStyle = '#6a5a8a'; c.lineWidth = r * .14; c.beginPath(); c.arc(0, 0, r * .6, 3.4, 4.8); c.stroke(); blob(c, '#ffcf5a', r * .32); }],
   pepper: ['Peppers', (c, r) => { c.strokeStyle = '#3f9b3a'; c.lineWidth = r * .34; c.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * 6.283, q = r * (.74 + .16 * Math.cos(a * 4)); c.lineTo(Math.cos(a) * q, Math.sin(a) * q); } c.closePath(); c.stroke(); c.strokeStyle = '#7ad05a'; c.lineWidth = r * .12; c.stroke(); }],
   basil: ['Basil', (c, r) => { c.fillStyle = '#2f8f3a'; c.beginPath(); c.moveTo(-r, 0); c.quadraticCurveTo(0, -r * .95, r, 0); c.quadraticCurveTo(0, r * .95, -r, 0); c.fill(); c.strokeStyle = '#8fe07a'; c.lineWidth = r * .1; c.beginPath(); c.moveTo(-r * .8, 0); c.lineTo(r * .8, 0); for (const x of [-.4, 0, .4]) { c.moveTo(x * r, 0); c.lineTo((x + .2) * r, -r * .3); c.moveTo(x * r, 0); c.lineTo((x + .2) * r, r * .3); } c.stroke(); }],
+  // Original 7 gifts (Week 1)
   sweetcorn: ['Sweetcorn', (c, r) => { for (const [x, y] of [[-.5, -.2], [.4, -.45], [.5, .4], [-.2, .5]]) { c.fillStyle = '#e8a21a'; c.beginPath(); c.arc(x * r, y * r + r * .06, r * .34, 0, 7); c.fill(); c.fillStyle = '#ffe14a'; c.beginPath(); c.arc(x * r, y * r, r * .29, 0, 7); c.fill(); } }],
   pineapple: ['Pineapple', (c, r) => { c.fillStyle = '#e09a1a'; c.beginPath(); c.moveTo(-r, r * .5); c.quadraticCurveTo(0, -r * .1, r, r * .5); c.lineTo(r * .5, -r * .75); c.quadraticCurveTo(0, -r, -r * .5, -r * .75); c.fill(); c.fillStyle = '#ffdf4a'; c.beginPath(); c.moveTo(-r * .78, r * .3); c.quadraticCurveTo(0, -r * .2, r * .78, r * .3); c.lineTo(r * .4, -r * .62); c.quadraticCurveTo(0, -r * .82, -r * .4, -r * .62); c.fill(); }],
   onion: ['Red onion', (c, r) => { c.strokeStyle = '#a83a8a'; for (const q of [.86, .5]) { c.lineWidth = r * .18; c.beginPath(); c.arc(0, 0, r * q, 0, 7); c.stroke(); } c.strokeStyle = '#f4d0f0'; for (const q of [.74, .38]) { c.lineWidth = r * .1; c.beginPath(); c.arc(0, 0, r * q, 0, 7); c.stroke(); } }],
@@ -13,7 +15,48 @@ export const TOPS = {
   star: ['Cheesy stars', (c, r) => { for (const [f, k] of [['#e8a21a', 1.08], ['#fff0a0', .84]]) { c.fillStyle = f; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * .6283, q = r * k * (i % 2 ? .5 : 1); c.lineTo(Math.sin(a) * q, -Math.cos(a) * q); } c.fill(); } }],
   chilli: ['Not-very-hot chilli', (c, r) => { c.strokeStyle = '#dc2f2a'; c.lineCap = 'round'; c.lineWidth = r * .42; c.beginPath(); c.moveTo(-r * .7, -r * .3); c.quadraticCurveTo(0, r * .7, r * .7, -r * .1); c.stroke(); c.strokeStyle = '#4fa03a'; c.lineWidth = r * .26; c.beginPath(); c.moveTo(-r * .75, -r * .35); c.lineTo(-r, -r * .75); c.stroke(); }],
   heart: ['Beetroot hearts', (c, r) => { for (const [f, k] of [['#8a1a4a', 1], ['#d83a7a', .78]]) { const q = r * k; c.fillStyle = f; c.beginPath(); c.moveTo(0, q * .9); c.bezierCurveTo(-q * 1.7, -q * .2, -q * .7, -q * 1.2, 0, -q * .4); c.bezierCurveTo(q * .7, -q * 1.2, q * 1.7, -q * .2, 0, q * .9); c.fill(); } }],
+
+  // 10 new starters
+  mozzarella: ['Mozzarella', (c, r) => { blob(c, '#f0ead8', r * .95, .86); blob(c, '#ffffff', r * .8, .72); c.fillStyle = '#fff9e6'; c.beginPath(); c.arc(-r * .25, -r * .2, r * .22, 0, 7); c.fill(); }],
+  spinach: ['Spinach', (c, r) => { c.fillStyle = '#1f7a38'; c.beginPath(); c.moveTo(0, r * .95); c.quadraticCurveTo(-r * 1.1, r * .1, 0, -r * .95); c.quadraticCurveTo(r * 1.1, r * .1, 0, r * .95); c.fill(); c.strokeStyle = '#68c468'; c.lineWidth = r * .1; c.beginPath(); c.moveTo(0, r * .75); c.lineTo(0, -r * .7); c.stroke(); }],
+  garlic: ['Garlic', (c, r) => { blob(c, '#e6dcc4', r * .88, .75); blob(c, '#fff9ee', r * .7, .6); c.strokeStyle = '#d4c49c'; c.lineWidth = r * .12; c.beginPath(); c.arc(0, 0, r * .36, 0, 4.4); c.stroke(); }],
+  aubergine: ['Aubergine', (c, r) => { blob(c, '#582268', r * .96); blob(c, '#e8dcc0', r * .78); c.fillStyle = '#bfa87a'; for (let i = 0; i < 5; i++) { const a = i * 1.256; c.beginPath(); c.arc(Math.cos(a) * r * .38, Math.sin(a) * r * .38, r * .1, 0, 7); c.fill(); } }],
+  courgette: ['Courgette', (c, r) => { blob(c, '#2d7a36', r * .95); blob(c, '#dff2b4', r * .78); c.fillStyle = '#b4d678'; for (let i = 0; i < 6; i++) { const a = i * 1.047; c.beginPath(); c.ellipse(Math.cos(a) * r * .36, Math.sin(a) * r * .36, r * .14, r * .07, a, 0, 7); c.fill(); } }],
+  pea: ['Garden peas', (c, r) => { for (const [x, y] of [[-.44, -.28], [.44, -.24], [0, .42], [.04, -.12]]) { c.fillStyle = '#389a38'; c.beginPath(); c.arc(x * r, y * r, r * .36, 0, 7); c.fill(); c.fillStyle = '#8be86a'; c.beginPath(); c.arc(x * r - r * .08, y * r - r * .08, r * .13, 0, 7); c.fill(); } }],
+  carrot: ['Carrot coins', (c, r) => { blob(c, '#e86a1a', r * .94); blob(c, '#ff9838', r * .76); blob(c, '#ffc26a', r * .35); }],
+  pumpkin: ['Pumpkin', (c, r) => { c.fillStyle = '#d86818'; c.beginPath(); c.roundRect(-r * .8, -r * .65, r * 1.6, r * 1.3, r * .35); c.fill(); c.fillStyle = '#ff9a2e'; c.beginPath(); c.roundRect(-r * .62, -r * .48, r * 1.24, r * .96, r * .24); c.fill(); }],
+  rosemary: ['Rosemary', (c, r) => { c.strokeStyle = '#5a7a3a'; c.lineWidth = r * .15; c.lineCap = 'round'; c.beginPath(); c.moveTo(-r * .85, r * .4); c.lineTo(r * .85, -r * .4); c.stroke(); c.strokeStyle = '#2d8a48'; c.lineWidth = r * .14; for (const t of [-.5, -.15, .2, .55]) { const x = t * r, y = -t * r * .46; c.beginPath(); c.moveTo(x, y); c.lineTo(x - r * .22, y - r * .42); c.moveTo(x, y); c.lineTo(x + r * .28, y + r * .36); c.stroke(); } }],
+  capers: ['Capers', (c, r) => { for (const [x, y] of [[-.42, -.24], [.36, -.36], [.32, .38], [-.3, .36]]) { c.fillStyle = '#486a2a'; c.beginPath(); c.ellipse(x * r, y * r, r * .3, r * .22, .4, 0, 7); c.fill(); c.fillStyle = '#7ea04a'; c.beginPath(); c.arc(x * r - r * .06, y * r - r * .05, r * .1, 0, 7); c.fill(); } }],
+
+  // 14 new gifts (Weeks 2 & 3)
+  artichoke: ['Artichoke', (c, r) => { c.fillStyle = '#6f9a44'; c.beginPath(); c.moveTo(0, r * .9); c.lineTo(-r * .82, -r * .45); c.quadraticCurveTo(0, -r * .95, r * .82, -r * .45); c.closePath(); c.fill(); c.fillStyle = '#c8de8a'; c.beginPath(); c.moveTo(0, r * .6); c.lineTo(-r * .48, -r * .42); c.quadraticCurveTo(0, -r * .7, r * .48, -r * .42); c.closePath(); c.fill(); }],
+  jalapeno: ['Jalapeno', (c, r) => { blob(c, '#1c6e2c', r * .92); blob(c, '#58b848', r * .72); blob(c, '#eef8c8', r * .46); c.fillStyle = '#d8c85a'; for (let i = 0; i < 6; i++) { const a = i * 1.047; c.beginPath(); c.arc(Math.cos(a) * r * .26, Math.sin(a) * r * .26, r * .08, 0, 7); c.fill(); } }],
+  radish: ['Radish', (c, r) => { blob(c, '#d8285a', r * .95); blob(c, '#fff6f8', r * .78); c.strokeStyle = '#ff98b4'; c.lineWidth = r * .08; c.beginPath(); c.arc(0, 0, r * .55, 0, 7); c.stroke(); }],
+  avocado: ['Avocado', (c, r) => { c.fillStyle = '#2d6a2e'; c.beginPath(); c.arc(0, 0, r * .95, .2, 2.94); c.quadraticCurveTo(0, -r * .2, Math.cos(.2) * r * .95, Math.sin(.2) * r * .95); c.fill(); c.fillStyle = '#a8d85a'; c.beginPath(); c.arc(0, 0, r * .78, .25, 2.89); c.quadraticCurveTo(0, -r * .15, Math.cos(.25) * r * .78, Math.sin(.25) * r * .78); c.fill(); }],
+  truffle: ['Truffle', (c, r) => { blob(c, '#3a2c24', r * .92, .8); c.strokeStyle = '#8a7460'; c.lineWidth = r * .1; c.beginPath(); c.moveTo(-r * .5, -r * .2); c.quadraticCurveTo(0, r * .2, r * .5, -r * .3); c.moveTo(-r * .4, r * .3); c.quadraticCurveTo(r * .1, -r * .1, r * .45, r * .25); c.stroke(); }],
+  sundried: ['Sun-dried tomato', (c, r) => { c.fillStyle = '#8a1814'; c.beginPath(); c.ellipse(0, 0, r * .95, r * .58, .3, 0, 7); c.fill(); c.fillStyle = '#c42e20'; c.beginPath(); c.ellipse(0, 0, r * .72, r * .38, .3, 0, 7); c.fill(); }],
+  asparagus: ['Asparagus', (c, r) => { c.strokeStyle = '#388e38'; c.lineWidth = r * .36; c.lineCap = 'round'; c.beginPath(); c.moveTo(-r * .75, r * .5); c.lineTo(r * .65, -r * .45); c.stroke(); c.fillStyle = '#266a2a'; c.beginPath(); c.ellipse(r * .65, -r * .45, r * .32, r * .22, -.6, 0, 7); c.fill(); }],
+  moon: ['Moon cheese', (c, r) => { c.fillStyle = '#f4b41a'; c.beginPath(); c.arc(0, 0, r * .92, .4, 5.9); c.quadraticCurveTo(-r * .2, 0, Math.cos(.4) * r * .92, Math.sin(.4) * r * .92); c.fill(); c.fillStyle = '#ffe87a'; c.beginPath(); c.arc(0, 0, r * .74, .5, 5.8); c.quadraticCurveTo(-r * .1, 0, Math.cos(.5) * r * .74, Math.sin(.5) * r * .74); c.fill(); }],
+  flower: ['Edible flower', (c, r) => { for (let i = 0; i < 5; i++) { const a = i * 1.256; c.fillStyle = i % 2 ? '#ff7ab8' : '#b88aff'; c.beginPath(); c.arc(Math.cos(a) * r * .48, Math.sin(a) * r * .48, r * .4, 0, 7); c.fill(); } blob(c, '#ffd83a', r * .34); }],
+  rainbow: ['Rainbow pepper', (c, r) => { const cols = ['#ff4f5a', '#ffae2b', '#ffd83a', '#4fc46a']; cols.forEach((f, i) => { c.strokeStyle = f; c.lineWidth = r * .22; c.lineCap = 'round'; c.beginPath(); c.arc(0, r * .35, r * (.86 - i * .18), Math.PI, 0); c.stroke(); }); }],
+  pretzel: ['Mini pretzel', (c, r) => { c.strokeStyle = '#b86a24'; c.lineWidth = r * .28; c.lineCap = 'round'; c.beginPath(); c.arc(-r * .32, -r * .1, r * .42, 0, 7); c.stroke(); c.beginPath(); c.arc(r * .32, -r * .1, r * .42, 0, 7); c.stroke(); c.fillStyle = '#fff'; for (const [x, y] of [[-.4, -.3], [.4, -.3], [0, .35]]) { c.beginPath(); c.arc(x * r, y * r, r * .08, 0, 7); c.fill(); } }],
+  acorn: ['Toasted acorn', (c, r) => { c.fillStyle = '#d8943a'; c.beginPath(); c.ellipse(0, r * .2, r * .62, r * .7, 0, 0, 7); c.fill(); c.fillStyle = '#7a4a24'; c.beginPath(); c.arc(0, -r * .18, r * .7, Math.PI, 0); c.closePath(); c.fill(); c.strokeStyle = '#7a4a24'; c.lineWidth = r * .18; c.beginPath(); c.moveTo(0, -r * .85); c.lineTo(0, -r * 1.05); c.stroke(); }],
+  berry: ['Cranberries', (c, r) => { for (const [x, y] of [[-.4, -.2], [.4, -.25], [0, .4]]) { c.fillStyle = '#b81c38'; c.beginPath(); c.arc(x * r, y * r, r * .38, 0, 7); c.fill(); c.fillStyle = '#ff8aa0'; c.beginPath(); c.arc(x * r - r * .1, y * r - r * .1, r * .12, 0, 7); c.fill(); } }],
+  crown: ['Golden crowns', (c, r) => { c.fillStyle = '#e89a14'; c.beginPath(); c.moveTo(-r * .85, r * .6); c.lineTo(-r * .9, -r * .4); c.lineTo(-r * .3, r * .05); c.lineTo(0, -r * .7); c.lineTo(r * .3, r * .05); c.lineTo(r * .9, -r * .4); c.lineTo(r * .85, r * .6); c.closePath(); c.fill(); c.fillStyle = '#ffe05a'; c.beginPath(); c.moveTo(-r * .68, r * .46); c.lineTo(-r * .7, -r * .2); c.lineTo(-r * .25, r * .15); c.lineTo(0, -r * .48); c.lineTo(r * .25, r * .15); c.lineTo(r * .7, -r * .2); c.lineTo(r * .68, r * .46); c.closePath(); c.fill(); }],
 };
-export const START = ['tomato', 'mushroom', 'olive', 'pepper', 'basil'];
-export const SAUCES = { tomato: ['Tomato', '#d8432a', '#ffd257'], pesto: ['Pesto', '#5a9a3a', '#e8f0a0'], cream: ['Creamy', '#fff0d0', '#ffe9b0'], beetroot: ['Beetroot', '#b02a6a', '#ffc0d8'] };
+export const START = ['tomato', 'mushroom', 'olive', 'pepper', 'basil', 'mozzarella', 'spinach', 'garlic', 'aubergine', 'courgette', 'pea', 'carrot', 'pumpkin', 'rosemary', 'capers'];
+export const SAUCES = {
+  tomato: ['Tomato', '#d8432a', '#ffd257'],
+  pesto: ['Pesto', '#5a9a3a', '#e8f0a0'],
+  cream: ['Creamy', '#fff0d0', '#ffe9b0'],
+  beetroot: ['Beetroot', '#b02a6a', '#ffc0d8'],
+  bbq: ['Smoky BBQ', '#6e2e1a', '#f0a84a'],
+  pumpkin: ['Pumpkin', '#df7620', '#ffe082'],
+  garlic: ['Garlic butter', '#f6e4a8', '#fff8dc'],
+  spinach: ['Spinach', '#2f7a38', '#c8f09a'],
+  cheddar: ['Cheddar', '#f0a41a', '#ffe678'],
+  chilli: ['Sweet chilli', '#c82820', '#ffb85a'],
+  herb: ['Herb sauce', '#b83c24', '#8fe07a'],
+  squash: ['Golden squash', '#e8a024', '#fff2a6'],
+};
 export const draw = (c, k, x, y, r, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#5a1a0030'; c.beginPath(); c.arc(r * .1, r * .18, r * .85, 0, 7); c.fill(); TOPS[k][1](c, r); c.restore(); };

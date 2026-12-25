@@ -1,4 +1,4 @@
-{ "name": "Rescue Squad", "wing": "play", "order": 29.87, "blurb": "Fire engine, lifeboat, mountain dogs and a digger. Nineteen calls, and somebody has to go.", "patch": "#e8483a",
+{ "name": "Rescue Squad", "wing": "play", "order": 29.87, "blurb": "Fire engine, lifeboat, mountain dogs and a digger. Fifty-seven calls, and somebody has to go.", "patch": "#e8483a",
   "words": ["fire engine", "lifeboat", "rescue", "dogs", "digger", "whale", "firefighter", "helping", "safety", "emergency", "ladder", "hose"], "links": ["muddy-farm", "teddy-hospital", "little-town"], "song": "race",
   "makes": { "squadbadge": ["Rescue badge", "a Rescue Squad badge"] },
   "bunny": { "name": "Siren", "fluff": "#f4e4d8", "ears": "up", "wears": "hat", "about": "Very quiet, considering." } }

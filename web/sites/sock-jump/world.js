@@ -37,18 +37,39 @@ export const CHUNKS = {
   catwall: ['       oo   ', '       ##   ', '       ##   ', '       ##   ', '       ##   ', '   c   ##   '],
   tunnel: ['  ########  ', '  ########  ', '   o o  o   ', '     m      '],
   freezer: ['   o    o   ', '   ======   ', '            ', '     h      ', '!~~~~~~~~~~~~'],
+  arch: ['   o oo o   ', '  ========  ', '            ', '    o  o    ', '     c      '],
+  zigzag: ['       oo   ', '      ====  ', '  oo        ', ' ====       ', '    ^^^^    '],
+  slides: ['    oooo    ', '            ', '     ^^     ', '!#>>>>~~~~~~#'],
+  springpit: ['     oo     ', '     ##     ', '     ##     ', '     ##     ', '  S  ##  o  '],
+  crumblegap: ['     oo     ', '            ', '  %%    %%  ', '!##  %%   ##'],
+  steamhop: ['   o    o   ', '            ', '            ', '  u  ^^  u  '],
 };
 // A chunk line that starts with ! is the ground itself.
 const build = (n) => { const c = CHUNKS[n], own = c.at(-1)[0] === '!', ground = own ? c.at(-1).replace('!', '#').slice(-12) : '############', air = own ? c.slice(0, -1) : c; return [...Array(H - 2 - air.length).fill('            '), ...air, ground, ground.replace(/[^ #]/g, (x) => ('=%'.includes(x) ? ' ' : '#'))]; };
 export const join = (names) => { const all = ['begin', ...names, 'end'].map((n) => (n === 'begin' ? [...Array(H - 3).fill('      '), '  P   ', '######', '######'] : n === 'end' ? [...Array(H - 3).fill('        '), '    F   ', '########', '########'] : build(n))); return Array.from({ length: H }, (_, y) => all.map((c) => c[y]).join('')); };
 // Each level hides one lost sock, at a spot in the air that takes a bit of finding.
-const LOST = [[24, 5], [53, 3], [20, 6], [10, 3], [51, 3], [38, 4], [51, 1], [38, 2], [25, 4], [37, 3], [77, 3], [45, 3], [36, 3], [39, 1], [60, 3], [99, 1]];
+const LOST = [
+  [24, 5], [53, 3], [20, 6], [10, 3], [51, 3], [38, 4], [51, 1], [38, 2],
+  [25, 4], [37, 3], [77, 3], [45, 3], [36, 3], [39, 1], [60, 3], [99, 1],
+  [47, 5], [26, 2], [60, 4], [41, 5], [13, 3], [27, 2], [25, 3], [30, 5],
+  [47, 5], [41, 6], [60, 4], [40, 4], [36, 6], [26, 3], [47, 3], [47, 4],
+  [48, 4], [44, 3], [37, 4], [12, 6], [49, 5], [25, 3], [37, 3], [37, 4],
+  [45, 3], [47, 5], [41, 1], [60, 2], [47, 4], [27, 2], [47, 3], [61, 2],
+];
 const hideSock = (rows, i) => { const [x, y] = LOST[i]; return rows.map((r, j) => (j === y ? r.slice(0, x) + 'L' + r.slice(x + 1) : r)); };
 export const LEVELS = [
   ['flat', 'hop', 'flat', 'gap'], ['hop', 'pins', 'gap', 'steps'], ['moth', 'gap', 'shelf', 'moth'], ['spring', 'pins', 'gap3', 'hop', 'moth'],
   ['bridge', 'isles', 'mothpit', 'steps', 'gap3'], ['wall', 'moth', 'tower', 'isles', 'pins'], ['bounce', 'gap3', 'mothpit', 'spring', 'isles'], ['tower', 'bounce', 'wall', 'gap3', 'isles', 'mothpit', 'spring'],
   ['ice', 'cat', 'floes', 'flat', 'catwall'], ['biscuits', 'hop', 'crumbs', 'moth', 'biscuits'], ['belt', 'hog', 'uphill', 'gap', 'belt', 'steps'], ['flat', 'steam', 'pins', 'kettle', 'cat'],
   ['hanger', 'hogs', 'lift', 'gap3', 'hanger'], ['freezer', 'floes', 'catwall', 'crumbs', 'ice', 'steam'], ['tunnel', 'lift', 'uphill', 'hogs', 'kettle', 'biscuits'], ['hanger', 'freezer', 'steam', 'belt', 'crumbs', 'tunnel', 'lift', 'catwall'],
+  ['biscuits', 'arch', 'hop', 'crumblegap'], ['zigzag', 'crumbs', 'springpit', 'flat'], ['arch', 'moth', 'biscuits', 'gap3', 'steps'], ['crumblegap', 'cat', 'zigzag', 'mothpit', 'biscuits'],
+  ['springpit', 'crumbs', 'bridge', 'arch', 'pins'], ['biscuits', 'wall', 'crumblegap', 'tower', 'cat'], ['zigzag', 'bounce', 'crumbs', 'springpit', 'moth'], ['arch', 'crumblegap', 'spring', 'biscuits', 'isles', 'zigzag'],
+  ['ice', 'slides', 'floes', 'hop'], ['slides', 'steamhop', 'ice', 'gap3', 'flat'], ['floes', 'belt', 'freezer', 'slides', 'steps'], ['steamhop', 'ice', 'catwall', 'floes', 'belt'],
+  ['freezer', 'slides', 'uphill', 'steamhop', 'ice'], ['ice', 'springpit', 'floes', 'steam', 'slides'], ['slides', 'hogs', 'freezer', 'kettle', 'floes', 'belt'], ['freezer', 'steamhop', 'slides', 'catwall', 'ice', 'uphill'],
+  ['cat', 'arch', 'tunnel', 'steps'], ['hog', 'zigzag', 'mothpit', 'springpit', 'cat'], ['tunnel', 'wall', 'arch', 'hogs', 'bridge'], ['catwall', 'moth', 'tower', 'zigzag', 'spring'],
+  ['steamhop', 'tunnel', 'cat', 'isles', 'hogs'], ['arch', 'bounce', 'tunnel', 'wall', 'catwall'], ['hogs', 'springpit', 'kettle', 'arch', 'mothpit', 'tower'], ['tunnel', 'cat', 'zigzag', 'hogs', 'steamhop', 'arch'],
+  ['belt', 'crumblegap', 'slides', 'springpit', 'cat'], ['steamhop', 'biscuits', 'hanger', 'zigzag', 'ice'], ['slides', 'arch', 'lift', 'mothpit', 'crumblegap'], ['freezer', 'springpit', 'kettle', 'belt', 'crumbs', 'arch'],
+  ['uphill', 'crumblegap', 'steamhop', 'catwall', 'slides', 'hogs'], ['hanger', 'zigzag', 'biscuits', 'steam', 'slides', 'tunnel'], ['bounce', 'crumblegap', 'freezer', 'springpit', 'kettle', 'belt'], ['slides', 'arch', 'crumblegap', 'steamhop', 'catwall', 'tunnel', 'springpit'],
 ].map(join).map(hideSock);
 export const surprise = (rnd = Math.random) => { const k = Object.keys(CHUNKS), out = []; while (out.length < 7) { const n = k[Math.floor(rnd() * k.length)]; if (n !== out.at(-1)) out.push(n); } return join(out); };
 

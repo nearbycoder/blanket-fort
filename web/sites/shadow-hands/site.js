@@ -3,12 +3,13 @@ import { sfx, ambience } from '/shared/sounds.js';
 import { sparks, picture, stamp } from '/shared/scenery.js';
 import { bunny } from '/shared/art.js';
 import { SKINS, hand, mix } from './hands.js';
-import { CAST } from './shadows.js';
+import { CAST, CATS } from './shadows.js';
 import { ready, creature, cast, torch, wallpaper, pool, rim, box } from './wall.js';
 import { PLACES, TALES } from './plays.js';
 const me = await fort; CAST.forEach(ready); const main = document.getElementById('main'), by = (id) => CAST.find((q) => q.id === id), done = new Set(await save.get('done', [])), prefs = await save.get('prefs', {}), fx = sparks(), PAL = picture(bunny(me?.bunny ?? { fluff: '#f4d58a', ears: 'up' }), 200), small = () => w < 700;
-let mode = 'shelf', w = 10, H = 10, t = 0, V = null, paper = null, cur = CAST[0], step = 0, shape = null, from = null, u = 1, woke = 0, near = 0, look = [0, 0], star = CAST[0], skin = prefs.skin ?? 2, peek = false, tale = null, guessed = prefs.guessed ?? 0;
+let mode = 'shelf', w = 10, H = 10, t = 0, V = null, paper = null, cur = CAST[0], step = 0, shape = null, from = null, u = 1, woke = 0, near = 0, look = [0, 0], star = CAST[0], skin = prefs.skin ?? 2, peek = false, tale = null, guessed = prefs.guessed ?? 0, cat = 'all';
 const noise = (q, vol = .8) => sfx(q.sound, { vol, rate: q.rate ?? 1 }), ease = (k) => k * k * (3 - 2 * k), keepPrefs = () => save.set('prefs', { skin, guessed });
+const byCat = (c) => (c === 'all' ? CAST : CAST.filter((q) => q.cat === c));
 
 // ---------- where the light falls
 const spotAt = () => { if (mode === 'shelf') { const P = panel.offsetHeight, room = H - P; return small() ? [w / 2, room * .5 + 24, Math.min(w * .43, room * .4)] : [w / 2, room * .5 + 22, Math.min(w * .36, room * .43)]; } if (mode === 'tale') return small() ? [w / 2, H * .31, Math.min(w * .47, H * .25)] : [w * .36, H * .4, Math.min(w * .3, H * .36)]; return small() ? [w / 2, H * .22 + 14, Math.min(w * .42, H * .185)] : [w * .31, H * .41, Math.min(w * .27, H * .36)]; }, handsAt = () => (small() ? [w / 2, H * .545, Math.min(w / 460, H * .29 / 330)] : [w * .73, H * .42, Math.min(w * .42 / 480, H * .6 / 420)]);
@@ -31,15 +32,37 @@ function draw(c, W, HH, dt) {
   else if (mode === 'guess') { c.fillStyle = '#7a4a1aaa'; c.font = `${r * .9}px "Bagel Fat One"`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.save(); c.translate(x, y); c.rotate(Math.sin(t * 1.6) * .1); c.fillText('?', 0, 0); c.restore(); }
   torch(c, tx, ty, Math.atan2(y - ty, x - tx), small() ? .52 : .85); fx.draw(c, dt); pal(c);
 }
-function stand(c, P, q, x, y, z, hot = [], all = false) { const B = all ? q.all : q.lone ??= box([q.P], false), k = z * Math.min(1, 430 / Math.max(B.w, B.h)); c.save(); c.translate(x, y); c.scale(k, k); c.translate(-B.x, -B.y); P.forEach((p, i) => hand(c, p, { skin: (skin + (q.id === 'dragon' && i > 1 ? 2 : 0)) % 5, hot, t, sleeve: q.id === 'dragon' && i > 1 ? '#e0708a' : '#5a7be0' })); c.restore(); }
+function stand(c, P, q, x, y, z, hot = [], all = false) { const B = all ? q.all : q.lone ??= box([q.P], false), k = z * Math.min(1, 430 / Math.max(B.w, B.h)); c.save(); c.translate(x, y); c.scale(k, k); c.translate(-B.x, -B.y); P.forEach((p, i) => hand(c, p, { skin: (skin + (i > 1 ? 2 : 0)) % 5, hot, t, sleeve: i > 1 ? '#e0708a' : '#5a7be0' })); c.restore(); }
+
+// ---------- cached thumbnail canvases so 69 shadows & 18 places render instantly
+const discCache = new Map(), placeCache = new Map();
+const disc = (q, awake = done.has(q.id)) => {
+  const key = `${q.id}:${awake ? 1 : 0}`;
+  let src = discCache.get(key);
+  if (!src) { src = h('canvas', { width: 190, height: 190 }); const c = src.getContext('2d'); pool(c, 95, 95, 94, 0); creature(c, q, 95, 98, 118, { still: true, awake: awake ? 1 : 0 }); discCache.set(key, src); }
+  const z = h('canvas', { width: 190, height: 190 }); z.getContext('2d').drawImage(src, 0, 0); return z;
+};
+const placeThumb = (p) => {
+  let src = placeCache.get(p.id);
+  if (!src) { src = h('canvas', { width: 300, height: 190 }); const c = src.getContext('2d'), g = c.createRadialGradient(150, 90, 5, 150, 90, 190); p.light.forEach((q, i) => g.addColorStop(i / 2, q)); c.fillStyle = g; c.fillRect(0, 0, 300, 190); p.d(c, 300, 190, 1); placeCache.set(p.id, src); }
+  const z = h('canvas', { width: 300, height: 190 }); z.getContext('2d').drawImage(src, 0, 0); return z;
+};
+const catTabs = (active, onPick, cls = '') => h('div', { class: `tabs${cls ? ' ' + cls : ''}`, role: 'group', 'aria-label': 'Shadow categories' }, CATS.map((c) => h('button', { type: 'button', 'aria-pressed': String(c.id === active), onclick: () => { sound.tick(); onPick(c.id); } }, c.id === 'all' ? `${c.n} (${CAST.length})` : `${c.n} (${byCat(c.id).length})`)));
 
 // ---------- the screens
 const top = h('div', { class: 'top' }), panel = h('div', { class: 'panel' }), card = h('div', { class: 'card' }), view = h('div', { class: 'view' }, top, panel, card), soft = (n, f, o = {}) => button(n, f, { class: 'btn soft', ...o }), go = (n, f) => button(n, f, { class: 'btn go' });
-const disc = (q) => { const z = h('canvas', { width: 190, height: 190 }), c = z.getContext('2d'); pool(c, 95, 95, 94, 0); creature(c, q, 95, 98, 118, { still: true, awake: done.has(q.id) ? 1 : 0 }); return z; };
+function renderShelf() {
+  const list = byCat(cat);
+  panel.replaceChildren(
+    h('p', { class: 'line' }, done.size ? `${done.size} of ${CAST.length} shadows are awake.` : 'Turn the light off, find a torch, and pick a shadow to make.'),
+    catTabs(cat, (next) => { cat = next; renderShelf(); }),
+    h('div', { class: 'shelf' }, list.map((q) => h('button', { type: 'button', class: done.has(q.id) ? 'disc on' : 'disc', 'aria-label': `${q.n}${done.has(q.id) ? ', awake' : ''}`, onpointerenter: () => { star = q; }, onclick: () => { sfx('click-switch'); learn(q); } }, disc(q), h('span', q.n), h('i', { class: 'pips' }, Array.from({ length: q.P.length }, () => h('b')))))),
+  );
+}
 function shelf() {
   mode = 'shelf'; stopShow(); ambience(null); card.hidden = true; panel.hidden = false; star = pick(CAST.filter((q) => done.has(q.id))) ?? CAST[0]; woke = 0;
   top.replaceChildren(soft('Put on a show', () => openShow()), soft('Stories', tales), soft('Guess who', guess), soft('Screen torch', screenTorch));
-  panel.replaceChildren(h('p', { class: 'line' }, done.size ? `${done.size} of ${CAST.length} shadows are awake.` : 'Turn the light off, find a torch, and pick a shadow to make.'), h('div', { class: 'shelf' }, CAST.map((q) => h('button', { type: 'button', class: done.has(q.id) ? 'disc on' : 'disc', 'aria-label': `${q.n}${done.has(q.id) ? ', awake' : ''}`, onpointerenter: () => { star = q; }, onclick: () => { sfx('click-switch'); learn(q); } }, disc(q), h('span', q.n), h('i', { class: 'pips' }, Array.from({ length: q.id === 'dragon' ? 4 : q.P.length }, () => h('b')))))));
+  renderShelf();
 }
 function setShape(P, quick) { from = quick || !shape || shape.length !== P.length ? P : shown(); shape = P; u = quick ? 1 : 0; }
 function learn(q) { mode = 'learn'; cur = q; step = 0; woke = 0; near = 0; shape = null; setShape(q.steps[0].hands, true); panel.hidden = true; card.hidden = false; lesson(); }
@@ -52,14 +75,20 @@ function lesson() {
 function wake() { woke = .01; const first = !done.has(cur.id); done.add(cur.id); save.set('done', [...done]); const [x, y, r] = spotAt(); fx.burst(x, y, { n: 40, speed: r * 1.6, colours: ['#fff6cf', '#ffd23f', '#fff'], gravity: -20, life: 1.6 }); sfx('magic'); setTimeout(() => noise(cur), 700); setTimeout(() => (first ? sound.win() : sound.good()), 1000); if (done.size === CAST.length && first) setTimeout(() => toast('Every single shadow is awake. The wall has never been so busy.', 6000), 3000); lesson(); }
 
 // ---------- guess who
-function guess() { mode = 'guess'; panel.hidden = true; card.hidden = false; peek = false; woke = 0; const next = pick(CAST.filter((q) => q !== cur && q.id !== 'dragon')); cur = next; setShape(cur.P, true); top.replaceChildren(soft('All shadows', shelf)); guessCard(); }
+function guess() { mode = 'guess'; panel.hidden = true; card.hidden = false; peek = false; woke = 0; const next = pick(CAST.filter((q) => q !== cur && q.P.length <= 2)); cur = next; setShape(cur.P, true); top.replaceChildren(soft('All shadows', shelf)); guessCard(); }
 function guessCard() {
   const eye = button('Hold to peek', () => {}, { class: 'btn go' }), on = (e) => { e.preventDefault(); if (peek) return; peek = true; sfx('click-switch'); }, off = () => { if (peek) { peek = false; sfx('click-switch', { rate: .8 }); } }; eye.addEventListener('pointerdown', on); for (const n of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) eye.addEventListener(n, off); eye.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') on(e); }); eye.addEventListener('keyup', off); eye.addEventListener('contextmenu', (e) => e.preventDefault());
   card.replaceChildren(...(woke ? [h('h2', `It was the ${cur.n.toLowerCase()}!`), h('p', guessed === 1 ? 'That is one guessed together.' : `That is ${guessed} guessed together.`), h('div', { class: 'row' }, go('Somebody else\'s turn', guess), soft('Show me how', () => learn(cur)))]
     : [h('div', { class: 'text' }, h('p', 'Everybody else, shut your eyes. Shadow maker, have a peek, then make it on the wall. Can they guess?'), sayButton('Everybody else, shut your eyes. Shadow maker, have a peek, then make it on the wall. Can they guess?')), h('div', { class: 'row' }, eye, soft('Give a clue', () => noise(cur)), soft('They got it', () => { guessed++; keepPrefs(); peek = false; woke = .01; sound.win(); setTimeout(() => noise(cur), 500); guessCard(); }), soft('A different one', guess))]));
 }
 // ---------- stories to read out
-function tales() { sound.tick(); const d = modal('Stories for the dark', h('p', 'One of you reads. The other one does the hands.'), h('div', { class: 'list' }, TALES.map((s) => h('button', { type: 'button', onclick: () => { d.close(); tale = s; step = 0; mode = 'tale'; panel.hidden = true; card.hidden = false; const P = PLACES.find((q) => q.id === s.at); ambience(P.air); page(); } }, h('span', { class: 'who' }, [...new Set(s.p.map((q) => q[0]))].slice(0, 4).map((q) => disc(by(q)))), h('b', s.n))))); }
+function tales() {
+  sound.tick();
+  const d = modal('Stories for the dark', h('p', 'One of you reads. The other one does the hands.'), h('div', { class: 'list' }, TALES.map((s) => {
+    const P = PLACES.find((q) => q.id === s.at);
+    return h('button', { type: 'button', onclick: () => { d.close(); tale = s; step = 0; mode = 'tale'; panel.hidden = true; card.hidden = false; ambience(P.air); page(); } }, h('span', { class: 'who' }, [...new Set(s.p.map((q) => q[0]))].slice(0, 4).map((q) => disc(by(q), true))), h('span', { class: 'meta' }, h('b', s.n), P && h('small', P.n)));
+  })));
+}
 function page() {
   const [id, text] = tale.p[step], end = step === tale.p.length - 1, q = by(id); woke = 0; sfx('page'); setTimeout(() => { if (mode === 'tale' && by(tale.p[step][0]) === q) { woke = .9; noise(q, .6); } }, 500); top.replaceChildren(soft('All shadows', shelf), soft(`How to make the ${q.n.toLowerCase()}`, () => learn(q)));
   card.replaceChildren(h('div', { class: 'steps' }, tale.p.map((_, i) => h('i', { class: i === step ? 'now' : i < step ? 'was' : '' }))), h('div', { class: 'text story' }, h('p', text), sayButton(text)), h('div', { class: 'row' }, soft('Back', () => { if (!step) return shelf(); step--; page(); }), go(end ? 'Take a bow' : 'Turn the page', () => { if (end) { sfx('applause'); sound.win(); return shelf(); } step++; page(); })));
@@ -71,7 +100,7 @@ async function screenTorch() { let lock = null; try { lock = await navigator.wak
 let show = { at: 'meadow', cast: [] }, made = {}, rec = null, play = null, holds = new Map(), curtain = 0, bows = 0;
 const place = () => PLACES.find((q) => q.id === show.at), floor = () => H - card.offsetHeight * .72, size = () => Math.min(H * .36, w * (small() ? .4 : .3), 250), home = (i, n) => ({ x: (i + 1) / (n + 1), y: .68, face: i < n / 2 ? -1 : 1 }), stopShow = () => { rec = play = null; holds.clear(); };
 const actor = (id, i, n) => ({ id, ...home(i, n), tx: null, act: 0 });
-function openShow(ids, data) { mode = 'show'; stopShow(); panel.hidden = true; card.hidden = false; if (!data) { made = {}; const list = ids?.length ? ids : show.cast.length ? show.cast.map((a) => a.id) : shuffle(['dog', 'rabbit', 'bird', 'tortoise']).slice(0, 2); show = { at: show.at, cast: list.map((id, i) => actor(id, i, list.length)), tape: null }; } ambience(place().air); curtain = 1; sfx('swoosh-in'); showBar(); }
+function openShow(ids, data) { mode = 'show'; stopShow(); panel.hidden = true; card.hidden = false; if (!data) { made = {}; const list = ids?.length ? ids : show.cast.length ? show.cast.map((a) => a.id) : shuffle(['dog', 'rabbit', 'bird', 'tortoise', 'owl', 'frog', 'fox', 'cat']).slice(0, 2); show = { at: show.at, cast: list.map((id, i) => actor(id, i, list.length)), tape: null }; } ambience(place().air); curtain = 1; sfx('swoosh-in'); showBar(); }
 function drawShow(c, dt) {
   const P = place(), g = c.createRadialGradient(w / 2, H * .46, 20, w / 2, H * .5, Math.max(w, H) * .68); g.addColorStop(0, P.light[0]); g.addColorStop(.5, P.light[1]); g.addColorStop(1, P.light[2]); c.fillStyle = g; c.fillRect(0, 0, w, H); const F = floor(); P.d(c, w, F, t); c.fillStyle = '#1a1238'; c.fillRect(0, F - 1, w, H - F + 1); const s = size();
   if (play) { play.t += dt; const T = play.tape; show.cast.forEach((a, i) => { const L = T.tr[i] ?? []; while (play.at[i] < L.length - 1 && L[play.at[i] + 1][0] <= play.t) play.at[i]++; const p = L[play.at[i]], q = L[play.at[i] + 1]; if (!p) return; const v = q && q[0] - p[0] < .5 ? clamp((play.t - p[0]) / (q[0] - p[0] || 1), 0, 1) : 0; a.x = p[1] + ((q?.[1] ?? p[1]) - p[1]) * v; a.y = p[2] + ((q?.[2] ?? p[2]) - p[2]) * v; a.face = p[3]; }); while (play.e < T.ev.length && T.ev[play.e][0] <= play.t) { perform(T.ev[play.e][1]); play.e++; } if (play.t > T.len + .6) finish(); }
@@ -89,8 +118,24 @@ function showBar() {
   card.replaceChildren(...(rec ? [h('p', { class: 'mid' }, h('i', { class: 'red' }), h('span', { class: 'left' }, '0 seconds')), h('div', { class: 'row' }, go('The end', stopRec))] : play ? [h('div', { class: 'row' }, soft('Stop', () => { play = null; showBar(); }))]
     : [h('p', { class: 'mid' }, show.tape ? 'Your play is ready.' : 'Drag them about. Tap one and it does its trick.'), h('div', { class: 'row' }, show.tape && go('Watch it', watch), show.tape && soft('Keep it', keepShow), button(show.tape ? 'Record again' : 'Record a play', () => { rec = { t: 0, n: 1, tr: show.cast.map(() => []), ev: [] }; made = {}; show.tape = null; sfx('countdown'); showBar(); }, { class: show.tape ? 'btn soft' : 'btn go' }))].flat()).filter(Boolean)); card.querySelectorAll('.row').forEach((r) => [...r.childNodes].forEach((n) => n.nodeType === 3 && n.remove()));
 }
-function chooseCast() { const set2 = new Set(show.cast.map((a) => a.id)), max = small() ? 4 : 5, d = modal('Who is in it?', h('p', `Choose up to ${max}.`), h('div', { class: 'shelf in' }, CAST.map((q) => h('button', { type: 'button', class: 'disc', 'aria-label': q.n, 'aria-pressed': String(set2.has(q.id)), onclick: (e) => { if (set2.has(q.id)) set2.delete(q.id); else if (set2.size >= max) return toast('That is a full wall. Take one off first.'); else { set2.add(q.id); noise(q, .5); } e.currentTarget.setAttribute('aria-pressed', String(set2.has(q.id))); } }, disc(q), h('span', q.n)))), h('div', { class: 'row' }, button('On with the show', () => d.close()))); d.addEventListener('close', () => { const ids = [...set2]; if (!ids.length || ids.join() === show.cast.map((a) => a.id).join()) return; made = {}; show = { at: show.at, tape: null, cast: ids.map((id, i) => actor(id, i, ids.length)) }; sfx('swoosh-in'); showBar(); }); }
-function choosePlace() { const d = modal('Where are they?', h('div', { class: 'places' }, PLACES.map((p) => { const z = h('canvas', { width: 300, height: 190 }), c = z.getContext('2d'), g = c.createRadialGradient(150, 90, 5, 150, 90, 190); p.light.forEach((q, i) => g.addColorStop(i / 2, q)); c.fillStyle = g; c.fillRect(0, 0, 300, 190); p.d(c, 300, 190, 1); return h('button', { type: 'button', 'aria-pressed': String(p.id === show.at), onclick: () => { show.at = p.id; ambience(p.air); curtain = .8; sfx('swoosh-in'); d.close(); } }, z, p.n); }))); }
+function chooseCast() {
+  const set2 = new Set(show.cast.map((a) => a.id)), max = small() ? 4 : 5;
+  let pickCat = 'all';
+  const note = h('p', `${set2.size} of ${max} chosen.`);
+  const tabWrap = h('div');
+  const tray = h('div', { class: 'shelf in' });
+  const render = () => {
+    note.textContent = `${set2.size} of ${max} chosen.`;
+    tabWrap.replaceChildren(catTabs(pickCat, (next) => { pickCat = next; render(); }, 'in'));
+    tray.replaceChildren(...byCat(pickCat).map((q) => h('button', { type: 'button', class: 'disc', 'aria-label': q.n, 'aria-pressed': String(set2.has(q.id)), onclick: (e) => { if (set2.has(q.id)) set2.delete(q.id); else if (set2.size >= max) return toast('That is a full wall. Take one off first.'); else { set2.add(q.id); noise(q, .5); } e.currentTarget.setAttribute('aria-pressed', String(set2.has(q.id))); note.textContent = `${set2.size} of ${max} chosen.`; } }, disc(q, true), h('span', q.n))));
+  };
+  render();
+  const d = modal('Who is in it?', note, tabWrap, tray, h('div', { class: 'row' }, button('On with the show', () => d.close())));
+  d.addEventListener('close', () => { const ids = [...set2]; if (!ids.length || ids.join() === show.cast.map((a) => a.id).join()) return; made = {}; show = { at: show.at, tape: null, cast: ids.map((id, i) => actor(id, i, ids.length)) }; sfx('swoosh-in'); showBar(); });
+}
+function choosePlace() {
+  const d = modal('Where are they?', h('div', { class: 'places' }, PLACES.map((p) => h('button', { type: 'button', 'aria-pressed': String(p.id === show.at), onclick: () => { show.at = p.id; ambience(p.air); curtain = .8; sfx('swoosh-in'); d.close(); } }, placeThumb(p), p.n))));
+}
 async function keepShow() { const z = h('canvas', { width: 320, height: 200 }), c = z.getContext('2d'); c.fillStyle = '#ffdf8e'; c.fillRect(0, 0, 320, 200); c.drawImage(V.canvas, 0, V.canvas.height * .5 - V.canvas.width * .3125, V.canvas.width, V.canvas.width * .625, 0, 0, 320, 200); const r = await keep('shadowplay', { data: { at: show.at, cast: show.cast.map((a) => a.id), tape: show.tape }, thumb: z.toDataURL('image/webp', .85), id: made.id, title: made.title ?? '', shared: made.shared }); if (r) made = r; }
 function use(m) { const d = m.data, ids = d.cast.filter(by); show = { at: PLACES.some((p) => p.id === d.at) ? d.at : 'meadow', cast: ids.map((id, i) => actor(id, i, ids.length)), tape: d.tape }; made = m.mine ? { id: m.id, title: m.title, shared: !!m.shared } : {}; openShow(null, true); if (show.tape) watch(); }
 async function plays() { const [a, b] = await Promise.all([api('made?kind=shadowplay').then((r) => r.made, () => []), api('made?kind=shadowplay&from=everyone').then((r) => r.made, () => [])]), all = [...a, ...b.filter((m) => !a.some((q) => q.id === m.id))], d = modal('Shadow plays', all.length ? h('div', { class: 'places' }, all.map((m) => h('button', { type: 'button', onclick: async () => { try { use(await api(`made/${m.id}`)); d.close(); } catch (e) { oops(e); } } }, m.thumb && h('img', { src: m.thumb, alt: '' }), m.title))) : h('p', 'No plays yet. Press Record, move your shadows about, and say all their words yourself.')); }

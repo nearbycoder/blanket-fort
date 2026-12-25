@@ -6,7 +6,18 @@ import { picture, stamp } from '/shared/scenery.js';
 import { W, H, setScale } from './props.js';
 import { photo } from './sets.js';
 const crowd = [['#f0b8d8', 'up'], ['#a8c8f0', 'flop'], ['#ffd98a', 'short'], ['#b8e8c0', 'one'], ['#d0b8f0', 'up'], ['#ffc4a0', 'flop'], ['#e8e0f0', 'short']].map(([fluff, ears]) => picture(bunny({ fluff, ears }), 160));
-const CARDS = { night: ['#1b1548', '#ffd66b', '#fff'], paper: ['#fff3dc', '#e0563f', '#3a1a2c'], sweet: ['#f07ac0', '#fff', '#5a1a48'] };
+const CARDS = {
+  night: ['#1b1548', '#ffd66b', '#fff'],
+  paper: ['#fff3dc', '#e0563f', '#3a1a2c'],
+  sweet: ['#f07ac0', '#fff', '#5a1a48'],
+  forest: ['#1c4636', '#9ff0b0', '#fff6dc'],
+  ocean: ['#123c6e', '#7ae4ff', '#ffffff'],
+  sunset: ['#6a2248', '#ffb86a', '#fff0d8'],
+  cinema: ['#5c1224', '#ffd66b', '#ffe8e0'],
+  mint: ['#d8f8ec', '#227a66', '#1c3a3a'],
+  retro: ['#3e2c1e', '#f0cf98', '#fff0d4'],
+};
+export const STYLE_NAMES = { night: 'Night sky', paper: 'Paper', sweet: 'Sweets', forest: 'Mossy wood', ocean: 'Deep sea', sunset: 'Sunset glow', cinema: 'Red velvet', mint: 'Mint cream', retro: 'Old sepia' };
 export const STYLES = Object.keys(CARDS);
 export function titleCard(c, film, end, t = 0) { const [bg, a, b] = CARDS[film.style] ?? CARDS.night; c.fillStyle = bg; c.fillRect(0, 0, W, H); for (let i = 0; i < 26; i++) { c.fillStyle = i % 2 ? a : b; c.globalAlpha = .16 + .14 * Math.sin(t * 2 + i); const x = i * 211 % W, y = (i * i * 47 + i * 29 + (calm ? 0 : t * 12)) % H; c.beginPath(); for (let j = 0; j < 10; j++) { const r = (j % 2 ? 4 : 9) + i % 4 * 2; c.lineTo(x + Math.sin(j * .628 + i) * r, y - Math.cos(j * .628 + i) * r); } c.fill(); } c.globalAlpha = 1; c.strokeStyle = a; c.lineWidth = 4; c.setLineDash([14, 10]); c.strokeRect(22, 22, W - 44, H - 44); c.setLineDash([]); c.textAlign = 'center'; c.textBaseline = 'middle'; const text = end ? film.end || 'The End' : film.title || 'My Film'; let s = 66; do { c.font = `${s}px "Bagel Fat One"`; s -= 3; } while (c.measureText(text).width > W - 90 && s > 18); c.fillStyle = a; c.fillText(text, W / 2, H / 2 - (film.by ? 16 : 0)); if (film.by) { c.font = '26px "Bagel Fat One"'; c.fillStyle = b; c.fillText(end ? 'Thank you for watching' : `by ${film.by}`, W / 2, H / 2 + 46); } }
 export function show(film, { over = [], leave = over[0]?.[1] } = {}) {

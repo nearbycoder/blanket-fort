@@ -6,8 +6,8 @@ export const KIND = {
   r: { name: 'Rope', max: 5.1, pull: 60, push: 0, m: .05 },
 };
 export const BEAST = { // weight, distance between front and back feet, steps a second
-  m: { name: 'Mouse', w: .5, len: .22, v: 1.5 }, d: { name: 'Duck', w: 1, len: .1, v: 1.2 }, n: { name: 'Penguin', w: 1.6, len: .1, v: 1.1 }, s: { name: 'Sheep', w: 3, len: .5, v: 1.2 },
-  c: { name: 'Cow', w: 7, len: .8, v: 1.1 }, e: { name: 'Elephant', w: 20, len: 1, v: 1.7 },
+  m: { name: 'Mouse', w: .5, len: .22, v: 1.5 }, d: { name: 'Duck', w: 1, len: .1, v: 1.2 }, f: { name: 'Skater frog', w: 1.4, len: .35, v: 1.8 }, n: { name: 'Penguin', w: 1.6, len: .1, v: 1.1 }, s: { name: 'Sheep', w: 3, len: .5, v: 1.2 },
+  p: { name: 'Trike pig', w: 4.5, len: .62, v: 1.35 }, c: { name: 'Cow', w: 7, len: .8, v: 1.1 }, b: { name: 'Unicycle bear', w: 10, len: .45, v: 1.25 }, h: { name: 'Tractor hippo', w: 15, len: .95, v: 1.05 }, e: { name: 'Elephant', w: 20, len: 1, v: 1.7 },
 };
 export const SEA = -3.1, H = 1 / 480, STIFF = 6000, Y = 'abcdefgh';
 const xy = (s) => [parseInt(s[0], 36), Y.indexOf(s[1]) - 3]; // '4d' is four along, on the path
@@ -26,7 +26,7 @@ export function sim(land, list, parade) {
   const S = { t: 0, nodes: all, bars, beasts, way, joined, events: [], done: null, snapped: [], broken: false };
   const foot = (d) => { if (d < 0) return { x: d, y: 0 }; if (d >= whole) return joined ? { x: land.gap + d - whole, y: land.up } : null; const w = way.find((q) => d < q.d + q.bar.L); if (w.bar.dead) return null; const u = (d - w.d) / w.bar.L; return { x: w.a.x + (w.b.x - w.a.x) * u, y: w.a.y + (w.b.y - w.a.y) * u, w, u }; };
   S.step = () => {
-    S.t += H; const g = S.broken ? 10 : 3 * Math.min(1, S.t / .8); for (const n of all) { n.fx = 0; n.fy = -g * n.m; } if (bob) { bob.y = bob.y0 + Math.sin(S.t * 1.6) * .11 * Math.min(1, S.t); } for (const b of bars) b.bend = 0;
+    S.t += H; const g = S.broken ? 10 : 3 * Math.min(1, S.t / .8), wind = land.wind ? land.wind * Math.min(1, S.t / .8) : 0; for (const n of all) { n.fx = wind ? wind * n.m * (1 + .35 * Math.sin(S.t * 2.7 + n.x * .8)) : 0; n.fy = -g * n.m; } if (bob) { bob.y = bob.y0 + Math.sin(S.t * 1.6) * .11 * Math.min(1, S.t); } for (const b of bars) b.bend = 0;
     if (S.t > 1.1) beasts.forEach((b, i) => {
       if (b.state === 'fall') { b.vy -= 10 * H; b.x += b.vx * H; b.y += b.vy * H; b.tilt += b.spin * H; if (b.y < SEA) { b.state = 'swim'; b.y = SEA; b.tilt = 0; S.events.push(['splash', b]); } return; } if (b.state === 'swim') { b.x += (Math.max(.75, Math.min(land.gap - .75, b.x)) - b.x) * 2 * H + Math.sin(S.t) * .1 * H; return; }
       const ahead = beasts[i - 1], next = b.d + b.v * H, stuck = (ahead && ahead.state === 'walk' && next > ahead.d - ahead.len - .5) || (S.broken && b.d < 0 && next > -.12); if (!stuck) b.d = next; b.still = stuck;

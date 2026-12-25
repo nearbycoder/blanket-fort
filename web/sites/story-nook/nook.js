@@ -1,3 +1,4 @@
+import { MORE_PICTURES } from './pictures-more.js';
 // The nook itself: a round window, a lamp, and a cat who has heard all the stories.
 const R = (s) => { let a = s; return () => ((a = (a * 16807) % 2147483647) / 2147483647); }, r = R(77);
 const stars = Array.from({ length: 46 }, () => `<circle class="tw" style="--d:${(r() * -4).toFixed(1)}s" cx="${(r() * 400 - 200).toFixed()}" cy="${(r() * 400 - 200).toFixed()}" r="${(r() * 2 + .8).toFixed(1)}" fill="#fff"/>`).join('');
@@ -35,4 +36,5 @@ export const PICTURES = {
   'teacup-sea': p('M14 40h62v18q0 30-31 30T14 58z', '#fff') + p('M76 46q18-2 14 14-4 12-18 10', 'none', 'stroke="#fff" stroke-width="7"') + p('M14 46q8-7 16 0t16 0 15 0 15 0v8H14z', '#3f9fdc') + p('M38 40l2 8h16l4-8z', '#8a4a2a') + p('M47 38V14l15 20z', '#ffe27a') + p('M45 38V20L33 35z', '#ff8fb8') + p('M10 92h70', 'none', 'stroke="#fff" stroke-width="7" stroke-linecap="round"'),
   'left-door': p('M20 14h60v76H20z', '#5a4a8a') + p('M27 24h22v66H27zM51 24h22v66H51z', '#cfd6ea') + p('M50 24v66', 'none', 'stroke="#5a4a8a" stroke-width="3"') + p('M36 18h28', 'none', 'stroke="#ffe27a" stroke-width="4" stroke-linecap="round"') + c(88, 56, 8, '#c77dff') + p('M84 56h8M89 53l3 3-3 3', 'none', 'stroke="#fff" stroke-width="2" stroke-linecap="round"') + p('M2 40h12M-2 56h14M4 72h10', 'none', 'stroke="#fff" stroke-width="4" stroke-linecap="round"'),
   'snow-letter': p('M12 32h76v50H12z', '#fff') + p('M12 32l38 30 38-30', 'none', 'stroke="#9fc4e8" stroke-width="5"') + c(50, 62, 11, '#5fb0f2') + p('M50 53v18M42 57.500l16 9M58 57.500l-16 9', 'none', 'stroke="#fff" stroke-width="2.6" stroke-linecap="round"') + [[14, 16], [38, 12], [66, 18], [88, 12]].map(([x, y]) => c(x, y, 3.4, '#fff')).join(''),
+  ...MORE_PICTURES,
 };

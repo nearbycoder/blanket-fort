@@ -18,7 +18,30 @@ function make(q) {
   el.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-.01, 0], ArrowRight: [.01, 0], ArrowUp: [0, -.01], ArrowDown: [0, .01] }[e.key]; if (d) { q.x = clamp(q.x + d[0], 0, 1); q.y = clamp(q.y + d[1], .06, 1.03); set(q); e.preventDefault(); kept(); } if (e.key === 'Delete' || e.key === 'Backspace') bin(); }); el.addEventListener('focus', () => { sel = q; den.things.forEach(set); acts(); }); return el;
 }
 // Old tunes for the piano and the gramophone, one line each. Numbers are steps up from middle C
-const TUNES = [[0, 0, 7, 7, 9, 9, 7, , 5, 5, 4, 4, 2, 2, 0], [0, 2, 4, 0, 0, 2, 4, 0, 4, 5, 7, , 4, 5, 7], [4, 2, 0, , 4, 2, 0, , 7, 5, 5, 4, , 7, 5, 5, 4], [0, 4, 7, 12, 7, 4, 0, , 2, 5, 9, 14, 9, 5, 2]], SAYS = ['Hello! Hello!', 'Who put that there?', 'Biscuit, please.', 'Nice den. Nice den.', 'Is it bedtime? No!', 'Pretty bird. Me, I mean.']; let song = 0, said = 0;
+const TUNES = [
+  [0, 0, 7, 7, 9, 9, 7, , 5, 5, 4, 4, 2, 2, 0],
+  [0, 2, 4, 0, 0, 2, 4, 0, 4, 5, 7, , 4, 5, 7],
+  [4, 2, 0, , 4, 2, 0, , 7, 5, 5, 4, , 7, 5, 5, 4],
+  [0, 4, 7, 12, 7, 4, 0, , 2, 5, 9, 14, 9, 5, 2],
+  [4, 2, 0, 2, 4, 4, 4, , 2, 2, 2, , 4, 7, 7],
+  [7, 4, 4, , 5, 2, 2, , 0, 2, 4, 5, 7, 7, 7],
+  [0, 0, 0, 2, 4, , 4, 2, 4, 5, 7, , 12, 12, 7, 7],
+  [7, 7, 9, 7, 12, 11, , 7, 7, 9, 7, 14, 12],
+  [0, 2, 4, 5, 7, 9, 11, 12, , 12, 9, 7, 4, 0],
+  [4, 5, 7, 7, 9, 7, 5, 4, 2, 4, 5, 4, 2, 0],
+  [12, 11, 9, 7, 9, 7, 5, 4, , 4, 5, 7, 9, 7],
+  [0, 4, 2, 5, 4, 7, 5, 9, 7, 11, 12, , 7, 12],
+  [7, 9, 7, 5, 4, 5, 7, , 2, 4, 5, , 4, 5, 7],
+  [0, 7, 4, 7, 9, 7, 5, 4, 2, 7, 4, 2, 0],
+], SAYS = [
+  'Hello! Hello!', 'Who put that there?', 'Biscuit, please.', 'Nice den. Nice den.',
+  'Is it bedtime? No!', 'Pretty bird. Me, I mean.', 'More cushions, I say!',
+  'Mind my feathers!', 'Is there toast? I smell toast.', 'Lovely wallpaper, very tasteful.',
+  'Turn the fairy lights on!', 'Peekaboo! Saw you!', 'What a cosy corner.',
+  'Have you seen my tiny hat?', 'I vote for pancakes.', 'Do not tell the cat.',
+  'Ten out of ten den.', 'May I sit on the sofa?', 'Ooh, sparkly!',
+  'Who is a clever bird then?', 'Time for a story!', 'Best blanket fort in town.',
+]; let song = 0, said = 0;
 const NOISE = { light(q) { sfx('click-switch'); q.el.classList.toggle('off'); }, tune(q) { const low = q.k === 'gramophone'; TUNES[song++ % TUNES.length].forEach((n, i) => n != null && beep(261.6 * 2 ** ((n - (low ? 5 : 0)) / 12), .3, { at: i * .26, type: low ? 'sawtooth' : 'triangle', vol: low ? .06 : .16 })); q.el.classList.add('playing'); setTimeout(() => q.el.classList.remove('playing'), 4400); }, talk(q) { sfx('bird'); bubble(q, SAYS[said++ % SAYS.length]); }, munch() { sfx('eat'); }, grow() { sfx('sparkle'); } };
 function bubble(q, words) { $('.says', layer)?.remove(); const b = h('div', { class: 'says', style: `left:${clamp(q.x * 100, 16, 84)}%;top:${Math.max(14, (q.y - ALL[q.k][1] * q.s * ratio(q.k) * 1.5) * 100)}%` }, words); layer.append(b); setTimeout(() => b.remove(), 2600); }
 // Tapping makes a noise, changes the picture if there is another one, and sets it moving
@@ -36,7 +59,7 @@ async function shot() {
   for (const q of den.things) { const w = ALL[q.k][1] * q.s * W, hh = w * ratio(q.k), i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(art(q.k, q.o).replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${hh * 2}" `)); await i.decode().catch(() => {}); c.save(); c.translate(q.x * W, q.y * H); c.scale(q.f ? -1 : 1, 1); c.drawImage(i, -w / 2, -hh, w, hh); c.restore(); } if (den.dark) { c.fillStyle = '#0a0a4070'; c.fillRect(0, 0, W, H); } return cv.toDataURL('image/jpeg', .85);
 }
 function shelves() {
-  const tabs = [...Object.keys(SHELVES), 'Walls', 'Floors']; shelf.replaceChildren(h('div', { class: 'row tabs2' }, tabs.map((t) => h('button', { type: 'button', class: 'btn soft', 'aria-pressed': String(t === tab), onclick: () => { tab = t; shelves(); sound.tick(); } }, t))), h('div', { class: 'goodsbox' }, slide(-1), h('div', { class: 'goods' }, tab === 'Walls' || tab === 'Floors' ? Object.entries(tab === 'Walls' ? WALLS : FLOORS).map(([k, [n]]) => { const w = tab === 'Walls'; return h('button', { type: 'button', class: 'good', 'aria-pressed': String((w ? den.wall : den.floor) === k), onclick: () => { if (w) den.wall = k; else den.floor = k; dress(); shelves(); sfx('brush'); kept(); } }, h('i', { class: `sw ${w ? 'w-' : 'f-'}${k}` }), n); }) : Object.entries(SHELVES[tab]).map(([k, [n]]) => h('button', { type: 'button', class: 'good', onclick: () => { if (den.things.length >= 60) return toast('The den is full to the brim. Put something away first.'); const up = /fairy|stars|window|poster|disco|hammock|curtains|clock|mobile|rainbow/.test(k), q = { k, x: .3 + Math.random() * .4, y: up ? .42 : .92, s: 1, f: false }; den.things.push(q); sel = q; show(); q.el.classList.add('drop'); sfx('pop'); kept(); } }, h('span', { svg: art(k) }), n))), slide(1)));
+  const tabs = [...Object.keys(SHELVES), 'Walls', 'Floors']; shelf.replaceChildren(h('div', { class: 'row tabs2' }, tabs.map((t) => h('button', { type: 'button', class: 'btn soft', 'aria-pressed': String(t === tab), onclick: () => { tab = t; shelves(); sound.tick(); } }, t))), h('div', { class: 'goodsbox' }, slide(-1), h('div', { class: 'goods' }, tab === 'Walls' || tab === 'Floors' ? Object.entries(tab === 'Walls' ? WALLS : FLOORS).map(([k, [n]]) => { const w = tab === 'Walls'; return h('button', { type: 'button', class: 'good', 'aria-pressed': String((w ? den.wall : den.floor) === k), onclick: () => { if (w) den.wall = k; else den.floor = k; dress(); shelves(); sfx('brush'); kept(); } }, h('i', { class: `sw ${w ? 'w-' : 'f-'}${k}` }), n); }) : Object.entries(SHELVES[tab]).map(([k, [n]]) => h('button', { type: 'button', class: 'good', onclick: () => { if (den.things.length >= 80) return toast('The den is full to the brim. Put something away first.'); const up = tab === 'Art' || /fairy|stars|window|poster|disco|hammock|curtains|clock|mobile|rainbow|lanterns|chandelier|neon|sconce|roundwindow|stainedglass|hangingchair|hangingplant|birdhouse|pinata|paperplane|sloth|bunting|mirror|tapestry|macrame|dreamcatcher|wreath|pennant|shelf|corkboard|chalkboard|calendar|kitewall|mapwall|cuckoo|garland|frameddino|paperstars/.test(k), q = { k, x: .3 + Math.random() * .4, y: up ? .42 : .92, s: 1, f: false }; den.things.push(q); sel = q; show(); q.el.classList.add('drop'); sfx('pop'); kept(); } }, h('span', { svg: art(k) }), n))), slide(1)));
 }
 const slide = (d) => h('button', { type: 'button', class: 'slide', 'aria-label': d < 0 ? 'Back along the shelf' : 'Further along the shelf', onclick: () => { $('.goods', shelf).scrollBy({ left: d * 420, behavior: calm ? 'auto' : 'smooth' }); sound.tick(); }, svg: `<svg viewBox="0 0 24 24"><path d="${d < 0 ? 'M15 4L7 12l8 8' : 'M9 4l8 8-8 8'}" fill="none" stroke="#1d2350" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>` });
 $('#main').append(h('div', { class: 'denpage' }, room, bar, shelf)); room.addEventListener('pointerdown', (e) => { if (e.target === wall || e.target === floor || e.target === layer) { sel = null; den.things.forEach(set); acts(); } });

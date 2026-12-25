@@ -1,6 +1,7 @@
 // Who comes in, what they look like, and what they would like. The head is about 200 wide with its middle at 0,0.
 // hair: [from, to] in turns around the head, how many strands, how long, colour. want: a wish and how to tell if it came true.
 export const MONSTERS = [
+  // Original 14 monsters
   { id: 'grumbold', name: 'Grumbold', c: '#5b8def', d: '#3a63bd', eyes: 1, horns: 'curly', mouth: 'grin', w: 96, h: 88, hair: [.5, 1, 300, 92, '#8a4be0'], says: 'I have a job interview. I want to be a cloud. Make me look soft.', want: 'curly' },
   { id: 'fizzwig', name: 'Fizzwig', c: '#ff9d4a', d: '#d36f1c', eyes: 3, horns: '', mouth: 'open', w: 84, h: 80, hair: [.46, 1.04, 320, 118, '#ff5f8f'], says: 'Everybody at school has a pineapple. I want to BE a pineapple.', want: 'spiky' },
   { id: 'mossop', name: 'Aunt Mossop', c: '#7fc24a', d: '#528a2b', eyes: 2, horns: 'stub', mouth: 'smile', specs: 1, w: 102, h: 82, hair: [.48, 1.02, 340, 132, '#3f8a4c'], says: 'I have not been to a hairdresser since the volcano. There is a biscuit in here somewhere.', want: 'found' },
@@ -15,13 +16,125 @@ export const MONSTERS = [
   { id: 'twig', name: 'Twiglet', c: '#a5713e', d: '#74491f', eyes: 1, horns: 'aerial', mouth: 'smile', w: 76, h: 96, hair: [.5, 1, 280, 128, '#57ab46'], says: 'A bird has moved in. She is lovely, but she sings at five in the morning.', want: 'found' },
   { id: 'duchess', name: 'The Duchess of Bog', c: '#5a7a5c', d: '#3b553d', eyes: 2, horns: '', mouth: 'grin', specs: 1, lash: 1, w: 108, h: 88, hair: [.46, 1.04, 380, 172, '#c9b2f5'], says: 'I want it so long that three small frogs can carry it behind me.', want: 'long' },
   { id: 'pocket', name: 'Pocket', c: '#3f4a8f', d: '#27306a', eyes: 2, horns: 'fin', mouth: 'open', w: 82, h: 82, hair: [.5, 1, 300, 96, '#7ff0e0'], says: 'I only come out at night. Make me shine, so the moon can find me.', want: 'glitter' },
+
+  // +28 brand-new shaggy monster clients (total 42!)
+  { id: 'bramble_m', name: 'Bramble', c: '#86c258', d: '#528a2e', eyes: 2, horns: 'antlers', mouth: 'grin', w: 94, h: 88, hair: [.46, 1.04, 340, 138, '#5a3c22'], says: 'I want big bouncy curls so squirrels mistake me for a cosy bush.', want: 'bouncy' },
+  { id: 'zuzu', name: 'Zuzu', c: '#ff70a6', d: '#c93872', eyes: 3, horns: 'wings', mouth: 'smile', lash: 1, w: 80, h: 84, hair: [.48, 1.02, 320, 112, '#4a90f0'], says: 'I want bright sunshine YELLOW hair so I match my favourite wellies!', want: 'yellow' },
+  { id: 'barnabas', name: 'Barnabas', c: '#6e7ca8', d: '#445078', eyes: 1, horns: 'big', mouth: 'fangs', beard: 1, w: 108, h: 90, hair: [.48, 1.02, 340, 140, '#c9d2e4'], says: 'Make me bright BLUE like a summer sky, please!', want: 'blue' },
+  { id: 'nibble', name: 'Nibble', c: '#f2b86b', d: '#c48232', eyes: 4, horns: 'stub', mouth: 'small', freckles: 1, w: 86, h: 82, hair: [.5, 1, 290, 98, '#ff70a6'], says: 'I dropped my lucky spoon somewhere in my fringe!', want: 'treasure' },
+  { id: 'velvet', name: 'Lady Velvet', c: '#9a5cf0', d: '#6432b8', eyes: 2, horns: 'curly', mouth: 'smile', lash: 1, specs: 1, w: 92, h: 90, hair: [.44, 1.06, 360, 164, '#2b2440'], says: 'Give me regal PURPLE locks worthy of the Biscuit Throne!', want: 'purple' },
+  { id: 'splodge', name: 'Splodge', c: '#58d4b8', d: '#2c967e', eyes: 5, horns: 'fin', mouth: 'open', w: 98, h: 82, hair: [.5, 1, 310, 108, '#ff9234'], says: 'Give me fiery RED hair — I am playing a dragon in the school play!', want: 'red' },
+  { id: 'pebble_m', name: 'Pebble', c: '#b8b0c8', d: '#7e7694', eyes: 2, horns: 'spikes', mouth: 'grin', w: 88, h: 86, hair: [.5, 1, 280, 90, '#4fbf5a'], says: 'I want super tall spiky points like a tiny mountain range!', want: 'punk' },
+  { id: 'marmalade_m', name: 'Marmalade', c: '#ffb44a', d: '#d47e1c', eyes: 2, horns: 'leaf', mouth: 'smile', freckles: 1, w: 90, h: 86, hair: [.48, 1.02, 320, 126, '#e8404a'], says: 'ORANGE! Make me look like a walking tangerine!', want: 'orange' },
+  { id: 'giggles', name: 'Giggles', c: '#ff9ec8', d: '#d25e94', eyes: 3, horns: 'aerial', mouth: 'open', w: 78, h: 84, hair: [.48, 1.02, 300, 116, '#9a5cf0'], says: 'Pile hats and bows on me! At least two silly things on top!', want: 'hat_fan' },
+  { id: 'crumpet_m', name: 'Crumpet', c: '#e8c488', d: '#b88c4a', eyes: 1, horns: 'curly', mouth: 'smile', specs: 1, w: 102, h: 88, hair: [.48, 1.02, 320, 132, '#7a4a24'], says: 'Give me snowy WHITE hair like a frosted cupcake!', want: 'white' },
+  { id: 'scrunch', name: 'Scrunch', c: '#6fa8f0', d: '#3c72bd', eyes: 2, horns: 'spikes', mouth: 'fangs', beard: 1, w: 104, h: 84, hair: [.5, 1, 320, 122, '#ffd83a'], says: 'Trim it super neat and tidy — short enough to wear my bicycle helmet!', want: 'neat' },
+  { id: 'dandelion', name: 'Dandelion', c: '#ffe86b', d: '#d4b422', eyes: 2, horns: 'leaf', mouth: 'smile', lash: 1, w: 82, h: 88, hair: [.45, 1.05, 360, 152, '#fff8dc'], says: 'Grow it HUGE and wild like a giant dandelion puff!', want: 'mega_long' },
+  { id: 'inkspot', name: 'Inkspot', c: '#565080', d: '#342e58', eyes: 4, horns: 'wings', mouth: 'small', w: 86, h: 86, hair: [.5, 1, 300, 102, '#ff6fae'], says: 'Make it dark midnight INK black, please — very mysterious!', want: 'black' },
+  { id: 'bubbles_m', name: 'Bubbles', c: '#7ad8ff', d: '#4298cc', eyes: 2, horns: 'fin', mouth: 'open', freckles: 1, w: 94, h: 86, hair: [.48, 1.02, 320, 118, '#2fc6b8'], says: 'I want shimmering SEA-green waves like a mermaid!', want: 'sea' },
+  { id: 'plumpkin', name: 'Plumpkin', c: '#f0824a', d: '#b8501c', eyes: 1, horns: 'antlers', mouth: 'grin', w: 110, h: 88, hair: [.48, 1.02, 340, 128, '#4fbf5a'], says: 'Add glitter AND a silly hat — I am hosting the monster disco!', want: 'disco_ready' },
+  { id: 'tinsel', name: 'Tinsel', c: '#d8e4ff', d: '#8fa4d8', eyes: 3, horns: 'aerial', mouth: 'smile', lash: 1, w: 84, h: 88, hair: [.46, 1.04, 340, 140, '#ff8fc4'], says: 'I want sparkles on EVERY strand so I twinkle in the dark!', want: 'mega_glitter' },
+  { id: 'snuffle', name: 'Snuffle', c: '#c99878', d: '#8e6246', eyes: 2, horns: 'stub', mouth: 'small', beard: 1, w: 98, h: 84, hair: [.48, 1.02, 320, 134, '#3a3358'], says: 'Give me two or three fun colours mixed together!', want: 'two_tone' },
+  { id: 'sprocket', name: 'Sprocket', c: '#94c4c8', d: '#5a8e94', eyes: 5, horns: 'spikes', mouth: 'grin', specs: 1, w: 92, h: 84, hair: [.5, 1, 290, 96, '#e8404a'], says: 'Buzz it super short and spiky! Aerodynamic!', want: 'short_spike' },
+  { id: 'petunia', name: 'Petunia', c: '#e28cf0', d: '#aa52bd', eyes: 2, horns: 'leaf', mouth: 'smile', lash: 1, w: 86, h: 90, hair: [.44, 1.06, 360, 158, '#ffd23a'], says: 'Long, curly, and fabulous — like a princess in a storybook!', want: 'long_curls' },
+  { id: 'wobble', name: 'Professor Wobble', c: '#8ce08c', d: '#52a652', eyes: 4, horns: 'curly', mouth: 'open', specs: 1, w: 100, h: 84, hair: [.48, 1.02, 330, 124, '#4a90f0'], says: 'I lost my keys AND my biscuit in there — comb everything out!', want: 'comb_clean' },
+  { id: 'chompy', name: 'Chompy', c: '#e85868', d: '#b02a3c', eyes: 2, horns: 'big', mouth: 'fangs', w: 104, h: 86, hair: [.48, 1.02, 320, 114, '#ffd83a'], says: 'Give me a wild rainbow makeover! More colours the better!', want: 'rainbow_wild' },
+  { id: 'pip_m', name: 'Pip', c: '#a4e8ff', d: '#5faad4', eyes: 1, horns: 'wings', mouth: 'small', freckles: 1, w: 76, h: 82, hair: [.5, 1, 260, 86, '#ff6fae'], says: 'Just give me one lovely hat to keep my ears warm!', want: 'one_hat' },
+  { id: 'boulder', name: 'Boulder', c: '#9e968c', d: '#6c645a', eyes: 2, horns: 'big', mouth: 'grin', beard: 1, w: 114, h: 88, hair: [.5, 1, 340, 120, '#5a3a24'], says: 'Make my hair bouncy and curly — rocks can be fluffy too!', want: 'fluffy_curls' },
+  { id: 'clover_m', name: 'Clover', c: '#6ed488', d: '#3c9a54', eyes: 3, horns: 'antlers', mouth: 'smile', lash: 1, w: 88, h: 88, hair: [.46, 1.04, 340, 144, '#ff9234'], says: 'Give me soft pastel colours or pink — I am going to a picnic!', want: 'picnic' },
+  { id: 'ziggy', name: 'Ziggy', c: '#ffcf4a', d: '#c99418', eyes: 2, horns: 'aerial', mouth: 'open', w: 84, h: 86, hair: [.48, 1.02, 320, 122, '#9a5cf0'], says: 'Spiky AND colourful! Surprise me with rock-star hair!', want: 'rockstar' },
+  { id: 'mochi_m', name: 'Mochi', c: '#ffe0ec', d: '#d998b4', eyes: 2, horns: 'stub', mouth: 'small', freckles: 1, w: 86, h: 82, hair: [.5, 1, 300, 102, '#7ad8ff'], says: 'Give me a fresh wash and fluffy blow-dry — nice and dry!', want: 'fresh_dry' },
+  { id: 'barnacle', name: 'Captain Barnacle', c: '#3e8ca8', d: '#225e78', eyes: 1, horns: 'fin', mouth: 'fangs', beard: 1, w: 102, h: 90, hair: [.48, 1.02, 340, 136, '#e8e8f4'], says: 'Ahoy! Trim my wild pirate mop nice and short!', want: 'pirate_trim' },
+  { id: 'starlight', name: 'Starlight', c: '#6252b8', d: '#3e3088', eyes: 3, horns: 'wings', mouth: 'smile', lash: 1, w: 86, h: 90, hair: [.44, 1.06, 380, 166, '#ffd66b'], says: 'Go wild! Try a hairstyle preset, sparkles, dyes, anything you dream up!', want: 'masterpiece' },
 ];
-// q = { len: how long now against how long at the start, curl, spike, wet, hues: how many colours, top: main colour, bits, found, glitter }
+
+// 36 distinct hairstyle & styling wishes!
 export const WISHES = {
-  curly: [(q) => q.curl > .5, 'So bouncy! I am hired. I float to work on Monday.', 'It is lovely. Any cloud would say so.'], spiky: [(q) => q.spike > .45, 'LOOK AT ME. I AM ALL POINTS.', 'Ooh. Less pointy, more me. I like it.'], found: [(q) => q.found > 0, 'So that is where it went! I feel two pounds lighter.', 'Whatever was in there can stay. It pays rent.'],
-  colours: [(q) => q.hues >= 4, 'I am every colour! I am a whole paintbox!', 'I have changed my mind. This is the only colour I need.'], short: [(q) => q.len < .45, 'Thud is peach. Thud is happy peach.', 'Thud is long peach. New kind of peach. Good.'], dressed: [(q) => q.bits >= 3, 'I am the best cake at the wedding. Nobody may eat me.', 'So elegant. The other cakes will faint.'],
-  dry: [(q) => q.wet < .15, 'I am FLUFFY. Feel me! Feel my fluff!', 'Still damp. Honestly, it is what I am used to. I love it.'], green: [(q) => q.top === 'green', 'Where am I? Exactly! I am IN THE HEDGE.', 'Not very hedgy, but now I can win at fancy dress.'], pink: [(q) => q.top === 'pink', 'Custard? No, call me BLANCMANGE.', 'Even Mustard would not know me. I hardly do.'],
-  long: [(q) => q.len > 1.1, 'Magnificent. Fetch my frogs.', 'Shorter is lighter. The frogs will thank you.'], glitter: [(q) => q.glitter > .15, 'The moon just waved at me!', 'I shall stand near a lamp. It is perfect.'], surprise: [() => true, 'I did not expect that at all. I am keeping it forever.', ''],
+  curly: [(q) => q.curl > .5, 'So bouncy! I am hired. I float to work on Monday.', 'It is lovely. Any cloud would say so.'],
+  spiky: [(q) => q.spike > .45, 'LOOK AT ME. I AM ALL POINTS.', 'Ooh. Less pointy, more me. I like it.'],
+  found: [(q) => q.found > 0, 'So that is where it went! I feel two pounds lighter.', 'Whatever was in there can stay. It pays rent.'],
+  colours: [(q) => q.hues >= 4, 'I am every colour! I am a whole paintbox!', 'I have changed my mind. This is the only colour I need.'],
+  short: [(q) => q.len < .45, 'Thud is peach. Thud is happy peach.', 'Thud is long peach. New kind of peach. Good.'],
+  dressed: [(q) => q.bits >= 3, 'I am the best cake at the wedding. Nobody may eat me.', 'So elegant. The other cakes will faint.'],
+  dry: [(q) => q.wet < .15, 'I am FLUFFY. Feel me! Feel my fluff!', 'Still damp. Honestly, it is what I am used to. I love it.'],
+  green: [(q) => q.top === 'green', 'Where am I? Exactly! I am IN THE HEDGE.', 'Not very hedgy, but now I can win at fancy dress.'],
+  pink: [(q) => q.top === 'pink', 'Custard? No, call me BLANCMANGE.', 'Even Mustard would not know me. I hardly do.'],
+  long: [(q) => q.len > 1.1, 'Magnificent. Fetch my frogs.', 'Shorter is lighter. The frogs will thank you.'],
+  glitter: [(q) => q.glitter > .15, 'The moon just waved at me!', 'I shall stand near a lamp. It is perfect.'],
+  surprise: [() => true, 'I did not expect that at all. I am keeping it forever.', ''],
+  bouncy: [(q) => q.curl > .45, 'Boing! Every squirrel in the park will be jealous!', 'Soft and cosy — I love it!'],
+  yellow: [(q) => q.top === 'yellow', 'Bright as a buttercup! Matches my wellies!', 'Ooh, a surprise colour! Now I need matching wellies!'],
+  blue: [(q) => q.top === 'blue', 'Clear summer skies right on my head!', 'Lovely colour anyway — I look dashing!'],
+  treasure: [(q) => q.found > 0, 'Found it! My lucky breakfast can resume!', 'My hair is basically a cosy treasure chest anyway.'],
+  purple: [(q) => q.top === 'purple', 'Positively royal! Fetch the Biscuit Crown!', 'Very avant-garde! The court will adore it!'],
+  red: [(q) => q.top === 'red', 'Fiery perfection! Ready for opening night!', 'Ooh, a plot-twist dragon! Love it!'],
+  punk: [(q) => q.spike > .4, 'Peak mountain style! Ten out of ten points!', 'Smooth hills are nice too — very stylish!'],
+  orange: [(q) => q.top === 'orange', 'Zesty! I look good enough for marmalade!', 'Fabulous new shade — I feel brand new!'],
+  hat_fan: [(q) => q.bits >= 2, 'Double hat power! I am unstoppable!', 'Minimalist chic! Still super cute!'],
+  white: [(q) => q.top === 'white', 'Frosty cupcake perfection! Yum!', 'Even tastier than frosting!'],
+  neat: [(q) => q.len < .6, 'Snug under my helmet! Zoom zoom!', 'A bit breezy, still totally awesome!'],
+  mega_long: [(q) => q.len > 1.08, 'Magnificent! Make a wish and blow!', 'Light and airy — I feel speedy!'],
+  black: [(q) => q.top === 'black', 'Shadowy, mysterious, and super sleek!', 'Bright and bold — mystery can wait till Tuesday!'],
+  sea: [(q) => q.top === 'sea' || q.top === 'blue', 'Splish splash! Straight out of a coral reef!', 'Ocean vibes in a whole new colour!'],
+  disco_ready: [(q) => q.glitter > .1 && q.bits >= 1, 'Mirror ball who? I AM the disco!', 'Still totally ready to boogie!'],
+  mega_glitter: [(q) => q.glitter > .25, 'Twinkle, twinkle! I can see myself from orbit!', 'Subtle shimmer — classy!'],
+  two_tone: [(q) => q.hues >= 2, 'Multi-colour magic! Twice the fun!', 'Single-shade perfection — love it!'],
+  short_spike: [(q) => q.len < .65 && q.spike > .3, 'Zoom! Aerodynamic and spiky!', 'Cool new look — ready for adventure!'],
+  long_curls: [(q) => q.len > .95 && q.curl > .35, 'Fairytale curls! Cue the trumpets!', 'Storybook fabulous either way!'],
+  comb_clean: [(q) => q.found > 0, 'Aha! Everything accounted for and tangle-free!', 'Still super neat and comfy!'],
+  rainbow_wild: [(q) => q.hues >= 3, 'WHOA! A full-blown rainbow explosion!', 'Bold new look — I chomp with approval!'],
+  one_hat: [(q) => q.bits >= 1, 'Cosy ears! Best hat in the fort!', 'Breezy ears are nice too — thank you!'],
+  fluffy_curls: [(q) => q.curl > .4, 'Fluffiest boulder in the quarry!', 'Smooth polished rock — very smart!'],
+  picnic: [(q) => q.top === 'pink' || q.hues >= 2, 'Picnic perfection! Pass the scones!', 'Fresh and cheerful — love it!'],
+  rockstar: [(q) => q.spike > .35 || q.hues >= 2, 'ENCORE! ENCORE! Best band hair ever!', 'Acoustic indie vibe — totally rocks!'],
+  fresh_dry: [(q) => q.wet < .2, 'So soft and fluffy I could nap on my own hair!', 'Freshly styled — thank you!'],
+  pirate_trim: [(q) => q.len < .6, 'Ship-shape and seaworthy! Ahoy!', 'Wind-swept pirate flair — yarrr!'],
+  masterpiece: [() => true, 'A true work of monster art! Put me on the photo wall!', ''],
 };
-export const DYES = { pink: ['#ff6fae', 'Pink'], red: ['#e8404a', 'Red'], orange: ['#ff9234', 'Orange'], yellow: ['#ffd83a', 'Yellow'], green: ['#4fbf5a', 'Green'], sea: ['#2fc6b8', 'Sea'], blue: ['#4a90f0', 'Blue'], purple: ['#9a5cf0', 'Purple'], white: ['#fbf8ff', 'Snow'], black: ['#3a3358', 'Ink'], rainbow: ['', 'Rainbow'], glitter: ['', 'Glitter'] };
-export const LOST = { biscuit: 'a biscuit', sock: 'one sock', twig: 'a twig', spoon: 'a teaspoon', bird: 'a small bird', key: 'a key to somewhere', duck: 'a bath duck', letter: 'a letter from 1912', leaf: 'a leaf', coin: 'an old penny', snail: 'a snail, asleep', comb: 'the comb they lost last time' };
+
+// 36 dyes (12 original + 24 new!)
+export const DYES = {
+  pink: ['#ff6fae', 'Pink'], red: ['#e8404a', 'Red'], orange: ['#ff9234', 'Orange'], yellow: ['#ffd83a', 'Yellow'],
+  green: ['#4fbf5a', 'Green'], sea: ['#2fc6b8', 'Sea'], blue: ['#4a90f0', 'Blue'], purple: ['#9a5cf0', 'Purple'],
+  white: ['#fbf8ff', 'Snow'], black: ['#3a3358', 'Ink'], rainbow: ['', 'Rainbow'], glitter: ['', 'Glitter'],
+  coral: ['#ff7868', 'Coral'], peach: ['#ffb894', 'Peach'], gold: ['#f2c230', 'Gold'], lime: ['#a6e644', 'Lime'],
+  mint: ['#7ff0c0', 'Mint'], sky: ['#7fd8ff', 'Sky'], indigo: ['#4a4ec8', 'Indigo'], lavender: ['#cca8ff', 'Lavender'],
+  magenta: ['#e83ca8', 'Magenta'], berry: ['#9c2c68', 'Berry'], silver: ['#c8d0e4', 'Silver'], chocolate: ['#7a482c', 'Cocoa'],
+  caramel: ['#d48a42', 'Caramel'], neon_green: ['#5aff6e', 'Neon lime'], neon_pink: ['#ff44c8', 'Neon pink'], crimson: ['#b81e34', 'Crimson'],
+  turquoise: ['#36dce6', 'Turquoise'], plum: ['#6e3288', 'Plum'],
+  pastel: ['', 'Pastel rainbow'], sunset: ['', 'Sunset'], ocean: ['', 'Ocean wave'], galaxy: ['', 'Galaxy'], candy: ['', 'Candy swirl'], gold_glitter: ['', 'Gold sparkle'],
+};
+
+// 36 lost items hiding in monster hair (12 original + 24 new!)
+export const LOST = {
+  biscuit: 'a biscuit', sock: 'one sock', twig: 'a twig', spoon: 'a teaspoon', bird: 'a small bird', key: 'a key to somewhere',
+  duck: 'a bath duck', letter: 'a letter from 1912', leaf: 'a leaf', coin: 'an old penny', snail: 'a snail, asleep', comb: 'the comb they lost last time',
+  button: 'a shiny blue button', acorn: 'a squirrel\'s acorn', crayon: 'a pink crayon', marble: 'a swirly marble',
+  donut: 'a tiny frosted doughnut', star: 'a paper star', bell: 'a jingly brass bell', carrot: 'a mini carrot',
+  dice: 'a lucky six-sided die', frog: 'a polite tiny frog', bee: 'a sleepy bumblebee', butterfly: 'a fluttering butterfly',
+  clover: 'a four-leaf clover', feather: 'a striped feather', paperclip: 'a bent paperclip', shell: 'a seaside shell',
+  pencil: 'a chewed pencil', cupcake: 'a miniature cupcake', pretzel: 'a crunchy pretzel', ticket: 'a bus ticket from 1984',
+  ring: 'a sparkly toy ring', compass: 'a pocket compass', ribbon: 'a curly party ribbon', cookie: 'a chocolate chip cookie',
+};
+
+// 18 interactive one-tap hairstyle presets!
+export const STYLES = {
+  afro: ['Cloud Afro', (s) => { s.len = s.base * 1.15; s.curl = .95; s.stiff = .45; s.clump = 0; s.dir = s.n; }],
+  mohawk: ['Mohawk', (s) => { const top = Math.abs(s.x) < 34; s.len = top ? s.base * 1.35 : 14; s.stiff = top ? .98 : 0; s.clump = top ? .85 : 0; s.curl = 0; s.dir = -Math.PI / 2; }],
+  spiky: ['Super Spikes', (s) => { s.len = s.base * 1.05; s.stiff = .95; s.clump = .95; s.curl = 0; s.dir = s.n; }],
+  curls: ['Fairy Curls', (s) => { s.len = s.base * 1.1; s.curl = 1; s.stiff = .25; s.clump = 0; s.dir = s.n; }],
+  bob: ['Tidy Bob', (s) => { s.len = Math.min(s.base * .75, 76); s.curl = .15; s.stiff = .1; s.clump = 0; s.dir = Math.PI / 2 + (s.x < 0 ? .2 : -.2); }],
+  beehive: ['Beehive', (s) => { s.len = s.base * 1.1; s.stiff = .85; s.clump = .2; s.curl = .35; s.dir = -Math.PI / 2 + (s.x < 0 ? .28 : -.28); }],
+  pigtails: ['Twin Puffs', (s) => { const side = Math.abs(s.x) > 40; s.len = side ? s.base * 1.25 : s.base * .55; s.curl = .7; s.stiff = .5; s.clump = side ? .4 : 0; s.dir = s.x < 0 ? Math.PI : 0; }],
+  mullet: ['Party Mullet', (s) => { s.len = s.front ? 28 : s.base * 1.5; s.stiff = s.front ? .7 : .1; s.curl = .2; s.clump = s.front ? .5 : 0; s.dir = s.front ? -Math.PI / 2 : Math.PI / 2; }],
+  pompadour: ['Pompadour', (s) => { s.len = s.base * .95; s.stiff = .82; s.curl = .3; s.clump = .2; s.dir = -1.1; }],
+  side_sweep: ['Side Sweep', (s) => { s.len = s.base * 1.1; s.stiff = .35; s.curl = .25; s.clump = 0; s.dir = .18; }],
+  pineapple: ['Pineapple', (s) => { const top = s.y < -40; s.len = top ? s.base * 1.3 : 22; s.stiff = top ? .95 : .2; s.clump = top ? .8 : 0; s.curl = 0; s.dir = top ? -Math.PI / 2 + (s.x / 120) : s.n; }],
+  waves: ['Ocean Waves', (s) => { s.len = s.base * 1.35; s.curl = .55; s.stiff = .05; s.clump = 0; s.dir = Math.PI / 2; }],
+  starburst: ['Starburst', (s) => { s.len = s.base * 1.25; s.stiff = 1; s.clump = .92; s.curl = 0; s.dir = s.n; }],
+  buzz: ['Peach Fuzz', (s) => { s.len = 16; s.stiff = .6; s.curl = 0; s.clump = 0; s.dir = s.n; }],
+  mega_shag: ['Mega Shag', (s) => { s.len = s.base * 1.65; s.curl = .35; s.stiff = 0; s.clump = 0; s.dir = s.n; }],
+  twin_horns: ['Hair Horns', (s) => { s.len = s.base * 1.1; s.stiff = .95; s.clump = .85; s.curl = 0; s.dir = s.x < 0 ? -2.2 : -.95; }],
+  fluff: ['Fluffy Cloud', (s) => { s.len = s.base * .95; s.curl = .82; s.stiff = .3; s.clump = 0; s.dir = s.n; s.wet = 0; }],
+  swirl: ['Disco Swirl', (s) => { s.len = s.base * 1.15; s.curl = .75; s.stiff = .4; s.clump = .2; s.dir = s.n + .65; }],
+};

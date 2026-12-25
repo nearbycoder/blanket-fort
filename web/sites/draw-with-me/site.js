@@ -5,7 +5,42 @@ import { LESSONS, HEAPS, DICE } from './lessons.js';
 await ready; backdrop({ from: '#143a78', to: '#5fb8f0', shapes: ['pencil', 'star', 'ring', 'heart', 'dot'], colours: ['#fff', '#ffd66b', '#ff9ec4', '#9dffb0'], n: 34, size: [8, 24], alpha: .32 });
 const did = new Set(await store.get('did', []).catch(() => [])), named = (n) => LESSONS.find((l) => l.name === n), main = $('#main'), INK = ['#1d2350', '#e8404a', '#ff8a2a', '#ffcf2a', '#58b84a', '#2fa8c8', '#3f6fe8', '#9a5ae0', '#ff7ab8', '#8a5a3c', '#ffb98a', '#ffffff'], PX = 900;
 const svg = (paths, col, w, live) => `<svg viewBox="0 0 200 200" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${paths.map((d, i) => `<path d="${d}"${live ? ` class="ghost" pathLength="1" style="--i:${i}"` : ''}/>`).join('')}</svg>`;
-function list() { main.replaceChildren(h('div', { class: 'wrap' }, h('h1', 'Draw With Me'), h('p', 'Pick something. Draw over the dotted lines, one step at a time. Wobbly is good. Wobbly has character.'), h('div', { class: 'row', style: 'justify-content:center' }, button('Open one of mine', async () => { const m = await open('lesson'); if (m) studio(lessonOf(m), m); }, { class: 'btn soft' }), button('Silly ideas', () => silly())), h('p', { class: 'count' }, did.size ? `You have finished ${did.size} of ${LESSONS.length}.` : ''), Object.entries(HEAPS).flatMap(([heap, names]) => [h('h2', heap), h('div', { class: 'pics pop-in' }, names.map(named).map((l, i) => h('button', { type: 'button', style: `--i:${i}`, class: did.has(l.name) ? 'got' : '', onclick: () => { sfx('page'); studio(l); } }, h('span', { svg: svg(l.steps.flatMap((s) => s[1]), '#1d2350', 4) }), l.name)))]))); scrollTo(0, 0); }
+let activeTab = 'All';
+const heapEntries = Object.entries(HEAPS);
+const pickSurprise = () => { const left = LESSONS.filter((l) => !did.has(l.name)); return pick(left.length ? left : LESSONS); };
+function list() {
+  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Drawing categories' });
+  const shelf = h('div');
+  const card = (l, i) => h('button', { type: 'button', style: `--i:${Math.min(i, 10)}`, class: did.has(l.name) ? 'got' : '', onclick: () => { sfx('page'); studio(l); } }, h('span', { svg: svg(l.steps.flatMap((s) => s[1]), '#1d2350', 4) }), l.name);
+  const drawTabs = () => {
+    const items = [['All', LESSONS.length], ...heapEntries.map(([name, names]) => [name, names.length])];
+    tabs.replaceChildren(...items.map(([label, n]) => h('button', { type: 'button', role: 'tab', 'aria-pressed': String(activeTab === label), 'aria-selected': String(activeTab === label), onclick: () => { if (activeTab === label) return; activeTab = label; sfx('click-switch'); drawTabs(); drawShelf(); } }, label, h('span', { class: 'n' }, String(n)))));
+  };
+  const drawShelf = () => {
+    const groups = activeTab === 'All' ? heapEntries : heapEntries.filter(([name]) => name === activeTab);
+    shelf.replaceChildren(...groups.flatMap(([heap, names]) => {
+      const done = names.filter((n) => did.has(n)).length;
+      return [
+        h('h2', heap, h('span', { class: 'sub' }, done ? `${done}/${names.length} ★` : `${names.length} to draw`)),
+        h('div', { class: 'pics pop-in' }, names.map(named).map(card)),
+      ];
+    }));
+  };
+  drawTabs(); drawShelf();
+  main.replaceChildren(h('div', { class: 'wrap' },
+    h('h1', 'Draw With Me'),
+    h('p', 'Pick something. Draw over the dotted lines, one step at a time. Wobbly is good. Wobbly has character.'),
+    h('div', { class: 'row', style: 'justify-content:center' },
+      button('Open one of mine', async () => { const m = await open('lesson'); if (m) studio(lessonOf(m), m); }, { class: 'btn soft' }),
+      button('Silly ideas', () => { sfx('dice'); silly(); }),
+      button('Surprise me', () => { sfx('page'); studio(pickSurprise()); }, { class: 'btn soft' }),
+    ),
+    h('p', { class: 'count' }, did.size ? `You have finished ${did.size} of ${LESSONS.length}.` : ''),
+    tabs,
+    shelf,
+  ));
+  scrollTo(0, 0);
+}
 const lessonOf = (m) => named(m.data.lesson) ?? (m.data.idea ? { name: 'Silly idea', idea: m.data.idea, steps: [] } : LESSONS[0]);
 const roll = (was = []) => DICE.map((d, i) => { let v; do v = pick(d); while (v === was[i]); return v; }), silly = () => studio({ name: 'Silly idea', idea: roll(), steps: [] });
 function studio(l, old) {

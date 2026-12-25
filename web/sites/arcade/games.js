@@ -9,6 +9,12 @@ import { toast, roofs, visitors } from './more.js';
 import { crumbs, ducks, mole } from './extra1.js';
 import { jelly, bumble, sub } from './extra2.js';
 import { tennis, band, climb } from './extra3.js';
+import { ROOM4 } from './extra4.js';
+import { ROOM5 } from './extra5.js';
+import { ROOM6 } from './extra6.js';
+import { ROOM7 } from './extra7.js';
+import { ROOM8 } from './extra8.js';
+import { ROOM9 } from './extra9.js';
 export { hush };
 const face = (o) => picture(bunny(o)), svg = (s) => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const draw = (c, kind, x, y, r, colour, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = colour; shape(c, kind, r); c.restore(); };
@@ -151,10 +157,16 @@ const tickle = {
 };
 addEventListener('keydown', (e) => { if (location.hash === '#tickle' && /^[1-9]$/.test(e.key)) tickle.now?.key(e.key - 1); });
 
-// The hall has three rooms of six. Walking off the end of one brings you into the next.
+// The hall has nine rooms of six. Walking off the end of one brings you into the next.
 export const ROOMS = [
   { name: 'Kitchen', colour: '#ff9d5c', wall: [62, 20, 70], glow: [150, 52, 96], games: [snake, toast, crumbs, jelly, tennis, pillows] },
   { name: 'Moon Room', colour: '#7ab4ff', wall: [12, 10, 58], glow: [52, 44, 150], games: [pinball, visitors, band, mop, roofs, clouds] },
   { name: 'Garden', colour: '#7be07a', wall: [6, 40, 56], glow: [20, 108, 100], games: [ducks, mole, tickle, bumble, sub, climb] },
+  { name: 'Workshop', colour: '#f3ae22', wall: [54, 30, 18], glow: [138, 84, 32], games: ROOM4 },
+  { name: 'Treehouse', colour: '#66d98a', wall: [18, 44, 28], glow: [48, 114, 62], games: ROOM5 },
+  { name: 'Deep Sea', colour: '#48c6e8', wall: [8, 28, 64], glow: [18, 92, 140], games: ROOM6 },
+  { name: 'Cloud Deck', colour: '#a4b8ff', wall: [24, 24, 72], glow: [82, 86, 174], games: ROOM7 },
+  { name: 'Toy Factory', colour: '#ff7096', wall: [58, 18, 52], glow: [142, 44, 108], games: ROOM8 },
+  { name: 'Carnival', colour: '#d48cff', wall: [38, 14, 68], glow: [112, 40, 156], games: ROOM9 },
 ];
 export const GAMES = ROOMS.flatMap((r) => r.games);

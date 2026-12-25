@@ -8,7 +8,7 @@ await ready; const main = $('#main'), done = await save.get('done', {}); let who
 const memo = {}, img = (key, svg) => memo[key] ??= picture(svg(), 160), toyPic = (k, m) => img(k + m, () => toy(k, m)); for (const k in TOYS) { toyPic(k, 0); toyPic(k, 1); }
 const catPic = { nap: picture(CAT.nap, 160), walk: picture(CAT.walk, 160) }, STAR = '<svg viewBox="0 0 24 24"><path d="M12 1l3.300 7 7.700.9-5.700 5.200 1.500 7.600L12 17.900 5.200 21.700l1.500-7.600L1 8.900 8.700 8z" fill="#ffd66b" stroke="#b9770a"/></svg>';
 let bg = backdrop({ from: '#1b1f52', to: '#8a5ab8', shapes: ['star', 'dot'], colours: ['#fff', '#ffe27a'], n: 40, drift: [2, 1], size: [2, 6], alpha: .6, hills: ['#4a3a8a', '#352a6c'] });
-const doneIn = (r) => Object.keys(done[r.id] ?? {}).length, unfocus = (e) => { if (e.target.closest('button')) document.activeElement?.blur(); };
+const doneIn = (r) => Object.keys(done[r.id] ?? {}).length, unfocus = (e) => { if (e.target.closest('button')) document.activeElement?.blur(); }, viewShelf = {};
 const scene = (el) => { if (S) S.running = false; S = null; main.replaceChildren(el); document.body.classList.toggle('making', !!$('.bits', el)); scrollTo(0, 0); };
 
 // ---------- the house, and the shelf of boxes in each room
@@ -25,10 +25,21 @@ function home() {
 }
 async function others() { const { made } = await api('made?kind=tidyroom&from=everyone').catch((e) => { oops(e); return { made: [] }; }), d = modal('Rooms by everyone', made.length ? h('div', { class: 'row' }, made.map((m) => button(`${m.title} by ${m.name}`, async () => { try { const r = await api(`made/${m.id}`); d.close(); play(r.data.rows, ROOMS[r.data.room] ?? ROOMS[0], { title: r.title, back: home }); } catch (e) { oops(e); } }))) : h('p', 'Nobody has shared a room yet. When you keep one, tick the box to let everyone see it.')); }
 function shelf(r) {
-  const list = LEVELS[r.id], d = done[r.id] ?? {}, top = Math.max(-1, ...Object.keys(d).map(Number));
-  scene(h('div', { class: 'home' }, h('h1', r.name), h('p', r.say), h('div', { class: 'shelf pop-in' }, list.map(([best], i) => h('button', { class: `lv ${d[i] ? 'ok' : ''}`, style: `--i:${i}`, type: 'button', disabled: i > top + 3, 'aria-label': `Mess ${i + 1}${d[i] ? ', tidied' : ''}`, onclick: () => level(r, i) }, h('i', { svg: toy(r.who[i % r.who.length], d[i] ? 1 : 0) }), h('span', String(i + 1)), d[i] && d[i] <= best + 1 && h('em', { svg: STAR })))), h('p', 'A star means you did it in hardly any pushes. No hurry, though.'), button('Back to the house', home, { class: 'btn soft' })));
+  const list = LEVELS[r.id], d = done[r.id] ?? {}, per = Math.ceil(list.length / 3);
+  if (viewShelf[r.id] === undefined) { const firstOpen = list.findIndex((_, i) => !d[i]); viewShelf[r.id] = firstOpen < 0 ? 2 : Math.floor(firstOpen / per); }
+  const pk = viewShelf[r.id], start = pk * per, end = Math.min(list.length, start + per), slice = list.slice(start, end);
+  const pTop = Math.max(-1, ...slice.map((_, j) => j).filter((j) => d[start + j]));
+  scene(h('div', { class: 'home' }, h('h1', r.name), h('p', r.say),
+    h('div', { class: 'packs', role: 'group', 'aria-label': `${r.name} shelves` }, [0, 1, 2].map((q) => {
+      const a = q * per, b = Math.min(list.length, a + per), qDone = Array.from({ length: b - a }, (_, j) => j).filter((j) => d[a + j]).length;
+      return h('button', { type: 'button', class: `pk ${q === pk ? 'on' : ''}`, 'aria-pressed': String(q === pk), onclick: () => { viewShelf[r.id] = q; sfx('tick', { vol: .4 }); shelf(r); } }, `${a + 1}–${b}${qDone === b - a ? ' ★' : qDone ? ` (${qDone})` : ''}`);
+    })),
+    h('div', { class: 'shelf pop-in' }, slice.map(([best], j) => {
+      const i = start + j;
+      return h('button', { class: `lv ${d[i] ? 'ok' : ''}`, style: `--i:${j}`, type: 'button', disabled: j > pTop + 3, 'aria-label': `Mess ${i + 1}${d[i] ? ', tidied' : ''}`, onclick: () => level(r, i) }, h('i', { svg: toy(r.who[i % r.who.length], d[i] ? 1 : 0) }), h('span', String(i + 1)), d[i] && d[i] <= best + 1 && h('em', { svg: STAR }));
+    })), h('p', 'A star means you did it in hardly any pushes. No hurry, though.'), button('Back to the house', home, { class: 'btn soft' })));
 }
-const level = (r, i) => { const list = LEVELS[r.id]; play(list[i][1].split('|'), r, { title: `${r.name}, ${i + 1}`, best: list[i][0], back: () => shelf(r), won: (n) => { const d = done[r.id] ??= {}, first = !d[i]; d[i] = Math.min(d[i] ?? 999, n); save.set('done', done); return first && doneIn(r) === list.length ? r.end : null; }, next: list[i + 1] ? () => level(r, i + 1) : null, tip: i === 0 ? r.say : r.id !== 'bedroom' ? '' : ['Tap where you want to go, or tap a toy to push it.', 'You can push, but you can never pull.', 'Stuck in a corner? Undo goes back as far as you like.'][i - 1] ?? '' }); };
+const level = (r, i) => { const list = LEVELS[r.id], per = Math.ceil(list.length / 3); viewShelf[r.id] = Math.floor(i / per); play(list[i][1].split('|'), r, { title: `${r.name}, ${i + 1}`, best: list[i][0], back: () => shelf(r), won: (n) => { const d = done[r.id] ??= {}, first = !d[i]; d[i] = Math.min(d[i] ?? 999, n); save.set('done', done); return first && doneIn(r) === list.length ? r.end : null; }, next: list[i + 1] ? () => level(r, i + 1) : null, tip: i === 0 ? r.say : r.id !== 'bedroom' ? '' : ['Tap where you want to go, or tap a toy to push it.', 'You can push, but you can never pull.', 'Stuck in a corner? Undo goes back as far as you like.'][i - 1] ?? '' }); };
 
 // ---------- drawing a room: the still parts once, the moving parts every frame
 function painter(r) {

@@ -1,5 +1,8 @@
 // Where the train stops. sky: [top, bottom], land: [far, near]
-import { MORE, ORDER } from './more.js';
+import { MORE } from './more.js';
+import { MORE2 } from './more2.js';
+import { MORE3 } from './more3.js';
+const ALL_ORDER = 'today jwst marsrover iss hubble web voyager moon trieste sputnik everest dna turing penicillin southpole wings curie cinema bulb phone periodic lovelace photo steam braille anning rosetta balloon mozart newton tajmahal galileo edo renaissance aztec inca print zhenghe gold zimbabwe castle angkor song polynesia vikings baghdad tang maya gupta aksum teotihuacan paper rome silkroad petra china alexandria persia olympics olmec shang minoan indus pyramid stonehenge writing wheel farming gobekli caveart ice australia firemaking prints crash dinos longneck triassic coal fishfeet sea slime fire bigbang'.split(' ');
 const c = (x, y, r, f, m = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`, p = (d, f, m = '') => `<path d="${d}" fill="${f}" ${m}/>`, l = (d, k, w = 4, m = '') => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`, r = (x, y, w, h, f, q = 0, m = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${m}/>`, e = (x, y, a, b, f, m = '') => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
 const FIRST = [
   { id: 'today', when: 'Today', name: 'Your Street', sky: ['#5fb8f0', '#dff4ff'], land: ['#8fcf7a', '#6ab45a'], text: ['This is where the train starts. Everything you can see was new once: the bricks, the bikes, even the sandwiches.', 'The further back we go, the fewer people there are. Hold on to your hat.'], ask: 'What will people say about today in 100 years?',
@@ -31,4 +34,5 @@ const FIRST = [
   { id: 'fire', when: '4,500 million years ago', name: 'End of the Line', sky: ['#2a0a0a', '#c8401a'], land: ['#4a1a14', '#2a0e0c'], lava: true, text: ['The Earth is brand new and far too hot. There is no sea, no air to breathe and no toast that is not burnt. The Moon has only just been made, and it looks enormous.', 'If all of this time were squashed into one day, people would turn up in the last few seconds before midnight.'], go: ['/sites/planet-parade/', 'See the planets now'],
     art: c(300, 76, 60, '#e8d8c0') + c(280, 60, 12, '#cbb89a') + c(320, 92, 16, '#cbb89a') + c(312, 50, 7, '#cbb89a') + p('M40 220l70-120h40l74 120z', '#3a1512') + p('M110 100h40l-8 22-10-8-10 14z', '#ffb02e') + l('M128 116q-6 40 10 60t-4 44', '#ff7a1a', 9) + '<g class="puff">' + c(130, 76, 16, '#5a3a3a') + c(146, 52, 20, '#5a3a3acc') + '</g>' },
 ];
-export const STOPS = ORDER.map((id) => [...FIRST, ...MORE].find((s) => s.id === id));
+const ALL = [...FIRST, ...MORE, ...MORE2, ...MORE3];
+export const STOPS = ALL_ORDER.map((id) => ALL.find((s) => s.id === id));

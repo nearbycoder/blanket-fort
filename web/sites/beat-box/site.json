@@ -1,4 +1,4 @@
-{ "name": "The Beat Box", "wing": "make", "order": 39.43, "blurb": "Eight odd musicians, sixteen beats, and a frog who only comes in on four.", "patch": "#e0307a",
+{ "name": "The Beat Box", "wing": "make", "order": 39.43, "blurb": "Three bands of twenty-four odd musicians, eighteen grooves, sixteen beats, and a frog who only comes in on four.", "patch": "#e0307a",
   "words": ["drum", "beat", "rhythm", "loop", "bass", "music", "dance", "mixer", "band", "record", "song", "disco"], "links": ["song-maker", "arcade", "toy-box"], "song": null,
   "makes": { "beatbox": ["Beat", "a beat"] },
   "bunny": { "name": "Boots Cats", "fluff": "#ffb3cf", "ears": "one", "wears": "glasses", "about": "Says its own name over and over. It is surprisingly good to dance to." } }

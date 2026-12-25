@@ -1,6 +1,8 @@
 // How each game looks. make(table, { ink, marks, play }) returns { show(state, moves, before, line), at(move) }: at() says what to tap next to make that move.
 import { h } from '/shared/fort.js';
 import { MORE } from './more-boards.js';
+import { BOARDS3 } from './boards3.js';
+import { BOARDS4 } from './boards4.js';
 const svg = (s) => `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${s}</svg>`, disc = (c) => h('i', { class: 'piece disc', style: `--d:${c}` });
 const X = (c) => `<path d="M14 14l36 36M50 14L14 50" stroke="${c}" stroke-width="13" stroke-linecap="round"/><path d="M14 14l36 36M50 14L14 50" stroke="#fff9" stroke-width="2.500" stroke-dasharray="4 4" stroke-linecap="round"/>`, O = (c) => `<circle cx="32" cy="32" r="20" fill="none" stroke="${c}" stroke-width="13"/><circle cx="32" cy="32" r="20" fill="none" stroke="#fff9" stroke-width="2.500" stroke-dasharray="4 4"/>`;
 export const BOARDS = {
@@ -34,4 +36,6 @@ export const BOARDS = {
     },
   },
   ...MORE,
+  ...BOARDS3,
+  ...BOARDS4,
 };

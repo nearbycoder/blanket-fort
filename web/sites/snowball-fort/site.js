@@ -9,8 +9,10 @@ import { thing, paintView } from './art.js';
 
 const me = await ready, who = picture(bunny(me?.bunny ?? { fluff: '#ffd6ea', ears: 'up' }), 200), fx = sparks();
 let done = await save.get('done', {}), helper = await save.get('helper', true), n = 0, mode = 'map', W = fort(LEVELS[0]), balls = [], used = 0, robins = 0, made = null, mine = { id: null, title: '', shared: false };
-let S, pull = null, aimAt = [-92, 40], t = 0, acc = 0, z = 1, cx = 0, cy = 0, slow = 0, won = 0, scene = null, sceneKey = '', trail = [], last = [], heads = [], robin = null, cheer = 0, hold = null, snow = [], thud = 0;
-const world = () => (made ? 2 : CHAPTERS.findIndex(([, a, b]) => n >= a && n < b)), stars = () => Object.values(done).reduce((a, d) => a + (d.s ?? 0) + (d.c ? 1 : 0), 0), topDone = () => Math.max(-1, ...Object.keys(done).map(Number));
+let S, pull = null, aimAt = [-92, 40], t = 0, acc = 0, z = 1, cx = 0, cy = 0, slow = 0, won = 0, scene = null, sceneKey = '', trail = [], last = [], heads = [], robin = null, cheer = 0, hold = null, snow = [], thud = 0, tab = 0;
+const chapterOf = (i) => Math.max(0, CHAPTERS.findIndex(([, a, b]) => i >= a && i < b));
+const world = () => (made ? 2 : chapterOf(n)), stars = () => Object.values(done).reduce((a, d) => a + (d.s ?? 0) + (d.c ? 1 : 0), 0), topDone = () => Math.max(-1, ...Object.keys(done).map(Number));
+const SWATCH = ['#7cc4f5', '#f7c873', '#f295a8', '#2a4a9e', '#48c6df', '#f4b982', '#8e6bd6', '#1e8a9c'];
 const LAUGH = ['Ha ha!', 'Again!', 'My hat!', 'Oof, my bum', 'Wheee', 'Got me', 'Brrr-illiant', 'That tickled', 'I meant to do that'], CLANK = ['Clonk!', 'Beans!', 'Ding!', 'Tin-credible'];
 
 // ---------- a go at a fort
@@ -60,7 +62,7 @@ function camera(w, hh, dt) {
 const face = (b) => { const o = W.ball, live = o && !o.gone && o.flying && o.age < 4; if (b.got) return [2, [0, 0]]; if (!live) return [Math.sin(t * .7 + b.seed * 3) > .97 ? 2 : 0, [-1.300, 0]]; const d = Math.hypot(o.x - b.x, o.y - b.y); return [d < 330 ? 1 : 0, [clamp((o.x - b.x) / 90, -2, 2), clamp((o.y - b.y) / 90, -2, 1)]]; };
 function draw(c, w, hh, dt) {
   t += dt; if (mode !== 'map') turn(dt); if (!z || z > 9) z = w / WIDE; camera(w, hh, dt); const G = gy(), key = `${w}x${hh}:${world()}`; if (key !== sceneKey) { sceneKey = key; scene = paintView(w, hh, G, world(), Math.max(.55, Math.min(w / 1100, 1.200))); snow = Array.from({ length: calm ? 24 : 70 }, () => [Math.random() * w, Math.random() * hh, rnd(1, 3.4), rnd(0, 6)]); z = Math.min(w / (w < 600 ? 760 : WIDE), (hh * .8 - 40) / 520); cx = w < 600 ? 548 : WIDE / 2; stand(); }
-  c.drawImage(scene, -w * .05 - (cx - WIDE / 2) * .12 * (w / WIDE), 0); if (world() === 3) aurora(c, w, G); fx.before(c); c.save(); c.translate(w / 2, G); c.scale(z, z); c.translate(-cx, -cy);
+  c.drawImage(scene, -w * .05 - (cx - WIDE / 2) * .12 * (w / WIDE), 0); if (world() === 3 || world() === 7) aurora(c, w, G); fx.before(c); c.save(); c.translate(w / 2, G); c.scale(z, z); c.translate(-cx, -cy);
   // soft shadows on the snow
   c.fillStyle = '#6f9fd438'; for (const b of W.bodies) if (b.im && b.y > -340) { const q = clamp(1 + b.y / 400, .15, 1); c.beginPath(); c.ellipse(b.x + 6, 3, Math.max(b.r, b.W / 2) * (.8 + q * .3), 5 * q + 1, 0, 0, 7); c.fill(); }
   dots(c); catapult(c, false);
@@ -112,9 +114,41 @@ drag(S.canvas, {
 addEventListener('press', (e) => { if (mode !== 'play' || !card.hidden) return; if (e.detail === 'jump' || e.detail === 'go') { if (flying() && split(W)) return void sfx('pop'); if (canThrow()) letGo(...aimAt); return; } keys.aim = true; const l = Math.hypot(...aimAt), a = Math.atan2(aimAt[1], -aimAt[0]) + ({ up: .05, down: -.05 }[e.detail] ?? 0), q = clamp(l + ({ left: 9, right: -9 }[e.detail] ?? 0), 30, PULL); aimAt = [-Math.cos(a) * q, Math.sin(a) * q]; });
 
 // ---------- the map of forts
-function showMap() {
+function showMap(pickTab = null) {
   mode = 'map'; const top = topDone(); map.hidden = false; card.hidden = true; hud.replaceChildren(); low.replaceChildren();
-  map.replaceChildren(h('div', h('header', h('div', h('h1', 'Snowball Fort'), h('p', { style: 'margin:0' }, `Pull back the scarf and let go. ${stars() ? `${stars()} stars so far.` : 'The snowmen like it.'}`)), button('Build my own', () => { made = null; mine = { id: null, title: '', shared: false }; build(); }, { class: 'btn' })), ...CHAPTERS.flatMap(([name, a, b]) => [h('h2', name), h('div', { class: 'go pop-in' }, LEVELS.slice(a, b).map((l, j) => { const i = a + j, d = done[i], shut = i > top + 3; return h('button', { type: 'button', style: `--i:${j}`, class: `ball ${i === top + 1 ? 'next' : ''} ${shut ? 'shut' : ''}`, 'aria-label': `Fort ${i + 1}, ${l.name}`, onclick: () => (shut ? toast('Knock over the ones before it first. No rush.') : begin(i)) }, h('b', String(i + 1)), h('i', d ? '★'.repeat(d.s) + (d.c ? ' +1' : '') : ''), h('span', l.name)); }))])));
+  if (pickTab !== null) tab = pickTab; else if (tab !== 'all') tab = chapterOf(n);
+  const doneCount = Object.keys(done).filter((k) => Number(k) < LEVELS.length).length;
+  const chStats = CHAPTERS.map(([, a, b]) => {
+    let cDone = 0, cStars = 0, cTop = a - 1;
+    for (let i = a; i < b; i++) if (done[i]) { cDone++; cStars += (done[i].s ?? 0) + (done[i].c ? 1 : 0); cTop = i; }
+    return { cDone, cStars, cTop, total: b - a };
+  });
+  const renderChapter = (idx) => {
+    const [name, a, b] = CHAPTERS[idx], st = chStats[idx];
+    let nextIdx = -1;
+    for (let i = a; i < b; i++) { const shut = i > st.cTop + 3 && i > top + 3; if (!done[i] && !shut) { nextIdx = i; break; } }
+    return [
+      h('div', { class: 'ch-head' }, h('h2', name), h('small', `Forts ${a + 1}–${b} · ${st.cDone}/${st.total} done${st.cStars ? ` · ${st.cStars} ★` : ''}`)),
+      h('div', { class: 'go pop-in' }, LEVELS.slice(a, b).map((l, j) => {
+        const i = a + j, d = done[i], shut = i > st.cTop + 3 && i > top + 3;
+        return h('button', { type: 'button', style: `--i:${Math.min(j, 12)}`, class: `ball ${i === nextIdx ? 'next' : ''} ${shut ? 'shut' : ''}`, 'aria-label': `Fort ${i + 1}, ${l.name}`, onclick: () => (shut ? toast('Knock over the ones before it first. No rush.') : begin(i)) }, h('b', String(i + 1)), h('i', d ? '★'.repeat(d.s) + (d.c ? ' +1' : '') : ''), h('span', l.name));
+      }))
+    ];
+  };
+  const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Winter chapters' },
+    ...CHAPTERS.map(([name], idx) => {
+      const st = chStats[idx], on = tab === idx;
+      return h('button', { type: 'button', role: 'tab', 'aria-selected': on, class: `tab ${on ? 'on' : ''}`, onclick: () => { sfx('page'); showMap(idx); } }, h('span', { class: 'dot', style: `background:${SWATCH[idx] ?? '#7cc4f5'}` }), name, h('small', `${st.cDone}/${st.total}`));
+    }),
+    h('button', { type: 'button', role: 'tab', 'aria-selected': tab === 'all', class: `tab ${tab === 'all' ? 'on' : ''}`, onclick: () => { sfx('page'); showMap('all'); } }, 'All', h('small', String(LEVELS.length)))
+  );
+  const sections = tab === 'all' ? CHAPTERS.flatMap((_, idx) => renderChapter(idx)) : renderChapter(tab);
+  map.replaceChildren(h('div',
+    h('header', h('div', h('h1', 'Snowball Fort'), h('p', { style: 'margin:0' }, doneCount ? `${doneCount} of ${LEVELS.length} forts · ${stars()} stars so far.` : `Pull back the scarf and let go. ${LEVELS.length} snowy forts to topple.`)), button('Build my own', () => { made = null; mine = { id: null, title: '', shared: false }; build(); }, { class: 'btn' })),
+    tabs,
+    ...sections
+  ));
+  const activeTab = tabs.querySelector('.tab.on'); if (activeTab) activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 const link = /^#open\/(\d+)/.exec(location.hash); showMap(); kit.hidden = true;
 if (link) { const m = await api(`made/${link[1]}`).catch(() => null); if (m) use(m); }

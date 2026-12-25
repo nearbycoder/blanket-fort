@@ -54,15 +54,34 @@ export function grow(seed, o) {
   return null;
 }
 const B = 1, P = 2, Y = 4, one = (to, from = [B]) => [{ from, to }];
-// Five places, twelve levels each. After that, surprises.
+export const PER = 36, TOTAL = 180;
+// Five places, thirty-six levels each (three sets of twelve). After that, surprises.
 export function plan(n) {
-  const c = Math.min(4, Math.floor(n / 12)), k = n % 12, e = k / 11;
-  if (n === 0) return { w: 3, h: 2, nets: one(1), min: .3, max: .55, twist: .8, spare: 0 };
-  if (c === 0) return { w: 3 + (k > 2) + (k > 7), h: 2 + (k > 0) + (k > 4) + (k > 8), nets: one(k < 6 ? 1 : 2), min: k < 2 ? .3 : .4, twist: .8, spare: k < 2 ? 0 : .5, tees: k > 6 };
-  if (c === 1) return { w: 5, h: 5 + (k > 5), nets: one(k < 4 ? 2 : 3), min: .42 + e * .12, twist: .75, spare: .7, lock: k > 7 ? 4 : 0 };
-  if (c === 2) return { w: 5 + (k > 3), h: 5 + (k > 7), nets: k % 3 === 2 && k > 4 ? [{ from: [B], to: 1 }, { from: [Y], to: 1 }, { from: [P], to: 1 }] : [{ from: [B], to: k > 5 ? 2 : 1 }, { from: [k % 2 ? Y : P], to: 1 }], min: .4 + e * .1, twist: .75, spare: .7, lock: 3 };
-  if (c === 3) return { w: 6, h: 5 + (k > 2) + (k > 8), nets: k < 4 ? one(2, [[B, P], [B, Y], [P, Y], [P, B]][k]) : [{ from: [[B, P], [B, Y], [P, Y]][k % 3], to: 1 + (k > 8) }, { from: [[Y], [P], [B]][k % 3], to: 1 }], min: .42 + e * .1, twist: .75, spare: .7, lock: 4 };
-  return { w: 6, h: 6 + (k > 3) + (k > 9), nets: k % 2 ? [{ from: [B, k % 4 === 1 ? P : Y], to: 1 }, { from: [k % 4 === 1 ? Y : P], to: 1 + (k > 6) }] : [{ from: [B], to: 1 + (k > 5) }, { from: [P], to: 1 }], min: .45 + e * .08, twist: .75, spare: .75, valves: 2 + (k > 4) + (k > 8), cross: k > 2 && k % 2 === 0 ? 1 : 0, lock: 5 };
+  const c = Math.min(4, Math.floor(n / PER)), j = n % PER, p = Math.floor(j / 12), k = j % 12, e = k / 11;
+  if (p === 0) {
+    if (c === 0 && k === 0) return { w: 3, h: 2, nets: one(1), min: .3, max: .55, twist: .8, spare: 0 };
+    if (c === 0) return { w: 3 + (k > 2) + (k > 7), h: 2 + (k > 0) + (k > 4) + (k > 8), nets: one(k < 6 ? 1 : 2), min: k < 2 ? .3 : .4, twist: .8, spare: k < 2 ? 0 : .5, tees: k > 6 };
+    if (c === 1) return { w: 5, h: 5 + (k > 5), nets: one(k < 4 ? 2 : 3), min: .42 + e * .12, twist: .75, spare: .7, lock: k > 7 ? 4 : 0 };
+    if (c === 2) return { w: 5 + (k > 3), h: 5 + (k > 7), nets: k % 3 === 2 && k > 4 ? [{ from: [B], to: 1 }, { from: [Y], to: 1 }, { from: [P], to: 1 }] : [{ from: [B], to: k > 5 ? 2 : 1 }, { from: [k % 2 ? Y : P], to: 1 }], min: .4 + e * .1, twist: .75, spare: .7, lock: 3 };
+    if (c === 3) return { w: 6, h: 5 + (k > 2) + (k > 8), nets: k < 4 ? one(2, [[B, P], [B, Y], [P, Y], [P, B]][k]) : [{ from: [[B, P], [B, Y], [P, Y]][k % 3], to: 1 + (k > 8) }, { from: [[Y], [P], [B]][k % 3], to: 1 }], min: .42 + e * .1, twist: .75, spare: .7, lock: 4 };
+    return { w: 6, h: 6 + (k > 3) + (k > 9), nets: k % 2 ? [{ from: [B, k % 4 === 1 ? P : Y], to: 1 }, { from: [k % 4 === 1 ? Y : P], to: 1 + (k > 6) }] : [{ from: [B], to: 1 + (k > 5) }, { from: [P], to: 1 }], min: .45 + e * .08, twist: .75, spare: .75, valves: 2 + (k > 4) + (k > 8), cross: k > 2 && k % 2 === 0 ? 1 : 0, lock: 5 };
+  }
+  if (p === 1) {
+    if (c === 0) return { w: 5, h: 5 + (k > 5), nets: one(k < 5 ? 2 : 3), min: .42 + e * .12, twist: .8, spare: .65, tees: true, lock: k > 8 ? 2 : 0 };
+    if (c === 1) return { w: 5 + (k > 4) + (k > 8), h: 6 + (k > 7), nets: one(k < 9 ? 3 : 4), min: .44 + e * .1, twist: .78, spare: .75, lock: 3 + (k > 5 ? 2 : 0), four: k > 6 };
+    if (c === 2) return { w: 6, h: 6 + (k > 6), nets: k % 3 === 2 ? [{ from: [B], to: 1 }, { from: [Y], to: 1 }, { from: [P], to: 1 }] : [{ from: [B], to: 2 }, { from: [k % 2 ? Y : P], to: 1 }], min: .42 + e * .1, twist: .75, spare: .72, lock: 3, cross: k > 5 && k % 2 ? 1 : 0 };
+    if (c === 3) return { w: 6 + (k > 6), h: 6 + (k > 4), nets: k < 3 ? one(3, [[B, P], [B, Y], [P, Y]][k]) : [{ from: [[B, P], [B, Y], [P, Y]][k % 3], to: 2 }, { from: [[Y], [P], [B]][k % 3], to: 1 }], min: .42 + e * .1, twist: .75, spare: .72, lock: 4, cross: k > 6 && k % 2 === 0 ? 1 : 0 };
+    return { w: 6 + (k > 6), h: 7 + (k > 8), nets: k % 2 ? [{ from: [B, k % 4 === 1 ? P : Y], to: 1 + (k > 6) }, { from: [k % 4 === 1 ? Y : P], to: 1 + (k <= 6) }] : [{ from: [B], to: 2 }, { from: [P], to: 1 }], min: .44 + e * .08, twist: .75, spare: .78, valves: 2 + (k > 3) + (k > 8), cross: k % 2 === 0 || k > 6 ? 1 : 0, lock: 5 };
+  }
+  if (c === 0) return { w: 6 + (k > 5), h: 6 + (k > 8), nets: one(k < 6 ? 3 : 4), min: .46 + e * .1, twist: .82, spare: .72, tees: true, lock: 2 + (k > 6 ? 2 : 0), four: k > 5 };
+  if (c === 1) return { w: 6 + (k > 6), h: 6 + (k > 5), nets: one(3 + (k > 6)), min: .46 + e * .09, twist: .8, spare: .78, lock: 4 + (k > 5 ? 2 : 0), valves: k > 5 ? 1 + (k > 9) : 0, four: true };
+  if (c === 2) return { w: 7, h: 6 + (k > 4) + (k > 9), nets: k % 2 === 0 ? [{ from: [B], to: 1 }, { from: [Y], to: 1 }, { from: [P], to: 1 }] : [{ from: [B], to: 2 }, { from: [k % 4 === 1 ? Y : P], to: 1 + (k > 6 && k < 9) }], min: .42 + e * .08, twist: .75, spare: .75, lock: 4, cross: 1 };
+  if (c === 3) return { w: 7, h: 6 + (k > 3) + (k > 9), nets: k % 3 === 0 ? [{ from: [B, P], to: 2 }, { from: [Y], to: 1 }] : k % 3 === 1 ? [{ from: [B, Y], to: 2 }, { from: [P], to: 1 }] : [{ from: [P, Y], to: 2 }, { from: [B], to: 1 }], min: .42 + e * .08, twist: .75, spare: .76, lock: 5, cross: k > 2 ? 1 : 0, valves: k > 6 ? 2 : 0 };
+  return { w: 7, h: 7 + (k > 5), nets: k % 3 === 0 ? [{ from: [B, P], to: 2 }, { from: [Y], to: 1 }] : k % 3 === 1 ? [{ from: [B, Y], to: 1 }, { from: [P], to: 2 }] : [{ from: [B], to: 1 }, { from: [P], to: 1 }, { from: [Y], to: 1 }], min: .42 + e * .07, twist: .75, spare: .8, valves: 2 + (k > 4) + (k > 9), cross: 1, lock: 6 };
 }
-export const level = (n) => grow(1000 + n * 131, plan(n));
-export function surprise(seed) { const R = dice(seed), L = grow(seed, plan(18 + R.n(42))); return L ?? grow(seed + 1, plan(20)); }
+export const level = (n) => {
+  const c = Math.min(4, Math.floor(n / PER)), j = n % PER;
+  const seed = j < 12 ? 1000 + (c * 12 + j) * 131 : 50000 + n * 257;
+  return grow(seed, plan(n));
+};
+export function surprise(seed) { const R = dice(seed), L = grow(seed, plan(36 + R.n(144))); return L ?? grow(seed + 1, plan(48)); }

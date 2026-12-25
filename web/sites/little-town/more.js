@@ -1,5 +1,8 @@
 // More buildings, and things that happen to a town if you leave it running. The drawing tools come from site.js
-export function buildings({ box, windows, roof, poly, dot, lerp, shade, tree, T, clock, calm }) {
+import { extraBuildings, EXTRA_HAPPENS, EXTRA_KIT, EXTRA_GROUPS } from './extra.js';
+export { EXTRA_KIT, EXTRA_GROUPS };
+export function buildings(helpers) {
+  const { box, windows, roof, poly, dot, lerp, shade, tree, T, clock, calm } = helpers;
   const ell = (c, x, y, a, b, f) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); }, line = (c, k, w, ...p) => { c.strokeStyle = k; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); p.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke(); };
   const awning = (c, b, col) => { for (let i = 0; i < 6; i++) { const p = lerp(b.L, b.F, i / 6), q = lerp(b.L, b.F, (i + 1) / 6); poly(c, [p, q, [q[0] - 7, q[1] + 12], [p[0] - 7, p[1] + 12]], i % 2 ? '#fff' : col); } }, sign = (c, b, col, draw) => { c.save(); c.translate((b.F[0] + b.R[0]) / 2, (b.F[1] + b.R[1]) / 2 + 13); dot(c, 0, 0, 10, '#fff'); c.fillStyle = col; draw(c); c.restore(); };
   // a round tower: wide at the bottom, narrow at the top
@@ -21,6 +24,7 @@ export function buildings({ box, windows, roof, poly, dot, lerp, shade, tree, T,
     circus(c, n) { const t = clock().t; c.beginPath(); for (let i = 0; i < 8; i++) { const a = -36 + i * 9; poly(c, [[a, -20 + Math.abs(i - 3.5) * -.4 + 24 - Math.abs(a + 4.5) * .16], [a + 9, 4 - Math.abs(a + 4.5) * .16], [a + 9, -22], [a, -22]], i % 2 ? '#fff' : '#e4483a'); } for (let i = 0; i < 8; i++) poly(c, [[-42 + i * 10.5, -20], [-31.5 + i * 10.5, -20], [0, -62]], i % 2 ? '#fff6e8' : '#f0584a'); poly(c, [[-7, 5], [0, -18], [7, 5]], '#5a1a3a'); line(c, '#8a5a30', 2.5, [0, -62], [0, -76]); const w = Math.sin(t * 4) * 3; poly(c, [[0, -76], [17, -71 + w], [0, -66]], '#ffd23a'); if (n) for (let i = 0; i < 9; i++) dot(c, -42 + i * 10.5, -20, 2.6, ['#ffe27a', '#8fe8ff', '#ff9ec4'][(i + Math.floor(t * 3)) % 3]); },
     turbine(c) { round(c, 4, 2.2, -2, 84, '#f4f7fb'); c.save(); c.translate(0, -86); c.rotate(clock().t * (calm ? .3 : 1.8)); for (let i = 0; i < 3; i++) { c.rotate(2.094); poly(c, [[-2, 0], [-4, -14], [0, -42], [3, -4]], '#fff'); } c.restore(); dot(c, 0, -86, 4, '#c9d2e4'); },
     stall(c, n, i) { const f = [[-14, '#e4566a'], [14, '#3f9fdc']]; for (const [x, k] of f) { c.save(); c.translate(x, x / -2.4); line(c, '#8a5a30', 2.5, [-10, 6], [-10, -22]); line(c, '#8a5a30', 2.5, [10, 8], [10, -22]); poly(c, [[-13, -6], [13, -2], [13, 8], [-13, 4]], '#c98a4b'); [['#ff9d2a', -8], ['#7bc850', -1], ['#e4362f', 6]].forEach(([q, X]) => { dot(c, X, -7, 3.6, q); dot(c, X + 3, -10, 3.2, q); }); for (let j = 0; j < 5; j++) poly(c, [[-16 + j * 6.4, -24], [-9.6 + j * 6.4, -24], [-7 + j * 5.2, -36], [-12.5 + j * 5.2, -36]], j % 2 ? '#fff' : k); c.restore(); } },
+    ...extraBuildings(helpers),
   };
 }
 // What can happen. needs(has, night) says when it is allowed; draw gets seconds since it began and the size of the window. It ends after secs
@@ -36,4 +40,5 @@ export const HAPPENS = {
   stars: { say: 'Shooting stars. Quick, make a wish.', night: true, secs: 9, sound: 'twinkle', draw(c, u, t, w, h) { for (let i = 0; i < 7; i++) { const s = (t - i * 1.1) / .9; if (s < 0 || s > 1) continue; const x = w * (.15 + i * .29 % .7) + s * 220, y = h * (.05 + i * .17 % .2) + s * 90, g = c.createLinearGradient(x, y, x - 90, y - 37); g.addColorStop(0, '#fff'); g.addColorStop(1, '#fff0'); c.strokeStyle = g; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 90, y - 37); c.stroke(); } } },
   parade: { say: 'It is a parade! Nobody knows what for.', secs: 18, sound: 'drum-roll', needs: (has) => has('road'), draw() {} },
   whale: { say: 'There is a whale in the pond. It was not there before.', secs: 9, sound: 'whale', needs: (has) => has('pond'), draw() {} },
+  ...EXTRA_HAPPENS,
 };

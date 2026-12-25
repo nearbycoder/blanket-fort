@@ -1,4 +1,4 @@
-{ "name": "The Bead Shop", "wing": "make", "order": 39.53, "blurb": "Thread a necklace, swing it about, or weave a belt for a bunny.", "patch": "#12867e",
+{ "name": "The Bead Shop", "wing": "make", "order": 39.53, "blurb": "Thread a necklace from nearly a hundred beads, swing it about, or weave a belt for a bunny.", "patch": "#12867e",
   "words": ["beads", "necklace", "bracelet", "jewellery", "loom", "weave", "pattern", "thread", "string", "letters"], "links": ["pixel-patch", "dress-up"], "song": "make",
   "makes": { "necklace": ["String of beads", "a string of beads"], "weaving": ["Bead weaving", "a bead weaving"] },
   "bunny": { "name": "Tassel", "fluff": "#c8f0e4", "ears": "up", "wears": "star", "about": "Went to sleep in the jar of small blue ones. Is now slightly blue." } }

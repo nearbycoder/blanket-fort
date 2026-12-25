@@ -1,13 +1,24 @@
 import { h, $, ready, sound, button, score, topList, modal, save } from '/shared/fort.js';
 import { backdrop } from '/shared/scenery.js';
-import { PUZZLES } from './puzzles.js';
+import { PUZZLES, CATEGORIES } from './puzzles.js';
 await ready;
 backdrop({ from: '#e98f4a', to: '#7b3fa0', shapes: ['?', 'square', 'dot', 'star', '!'], colours: ['#fff3dc', '#ffd66b'], alpha: .22, n: 34 });
-const main = $('#main'), wins = await save.get('wins', {}), sizes = await save.get('sizes', {}), later = {}; let stop = null, turn = 0;
+const main = $('#main'), wins = await save.get('wins', {}), sizes = await save.get('sizes', {}), later = {}; let stop = null, turn = 0, shelf = 'all';
 const total = (id) => (wins[id] ?? []).reduce((a, b) => a + (b ?? 0), 0);
 async function show() {
   const my = ++turn; stop?.(); stop = null; const p = PUZZLES.find((x) => x.id === location.hash.slice(1)); scrollTo(0, 0);
-  if (!p) { main.replaceChildren(h('div', { class: 'chest' }, h('h1', 'The Puzzle Drawer'), h('div', { class: 'drawers' }, PUZZLES.map((x, i) => h('button', { class: 'drawer', type: 'button', style: `--i:${i}`, onclick: () => { sound.pop(); location.hash = x.id; } }, total(x.id) > 0 && h('b', { class: 'tally', title: `Solved ${total(x.id)} times` }, String(total(x.id))), h('div', { class: 'em', svg: x.icon }), h('span', x.name), h('small', x.blurb)))))); return; }
+  if (!p) {
+    const shown = shelf === 'all' ? PUZZLES : PUZZLES.filter((x) => x.cat === shelf);
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Puzzle shelves' }, CATEGORIES.map((c) => {
+      const cnt = c.id === 'all' ? PUZZLES.length : PUZZLES.filter((x) => x.cat === c.id).length;
+      return h('button', {
+        type: 'button', class: 'tab', 'aria-pressed': String(shelf === c.id),
+        onclick: () => { if (shelf === c.id) return; shelf = c.id; sound.tick(); show(); },
+      }, c.name, ' ', h('small', String(cnt)));
+    }));
+    main.replaceChildren(h('div', { class: 'chest' }, h('h1', 'The Puzzle Drawer'), tabs, h('div', { class: 'drawers' }, shown.map((x, i) => h('button', { class: 'drawer', type: 'button', style: `--i:${Math.min(i, 14)}`, onclick: () => { sound.pop(); location.hash = x.id; } }, total(x.id) > 0 && h('b', { class: 'tally', title: `Solved ${total(x.id)} times` }, String(total(x.id))), h('div', { class: 'em', svg: x.icon }), h('span', x.name), h('small', x.blurb))))));
+    return;
+  }
   // Half-finished ones are kept, so the drawer opens just as you left it.
   const slot = `mid-${p.id}`, old = p.keeps ? await save.get(slot) : null; if (my !== turn) return; const area = h('div'), tools = h('div', { class: 'row' }), names = p.levels ?? ['New one'], count = h('span', { class: 'count' }); let hint = null;
   const flush = () => { clearTimeout(later.t); later.t = 0; if (later.go) later.go(); later.go = null; }, shut = (e) => { e.target.closest('dialog').close(); };

@@ -1,4 +1,6 @@
-// The questions. Each line: question | right answer | wrong | wrong | wrong | something interesting to know. Ten for each topic at each size: easy, middling, tricky.
+// The questions. Each line: question | right answer | wrong | wrong | wrong | something interesting to know. Thirty-two for each topic at each size: easy, middling, tricky.
+import { MORE1 } from './questions-more1.js';
+import { MORE2 } from './questions-more2.js';
 const T = {
 animals: ['Animals', '#ff8a3a', `
 How many legs does a spider have?|8|6|10|4|A spider has eight legs. Insects have six, so a spider is not an insect.
@@ -265,7 +267,12 @@ What is the number pi, to two decimal places?|3.14|2.72|4.13|1.41|It is how many
 Which of these is a pronoun?|They|Run|Green|Quickly|It stands in for a name, so that we need not keep saying it.
 What is a haiku?|A short poem|A kind of dance|A long story|A sort of hat|It comes from Japan. In English it often has 17 syllables.`],
 };
-export const TOPICS = Object.fromEntries(Object.entries(T).map(([id, [name, colour, text]]) => [id, { id, name, colour, levels: text.split('\n@\n').map((b) => b.trim().split('\n').map((l) => { const [q, right, a, c, d, fact] = l.split('|'); return { q, right, wrong: [a, c, d], fact, topic: id }; })) }]));
+const parseLevels = (id, text) => text.split('\n@\n').map((b) => b.trim().split('\n').map((l) => { const [q, right, a, c, d, fact] = l.split('|'); return { q, right, wrong: [a, c, d], fact, topic: id }; }));
+export const TOPICS = Object.fromEntries(Object.entries(T).map(([id, [name, colour, text]]) => {
+  const batches = [text, MORE1[id], MORE2[id]].filter(Boolean).map((src) => parseLevels(id, src));
+  const levels = [0, 1, 2].map((lv) => batches.flatMap((b) => b[lv] ?? []));
+  return [id, { id, name, colour, levels }];
+}));
 // Sound round: a recording, what it is, and what it is not.
 export const SOUNDS = `owl|An owl|A wolf|A cow|A bell|Not every owl says hoo. A barn owl screeches.
 frog|A frog|A duck|A pig|A door|It is usually the males who sing, to say: come and look at my pond.
@@ -284,4 +291,22 @@ waves|Waves on a beach|A motorway|Snoring|A waterfall|Most waves are made by the
 crickets|Crickets|Birds|Bells|Frogs|Crickets make the sound by rubbing their wings together.
 fire|A crackling fire|Rain|Crisps|Footsteps|The pops are tiny pockets of steam in the wood.
 train-toot|A steam train|A ship's cat|A kettle|A flute|The whistle is blown by steam, not by breath.
-drum-roll|A drum|A piano|A guitar|A bell|A drum roll is lots of little taps, so close together that they blur.`.split('\n').map((l) => { const [snd, right, a, b, c, fact] = l.split('|'); return { q: 'What is making this sound?', snd, right, wrong: [a, b, c], fact, topic: 'sound' }; });
+drum-roll|A drum|A piano|A guitar|A bell|A drum roll is lots of little taps, so close together that they blur.
+bird|A songbird|A whistle|A mouse|A cricket|Some songbirds learn their songs by listening to their parents, just like babies learning to talk.
+bell-bike|A bicycle bell|A school bell|A doorbell|A triangle|The bicycle bell was invented in 1877 by John Richard Dedicoat.
+clock|A ticking clock|Raindrops|Tap dancing|A woodpecker|Old grandfather clocks use a swinging weight called a pendulum to keep steady time.
+wind|The wind|Ocean waves|A vacuum cleaner|A distant train|Wind is simply air rushing from high-pressure places towards lower-pressure places.
+bubbles|Bubbles underwater|Popcorn popping|Rain on a roof|A frog|Every bubble rises because the air trapped inside it is much lighter than the water around it.
+splash|A splash in water|Paper tearing|Clapping|Thunder|When a stone hits a pond, it pushes water outwards in neat spreading circles.
+camera|A camera shutter|A light switch|Scissors|A stapler|Traditional cameras snap a tiny curtain open and shut for a fraction of a second to let light in.
+snip|Scissors snipping|A woodpecker|A stapler|Teeth chattering|Scissors are actually two little levers joined together at a middle pin!
+zip|A zip fastening|A bee buzzing|A saw|A comb|A zip interlocks dozens of tiny metal or plastic teeth one after another.
+page|Turning a page|Wind in leaves|Sweeping a floor|Ripping cloth|Paper is mostly made from tiny wood fibres pressed flat together.
+knock|Knocking on a wooden door|Horses trotting|A drum|A hammer on metal|Hollow wooden doors act like guitar bodies and make a knock sound louder.
+door|A creaky wooden door|A violin|A cat|A dolphin|A squeaky hinge happens when two dry bits of metal rub and stick together very fast.
+dice|Rolling dice|Rain on a window|Marbles in a jar|Typing|Opposite sides of a standard six-sided die always add up to seven.
+shuffle|Shuffling playing cards|A bird flapping|Rain|A zip|A standard pack of playing cards has 52 cards — the same as the number of weeks in a year!
+applause|People clapping|Rain on leaves|Frying chips|Fireworks|In a big hall, clapping hands can accidentally fall into the exact same rhythm together.
+giggle|Someone giggling|A bird chirping|A puppy yapping|Bubbles|Humans are not the only animals that laugh — chimpanzees and even rats make playful laugh sounds!
+pencil|A pencil writing on paper|A mouse nibbling|Sandpaper|Leaves rustling|The dark mark from a pencil is graphite, which is soft layers of pure carbon sliding onto the page.
+water-flush|Water flushing down a pipe|A waterfall|Wind|A washing machine|Swirling water makes a little funnel shape called a vortex as it drains away.`.split('\n').map((l) => { const [snd, right, a, b, c, fact] = l.split('|'); return { q: 'What is making this sound?', snd, right, wrong: [a, b, c], fact, topic: 'sound' }; });

@@ -110,7 +110,7 @@ export function stage(parent, draw, { resize } = {}) {
   const fit = () => { const r = parent.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); s.w = r.width; s.h = r.height; canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0); resize?.(s.w, s.h); };
   new ResizeObserver(fit).observe(parent); fit();
   let last = performance.now();
-  const loop = (t) => { const dt = Math.min(.05, (t - last) / 1000); last = t; if (s.running && !document.hidden) draw(ctx, s.w, s.h, dt); requestAnimationFrame(loop); };
+  const loop = (t) => { const dt = Math.max(0, Math.min(.05, (t - last) / 1000)); last = t; if (s.running && !document.hidden) draw(ctx, s.w, s.h, dt); requestAnimationFrame(loop); };
   requestAnimationFrame(loop); return s;
 }
 export function drag(el, { down, move, up }) {

@@ -1,6 +1,7 @@
 import { sfx } from '/shared/sounds.js';
 import { h, $, ready, stage, drag, rnd, clamp, sayButton, sound, save } from '/shared/fort.js';
 import { DRAW, SLIDES2 } from './more.js';
+import { DRAW3, SLIDES3, CATEGORIES } from './extra.js';
 await ready;
 const blob = (c, r, n, wob, t) => { c.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * 6.283, q = r * (1 + Math.sin(a * 3 + t) * wob + Math.sin(a * 5 - t * 1.4) * wob * .6); i ? c.lineTo(Math.cos(a) * q, Math.sin(a) * q) : c.moveTo(q, 0); } c.closePath(); };
 const dot = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
@@ -37,11 +38,11 @@ const SLIDES = {
   Pollen: { bg: '#f7f4e3', of: [['pollen', 13, .9, 0, 'Daisy pollen', 'Covered in spikes, so that it sticks to furry bees.'], ['pine', 9, .8, 0, 'Pine pollen', 'It has two air bags, like balloons, so the wind can carry it for hundreds of kilometres.']] },
   'Butterfly wing': { bg: '#3b2016', tile: [46, 72], of: [['scale', 0, .95, 0, 'Wing scale', 'A butterfly wing is covered in thousands of tiny overlapping scales, like roof tiles. The dust on your fingers after touching one is made of these.']] },
 };
-Object.assign(D, DRAW); Object.assign(SLIDES, SLIDES2);
-let name = 'Pond water', things = [], pan = [0, 0], power = 1, focus = 50, best = 50, t = 0, held = null; const met = new Set(await save.get('met', []));
-const tag = h('div', { class: 'tag' }), scope = h('div', { class: 'scope' }), slides = h('div', { class: 'slides' }), knob = h('input', { type: 'range', min: 0, max: 100, step: .5, value: 50, 'aria-label': 'Focus', oninput: () => { focus = +knob.value; } }), lens = h('div', { class: 'row' });
-const total = Object.values(SLIDES).flatMap((s) => s.of).length;
-$('#main').append(h('div', { class: 'wrap' }, h('div', { class: 'lab' }, h('div', { class: 'eye' }, scope), slides, h('div', { class: 'side' }, h('h1', { style: 'margin:0;font-size:2.4rem' }, 'The Tiny Zoo'), tag, h('label', { class: 'field' }, 'Focus knob', knob), h('div', h('b', 'Lens'), lens)))));
+Object.assign(D, DRAW, DRAW3); Object.assign(SLIDES, SLIDES2, SLIDES3);
+let name = 'Pond water', cat = 'All', things = [], pan = [0, 0], power = 1, focus = 50, best = 50, t = 0, held = null; const met = new Set(await save.get('met', []));
+const tag = h('div', { class: 'tag' }), scope = h('div', { class: 'scope' }), cats = h('div', { class: 'cats' }), slides = h('div', { class: 'slides' }), knob = h('input', { type: 'range', min: 0, max: 100, step: .5, value: 50, 'aria-label': 'Focus', oninput: () => { focus = +knob.value; } }), lens = h('div', { class: 'row' });
+const total = new Set(Object.values(SLIDES).flatMap((s) => s.of.map((k) => k[4]))).size;
+$('#main').append(h('div', { class: 'wrap' }, h('div', { class: 'lab' }, h('div', { class: 'eye' }, scope), h('div', { class: 'tray' }, cats, slides), h('div', { class: 'side' }, h('h1', { style: 'margin:0;font-size:2.4rem' }, 'The Tiny Zoo'), tag, h('label', { class: 'field' }, 'Focus knob', knob), h('div', h('b', 'Lens'), lens)))));
 const S = stage(scope, (c, w, hh, dt) => {
   t += dt; const z = w / 640 * power; c.fillStyle = SLIDES[name].bg; c.fillRect(0, 0, w, hh); c.save(); c.translate(w / 2, hh / 2); c.scale(z, z); c.translate(pan[0], pan[1]); let near = null, nd = 1e9;
   for (const a of things) { if (a.v) { a.a += Math.sin(t * .6 + a.p) * dt * .5; a.x += Math.cos(a.a) * a.v * dt; a.y += Math.sin(a.a) * a.v * dt; if (Math.abs(a.x) > 640) { a.x = Math.sign(a.x) * 639; a.a = Math.PI - a.a; } if (Math.abs(a.y) > 640) { a.y = Math.sign(a.y) * 639; a.a = -a.a; } } const dx = a.x + pan[0], dy = a.y + pan[1], q = Math.hypot(dx, dy); if (q < nd) { nd = q; near = a; } if (Math.abs(dx) > w / z || Math.abs(dy) > hh / z) continue; c.save(); c.translate(a.x, a.y); c.rotate(['tardigrade', 'zoea'].includes(a.kind[0]) ? Math.sin(a.a) * .3 : a.a); if (['tardigrade', 'zoea'].includes(a.kind[0]) && Math.cos(a.a) < 0) c.scale(-1, 1); c.scale(a.kind[2], a.kind[2]); D[a.kind[0]](c, t + a.p, a.i); c.restore(); }
@@ -52,7 +53,12 @@ function label(k, a) { if (k === 'blur') tag.replaceChildren(h('h2', 'It is all 
 function put(n) {
   name = n; const s = SLIDES[n]; pan = [rnd(-120, 120), rnd(-120, 120)]; best = rnd(18, 82); things = [];
   if (s.tile) { const [W, H] = s.tile; let i = 0; for (let y = 660; y > -660; y -= H) for (let x = -660; x < 660; x += W) things.push({ x: x + (Math.round(y / H) % 2 ? W / 2 : 0), y, a: n === 'Onion skin' ? 0 : rnd(-.06, .06), v: 0, p: 0, i: i++ * 7 + (Math.sin(x * .004) + Math.cos(y * .006) > 1.1 ? 2 : 0), kind: s.of[0] }); if (n === 'Butterfly wing') things.forEach((a) => { a.i = Math.sin(a.x * .009) + Math.cos(a.y * .011) > .9 ? 2 : [0, 1, 3][Math.abs(Math.round(a.x + a.y)) % 3]; }); } else { if (s.under) { const [W, H] = s.under; let i = 0; for (let y = 660; y > -660; y -= H) for (let x = -660; x < 660; x += W) things.push({ x: x + (Math.round(y / H) % 2 ? W / 2 : 0), y, a: 0, v: 0, p: 0, i: i++ * 5, kind: s.of.at(-1) }); } for (const k of s.of) for (let i = 0; i < k[1]; i++) things.push({ x: rnd(-600, 600), y: rnd(-600, 600), a: ['pencil', 'pinmould'].includes(k[0]) ? rnd(-.4, .4) : rnd(0, 6.28), v: k[3], p: rnd(0, 9), i, kind: k }); const a = things[things.length - 1 - Math.floor(Math.random() * Math.min(things.length, 12))]; pan = [clamp(-a.x + rnd(-50, 50), -600, 600), clamp(-a.y + rnd(-50, 50), -600, 600)]; }
-  slides.replaceChildren(...Object.keys(SLIDES).map((x) => h('button', { type: 'button', 'aria-pressed': String(x === n), onclick: () => { sfx('piece-slide'); put(x); } }, h('span', x), h('small', { 'data-n': x }))));
+  renderTray();
+}
+function renderTray() {
+  cats.replaceChildren(...Object.keys(CATEGORIES).map((c) => h('button', { type: 'button', 'aria-pressed': String(c === cat), onclick: () => { cat = c; sound.tick(); renderTray(); } }, c === 'All' ? `All (${Object.keys(SLIDES).length})` : c)));
+  const list = CATEGORIES[cat] ? CATEGORIES[cat].filter((x) => SLIDES[x]) : Object.keys(SLIDES);
+  slides.replaceChildren(...list.map((x) => h('button', { type: 'button', 'aria-pressed': String(x === name), onclick: () => { sfx('piece-slide'); put(x); } }, h('span', x), h('small', { 'data-n': x }))));
   tally();
 }
 function tally() { slides.querySelectorAll('small').forEach((q) => { const of = SLIDES[q.dataset.n].of, n = of.filter((k) => met.has(k[4])).length; q.textContent = n === of.length ? '★' : `${n}/${of.length}`; }); }

@@ -2,29 +2,90 @@ import { h, $, $$, ready, stage, button, modal, keep, open, save, api, sound, to
 import { sfx } from '/shared/sounds.js';
 import { sparks, picture, stamp } from '/shared/scenery.js';
 import { bunny, icon } from '/shared/art.js';
-import { ART, SPINS, SKIES, OCC } from './art.js';
-const me = await ready, mine = me?.bunny ?? { fluff: '#ffd0e4', ears: 'up' }, main = $('#main'), fx = sparks(), D = 230, DEEP = [34, 98, 158], INK = '#22324a', COVERS = ['#ffd84a', '#ff9ac0', '#c8f0b0', '#8fdcf7', '#ffb27a', '#d9282f', '#2f8f4e', '#2f5fc4', '#7a5bd0', '#0f5f66', '#26246b', '#fff6ea'], CONFETTI = { mix: ['Paper bits', ['dot', 'star'], null], hearts: ['Hearts', ['heart'], ['#ff4f78', '#ffb3d6', '#fff']], stars: ['Stars', ['star'], ['#ffd84a', '#fff3b0', '#fff']], snow: ['Snow', ['flake', 'dot'], ['#ffffff', '#dff4ff']], petals: ['Petals', ['leaf', 'dot'], ['#ff9ac0', '#ff8a1e', '#ffe27a', '#8fd66a']], none: ['None', [], null] };
-ART.me = ['You', bunny(mine)]; const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`), box = (s, b = '0 0 100 100') => (s.startsWith('<svg') ? s : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b}">${s}</svg>`), art = (k) => box(ART[k]?.[1] ?? ART.star[1]), at = (svg, x, y, w, hh = w) => svg.replace('<svg ', `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" `);
+import { ART, SPINS, SKIES, OCC, OCC_CATS, ART_CATS, SKY_CATS, ART_CAT_OF, SKY_CAT_OF, HIDERS, GREETINGS, MESSAGES, SECRETS } from './art.js';
+
+const me = await ready, mine = me?.bunny ?? { fluff: '#ffd0e4', ears: 'up' }, main = $('#main'), fx = sparks(), D = 230, DEEP = [34, 98, 158], INK = '#22324a';
+const COVERS = [
+  '#ffd84a', '#ff9ac0', '#c8f0b0', '#8fdcf7', '#ffb27a', '#d9282f', '#2f8f4e', '#2f5fc4', '#7a5bd0', '#0f5f66', '#26246b', '#fff6ea',
+  '#ff6f61', '#ffe9b8', '#f5b8f0', '#5fc9b0', '#e0368a', '#ff8a2e', '#9a6234', '#5a2a8a', '#24a7d8', '#8ad04a', '#1d2350', '#d8e2f5',
+];
+const CONFETTI = {
+  mix: ['Paper bits', ['dot', 'star', 'square'], null],
+  hearts: ['Hearts', ['heart'], ['#ff4f78', '#ffb3d6', '#fff']],
+  stars: ['Stars', ['star'], ['#ffd84a', '#fff3b0', '#fff']],
+  snow: ['Snow', ['dot', 'ring'], ['#ffffff', '#dff4ff', '#bfeaff']],
+  petals: ['Petals', ['dot', 'heart'], ['#ff9ac0', '#ff8a1e', '#ffe27a', '#8fd66a']],
+  music: ['Music notes', ['note'], ['#ff4f78', '#ffd84a', '#4fb6e8', '#b98af0']],
+  bubbles: ['Bubbles', ['ring', 'dot'], ['#8fdcf7', '#dff6ff', '#ffb3d6', '#fff']],
+  clouds: ['Little clouds', ['cloud', 'dot'], ['#ffffff', '#e6f6ff', '#ffeef8']],
+  autumn: ['Autumn', ['dot', 'square', 'heart'], ['#e2503a', '#ff8a2e', '#ffd23a', '#9a6234']],
+  spring: ['Spring bloom', ['dot', 'star', 'heart'], ['#8fd66a', '#ff9ac0', '#ffe27a', '#b98af0']],
+  fireworks: ['Fireworks', ['star', 'ring', 'dot'], ['#ff4f78', '#ffd84a', '#4fb6e8', '#fff']],
+  buttons: ['Craft buttons', ['button', 'dot'], ['#ff6f61', '#ffd84a', '#5fc9b0', '#b98af0']],
+  gold: ['Gold shimmer', ['star', 'dot', 'ring'], ['#ffd23a', '#ffe98a', '#fff6cc', '#ff9a2e']],
+  ocean: ['Sea spray', ['ring', 'dot', 'star'], ['#24a7d8', '#8fdcf7', '#5fc9b0', '#fff']],
+  rainbow: ['Rainbow', ['dot', 'star', 'heart', 'square'], ['#ff5c5c', '#ff9a2e', '#ffd84a', '#6fc05a', '#4fb6e8', '#b98af0']],
+  school: ['Doodles', ['pencil', 'star', 'dot'], ['#ffd23a', '#4fb6e8', '#ff6f61', '#6fc05a']],
+  berry: ['Berry pop', ['dot', 'heart', 'ring'], ['#e0368a', '#ff7ab0', '#ffd84a', '#fff']],
+  none: ['None', [], null],
+};
+const COVER_STYLES = [
+  ['ring', 'Spots'], ['rays', 'Sunbeams'], ['stripes', 'Stripes'], ['many', 'Lots of them'],
+  ['checks', 'Gingham'], ['waves', 'Waves'], ['stars', 'Starlight'], ['hearts', 'Hearts'],
+  ['scallops', 'Scallops'], ['zig', 'Zigzag'], ['diamond', 'Diamonds'], ['confetti', 'Confetti'],
+  ['plaid', 'Tartan'], ['rings', 'Bubbles'], ['none', 'Plain'],
+];
+
+ART.me = ['You', bunny(mine)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const box = (s, b = '0 0 100 100') => (s.startsWith('<svg') ? s : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b}">${s}</svg>`);
+const art = (k) => box(ART[k]?.[1] ?? ART.star[1]);
+const at = (svg, x, y, w, hh = w) => svg.replace('<svg ', `<svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" `);
 const cap = (row, s) => clamp(s, 34, D - DEEP[row] - 4);
+const star5 = (cx, cy, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, R = i % 2 ? r * .46 : r; d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * R).toFixed(1)} ${(cy + Math.sin(a) * R).toFixed(1)}`; } return d + 'z'; };
+
 // a card is { occ, sky, turn, greet, to, msg, from, hide, secret, bits, cover: { pic, a, b, style }, things: [{ a, r, x, s, f }] }
-const fromOcc = (k) => { const o = OCC[k]; return { occ: k, sky: o.sky, turn: o.turn, greet: o.greet, to: '', msg: o.msg, from: '', hide: o.hide, secret: o.secret, bits: k === 'christmas' ? 'snow' : ['sorry', 'because'].includes(k) ? 'hearts' : ['thanks', 'easter', 'diwali', 'dead', 'nowruz'].includes(k) ? 'petals' : ['eid', 'hanukkah', 'moon'].includes(k) ? 'stars' : 'mix', cover: { pic: o.cover, a: o.cols[0], b: o.cols[1], style: pick(['ring', 'many', 'rays', 'stripes']) }, things: o.rows.flatMap((row, r) => row.map(([a, x, s]) => ({ a, r, x, s: cap(r, s), f: 0 }))) }; };
-let C, made = { id: null, title: '', shared: false }; const old = await save.get('draft', null); if (old?.C?.things) ({ C, made } = old); else C = fromOcc('birthday');
-let past = [], tab = 'occ', sel = -1, t = 0, W = 0, H = 0; const draft = () => { clearTimeout(draft.t); draft.t = setTimeout(putDraft, 900); }, putDraft = () => save.set('draft', { C, made }); beforeSleep(putDraft);
-const mark = () => { past.push(JSON.stringify(C)); if (past.length > 80) past.shift(); }, edit = (fn, noise = 'piece-place', wide = true) => { mark(); fn(); sfx(noise); if (wide) wantOpen(); build(); ui(); draft(); };
+const fromOcc = (k) => {
+  const o = OCC[k] ?? OCC.birthday;
+  const bits = o.bits ?? (k === 'christmas' ? 'snow' : ['sorry', 'because'].includes(k) ? 'hearts' : ['thanks', 'easter', 'diwali', 'dead', 'nowruz'].includes(k) ? 'petals' : ['eid', 'hanukkah', 'moon'].includes(k) ? 'stars' : 'mix');
+  return { occ: k, sky: o.sky, turn: o.turn, greet: o.greet, to: '', msg: o.msg, from: '', hide: o.hide, secret: o.secret, bits, cover: { pic: o.cover, a: o.cols[0], b: o.cols[1], style: pick(['ring', 'many', 'rays', 'stripes', 'stars', 'waves', 'checks', 'scallops']) }, things: o.rows.flatMap((row, r) => row.map(([a, x, s]) => ({ a, r, x, s: cap(r, s), f: 0 }))) };
+};
+let C, made = { id: null, title: '', shared: false };
+const old = await save.get('draft', null);
+if (old?.C?.things && SKIES[old.C.sky]) ({ C, made } = old); else C = fromOcc('birthday');
+let past = [], tab = 'occ', sel = -1, t = 0, W = 0, H = 0;
+let occCat = 'all', thingCat = 'all', coverCat = 'all', skyCat = 'all', greetCat = 'Warm', msgCat = 'Warm';
+const draft = () => { clearTimeout(draft.t); draft.t = setTimeout(putDraft, 900); }, putDraft = () => save.set('draft', { C, made }); beforeSleep(putDraft);
+const mark = () => { past.push(JSON.stringify(C)); if (past.length > 80) past.shift(); };
+const edit = (fn, noise = 'piece-place', wide = true) => { mark(); fn(); sfx(noise); if (wide) wantOpen(); build(); ui(); draft(); };
 
 // ---------- flat drawings: the walls, the cover, and the whole card for paper and the backpack
 const letters = (s, x, y, max, size, fill, line) => { const z = Math.min(size, max / (Math.max(1, s.length) * .57)); return `<text x="${x}" y="${y}" font-family="'Bagel Fat One',Andika,sans-serif" font-size="${z.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="${fill}" ${line ? `stroke="${line}" stroke-width="${(z * .24).toFixed(1)}" stroke-linejoin="round" paint-order="stroke"` : ''}>${esc(s)}</text>`; };
-const wall = (k, u) => { const [, a, b, , x] = SKIES[k]; return `<defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="340" height="230" fill="url(#${u})"/>${x}`; };
+const wall = (k, u) => { const [, a, b, , x] = SKIES[k] ?? SKIES.day; return `<defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="340" height="230" fill="url(#${u})"/>${x}`; };
 const arc = (s) => { const z = Math.min(33, 300 / (Math.max(1, s.length) * .55)); return `<path id="arc" d="M14 62Q170 6 326 62" fill="none"/><text font-family="'Bagel Fat One',Andika,sans-serif" font-size="${z.toFixed(1)}" fill="#fff" stroke="${INK}" stroke-width="${(z * .24).toFixed(1)}" stroke-linejoin="round" paint-order="stroke" text-anchor="middle"><textPath href="#arc" startOffset="50%">${esc(s)}</textPath></text>`; };
 const wrap = (s, n) => { const out = ['']; for (const w of String(s).split(/\s+/)) { if ((out.at(-1) + ' ' + w).length > n && out.at(-1)) out.push(w); else out[out.length - 1] = `${out.at(-1)} ${w}`.trim(); } return out; };
 const note = (w, hh, big = 19) => { const ls = wrap(C.msg, Math.floor(w / (big * .52))).slice(0, 7), gap = big * 1.32, y0 = hh / 2 - (ls.length - 1) * gap / 2, T = (s, x, y, a = 'middle', z = big, f = "'Andika',sans-serif") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${z}" text-anchor="${a}" fill="${INK}">${esc(s)}</text>`; return `${C.to ? T(`Dear ${C.to},`, 26, y0 - gap * 1.4, 'start', big * 1.15, "'Bagel Fat One',Andika") : ''}${ls.map((l, i) => T(l, w / 2, y0 + i * gap)).join('')}${C.from ? T(`Love from ${C.from}`, w - 26, y0 + ls.length * gap + 8, 'end', big * 1.1, "'Bagel Fat One',Andika") : ''}`; };
-function floorArt() { return `<svg viewBox="0 0 340 230"><rect width="340" height="230" fill="#fffaf0"/><rect width="340" height="230" fill="${SKIES[C.sky][3]}" opacity=".3"/><rect x="9" y="9" width="322" height="212" rx="9" fill="none" stroke="${SKIES[C.sky][3]}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g>${note(340, 230)}</g></svg>`; }
+function floorArt() { const g = (SKIES[C.sky] ?? SKIES.day)[3]; return `<svg viewBox="0 0 340 230"><rect width="340" height="230" fill="#fffaf0"/><rect width="340" height="230" fill="${g}" opacity=".3"/><rect x="9" y="9" width="322" height="212" rx="9" fill="none" stroke="${g}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g>${note(340, 230)}</g></svg>`; }
 function coverArt(w = 340, hh = 230) {
-  const { pic, a, b, style } = C.cover, m = Math.min(w, hh), cy = hh * .44; let g = ''; if (style === 'rays') for (let i = 0; i < 12; i++) g += `<path d="M${w / 2} ${cy}L${w / 2 + Math.cos(i * .5236) * 400} ${cy + Math.sin(i * .5236) * 400}L${w / 2 + Math.cos(i * .5236 + .26) * 400} ${cy + Math.sin(i * .5236 + .26) * 400}z" fill="${b}" opacity=".55"/>`; if (style === 'stripes') for (let i = 0; i < w / 34; i++) g += `<path d="M${i * 34} 0h17v${hh}h-17z" fill="${b}" opacity=".45"/>`; if (style === 'many') for (let y = 0, j = 0; y < hh; y += 52, j++) for (let x = (j % 2) * 32 - 20; x < w; x += 64) g += `<g opacity=".6">${at(art(pic), x, y, 38)}</g>`; if (style === 'ring') for (let i = 0; i < 60; i++) g += `<circle cx="${(i * 83) % w}" cy="${(i * 59) % hh}" r="${4 + i % 3 * 3}" fill="${b}" opacity=".5"/>`;
+  const { pic, a, b, style } = C.cover, m = Math.min(w, hh), cy = hh * .44; let g = '';
+  if (style === 'rays') for (let i = 0; i < 12; i++) g += `<path d="M${w / 2} ${cy}L${(w / 2 + Math.cos(i * .5236) * 440).toFixed(1)} ${(cy + Math.sin(i * .5236) * 440).toFixed(1)}L${(w / 2 + Math.cos(i * .5236 + .26) * 440).toFixed(1)} ${(cy + Math.sin(i * .5236 + .26) * 440).toFixed(1)}z" fill="${b}" opacity=".55"/>`;
+  if (style === 'stripes') for (let i = 0; i < w / 34; i++) g += `<path d="M${i * 34} 0h17v${hh}h-17z" fill="${b}" opacity=".45"/>`;
+  if (style === 'many') for (let y = 0, j = 0; y < hh; y += 52, j++) for (let x = (j % 2) * 32 - 20; x < w; x += 64) g += `<g opacity=".6">${at(art(pic), x, y, 38)}</g>`;
+  if (style === 'ring') for (let i = 0; i < 60; i++) g += `<circle cx="${(i * 83) % w}" cy="${(i * 59) % hh}" r="${4 + i % 3 * 3}" fill="${b}" opacity=".5"/>`;
+  if (style === 'checks') { for (let x = 0; x < w; x += 36) g += `<rect x="${x}" y="0" width="18" height="${hh}" fill="${b}" opacity=".28"/>`; for (let y = 0; y < hh; y += 36) g += `<rect x="0" y="${y}" width="${w}" height="18" fill="${b}" opacity=".28"/>`; }
+  if (style === 'waves') for (let y = 16; y < hh; y += 34) { let d = `M-10 ${y}`; for (let x = 0; x <= w + 40; x += 40) d += `q10 -12 20 0t20 0`; g += `<path d="${d}" fill="none" stroke="${b}" stroke-width="6" opacity=".48"/>`; }
+  if (style === 'stars') for (let i = 0; i < 36; i++) g += `<path d="${star5((i * 79 + 17) % w, (i * 53 + 13) % hh, 7 + (i % 3) * 3)}" fill="${b}" opacity=".52"/>`;
+  if (style === 'hearts') for (let i = 0; i < 32; i++) { const hx = (i * 83 + 22) % w, hy = (i * 61 + 18) % hh; g += `<path d="M${hx} ${hy + 7}C${hx - 14} ${hy - 3} ${hx - 6} ${hy - 13} ${hx} ${hy - 5} ${hx + 6} ${hy - 13} ${hx + 14} ${hy - 3} ${hx} ${hy + 7}z" fill="${b}" opacity=".48"/>`; }
+  if (style === 'scallops') for (let y = 26, r = 0; y < hh + 26; y += 26, r++) for (let x = (r % 2) * 24 - 24; x < w + 24; x += 48) g += `<path d="M${x} ${y}a24 24 0 0 1 48 0" fill="none" stroke="${b}" stroke-width="5" opacity=".45"/>`;
+  if (style === 'zig') for (let y = 14; y < hh + 20; y += 32) { let d = `M-20 ${y}`; for (let x = 0; x <= w + 40; x += 32) d += `l16 -12l16 12`; g += `<path d="${d}" fill="none" stroke="${b}" stroke-width="6" stroke-linejoin="round" opacity=".45"/>`; }
+  if (style === 'diamond') for (let y = 0, r = 0; y < hh + 36; y += 36, r++) for (let x = (r % 2) * 24 - 12; x < w + 24; x += 48) g += `<path d="M${x} ${y - 14}l14 14-14 14-14-14z" fill="${b}" opacity=".42"/>`;
+  if (style === 'confetti') for (let i = 0; i < 48; i++) { const cx = (i * 71 + 13) % w, cy = (i * 53 + 11) % hh; g += `<rect x="${cx}" y="${cy}" width="12" height="6" rx="2" fill="${b}" opacity=".55" transform="rotate(${(i * 37) % 180} ${cx} ${cy})"/>`; }
+  if (style === 'plaid') { for (let x = 0; x < w; x += 56) g += `<rect x="${x}" y="0" width="22" height="${hh}" fill="${b}" opacity=".26"/><rect x="${x + 28}" y="0" width="5" height="${hh}" fill="${b}" opacity=".42"/>`; for (let y = 0; y < hh; y += 56) g += `<rect x="0" y="${y}" width="${w}" height="22" fill="${b}" opacity=".26"/><rect x="0" y="${y + 28}" width="${w}" height="5" fill="${b}" opacity=".42"/>`; }
+  if (style === 'rings') for (let i = 0; i < 34; i++) g += `<circle cx="${(i * 89 + 19) % w}" cy="${(i * 61 + 15) % hh}" r="${8 + (i % 4) * 4}" fill="none" stroke="${b}" stroke-width="3.5" opacity=".48"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${hh}"><rect width="${w}" height="${hh}" fill="${a}"/>${g}<circle cx="${w / 2}" cy="${cy}" r="${m * .34}" fill="#fff"/><circle cx="${w / 2}" cy="${cy}" r="${m * .315}" fill="none" stroke="${b}" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/>${at(art(pic), w / 2 - m * .22, cy - m * .23, m * .44)}<rect x="8" y="8" width="${w - 16}" height="${hh - 16}" rx="10" fill="none" stroke="#fff" stroke-width="4"/>${letters(C.greet, w / 2, hh - (hh > w ? 62 : 34), w - 50, 32, '#fff', INK)}</svg>`;
 }
-const turfD = (r) => { let d = 'M0 24'; for (let i = 0; i <= 17; i++) d += `Q${i * 20 - 10} ${r % 2 ? -2 : 6} ${i * 20} ${(i + r) % 2 ? 10 : 5}`; return d + 'V24z'; }, shade = (r) => ['#0000002e', '#00000014', '#0000'][r], turf = (r) => `<svg class="turf" viewBox="0 0 340 24"><path d="${turfD(r)}" fill="${SKIES[C.sky][3]}"/><path d="${turfD(r)}" fill="${shade(r)}"/></svg>`;
-function flat(w = 340, hh = 280) { const down = hh - 280; let s = `<g transform="scale(1 ${(228 + down) / 228})">${wall(C.sky, 'flatsky')}</g><rect y="${228 + down}" width="340" height="60" fill="${SKIES[C.sky][3]}"/>`; if (SPINS[C.turn]) s += at(box(SPINS[C.turn][1]), 118, 58 + down * .45, 104); for (let r = 0; r < 3; r++) { const y = 206 + down + r * 34; for (const q of C.things.filter((q) => q.r === r)) s += q.f ? `<g transform="translate(${2 * q.x} 0) scale(-1 1)">${at(art(q.a), q.x - q.s / 2, y - q.s, q.s)}</g>` : at(art(q.a), q.x - q.s / 2, y - q.s, q.s); s += `<g transform="translate(0 ${y - 20})"><path d="${turfD(r)}V44H0z" fill="${SKIES[C.sky][3]}"/><path d="${turfD(r)}" fill="${shade(r)}"/></g>`; } return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${hh}">${s}<g transform="translate(0 ${down * .16})">${arc(C.greet)}</g></svg>`; }
+const turfD = (r) => { let d = 'M0 24'; for (let i = 0; i <= 17; i++) d += `Q${i * 20 - 10} ${r % 2 ? -2 : 6} ${i * 20} ${(i + r) % 2 ? 10 : 5}`; return d + 'V24z'; }, shade = (r) => ['#0000002e', '#00000014', '#0000'][r], turf = (r) => `<svg class="turf" viewBox="0 0 340 24"><path d="${turfD(r)}" fill="${(SKIES[C.sky] ?? SKIES.day)[3]}"/><path d="${turfD(r)}" fill="${shade(r)}"/></svg>`;
+function flat(w = 340, hh = 280) { const down = hh - 280, gcol = (SKIES[C.sky] ?? SKIES.day)[3]; let s = `<g transform="scale(1 ${(228 + down) / 228})">${wall(C.sky, 'flatsky')}</g><rect y="${228 + down}" width="340" height="60" fill="${gcol}"/>`; if (SPINS[C.turn]) s += at(box(SPINS[C.turn][1]), 118, 58 + down * .45, 104); for (let r = 0; r < 3; r++) { const y = 206 + down + r * 34; for (const q of C.things.filter((q) => q.r === r)) s += q.f ? `<g transform="translate(${2 * q.x} 0) scale(-1 1)">${at(art(q.a), q.x - q.s / 2, y - q.s, q.s)}</g>` : at(art(q.a), q.x - q.s / 2, y - q.s, q.s); s += `<g transform="translate(0 ${y - 20})"><path d="${turfD(r)}V44H0z" fill="${gcol}"/><path d="${turfD(r)}" fill="${shade(r)}"/></g>`; } return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${hh}">${s}<g transform="translate(0 ${down * .16})">${arc(C.greet)}</g></svg>`; }
 let fonts; const b64 = async (f) => { const a = new Uint8Array(await (await fetch(`/shared/fonts/${f}`)).arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s); };
 async function thumb() { fonts ??= b64('bagel-fat-one-latin-400-normal.woff2'); const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(flat().replace('<svg ', '<svg width="340" height="280" ').replace('<defs>', `<style>@font-face{font-family:'Bagel Fat One';src:url(data:font/woff2;base64,${await fonts})}</style><defs>`)); await i.decode(); await new Promise((r) => setTimeout(r, 30)); const c = h('canvas', { width: 340, height: 280 }); c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', .88); }
 
@@ -32,7 +93,7 @@ async function thumb() { fonts ??= b64('bagel-fat-one-latin-400-normal.woff2'); 
 const shop = h('div', { class: 'shop' }), view = h('div', { class: 'view' }), world = h('div', { class: 'world' }), over = h('canvas', { class: 'over' }), acts = h('div', { class: 'acts' }), picks = h('div', { class: 'pick', hidden: true }), tabs = h('div', { class: 'tabs' }), body = h('div', { class: 'body' }), panel = h('div', { class: 'panel' }, tabs, body), paper = h('div', { class: 'paper' }), sheet = h('style', '@page{size:A4 portrait;margin:0}'); view.append(world); shop.append(view, over, acts, picks, panel); main.append(shop); document.body.append(paper); document.head.append(sheet);
 let ang = -90, angV = 0, goal = -90, reading = false, cam = { x: -62, y: 0, z: -190, ty: -110 }, look = { x: 0, y: 0 }, pull = 0, pullTo = 0, parts = {}, posted = 0, popped = false;
 function build() {
-  const hideS = 108, floor = h('div', { class: 'pan floor', svg: floorArt() }), wing = h('div', { class: 'wing' }, h('div', { class: 'pan inside', svg: `<svg viewBox="0 0 340 230">${wall(C.sky, 'sky')}${arc(C.greet)}</svg>` }), h('div', { class: 'pan cover', svg: coverArt() }), SPINS[C.turn] && h('div', { class: 'turner', style: 'top:-172px;transform:translateZ(5px)', svg: box(SPINS[C.turn][1]) })), rows = [0, 1, 2].map((r) => h('div', { class: 'layer' }, h('div', { style: 'position:absolute;left:0;bottom:0;width:340px;height:24px', svg: turf(r) }), C.things.map((q, i) => q.r === r && h('div', { class: `thing${i === sel ? ' on' : ''}`, 'data-i': i, style: `left:${q.x - q.s / 2}px;bottom:6px;width:${q.s}px;height:${q.s}px;${q.f ? 'transform:scaleX(-1)' : ''}` }, h('div', { style: `animation-delay:${-(i * .7)}s`, svg: art(q.a) }))))), struts = [0, 1, 2].map((r) => h('div', { class: 'strut', style: `left:${[-90, 70, -12][r]}px;height:${DEEP[r]}px;--g:${SKIES[C.sky][3]}` }));
+  const hideS = 108, gcol = (SKIES[C.sky] ?? SKIES.day)[3], floor = h('div', { class: 'pan floor', svg: floorArt() }), wing = h('div', { class: 'wing' }, h('div', { class: 'pan inside', svg: `<svg viewBox="0 0 340 230">${wall(C.sky, 'sky')}${arc(C.greet)}</svg>` }), h('div', { class: 'pan cover', svg: coverArt() }), SPINS[C.turn] && h('div', { class: 'turner', style: 'top:-172px;transform:translateZ(5px)', svg: box(SPINS[C.turn][1]) })), rows = [0, 1, 2].map((r) => h('div', { class: 'layer' }, h('div', { style: 'position:absolute;left:0;bottom:0;width:340px;height:24px', svg: turf(r) }), C.things.map((q, i) => q.r === r && h('div', { class: `thing${i === sel ? ' on' : ''}`, 'data-i': i, style: `left:${q.x - q.s / 2}px;bottom:6px;width:${q.s}px;height:${q.s}px;${q.f ? 'transform:scaleX(-1)' : ''}` }, h('div', { style: `animation-delay:${-(i * .7)}s`, svg: art(q.a) }))))), struts = [0, 1, 2].map((r) => h('div', { class: 'strut', style: `left:${[-90, 70, -12][r]}px;height:${DEEP[r]}px;--g:${gcol}` }));
   const hider = h('div', { class: 'layer' }, h('div', { class: 'hide', style: `left:226px;bottom:0;width:${hideS}px;height:${hideS + 10}px` }, h('div', { svg: C.hide ? art(C.hide) : '' })), C.secret && h('div', { class: 'hush', style: `right:8px;bottom:${hideS + 10}px` }, C.secret)), handle = h('button', { type: 'button', class: 'tab', 'aria-label': 'Pull the tab', svg: icon.next }); world.replaceChildren(floor, ...struts, ...(C.hide ? [handle, hider] : []), ...rows, wing); parts = { floor, wing, rows, struts, hider, handle: C.hide ? handle : null, turner: $('.turner', wing) }; if (C.hide) grip(handle); pose(true);
 }
 let last = ''; function pose(force) {
@@ -53,25 +114,99 @@ function pickBar() { picks.hidden = reading || sel < 0 || !C.things[sel] || goal
 
 // ---------- the shelves of choices
 const TABS = { occ: ['Card', '<rect x="8" y="10" width="32" height="28" rx="4" fill="#ffd84a"/><path d="M24 31c-14-9-7-20 0-12 7-8 14 3 0 12z" fill="#ff4f78"/>'], things: ['Pop-ups', '<path d="M4 40l7-10h26l7 10z" fill="#8fd66a"/><path d="M14 36V18l10-9 10 9v18z" fill="#ff6f61"/><path d="M20 36V26h8v10z" fill="#fff"/>'], back: ['Back', '<rect x="6" y="8" width="36" height="32" rx="4" fill="#4fb6e8"/><circle cx="32" cy="18" r="5" fill="#ffd84a"/><path d="M6 40q10-14 18-6t18-4v6q0 4-4 4z" fill="#5fb553"/>'], magic: ['Magic', '<path d="M8 42L30 20" stroke="#b98af0" stroke-width="6" stroke-linecap="round"/><path d="M33 5l3 8 8 1-6 5 2 9-7-5-7 5 2-9-6-5 8-1z" fill="#ffd84a"/>'], cover: ['Cover', '<path d="M10 6h24q6 0 6 6v30H10z" fill="#ff9ac0"/><path d="M10 6h6v36h-6z" fill="#d9608c"/><path d="M28 16l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#fff"/>'], words: ['Words', '<rect x="5" y="9" width="38" height="30" rx="4" fill="#fff"/><path d="M11 18h26M11 25h26M11 32h15" stroke="#22324a" stroke-width="3.5" stroke-linecap="round"/>'] };
-const opts = (list, on, pic_, go, cls = '', cell = '') => h('div', { class: `grid ${cls}` }, list.map(([k, l]) => h('button', { type: 'button', class: cell, title: l, 'aria-label': l, 'aria-pressed': String(k === on), svg: pic_?.(k), onclick: () => go(k) }, cell ? h('span', l) : null))), sw = (on, go) => h('div', { class: 'sw' }, COVERS.map((c) => h('button', { type: 'button', style: `--c:${c}`, 'aria-label': `Colour ${c}`, 'aria-pressed': String(c === on), onclick: () => go(c) }))), H3 = (s) => h('h3', s), all = (o) => Object.entries(o).map(([k, v]) => [k, v[0] ?? v.name]), noneArt = box('<circle cx="50" cy="50" r="34" fill="none" stroke="#7aa8a0" stroke-width="9"/><path d="M26 74L74 26" stroke="#7aa8a0" stroke-width="9"/>');
+const opts = (list, on, pic_, go, cls = '', cell = '') => h('div', { class: `grid ${cls}` }, list.map(([k, l]) => h('button', { type: 'button', class: cell, title: l, 'aria-label': l, 'aria-pressed': String(k === on), svg: pic_?.(k), onclick: () => go(k) }, cell ? h('span', l) : null)));
+const tray = (node, cls = '') => h('div', { class: `tray ${cls}` }, node);
+const catBar = (cats, on, go) => h('div', { class: 'catbar' }, cats.map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === on), onclick: () => { sfx('tap', { vol: .45 }); go(k); ui(); } }, l)));
+const sw = (on, go) => h('div', { class: 'sw' }, COVERS.map((c) => h('button', { type: 'button', style: `--c:${c}`, 'aria-label': `Colour ${c}`, 'aria-pressed': String(c === on), onclick: () => go(c) })));
+const H3 = (s) => h('h3', s), all = (o) => Object.entries(o).map(([k, v]) => [k, v[0] ?? v.name]);
+const noneArt = box('<circle cx="50" cy="50" r="34" fill="none" stroke="#7aa8a0" stroke-width="9"/><path d="M26 74L74 26" stroke="#7aa8a0" stroke-width="9"/>');
+const artList = (cat) => all(ART).filter(([k]) => cat === 'all' || (ART_CAT_OF[k] ?? 'craft') === cat).sort((a, b) => fits(b[0]) - fits(a[0]));
+const skyList = (cat) => all(SKIES).filter(([k]) => cat === 'all' || (SKY_CAT_OF[k] ?? 'nature') === cat);
+const occList = (cat) => all(OCC).filter(([k]) => cat === 'all' || (OCC[k].cat ?? (OCC[k].fest ? 'festivals' : 'daily')) === cat);
+
 function choose(k) { mark(); const words = { to: C.to, from: C.from }; C = { ...fromOcc(k), ...words }; made = { id: null, title: '', shared: false }; sel = -1; pull = pullTo = 0; ang = -90; angV = 0; build(); openIt(); sfx('magic'); ui(); draft(); }
 function ui() {
-  const top = body.scrollTop, isOpen = goal === 0; acts.replaceChildren(...[button(isOpen ? 'Shut it' : 'Open it', () => { if (isOpen) shutIt(); else openIt(); ui(); }), isOpen && button(reading ? 'Look up' : 'Read it', () => { reading = !reading; sfx('page'); ui(); }, { class: 'btn dim' }), button('Surprise me', surprise, { class: 'btn dim' }), button('Undo', undo, { class: 'btn dim' }), button('Post it', post, { class: 'btn dim' }), button('Keep', () => keepIt(false), { class: 'btn dim' }), button('Print', printing, { class: 'btn dim' }), button('Open', async () => { const r = await open('popcard'); if (r) load(r); }, { class: 'btn dim', 'aria-label': 'Open a card you kept' })].filter(Boolean)); acts.lastChild.textContent = 'My cards';
+  const top = body.scrollTop, isOpen = goal === 0;
+  acts.replaceChildren(...[button(isOpen ? 'Shut it' : 'Open it', () => { if (isOpen) shutIt(); else openIt(); ui(); }), isOpen && button(reading ? 'Look up' : 'Read it', () => { reading = !reading; sfx('page'); ui(); }, { class: 'btn dim' }), button('Surprise me', surprise, { class: 'btn dim' }), button('Undo', undo, { class: 'btn dim' }), button('Post it', post, { class: 'btn dim' }), button('Keep', () => keepIt(false), { class: 'btn dim' }), button('Print', printing, { class: 'btn dim' }), button('Open', async () => { const r = await open('popcard'); if (r) load(r); }, { class: 'btn dim', 'aria-label': 'Open a card you kept' })].filter(Boolean));
+  acts.lastChild.textContent = 'My cards';
   tabs.replaceChildren(...Object.entries(TABS).map(([k, [l, i]]) => h('button', { type: 'button', 'aria-label': l, 'aria-pressed': String(k === tab), svg: `<svg viewBox="0 0 48 48">${i}</svg>`, onclick: () => { tab = k; sfx('flip-card', { vol: .5 }); body.scrollTop = 0; if (k === 'cover' && goal === 0) shutIt(); if (k !== 'cover' && k !== 'occ') wantOpen(); if (k === 'words') reading = true; else reading = false; ui(); } }, h('span', l))));
   body.replaceChildren(...{
-    occ: () => [H3('What is it for?'), opts(all(OCC).filter(([k]) => !OCC[k].fest), C.occ, (k) => art(OCC[k].cover), choose, '', 'occ'), H3('Festivals'), opts(all(OCC).filter(([k]) => OCC[k].fest), C.occ, (k) => art(OCC[k].cover), choose, '', 'occ'), OCC[C.occ]?.fact && h('p', { class: 'fact' }, OCC[C.occ].fact)],
-    things: () => [H3('Tap to stand it up'), h('p', 'Then drag it along inside the card.'), opts([...all(ART)].sort((a, b) => fits(b[0]) - fits(a[0])), null, art, (k) => { if (C.things.length >= 16) return toast('Sixteen things is a very full card. Take one out first.'); edit(() => { const n = [0, 1, 2].map((r) => C.things.filter((q) => q.r === r).length), r = n.indexOf(Math.min(...n)); C.things.push({ a: k, r, x: Math.round(rnd(50, 290)), s: cap(r, [120, 92, 60][r]), f: 0 }); sel = C.things.length - 1; }, 'boing'); }, 'four')],
-    back: () => [H3('Behind it all'), opts(all(SKIES), C.sky, (k) => `<svg viewBox="0 0 340 230">${wall(k, 'w' + k)}</svg>`, (k) => edit(() => { C.sky = k; }, 'page'), '', 'sky')],
-    magic: () => [H3('Something that spins'), opts([...all(SPINS), ['none', 'Nothing']], C.turn, (k) => (k === 'none' ? noneArt : box(SPINS[k][1])), (k) => edit(() => { C.turn = k; }, 'gears'), 'four'), H3('Who hides behind the tab?'), opts([...['me', 'bunny', 'fox', 'cat', 'bear', 'owl', 'frog', 'robot', 'chick', 'heart', 'snail'].map((k) => [k, ART[k][0]]), ['', 'Nobody']], C.hide, (k) => (k ? art(k) : noneArt), (k) => { edit(() => { C.hide = k; }, 'pop'); pull = 0; pullTo = 1; }, 'four'), field('secret', 'What do they say?', 22), H3('When it opens, throw'), h('div', { class: 'chips' }, Object.entries(CONFETTI).map(([k, [l]]) => h('button', { type: 'button', 'aria-pressed': String(k === C.bits), onclick: () => { edit(() => { C.bits = k; }, 'tick'); burst(); } }, l)))],
-    cover: () => [H3('On the front'), opts([...all(ART)].sort((a, b) => fits(b[0]) - fits(a[0])).slice(0, 24), C.cover.pic, art, (k) => edit(() => { C.cover = { ...C.cover, pic: k }; }, 'stamp', false), 'four'), H3('Paper'), sw(C.cover.a, (c) => edit(() => { C.cover = { ...C.cover, a: c }; }, 'fill', false)), H3('Pattern'), sw(C.cover.b, (c) => edit(() => { C.cover = { ...C.cover, b: c }; }, 'fill', false)), h('div', { class: 'chips', style: 'margin-top:10px' }, [['ring', 'Spots'], ['rays', 'Sunbeams'], ['stripes', 'Stripes'], ['many', 'Lots of them'], ['none', 'Plain']].map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === C.cover.style), onclick: () => edit(() => { C.cover = { ...C.cover, style: k }; }, 'tick', false) }, l)))],
-    words: () => [field('greet', 'Big words', 26), field('to', 'Who is it to?', 22), field('msg', 'Your message', 150, true), field('from', 'Who is it from?', 26), h('div', { class: 'chips' }, ['Have a lovely day.', 'I miss you.', 'You make me laugh.', 'See you soon.', 'Thank you for being you.', 'Big squashy hugs.'].map((w) => h('button', { type: 'button', onclick: () => edit(() => { C.msg = w; }, 'stamp') }, w)))]
-  }[tab]().filter(Boolean)); body.scrollTop = top; pickBar(); }
+    occ: () => {
+      const items = occList(occCat);
+      return [
+        H3('What is it for?'),
+        catBar(OCC_CATS, occCat, (k) => { occCat = k; body.scrollTop = 0; }),
+        OCC[C.occ]?.fact && h('p', { class: 'fact' }, OCC[C.occ].fact),
+        ...(occCat === 'all'
+          ? [opts(items.filter(([k]) => !OCC[k].fest), C.occ, (k) => art(OCC[k].cover), choose, '', 'occ'), H3('World Festivals'), opts(items.filter(([k]) => OCC[k].fest), C.occ, (k) => art(OCC[k].cover), choose, '', 'occ')]
+          : [opts(items, C.occ, (k) => art(OCC[k].cover), choose, '', 'occ')]),
+      ];
+    },
+    things: () => [
+      H3('Tap to stand it up'),
+      h('p', 'Then drag it along inside the card.'),
+      catBar(ART_CATS, thingCat, (k) => { thingCat = k; body.scrollTop = 0; }),
+      opts(artList(thingCat), null, art, (k) => { if (C.things.length >= 16) return toast('Sixteen things is a very full card. Take one out first.'); edit(() => { const n = [0, 1, 2].map((r) => C.things.filter((q) => q.r === r).length), r = n.indexOf(Math.min(...n)); C.things.push({ a: k, r, x: Math.round(rnd(50, 290)), s: cap(r, [120, 92, 60][r]), f: 0 }); sel = C.things.length - 1; }, 'boing'); }, 'four'),
+    ],
+    back: () => [
+      H3('Behind it all'),
+      catBar(SKY_CATS, skyCat, (k) => { skyCat = k; body.scrollTop = 0; }),
+      opts(skyList(skyCat), C.sky, (k) => `<svg viewBox="0 0 340 230">${wall(k, 'w' + k)}</svg>`, (k) => edit(() => { C.sky = k; }, 'page'), '', 'sky'),
+    ],
+    magic: () => [
+      H3('Something that spins'),
+      tray(opts([...all(SPINS), ['none', 'Nothing']], C.turn, (k) => (k === 'none' ? noneArt : box(SPINS[k][1])), (k) => edit(() => { C.turn = k; }, 'gears'), 'four')),
+      H3('Who hides behind the tab?'),
+      tray(opts([...HIDERS.filter((k) => ART[k]).map((k) => [k, ART[k][0]]), ['', 'Nobody']], C.hide, (k) => (k ? art(k) : noneArt), (k) => { edit(() => { C.hide = k; }, 'pop'); pull = 0; pullTo = 1; }, 'four')),
+      field('secret', 'What do they say?', 22),
+      tray(h('div', { class: 'chips' }, SECRETS.map((w) => h('button', { type: 'button', 'aria-pressed': String(w === C.secret), onclick: () => { edit(() => { C.secret = w; }, 'stamp'); pullTo = 1; } }, w))), 'sm'),
+      H3('When it opens, throw'),
+      h('div', { class: 'chips' }, Object.entries(CONFETTI).map(([k, [l]]) => h('button', { type: 'button', 'aria-pressed': String(k === C.bits), onclick: () => { edit(() => { C.bits = k; }, 'tick'); burst(); } }, l))),
+    ],
+    cover: () => [
+      H3('On the front'),
+      catBar(ART_CATS, coverCat, (k) => { coverCat = k; }),
+      tray(opts(artList(coverCat), C.cover.pic, art, (k) => edit(() => { C.cover = { ...C.cover, pic: k }; }, 'stamp', false), 'four')),
+      H3('Paper'), sw(C.cover.a, (c) => edit(() => { C.cover = { ...C.cover, a: c }; }, 'fill', false)),
+      H3('Pattern'), sw(C.cover.b, (c) => edit(() => { C.cover = { ...C.cover, b: c }; }, 'fill', false)),
+      H3('Style'),
+      h('div', { class: 'chips' }, COVER_STYLES.map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === C.cover.style), onclick: () => edit(() => { C.cover = { ...C.cover, style: k }; }, 'tick', false) }, l))),
+    ],
+    words: () => [
+      field('greet', 'Big words', 26),
+      catBar(Object.keys(GREETINGS).map((k) => [k, k]), greetCat, (k) => { greetCat = k; }),
+      h('div', { class: 'chips' }, (GREETINGS[greetCat] ?? GREETINGS.Warm).map((w) => h('button', { type: 'button', 'aria-pressed': String(w === C.greet), onclick: () => edit(() => { C.greet = w; }, 'stamp') }, w))),
+      field('to', 'Who is it to?', 22),
+      field('msg', 'Your message', 150, true),
+      catBar(Object.keys(MESSAGES).map((k) => [k, k]), msgCat, (k) => { msgCat = k; }),
+      h('div', { class: 'chips' }, (MESSAGES[msgCat] ?? MESSAGES.Warm).map((w) => h('button', { type: 'button', 'aria-pressed': String(w === C.msg), onclick: () => edit(() => { C.msg = w; }, 'stamp') }, w))),
+      field('from', 'Who is it from?', 26),
+    ],
+  }[tab]().filter(Boolean));
+  body.scrollTop = top;
+  pickBar();
+}
 const fits = (k) => { const o = OCC[C.occ]; return o?.cover === k ? 3 : o?.rows.flat().some((q) => q[0] === k) ? 2 : 0; };
 function field(k, l, max, tall) { const i = h(tall ? 'textarea' : 'input', { maxlength: max, 'aria-label': l, rows: tall ? 3 : null, type: tall ? null : 'text', autocomplete: 'off', onfocus: mark, oninput: () => { C[k] = i.value; clearTimeout(field.t); field.t = setTimeout(build, 90); draft(); sfx('type-key', { vol: .35 }); if (k === 'secret') pullTo = 1; } }); i.value = C[k] ?? ''; return h('label', l, i); }
 function undo() { if (!past.length) return toast('Nothing to undo yet.'); C = JSON.parse(past.pop()); sel = -1; sfx('undo'); build(); ui(); draft(); }
-function surprise() { const k = pick(Object.keys(OCC).filter((k) => !OCC[k].fest)), all_ = Object.keys(ART).filter((a) => Object.keys(ART).indexOf(a) < 31); choose(k); const twist = pick([0, 1, 2]); if (twist) { C.sky = pick(['day', 'party', 'night', 'dawn', 'sea', 'meadow']); C.turn = pick(Object.keys(SPINS)); C.hide = pick(['me', 'fox', 'cat', 'bear', 'owl', 'frog', 'robot']); C.secret = pick(['Boo!', 'It is me!', 'Peekaboo', 'Hello hello', 'Ta da', 'Found me']); C.things = C.things.map((q) => (Math.random() < .35 ? { ...q, a: pick(all_) } : q)); C.cover = { ...C.cover, a: pick(COVERS), b: pick(COVERS), style: pick(['ring', 'many', 'rays', 'stripes']) }; build(); ui(); } }
+function surprise() {
+  const k = pick(Object.keys(OCC).filter((q) => !OCC[q].fest));
+  const pool = Object.keys(ART).filter((a) => (ART_CAT_OF[a] ?? 'craft') !== 'festivals');
+  const skies = Object.keys(SKIES).filter((s) => SKY_CAT_OF[s] !== 'festive');
+  choose(k);
+  const twist = pick([0, 1, 2]);
+  if (twist) {
+    C.sky = pick(skies);
+    C.turn = pick(Object.keys(SPINS));
+    C.hide = pick(HIDERS);
+    C.secret = pick(SECRETS);
+    C.things = C.things.map((q) => (Math.random() < .35 ? { ...q, a: pick(pool) } : q));
+    C.cover = { ...C.cover, a: pick(COVERS), b: pick(COVERS), style: pick(COVER_STYLES.map(([s]) => s).filter((s) => s !== 'none')) };
+    build(); ui();
+  }
+}
 async function keepIt(shared) { const r = await keep('popcard', { data: C, thumb: await thumb(), ...made, ...(shared ? { shared: true } : {}) }); if (r) { made = r; draft(); } return r; }
-function load(r) { mark(); C = structuredClone(r.data); made = { id: r.mine === false ? null : r.id, title: r.title, shared: !!r.shared }; sel = -1; pull = pullTo = 0; ang = -90; angV = 0; goal = -90; reading = false; tab = 'occ'; build(); ui(); draft(); setTimeout(() => { openIt(); ui(); }, 900); }
+function load(r) { mark(); C = structuredClone(r.data); if (!SKIES[C.sky]) C.sky = 'day'; made = { id: r.mine === false ? null : r.id, title: r.title, shared: !!r.shared }; sel = -1; pull = pullTo = 0; ang = -90; angV = 0; goal = -90; reading = false; tab = 'occ'; build(); ui(); draft(); setTimeout(() => { openIt(); ui(); }, 900); }
 async function post() { shutIt(); ui(); const r = await keepIt(true); if (!r) return; posted = .001; sfx('whoosh'); setTimeout(() => { sfx('knock'); sound.win(); const x = boxAt(); fx.burst(x[0], x[1], { n: 40, shapes: ['heart', 'star'], speed: 380 }); }, 1500); setTimeout(() => { toast(r.shared ? 'Posted. Everyone in the fort can open it now.' : 'It is safe in your backpack.', 3400); posted = 0; ui(); }, 2600); }
 
 // ---------- a real one, on paper
