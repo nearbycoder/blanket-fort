@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five Senses Lab</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#fff5f7;--text:#2d1a28;--act:#e14767;--on-act:#fff}
+.hs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.hs-badge{background:#2d1a28;color:#ffd84d;padding:7px 14px;border-radius:99px;font:700 .9rem/1.2 var(--plain)}
+.hs-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.hs-tab{border:0;border-radius:18px;padding:10px 7px;background:#fff;color:#2d1a28;font:700 .88rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #2d1a2818,inset 0 0 0 2px #2d1a2810;display:grid;gap:2px;text-align:center;transition:transform .18s}
+.hs-tab:hover{transform:translateY(-2px)}
+.hs-tab[aria-pressed=true]{background:#e14767;color:#fff;box-shadow:0 4px 0 #9f1239}
+.hs-tab small{font:700 .73rem/1 var(--plain);opacity:.85}
+.hs-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr);gap:14px;align-items:start}
+.hs-card{background:#fff;border-radius:24px;padding:16px;box-shadow:0 7px 0 #2d1a2816;display:grid;gap:12px}
+.hs-card h2{margin:0;color:#be123c;font-size:1.36rem}
+.hs-canvas-wrap{border-radius:20px;overflow:hidden;background:#1d1526;box-shadow:inset 0 0 0 3px #ffe4e6;height:clamp(260px,42vh,360px);position:relative}
+.hs-canvas-wrap canvas{width:100%;height:100%;display:block}
+.hs-box{background:#fff1f4;border:2px solid #fecdd3;border-radius:16px;padding:11px 13px;font-size:.94rem;line-height:1.38}
+.hs-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hs-chip{border:0;border-radius:13px;padding:8px 11px;min-height:38px;background:#fce7f3;color:#2d1a28;font:700 .85rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #2d1a2818}
+.hs-chip[aria-pressed=true]{background:#e14767;color:#fff}
+.hs-chip.alt[aria-pressed=true]{background:#0ea5e9;color:#fff}
+.hs-bushes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hs-bush{border:0;border-radius:20px;padding:16px 8px;background:#dcfce7;color:#14532d;font:700 1rem/1.2 var(--plain);cursor:pointer;box-shadow:0 5px 0 #15803d40;display:grid;gap:4px;text-align:center}
+.hs-bush:hover{transform:translateY(-2px)}
+.hs-animal-row{display:grid;grid-template-columns:96px 1fr 74px;gap:8px;align-items:center;font-size:.86rem}
+.hs-bar-bg{height:16px;border-radius:99px;background:#f3e8ff;position:relative;overflow:hidden}
+.hs-bar-fill{position:absolute;top:0;bottom:0;border-radius:99px}
+.hs-zones{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.hs-zone{border:0;border-radius:14px;padding:9px 10px;background:#fff1f2;color:#2d1a28;font:700 .86rem/1.2 var(--plain);cursor:pointer;text-align:left;box-shadow:inset 0 -3px 0 #2d1a2816}
+.hs-zone[aria-pressed=true]{background:#e14767;color:#fff}
+.hs-zone small{display:block;font-weight:400;opacity:.85}
+.hs-choices{display:grid;gap:8px}
+.hs-choice{border:0;border-radius:15px;padding:11px 14px;background:#fff5f7;color:#2d1a28;font:700 .95rem/1.25 var(--plain);cursor:pointer;text-align:left;box-shadow:0 3px 0 #2d1a2818,inset 0 0 0 2px #fecdd3}
+.hs-choice.right{background:#dcfce7;color:#14532d;box-shadow:inset 0 0 0 2px #22c55e}
+.hs-choice.wrong{background:#fee2e2;color:#991b1b;box-shadow:inset 0 0 0 2px #ef4444}
+.hs-slider{width:100%;accent-color:#e14767}
+@media(max-width:860px){.hs-grid{grid-template-columns:1fr}.hs-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.hs-tabs{grid-template-columns:repeat(2,1fr)}.hs-animal-row{grid-template-columns:76px 1fr 64px;font-size:.8rem}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

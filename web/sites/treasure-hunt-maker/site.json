@@ -1,0 +1,17 @@
+{
+  "name": "House Hunt Maker",
+  "wing": "together",
+  "order": 15,
+  "blurb": "Build indoor and garden treasure hunts from sixty kid-safe rhyming clues or write your own, play big-type clue cards with a pirate compass, or print a cut-out hunt sheet.",
+  "patch": "#c98a2c",
+  "words": ["treasure", "hunt", "clues", "rhymes", "riddles", "pirate", "compass", "indoor", "garden", "printable", "family", "together"],
+  "links": ["treasure-island", "compass-club", "off-you-go", "charades-hat"],
+  "song": "together",
+  "bunny": {
+    "name": "Riddle",
+    "fluff": "#f5e3b8",
+    "ears": "one",
+    "wears": "hat",
+    "about": "Hides tiny paper maps under teacups and always points north-ish."
+  }
+}

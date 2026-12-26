@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flea Circus</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#2b111c;--text:#fff6e5;--act:#f2bd49;--on-act:#2b111c;overflow:hidden}
+.fc-root{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(circle at 50% 20%,#4a1b2b,#210c14)}
+.fc-top{padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;z-index:4}
+.fc-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fc-pill{background:#3d1624ee;border:1.5px solid #f2bd4966;color:#fff6e5;border-radius:13px;padding:5px 11px;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;gap:5px}
+.fc-pill b{font:400 1.1rem/1 var(--puffy);color:#ffd86b}
+.fc-stage{position:relative;overflow:hidden;min-height:0}
+.fc-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.fc-hud{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:3;background:#2b101ce6;border:1.5px solid #f2bd4988;color:#fff6e5;border-radius:15px;padding:6px 14px;font-weight:700;font-size:.86rem;text-align:center;max-width:min(92vw,520px);pointer-events:none}
+.fc-controls{padding:8px 10px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;z-index:4}
+.fc-big{min-width:150px;min-height:48px;font:400 1.18rem/1 var(--puffy);background:#f2bd49;color:#2b111c;border-radius:16px}
+.fc-modal{position:absolute;inset:0;z-index:8;overflow:auto;background:#1b0810cc;padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
+.fc-sheet{max-width:940px;margin:0 auto;background:#3a1523;border:2.5px solid #f2bd49;border-radius:24px;padding:15px 16px;display:grid;gap:12px;color:#fff6e5}
+.fc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.fc-head h2{margin:0;color:#ffd86b;font-size:1.45rem}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
+.act-card{background:#4f1c2f;border:2px solid #f2bd4944;border-radius:16px;padding:10px;display:grid;gap:4px;text-align:left;cursor:pointer;color:#fff6e5}
+.act-card:hover,.act-card.active{border-color:#ffd86b;background:#61223a}
+.act-card small{font-size:.76rem;opacity:.85;line-height:1.2}
+.act-stars{color:#ffd86b;letter-spacing:2px;font-size:.96rem}
+.curtain-row{display:flex;flex-wrap:wrap;gap:7px}
+.curt-btn{border:2px solid #ffffff33;border-radius:12px;padding:7px 11px;font:700 .82rem/1 var(--plain);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.curt-btn[aria-pressed=true]{border-color:#ffd86b;box-shadow:0 0 0 2px #ffd86b66}
+@media(max-width:640px){
+  .act-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .fc-big{min-width:120px;min-height:44px;font-size:1.05rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

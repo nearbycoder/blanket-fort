@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coral Reef Diver</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #052638; --text: #ecfbff; --act: #ff8c42; --on-act: #1f0e00; }
+.reef-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.reef-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #032234d9; color: #e8fcff; border: 2px solid #72e6ff44; border-radius: 16px; padding: 8px 14px; font: 400 1.05rem/1.1 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.zone-dock { position: absolute; z-index: 6; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 22px; background: #032234de; border: 2px solid #72e6ff44; box-shadow: 0 8px 24px #0006; max-width: calc(100vw - 20px); overflow-x: auto; }
+.zone-btn { border: 0; border-radius: 14px; padding: 9px 14px; min-height: 44px; background: #ffffff18; color: #dff8ff; font: 700 .95rem/1.1 var(--plain); cursor: pointer; white-space: nowrap; transition: transform .2s, background .2s; }
+.zone-btn[aria-pressed=true] { background: #ff9c3b; color: #241100; }
+.zone-btn:hover { transform: translateY(-2px); }
+.reef-card { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(410px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow: auto; background: #fffdf8; color: #1d2350; border-radius: 26px; padding: 18px; box-shadow: 0 18px 46px #0009; --text: #1d2350; --page: #fffdf8; }
+.reef-card img { width: 100%; border-radius: 16px; border: 4px solid #e6f5f9; margin-bottom: 10px; }
+.reef-card h3 { margin: 0 0 6px; font-size: 1.45rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { background: #e3f6fb; color: #0c5d72; border-radius: 999px; padding: 3px 10px; font-size: .85rem; font-weight: 700; }
+.care-box { background: #edfbf4; border-left: 4px solid #22a06b; color: #134a34; padding: 9px 12px; border-radius: 10px; font-size: .92rem; margin: 8px 0 12px; }
+.book-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.book-tabs button { border: 0; border-radius: 12px; padding: 8px 12px; background: #e6eff4; color: #1d2350; font-weight: 700; cursor: pointer; min-height: 40px; }
+.book-tabs button[aria-pressed=true] { background: #1296a8; color: #fff; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.snap-tile { border: 3px solid #d9eaf0; border-radius: 14px; background: #f5fbfd; padding: 6px; display: grid; gap: 4px; cursor: pointer; text-align: center; color: #1d2350; }
+.snap-tile.seen { border-color: #1296a8; background: #fff; }
+.snap-tile canvas { width: 100%; border-radius: 8px; }
+.snap-tile span { font-weight: 700; font-size: .84rem; line-height: 1.15; }
+.snap-tile small { font-size: .74rem; opacity: .72; }
+@media (max-width: 560px) {
+  .pill { font-size: .9rem; padding: 6px 10px; }
+  .reef-hud .btn { min-height: 40px; padding: .35em .75em; font-size: .9rem; }
+  .zone-btn { padding: 8px 10px; font-size: .86rem; }
+  .book-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

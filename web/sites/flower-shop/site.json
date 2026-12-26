@@ -1,0 +1,18 @@
+{
+  "name": "The Flower Shop",
+  "wing": "play",
+  "order": 49,
+  "blurb": "Arrange thirty real flowers and greenery with ribbons and wraps for thirty whimsical village customers, or design bouquets to keep.",
+  "patch": "#e86f99",
+  "words": ["flower", "florist", "bouquet", "vase", "rose", "sunflower", "tulip", "lavender", "ribbon", "shop", "garden", "petals"],
+  "links": ["grow-a-garden", "terrarium-jar", "bunny-bakery", "card-post"],
+  "song": "make",
+  "makes": { "bouquet": ["Flower Bouquet", "a flower bouquet"] },
+  "bunny": {
+    "name": "Petal",
+    "fluff": "#ffd9e8",
+    "ears": "up",
+    "wears": "bow",
+    "about": "Knows the secret language of every daisy and smells faintly of lavender."
+  }
+}

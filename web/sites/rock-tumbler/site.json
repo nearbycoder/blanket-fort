@@ -1,0 +1,18 @@
+{
+  "name": "Rock & Gem Lab",
+  "wing": "wonder",
+  "order": 34,
+  "blurb": "Crack open 24 glittering geodes, polish stones in a 4-stage rock tumbler, and test Mohs hardness and streak colour.",
+  "patch": "#8b5cf6",
+  "words": ["rocks", "gems", "geodes", "minerals", "crystals", "geology", "tumbler", "amethyst", "quartz", "mohs", "hardness", "streak", "stones", "science"],
+  "links": ["volcano-lab", "fossil-museum", "dino-dig", "optics-lab"],
+  "song": "wonder",
+  "air": "gears",
+  "bunny": {
+    "name": "Quartz",
+    "fluff": "#e9d5ff",
+    "ears": "short",
+    "wears": "goggles",
+    "about": "Keeps three shiny pebbles in each pocket."
+  }
+}

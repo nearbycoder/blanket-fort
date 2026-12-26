@@ -1,0 +1,17 @@
+{
+  "name": "Space Station Lab",
+  "wing": "wonder",
+  "order": 37,
+  "blurb": "Fling floating water blobs in zero gravity, grow lettuce under purple LEDs, fix solar bolts on a spacewalk, and watch 16 sunrises a day!",
+  "patch": "#2563eb",
+  "words": ["space", "station", "iss", "orbit", "astronaut", "gravity", "zero-g", "greenhouse", "spacewalk", "eva", "cupola", "earth", "sunrises", "science"],
+  "links": ["rocket-yard", "moon-walk", "planet-parade", "night-sky", "optics-lab"],
+  "song": "space",
+  "bunny": {
+    "name": "Comet",
+    "fluff": "#dbeafe",
+    "ears": "one",
+    "wears": "star",
+    "about": "Floats upside down just to see if carrots taste different."
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pottery Wheel</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3b261d;--text:#fff7ec;--act:#f2a63b;--on-act:#2b150c;--toast:calc(100dvh - 170px);background:#3b261d;overflow:hidden}
+.studio{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1fr) 368px}
+.view{position:relative;overflow:hidden;min-width:0;background:radial-gradient(circle at 50% 44%,#6b4534,#311e16 78%)}
+.view canvas{width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize}
+.top-bar{position:absolute;top:10px;left:12px;right:12px;z-index:3;display:flex;gap:7px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.top-bar>*{pointer-events:auto}
+.top-bar .btn{min-height:42px;padding:.28em .8em;font-size:.96rem}
+.top-bar .btn.soft{background:#fff5e6ee;color:#3d1f14}
+.top-bar .btn[aria-pressed=true]{background:#ffd369;color:#2b150c}
+.match-badge{margin-left:auto;background:#26130ce0;color:#ffe6b5;padding:6px 13px;border-radius:99px;font-weight:700;font-size:.94rem;display:flex;align-items:center;gap:8px;box-shadow:0 4px 10px #0004}
+.match-badge b{color:#7ef2a6}
+.hint-pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;background:#26130cd9;color:#fff5e6;padding:6px 14px;border-radius:99px;font-size:.94rem;font-weight:700;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px #0004}
+.side{background:linear-gradient(#7d4b33,#573120);padding:12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;box-shadow:inset 7px 0 0 #a96d4b;overflow:hidden;--page:#573120;--text:#fff7ec}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs .btn{min-height:44px;padding:.25em .35em;background:#3f2014;color:#fff7ec;border-radius:13px;font-size:.95rem}
+.tabs .btn[aria-pressed=true]{background:#ffd369;color:#2b150c}
+.well{overflow-y:auto;display:grid;gap:10px;align-content:start;padding:2px;scrollbar-width:thin;scrollbar-color:#ffd36988 #0000}
+.sec{background:#3a1d1188;border-radius:15px;padding:10px;display:grid;gap:8px}
+.sec h3{margin:0;font-size:1.03rem;color:#ffd369}
+.sec p{margin:0;font-size:.9rem;line-height:1.3;color:#ffe9d2}
+.clay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.clay-btn{border:2px solid #ffffff30;border-radius:13px;background:#ffffff14;color:#fff7ec;padding:8px 9px;cursor:pointer;display:flex;align-items:center;gap:8px;font:700 .9rem/1.1 var(--plain);text-align:left;transition:transform .2s}
+.clay-btn:hover{transform:translateY(-2px)}
+.clay-btn[aria-pressed=true]{background:#ffd369;color:#2b150c;border-color:#fff}
+.clay-dot{width:28px;height:28px;border-radius:50%;flex:none;border:2px solid #fff9;box-shadow:inset -3px -3px 6px #0004}
+.opt-row{display:flex;gap:6px;flex-wrap:wrap}
+.opt-row .btn{min-height:38px;padding:.24em .68em;font-size:.9rem;background:#3f2014;color:#fff}
+.opt-row .btn[aria-pressed=true]{background:#ffd369;color:#2b150c}
+.chal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.chal-btn{border:2px solid #ffffff2a;border-radius:13px;background:#ffffff14;color:#fff7ec;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:700 .82rem/1.1 var(--plain);position:relative;transition:transform .2s}
+.chal-btn:hover{transform:translateY(-2px)}
+.chal-btn[aria-pressed=true]{background:#ffd369;color:#2b150c;border-color:#fff}
+.chal-btn canvas{width:54px;height:60px;display:block}
+.chal-done{position:absolute;top:3px;right:5px;font-size:.82rem}
+.cat-row{display:flex;gap:5px;flex-wrap:wrap}
+.cat-btn{border:0;border-radius:10px;min-height:34px;padding:4px 9px;background:#3f2014;color:#ffecd8;font:700 .86rem/1 var(--plain);cursor:pointer}
+.cat-btn[aria-pressed=true]{background:#f79c5b;color:#2b150c}
+.glaze-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.glaze-btn{border:3px solid #fff5e666;border-radius:13px;aspect-ratio:1;padding:0;cursor:pointer;overflow:hidden;position:relative;box-shadow:0 3px 0 #0004;transition:transform .2s}
+.glaze-btn:hover{transform:translateY(-2px) scale(1.05)}
+.glaze-btn[aria-pressed=true]{border-color:#ffd369;box-shadow:0 0 0 3px #ffd369,0 4px 0 #0004;transform:scale(1.06)}
+.glaze-btn canvas{width:100%;height:100%;display:block}
+.active-chip{display:flex;align-items:center;gap:9px;background:#3f2014aa;border-radius:12px;padding:6px 10px;font-weight:700;font-size:.92rem}
+.active-chip canvas{width:34px;height:34px;border-radius:9px;border:2px solid #ffd369;flex:none}
+.kiln-card{background:linear-gradient(180deg,#5b2414,#331209);border:2px solid #ff9d4788;border-radius:16px;padding:12px;display:grid;gap:9px;text-align:center}
+.kiln-temp{font:400 1.6rem/1 var(--puffy);color:#ffd369}
+.kiln-bar{height:14px;border-radius:99px;background:#1f0a05;overflow:hidden;border:2px solid #ff9d4755}
+.kiln-fill{height:100%;width:0%;background:linear-gradient(90deg,#f2782c,#ffd369,#fff3a8);transition:width .18s linear}
+.foot{display:flex;flex-wrap:wrap;gap:6px}
+.foot .btn{min-height:42px;padding:.28em .7em;font-size:.94rem;flex:1 1 auto}
+.foot .btn.soft{background:#fff5e6;color:#3d1f14}
+.foot .go{background:#e46d3d;color:#fff;font:400 1.16rem/1 var(--puffy);flex-basis:100%;min-height:48px}
+@media(max-width:860px){
+  .studio{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 44dvh}
+  .side{box-shadow:inset 0 6px 0 #a96d4b;padding:9px 9px max(8px,env(safe-area-inset-bottom));gap:7px}
+  .top-bar{top:7px;left:7px;right:7px;gap:5px}
+  .top-bar .btn{min-height:38px;padding:.2em .55em;font-size:.86rem}
+  .glaze-grid{grid-template-columns:repeat(6,1fr);gap:5px}
+  .chal-grid{grid-template-columns:repeat(4,1fr);gap:5px}
+  .chal-btn canvas{width:42px;height:46px}
+  .foot{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .foot .btn{flex:none;min-height:40px}
+  .foot .go{order:-1;flex-basis:auto;min-height:40px;font-size:1.02rem}
+  .hint-pill{font-size:.82rem;bottom:7px}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

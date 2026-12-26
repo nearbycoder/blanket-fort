@@ -1,0 +1,17 @@
+{
+  "name": "The Silly Hat",
+  "wing": "together",
+  "order": 16,
+  "blurb": "Pull over three hundred cheerful prompts from the silly hat for Act It Out Charades, Draw It Quick, or 20 Questions with a friendly bubble timer and team scoreboard.",
+  "patch": "#8e44b5",
+  "words": ["charades", "hat", "party", "drawing", "pictionary", "20 questions", "acting", "mime", "teams", "family", "prompts", "together"],
+  "links": ["sofa-olympics", "shadow-hands", "puppet-show", "treasure-hunt-maker"],
+  "song": "play",
+  "bunny": {
+    "name": "Mime",
+    "fluff": "#f0e8ff",
+    "ears": "flop",
+    "wears": "bow",
+    "about": "Never says a word, yet somehow everyone guesses 'waddling penguin' in three seconds."
+  }
+}

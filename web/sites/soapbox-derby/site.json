@@ -1,0 +1,21 @@
+{
+  "name": "Soapbox Derby",
+  "wing": "play",
+  "order": 44,
+  "blurb": "Build your own wooden soapbox cart in the garage, then steer and jump down eighteen winding village hills!",
+  "patch": "#d9622b",
+  "words": ["soapbox", "derby", "race", "racing", "cart", "car", "hill", "garage", "build", "wood", "wheels", "ramp", "jump", "village"],
+  "links": ["bathtub-racers", "doodle-sled", "pizza-delivery", "gears-and-levers"],
+  "song": "race",
+  "air": "wind",
+  "makes": {
+    "soapbox": ["Soapbox Cart", "a soapbox cart"]
+  },
+  "bunny": {
+    "name": "Axle",
+    "fluff": "#f5d3a6",
+    "ears": "flop",
+    "wears": "goggles",
+    "about": "Tightens every bolt twice and still keeps a spare wheel in one pocket."
+  }
+}

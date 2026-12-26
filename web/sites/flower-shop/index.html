@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Flower Shop</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#fff2f6;--text:#3b2230;--act:#e85d8a;--on-act:#fff;overflow:hidden}
+.fs-lab{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.fs-view{position:relative;overflow:hidden;min-width:0;background:#ffeef4}
+.fs-view canvas{width:100%;height:100%;display:block;touch-action:none}
+.fs-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.fs-top>*{pointer-events:auto}
+.fs-top .btn{min-height:40px;padding:.24em .72em;font-size:.88rem}
+.fs-top .btn.soft{background:#fffdf9ee;color:#3b2230}
+.fs-order{position:absolute;left:10px;right:10px;top:56px;z-index:4;max-width:440px;background:#fffdf9f4;border-radius:18px;padding:9px 12px;box-shadow:0 5px 0 #3b22301e;display:grid;gap:6px;color:#3b2230}
+.fs-order-row{display:flex;gap:10px;align-items:center}
+.fs-order canvas{width:48px;height:48px;border-radius:50%;background:#ffe6ef;flex:none}
+.fs-order p{margin:2px 0 0;font-size:.84rem;line-height:1.25}
+.fs-reqs{display:flex;flex-wrap:wrap;gap:5px}
+.req-pill{font-size:.76rem;font-weight:700;padding:3px 8px;border-radius:99px;background:#f7e4ec;color:#6e3149}
+.req-pill.done{background:#d4f5dd;color:#1d6b37}
+.fs-sel{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:#3b2230dd;padding:6px 9px;border-radius:16px;max-width:calc(100% - 16px)}
+.fs-sel .btn{min-height:36px;padding:.18em .6em;font-size:.84rem;background:#fff8fa;color:#3b2230}
+.fs-sel .btn.del{background:#e55365;color:#fff}
+.fs-side{background:linear-gradient(#fff7fa,#f9e5ee);padding:10px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;box-shadow:inset 5px 0 0 #f2c9da;overflow:hidden}
+.fs-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.fs-tabs .btn{min-height:38px;padding:.2em .35em;font-size:.84rem;background:#f3d6e2;color:#3b2230;border-radius:11px}
+.fs-tabs .btn[aria-pressed=true]{background:#e85d8a;color:#fff}
+.fs-well{overflow-y:auto;display:grid;gap:8px;align-content:start;padding:2px}
+.fl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fl-btn{border:2px solid #f0cad8;border-radius:13px;background:#fff;color:#3b2230;padding:5px 3px 6px;cursor:pointer;display:grid;justify-items:center;gap:3px;font:700 .78rem/1.1 var(--plain)}
+.fl-btn[aria-pressed=true]{border-color:#e85d8a;background:#fff0f5}
+.fl-btn canvas{width:54px;height:54px}
+.fl-card{background:#fff;border-radius:14px;padding:9px;display:grid;gap:7px;border:1.5px solid #f0cad8}
+.fl-card h3{margin:0;font-size:.96rem;color:#b83764}
+.wrap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.rib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sw-btn{border:2px solid #e7c2d0;border-radius:11px;background:#fff8fa;color:#3b2230;padding:7px 6px;font:700 .78rem/1.1 var(--plain);cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+.sw-btn[aria-pressed=true]{border-color:#e85d8a;background:#ffe4ee}
+.sw-dot{width:15px;height:15px;border-radius:50%;flex:none;border:1.5px solid #3b223033}
+.fs-foot{display:flex;flex-wrap:wrap;gap:6px}
+.fs-foot .btn{min-height:42px;padding:.24em .68em;font-size:.88rem;flex:1 1 auto}
+.fs-foot .btn.soft{background:#fff;color:#3b2230}
+.fs-foot .go{background:#3eb572;color:#fff;font:400 1.15rem/1 var(--puffy);flex-basis:100%;min-height:46px}
+@media(max-width:860px){
+  .fs-lab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 44dvh}
+  .fs-side{box-shadow:inset 0 5px 0 #f2c9da;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+  .fs-order{top:50px;padding:7px 10px;max-width:calc(100% - 20px)}
+  .fl-grid{grid-template-columns:repeat(4,1fr)}
+  .fl-btn canvas{width:44px;height:44px}
+  .fs-foot{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .fs-foot .btn{flex:none;min-height:40px}
+  .fs-foot .go{order:-1;flex-basis:auto;min-height:40px;font-size:1rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

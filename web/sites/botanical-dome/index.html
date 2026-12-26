@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Glasshouse</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #133829; --text: #effcf4; --act: #f0b429; --on-act: #221600; }
+.gh-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.gh-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #102e22de; color: #e9fff2; border: 2px solid #8cf0b855; border-radius: 16px; padding: 8px 14px; font: 400 1rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.pill small { display: block; font: 400 .8rem/1.2 var(--plain); color: #b7ebd0; }
+.dome-strip { position: absolute; z-index: 6; top: 66px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: #102e22d6; border: 2px solid #8cf0b844; max-width: calc(100vw - 20px); overflow-x: auto; }
+.dome-btn { border: 0; border-radius: 12px; padding: 7px 12px; min-height: 40px; background: #ffffff18; color: #e2faec; font: 700 .86rem/1.1 var(--plain); cursor: pointer; white-space: nowrap; }
+.dome-btn[aria-pressed=true] { background: #f0b429; color: #241600; }
+.tool-dock { position: absolute; z-index: 6; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px 12px; border-radius: 22px; background: #102e22e8; border: 2px solid #8cf0b855; box-shadow: 0 8px 24px #0006; max-width: calc(100vw - 18px); overflow-x: auto; }
+.tool-btn { border: 0; border-radius: 14px; padding: 9px 14px; min-height: 44px; background: #ffffff1f; color: #eefdf4; font: 700 .92rem/1.1 var(--plain); cursor: pointer; white-space: nowrap; }
+.tool-btn[aria-pressed=true] { background: #52c788; color: #092616; box-shadow: 0 0 0 2px #fff; }
+.plant-card { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow: auto; background: #fcf7ea; color: #22261c; border: 3px solid #9c8a68; border-radius: 24px; padding: 18px; box-shadow: 0 18px 46px #0009; --text: #22261c; --page: #fcf7ea; }
+.plant-card img { width: 100%; border-radius: 14px; border: 2px solid #d9cbb0; margin-bottom: 10px; }
+.plant-card h3 { margin: 0 0 2px; font-size: 1.4rem; color: #194d32; }
+.latin { font-style: italic; font-size: .92rem; opacity: .75; margin-bottom: 8px; }
+.care-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.ctag { background: #e3f4ea; color: #155233; border-radius: 999px; padding: 3px 10px; font-size: .82rem; font-weight: 700; }
+.herb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.herb-tabs button { border: 0; border-radius: 12px; padding: 7px 11px; background: #e6efe9; color: #1d2e24; font-weight: 700; cursor: pointer; min-height: 40px; font-size: .88rem; }
+.herb-tabs button[aria-pressed=true] { background: #278a5d; color: #fff; }
+.herb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.herb-tile { border: 2px dashed #c4b89d; border-radius: 14px; background: #f7f1e3; padding: 6px; display: grid; gap: 4px; cursor: pointer; text-align: center; color: #22261c; }
+.herb-tile.pressed { border-style: solid; border-color: #278a5d; background: #fffdf7; }
+.herb-tile canvas { width: 100%; border-radius: 8px; }
+.herb-tile span { font-weight: 700; font-size: .84rem; line-height: 1.15; }
+.herb-tile small { font-size: .74rem; opacity: .72; }
+@media (max-width: 560px) {
+  .pill { font-size: .88rem; padding: 6px 10px; }
+  .gh-hud .btn { min-height: 40px; padding: .35em .75em; font-size: .88rem; }
+  .dome-strip { top: 60px; }
+  .tool-btn { padding: 8px 10px; font-size: .85rem; }
+  .herb-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

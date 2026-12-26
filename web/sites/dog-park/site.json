@@ -1,0 +1,18 @@
+{
+  "name": "The Dog Park",
+  "wing": "play",
+  "order": 48,
+  "blurb": "Fling frisbees and tennis balls, run a sunny agility course, brush muddy coats and meet twenty-four quirky dogs.",
+  "patch": "#5cb85c",
+  "words": ["dog", "puppy", "park", "frisbee", "fetch", "ball", "agility", "corgi", "husky", "poodle", "biscuit", "album"],
+  "links": ["cat-cafe", "muddy-farm", "grow-a-garden", "kite-day"],
+  "song": "play",
+  "air": "wind",
+  "bunny": {
+    "name": "Biscuit",
+    "fluff": "#f4d3a1",
+    "ears": "flop",
+    "wears": "scarf",
+    "about": "Always keeps an extra crunchy bone tucked neatly behind one ear."
+  }
+}

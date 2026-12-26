@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bath Submarine Rescue</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#126e8c;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:linear-gradient(#2499bd,#0c4563)}
+.full canvas{touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#0a2c44cc;border:2px solid #ffffff30;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.controls{position:absolute;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;display:flex;gap:10px;align-items:center}
+.actbtn{min-height:62px;padding:0 18px;border-radius:99px;font:400 1.2rem/1 var(--puffy);background:#ffd23a;color:#1d2350;border:3px solid #fff;box-shadow:0 6px 0 #0004;cursor:pointer;touch-action:manipulation}
+.actbtn.sonar{background:#7af0ff}
+.actbtn:active{transform:scale(.92)}
+.tipbar{position:absolute;left:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:4;background:#0a2c44cc;color:#fff;border:2px solid #ffffff28;border-radius:14px;padding:7px 13px;font:700 .86rem/1.2 var(--plain);pointer-events:none;max-width:calc(100% - 250px)}
+.titlecard .in{width:min(860px,100%);padding:18px 20px}
+.ztabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.ztab{border:0;border-radius:15px;padding:8px 9px;background:#e8f6fb;color:#1d2350;font:700 .85rem/1.2 var(--plain);cursor:pointer;text-align:left}
+.ztab small{display:block;font-size:.75rem;opacity:.78}
+.ztab[aria-pressed=true]{background:#ffd659;color:#4a2b00}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mcard{border:2px solid #1d23501c;border-radius:16px;background:#f7fcff;padding:10px;cursor:pointer;text-align:left;color:#1d2350;display:grid;gap:2px;font-family:var(--plain);transition:transform .2s}
+.mcard:hover{transform:translateY(-3px);background:#fff5d6}
+.mcard b{font:400 1.05rem/1.15 var(--puffy)}
+.mcard small{font-size:.78rem;opacity:.8}
+.mcard .stars{color:#e69600;letter-spacing:2px;font-size:.95rem}
+@media(max-width:680px){
+  .titlecard .in{padding:14px}
+  .ztabs{grid-template-columns:repeat(2,1fr)}
+  .mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tipbar{display:none}
+  .actbtn{min-height:54px;padding:0 14px;font-size:1.05rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

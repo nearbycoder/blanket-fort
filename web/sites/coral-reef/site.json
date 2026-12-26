@@ -1,0 +1,21 @@
+{
+  "name": "Coral Reef Diver",
+  "wing": "wander",
+  "order": 22,
+  "blurb": "Snorkel sunlit coral gardens, kelp walls and twilight caves to photograph 36 real reef creatures.",
+  "patch": "#1296a8",
+  "words": ["coral", "reef", "diver", "snorkel", "ocean", "sea", "fish", "turtle", "clownfish", "manta", "seahorse", "octopus", "cave", "photo", "torch"],
+  "links": ["deep-down", "fish-tank", "river-journey"],
+  "song": "deep",
+  "air": "underwater",
+  "makes": {
+    "reefsnap": ["Reef Photo", "a reef photo"]
+  },
+  "bunny": {
+    "name": "Anemone",
+    "fluff": "#ff9e8a",
+    "ears": "flop",
+    "wears": "goggles",
+    "about": "Waves its tiny paws at every passing clownfish. Counts bubbles to fall asleep."
+  }
+}

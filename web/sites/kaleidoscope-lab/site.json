@@ -1,0 +1,18 @@
+{
+  "name": "Kaleidoscope Studio",
+  "wing": "make",
+  "order": 29,
+  "blurb": "Fill a brass kaleidoscope with thirty-six shimmering gems, sequins, sea glass and petals, tumble them with gravity across four to twelve mirrors, and snap dazzling pictures.",
+  "patch": "#7c4fd6",
+  "words": ["kaleidoscope", "mirrors", "symmetry", "gems", "sequins", "patterns", "mandala", "spin", "shake", "jewels", "sparkles", "prism"],
+  "links": ["stained-glass", "bead-shop", "rainbow-room"],
+  "song": "wonder",
+  "makes": { "kalscope": ["Kaleidoscope", "a kaleidoscope picture"] },
+  "bunny": {
+    "name": "Facet",
+    "fluff": "#d8c4ff",
+    "ears": "one",
+    "wears": "star",
+    "about": "Peeked into the brass eyepiece and spent an hour waving at all twelve of itself."
+  }
+}

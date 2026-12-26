@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dog Park</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#8ad87d;--text:#25331d;--act:#ff7f3f;--on-act:#fff;overflow:hidden}
+.dp-root{position:relative;width:100%;height:100%;overflow:hidden;background:#8bd97c}
+.dp-top{position:absolute;z-index:6;inset:8px 10px auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;pointer-events:none}
+.dp-top>*{pointer-events:auto}
+.dp-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dp-pill{background:#fffef8f2;color:#25331d;border-radius:14px;padding:6px 11px;font-weight:700;font-size:.86rem;box-shadow:0 3px 0 #25331d22;display:inline-flex;align-items:center;gap:5px}
+.dp-pill b{font:400 1.12rem/1 var(--puffy);color:#d95e26}
+.dp-banner{position:absolute;z-index:5;left:50%;top:58px;transform:translateX(-50%);background:#fffef5f2;color:#25331d;border-radius:16px;padding:7px 14px;font-weight:700;font-size:.86rem;box-shadow:0 4px 0 #25331d22;max-width:min(92vw,540px);text-align:center;pointer-events:none}
+.dp-dock{position:absolute;z-index:6;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;pointer-events:none}
+.dp-dock>*{pointer-events:auto}
+.dock-tray{background:#fffef8f6;border-radius:20px;padding:7px 10px;box-shadow:0 5px 0 #25331d24;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.dp-tool{border:2.5px solid transparent;background:#eaf7e1;color:#25331d;border-radius:13px;padding:6px 11px;font:700 .86rem/1.1 var(--plain);cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:5px}
+.dp-tool[aria-pressed=true]{border-color:#ff7f3f;background:#fff;box-shadow:0 2px 0 #25331d1f}
+.dp-modal{position:absolute;inset:0;z-index:8;overflow:auto;background:#1f33187a;padding:16px 12px calc(36px + env(safe-area-inset-bottom))}
+.dp-sheet{max-width:980px;margin:0 auto;background:#fffef6;border-radius:26px;padding:16px 18px;box-shadow:0 10px 0 #25331d33;display:grid;gap:12px;color:#25331d}
+.dp-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.dp-sheet-head h2{margin:0;font-size:1.5rem}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.dog-card{background:#f2fae8;border-radius:18px;padding:10px;display:grid;gap:4px;justify-items:center;text-align:center}
+.dog-card.unmet{opacity:.62;filter:grayscale(.55)}
+.dog-card canvas{width:104px;height:84px;border-radius:12px;background:#e4f7d5}
+.dog-card small{font-size:.77rem;line-height:1.25;opacity:.85}
+.dog-fact{background:#fff8db;border-radius:10px;padding:5px 7px;font-size:.75rem;color:#5a4318;line-height:1.25}
+@media(max-width:640px){
+  .dp-tool{padding:5px 8px;font-size:.79rem;min-height:36px}
+  .dp-banner{top:96px;font-size:.78rem;padding:5px 10px}
+  .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

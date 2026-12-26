@@ -1,0 +1,17 @@
+{
+  "name": "Moon Crater Golf",
+  "wing": "play",
+  "order": 43,
+  "blurb": "Eighteen cosmic mini-golf holes across the Moon, Mars canyons, and Saturn's ice rings. Curve putts around planet gravity wells and zip through wormholes!",
+  "patch": "#4e49c6",
+  "words": ["golf", "minigolf", "space", "moon", "mars", "saturn", "crater", "putt", "gravity", "wormhole", "asteroid", "planets", "ice"],
+  "links": ["pillow-golf", "moon-walk", "planet-parade", "marshmallow-catapult"],
+  "song": "space",
+  "bunny": {
+    "name": "Parsec",
+    "fluff": "#c8d0ff",
+    "ears": "up",
+    "wears": "star",
+    "about": "Always claims the Moon's gravity stole a hole-in-one."
+  }
+}

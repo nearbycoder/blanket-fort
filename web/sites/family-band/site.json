@@ -1,0 +1,17 @@
+{
+  "name": "Living Room Band",
+  "wing": "together",
+  "order": 17,
+  "blurb": "Jam together on one screen with four colour-coded multi-touch zones for drums, bass, cosy chords, and marimba melody locked to six harmonious musical scales.",
+  "patch": "#e05a47",
+  "words": ["band", "music", "jam", "drums", "bass", "chords", "melody", "marimba", "piano", "multi-touch", "family", "together"],
+  "links": ["floor-piano", "beat-box", "song-maker", "fort-radio"],
+  "song": null,
+  "bunny": {
+    "name": "Groove",
+    "fluff": "#ffe1c4",
+    "ears": "short",
+    "wears": "glasses",
+    "about": "Taps a wooden spoon on every cushion in the house and never misses the downbeat."
+  }
+}

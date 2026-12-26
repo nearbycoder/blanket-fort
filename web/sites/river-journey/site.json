@@ -1,0 +1,18 @@
+{
+  "name": "Follow the River",
+  "wing": "wander",
+  "order": 24,
+  "blurb": "Steer a wooden canoe from a mountain spring to the open sea, spotting 24 creatures and 12 river landforms.",
+  "patch": "#2587a8",
+  "words": ["river", "canoe", "paddle", "waterfall", "rapids", "beaver", "otter", "kingfisher", "salmon", "meander", "oxbow", "delta", "estuary", "sea", "geography"],
+  "links": ["coral-reef", "bird-hide", "mountain-rail"],
+  "song": "wander",
+  "air": "waves",
+  "bunny": {
+    "name": "Eddy",
+    "fluff": "#a8dff0",
+    "ears": "short",
+    "wears": "hat",
+    "about": "Sits right at the bow of the canoe and points out every single pebble."
+  }
+}

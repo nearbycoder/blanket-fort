@@ -1,0 +1,21 @@
+{
+  "name": "The Glasshouse",
+  "wing": "wander",
+  "order": 26,
+  "blurb": "Walk through six Victorian glass domes to water, mist, pollinate and press 36 real plants from around the world.",
+  "patch": "#278a5d",
+  "words": ["glasshouse", "botanical", "plants", "greenhouse", "dome", "orchid", "cactus", "flytrap", "baobab", "cacao", "herbarium", "press", "flowers", "jungle"],
+  "links": ["grow-a-garden", "terrarium-jar", "bug-hotel"],
+  "song": "wander",
+  "air": "rain",
+  "makes": {
+    "leafpress": ["Pressed Plant", "a pressed plant"]
+  },
+  "bunny": {
+    "name": "Fern",
+    "fluff": "#a8e6b8",
+    "ears": "flop",
+    "wears": "leaf",
+    "about": "Naps beneath the giant waterlily and insists it is just checking the roots."
+  }
+}

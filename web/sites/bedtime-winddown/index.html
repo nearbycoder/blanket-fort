@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Wind-Down</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#141836;--text:#edeafc;--act:#ffd980;--on-act:#1b1f44;background:radial-gradient(circle at 50% 0%,#262d63,#141836 68%,#0e1129)}
+.bw-wrap{width:min(1100px,100% - 24px);margin:0 auto;padding:14px 0 68px;display:grid;gap:14px}
+.bw-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bw-top h1{margin:0;color:#ffe6a8;font-size:clamp(1.65rem,4.5vw,2.5rem)}
+.bw-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.bw-tabs .btn{min-height:44px;padding:.35em .9em;font-size:.94rem;background:#232957;color:#e7e4ff}
+.bw-tabs .btn[aria-pressed=true]{background:#ffd980;color:#1a1e42}
+.grid-2{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;align-items:start}
+.night-card{background:#1c224c;border:2px solid #ffffff1c;border-radius:26px;padding:18px;box-shadow:0 12px 28px #0005;display:grid;gap:14px}
+.night-card h2,.night-card h3{margin:0;color:#ffe6a8}
+.lantern-stage{position:relative;height:300px;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#2b336b,#131736 72%);border:2px solid #ffe49c33;cursor:pointer}
+.lantern-stage canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+.breath-readout{text-align:center;display:grid;gap:6px}
+.phase-word{font-family:var(--puffy);font-size:clamp(1.45rem,4vw,2rem);color:#ffe8a3}
+.phase-dots{display:flex;justify-content:center;gap:8px}
+.p-dot{width:14px;height:14px;border-radius:50%;background:#ffffff24;transition:background .25s,transform .25s}
+.p-dot.lit{background:#ffe084;box-shadow:0 0 10px #ffe084;transform:scale(1.15)}
+.mixer-grid{display:grid;gap:10px}
+.mix-row{background:#151a3c;border:2px solid #ffffff18;border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.mix-row.on{border-color:#ffd98088;background:#232b5e}
+.mix-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mix-head strong{font-size:1.02rem;color:#fff4d4}
+.mix-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.m-step{border:0;border-radius:11px;min-height:38px;background:#272f63;color:#dfdcf8;font:700 .84rem/1 var(--plain);cursor:pointer}
+.m-step[aria-pressed=true]{background:#ffd980;color:#1a1e42}
+.story-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:14px;align-items:start}
+.story-list{display:grid;gap:8px;max-height:520px;overflow-y:auto;padding-right:4px}
+.story-item{border:2px solid #ffffff1a;border-radius:18px;background:#161b3e;color:#eeeaff;padding:11px 13px;text-align:left;cursor:pointer;display:grid;gap:4px}
+.story-item:hover{background:#232b5c}
+.story-item[aria-current=true]{border-color:#ffd980;background:#29326b}
+.story-item small{color:#c9c5f2;font-size:.82rem}
+.reader-box{background:linear-gradient(180deg,#232a5c,#181e45);border:2px solid #ffd98055;border-radius:24px;padding:20px;display:grid;gap:14px}
+.reader-step{font-family:'Young Serif',Georgia,serif;font-size:clamp(1.12rem,2.6vw,1.35rem);line-height:1.68;color:#faf6ff;margin:0;max-width:none}
+.grat-form{display:grid;gap:12px}
+.grat-line{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center}
+.grat-star{font-size:1.6rem;text-align:center;opacity:.35;transition:opacity .3s,transform .3s}
+.grat-star.lit{opacity:1;transform:scale(1.12)}
+.grat-input{background:#262e63 !important;color:#fff9ec !important;border-color:#ffd98055 !important}
+.grat-input::placeholder{color:#b7b3e6}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.soft-chip{border:0;border-radius:12px;background:#283169;color:#e7e3ff;min-height:36px;padding:4px 10px;font:700 .86rem/1.15 var(--plain);cursor:pointer}
+.soft-chip:hover{background:#37438a}
+.past-list{display:grid;gap:10px}
+.past-card{background:#161b3e;border:2px solid #ffffff1a;border-radius:18px;padding:12px 14px;display:grid;gap:6px}
+.past-card ul{margin:0;padding-left:1.3em;display:grid;gap:4px}
+@media(max-width:860px){
+  .grid-2,.story-grid{grid-template-columns:1fr}
+  .lantern-stage{height:245px}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

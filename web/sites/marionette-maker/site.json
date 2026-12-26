@@ -1,0 +1,19 @@
+{
+  "name": "Toy Robot Factory",
+  "wing": "make",
+  "order": 31,
+  "blurb": "Build custom articulated tin and cardboard toy robots from twelve heads, bodies, arms, legs and hats, paint them with eighteen finishes and twenty-four chest gauges, then dance and beep-boop on stage.",
+  "patch": "#3a86a8",
+  "words": ["robot", "toy", "factory", "tin", "cardboard", "gears", "dance", "beep", "synth", "build", "machine", "bot"],
+  "links": ["robot-butler", "gears-and-levers", "toy-box"],
+  "song": "play",
+  "air": "gears",
+  "makes": { "toybot": ["Toy Robot", "a toy robot"] },
+  "bunny": {
+    "name": "Bolt",
+    "fluff": "#b8c7d9",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Keeps three spare springs in its pocket just in case a cardboard robot wants to bounce higher."
+  }
+}

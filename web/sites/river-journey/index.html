@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow the River</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #184e63; --text: #f0fbff; --act: #f0a429; --on-act: #221400; }
+.riv-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.riv-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #103546de; color: #ebfaff; border: 2px solid #82dcf555; border-radius: 16px; padding: 8px 14px; font: 400 1rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.pill small { display: block; font: 400 .8rem/1.2 var(--plain); color: #bfe9f7; }
+.riv-dock { position: absolute; z-index: 6; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); background: #103546e6; border: 2px solid #82dcf555; border-radius: 22px; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: calc(100vw - 18px); box-shadow: 0 8px 24px #0006; }
+.riv-dock .btn { min-height: 44px; padding: .4em .9em; font-size: .92rem; }
+.geo-toast { position: absolute; z-index: 7; left: 50%; top: 76px; transform: translateX(-50%); width: min(410px, calc(100vw - 24px)); background: #fffdf6; color: #1d2350; border: 3px solid #2587a8; border-radius: 22px; padding: 14px 18px; box-shadow: 0 14px 36px #0007; --text: #1d2350; --page: #fffdf6; }
+.geo-toast h3 { margin: 0 0 4px; color: #166885; }
+.geo-toast p { margin: 0 0 10px; font-size: .95rem; }
+.badge-term { display: inline-block; background: #e0f5fc; color: #105a73; padding: 3px 10px; border-radius: 999px; font-size: .82rem; font-weight: 700; margin-bottom: 6px; }
+.log-tabs { display: flex; gap: 8px; margin: 10px 0 12px; }
+.log-tabs button { border: 0; border-radius: 12px; padding: 8px 14px; background: #e3eff4; color: #1d2350; font-weight: 700; cursor: pointer; min-height: 42px; }
+.log-tabs button[aria-pressed=true] { background: #2587a8; color: #fff; }
+.log-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.log-card { border: 2px dashed #b9d1dc; border-radius: 16px; background: #f3f9fc; padding: 10px; text-align: left; cursor: pointer; color: #1d2350; display: grid; gap: 4px; align-content: start; }
+.log-card.seen { border-style: solid; border-color: #2587a8; background: #fff; }
+.log-card strong { font-size: .9rem; line-height: 1.2; }
+.log-card small { font-size: .78rem; opacity: .78; }
+.log-card canvas { width: 100%; border-radius: 10px; margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .pill { font-size: .88rem; padding: 6px 10px; }
+  .riv-hud .btn { min-height: 40px; padding: .35em .75em; font-size: .88rem; }
+  .riv-dock .btn { min-height: 40px; padding: .35em .75em; font-size: .86rem; }
+  .log-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Five Senses Lab",
+  "wing": "wonder",
+  "order": 35,
+  "blurb": "Test 8 optical illusions with rulers, play stereo sound-finder, map skin nerves, mix flavours, and explore 24 senses trivia cards.",
+  "patch": "#e85d75",
+  "words": ["senses", "sight", "illusions", "hearing", "sound", "touch", "nerves", "smell", "taste", "flavour", "brain", "body", "science", "trivia"],
+  "links": ["body-works", "optics-lab", "echo-cave", "kitchen-chemistry"],
+  "song": "wonder",
+  "bunny": {
+    "name": "Sniffle",
+    "fluff": "#ffd6e0",
+    "ears": "flop",
+    "wears": "scarf",
+    "about": "Can smell warm cinnamon toast from two rooms away."
+  }
+}

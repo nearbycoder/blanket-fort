@@ -1,0 +1,18 @@
+{
+  "name": "Postcard Printer",
+  "wing": "make",
+  "order": 30,
+  "blurb": "Design vintage illustrated travel postcards from twenty-four places across the world and Blanket Fort, layer stickers, flip to write a note, add a collectible stamp and ink a postmark.",
+  "patch": "#d9654a",
+  "words": ["postcard", "travel", "stamp", "postmark", "mail", "letter", "stickers", "destination", "vintage", "holiday", "card", "post"],
+  "links": ["card-post", "penguin-post", "treehouse-post"],
+  "song": "make",
+  "makes": { "postcard": ["Postcard", "a postcard"] },
+  "bunny": {
+    "name": "Postmark",
+    "fluff": "#f7e3b5",
+    "ears": "short",
+    "wears": "hat",
+    "about": "Collects wavy ink postmarks from every corner of the fort, especially under the pillows."
+  }
+}

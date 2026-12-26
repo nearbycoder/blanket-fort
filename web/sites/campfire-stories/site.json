@@ -1,0 +1,18 @@
+{
+  "name": "Pass-the-Torch Stories",
+  "wing": "together",
+  "order": 14,
+  "blurb": "Gather round the crackling campfire, pass the glowing torch from player to player, draw silly plot-twist cards, and read your illustrated family storybook aloud.",
+  "patch": "#c75428",
+  "words": ["campfire", "stories", "torch", "family", "storybook", "twists", "stickers", "camping", "collaborative", "read aloud", "together"],
+  "links": ["story-nook", "story-dice", "camp-cookout", "bedtime-winddown"],
+  "song": "story",
+  "air": "fire",
+  "bunny": {
+    "name": "Spark",
+    "fluff": "#ffd4a8",
+    "ears": "up",
+    "wears": "scarf",
+    "about": "Toasts marshmallows while listening for the silliest plot twist around the fire."
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cushion Catapult</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#6b352c;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:radial-gradient(circle at 50% 18%,#9c5442,#4a221d)}
+.full canvas{cursor:grab;touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#2d1512cc;border:2px solid #ffffff30;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.traybar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:calc(100% - 20px);max-width:740px;pointer-events:none}
+.traybar>*{pointer-events:auto}
+.mtype{border:2px solid #ffffff44;border-radius:16px;background:#2d1512dd;color:#fff;padding:7px 13px;min-height:44px;font:700 .88rem/1.1 var(--plain);cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .2s}
+.mtype[aria-pressed=true]{background:#ffd23a;color:#1d2350;border-color:#fff;transform:translateY(-2px)}
+.splitbtn{border:3px solid #fff;border-radius:99px;background:#ff6b9e;color:#fff;padding:0 18px;min-height:48px;font:400 1.15rem/1 var(--puffy);cursor:pointer;box-shadow:0 5px 0 #0004}
+.callout{position:absolute;left:50%;bottom:74px;translate:-50% 0;background:#fff;color:#1d2350;border-radius:20px;padding:9px 20px;font:400 1.3rem/1.15 var(--puffy);max-width:calc(100% - 28px);text-align:center;opacity:0;scale:.65;transition:all .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none;box-shadow:0 6px 0 #0004;z-index:5}
+.callout.on{opacity:1;scale:1}
+.titlecard .in{width:min(860px,100%);padding:18px 20px}
+.atabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.atab{border:0;border-radius:15px;padding:8px 9px;background:#f7ebe8;color:#3d1d17;font:700 .85rem/1.2 var(--plain);cursor:pointer;text-align:left}
+.atab small{display:block;font-size:.75rem;opacity:.78}
+.atab[aria-pressed=true]{background:#ffd659;color:#4a2b00}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.lcard{border:2px solid #3d1d171c;border-radius:16px;background:#fffaf7;padding:10px;cursor:pointer;text-align:left;color:#3d1d17;display:grid;gap:2px;font-family:var(--plain);transition:transform .2s}
+.lcard:hover{transform:translateY(-3px);background:#fff1cc}
+.lcard b{font:400 1.05rem/1.15 var(--puffy)}
+.lcard small{font-size:.78rem;opacity:.8}
+.lcard .stars{color:#e69600;letter-spacing:2px;font-size:.95rem}
+@media(max-width:680px){
+  .titlecard .in{padding:14px}
+  .atabs{grid-template-columns:repeat(2,1fr)}
+  .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mtype{padding:6px 9px;font-size:.8rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

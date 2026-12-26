@@ -1,0 +1,17 @@
+{
+  "name": "Lens & Mirror Lab",
+  "wing": "wonder",
+  "order": 33,
+  "blurb": "Bend sunbeams with lenses, curved mirrors, prisms, and colour filters across 24 optical puzzles and a free lab.",
+  "patch": "#4e6ef2",
+  "words": ["optics", "lens", "mirror", "prism", "light", "beam", "ray", "glasses", "eye", "telescope", "periscope", "rainbow", "science", "puzzles"],
+  "links": ["rainbow-room", "bright-sparks", "human-senses", "space-station"],
+  "song": "wonder",
+  "bunny": {
+    "name": "Prism",
+    "fluff": "#d8ecff",
+    "ears": "up",
+    "wears": "glasses",
+    "about": "Splits every sunbeam into seven tiny scarves."
+  }
+}

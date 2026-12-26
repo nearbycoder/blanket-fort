@@ -1,0 +1,19 @@
+{
+  "name": "Treehouse Architect",
+  "wing": "play",
+  "order": 52,
+  "blurb": "Design multi-storey dream treehouses in a giant oak with thirty-six architectural and play pieces, twelve woodland friends and starry night lighting.",
+  "patch": "#4e8c4a",
+  "words": ["treehouse", "oak", "architect", "build", "cabin", "slide", "ladder", "hammock", "telescope", "forest", "animals", "fort"],
+  "links": ["treehouse-post", "my-den", "grow-a-garden", "lantern-parade"],
+  "song": "make",
+  "air": "crickets",
+  "makes": { "treehouse": ["Treehouse", "a treehouse"] },
+  "bunny": {
+    "name": "Canopy",
+    "fluff": "#d8f0c8",
+    "ears": "short",
+    "wears": "leaf",
+    "about": "Built a three-storey reading nook in the top branch with a pulley just for biscuits."
+  }
+}

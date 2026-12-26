@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon Crater Golf</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#181344;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:radial-gradient(circle at 50% 18%,#392d8f,#140f38)}
+body.mars{background:radial-gradient(circle at 50% 18%,#8c3728,#2f1116)}
+body.saturn{background:radial-gradient(circle at 50% 18%,#1a5f7a,#0c1d38)}
+.full canvas{cursor:grab;touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#0e0a2ecc;border:2px solid #ffffff30;border-radius:16px;padding:6px 12px;font:700 .95rem/1.2 var(--plain);display:flex;align-items:center;gap:10px;backdrop-filter:blur(4px)}
+.hud .pill b{font:400 1.25rem/1 var(--puffy);color:#ffd23a}
+.hud .actrow{display:flex;gap:8px;flex-wrap:wrap}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.95rem}
+.callout{position:absolute;left:50%;bottom:74px;translate:-50% 0;background:#fff;color:#1d2350;border-radius:22px;padding:10px 22px;font:400 1.35rem/1.15 var(--puffy);max-width:calc(100% - 28px);text-align:center;opacity:0;scale:.65;transition:all .35s cubic-bezier(.3,1.8,.5,1);pointer-events:none;box-shadow:0 6px 0 #0a083055;z-index:5}
+.callout.on{opacity:1;scale:1}
+.tipbar{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;gap:8px;align-items:center;justify-content:center;width:calc(100% - 24px);max-width:680px;pointer-events:none;z-index:4}
+.tipbar .tip{background:#0e0a2ecc;border:2px solid #ffffff26;color:#fff;border-radius:14px;padding:7px 14px;font:700 .88rem/1.25 var(--plain);text-align:center}
+.tipbar .btn{pointer-events:auto;min-height:42px;padding:.35em .9em;font-size:.92rem}
+.titlecard .in{width:min(760px,100%);padding:22px 24px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.course{border:0;border-radius:22px;padding:14px 12px;cursor:pointer;color:#1d2350;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 #0003;transition:transform .3s cubic-bezier(.3,2.4,.5,1);font-family:var(--plain);text-align:center}
+.course:hover,.course:focus-visible{transform:translateY(-5px) rotate(-1deg)}
+.course.c0{background:linear-gradient(#e4e0ff,#c4c0ff)}
+.course.c1{background:linear-gradient(#ffe0d1,#ffbaa0)}
+.course.c2{background:linear-gradient(#ccf6ff,#99e4ff)}
+.course .badge{font-size:2rem;line-height:1}
+.course b{font:400 1.2rem/1.1 var(--puffy)}
+.course small{font-size:.86rem;line-height:1.25;opacity:.88}
+.course em{font:700 .85rem var(--plain);background:#fff;border-radius:10px;padding:3px 10px;font-style:normal}
+.holegrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}
+.hcell{border:2px solid #1d235022;border-radius:12px;padding:7px 4px;background:#f4f3fb;cursor:pointer;font:700 .82rem/1.2 var(--plain);color:#1d2350;display:grid;gap:2px;justify-items:center}
+.hcell:hover{background:#ffe9a8}
+.hcell b{font:400 1.2rem/1 var(--puffy)}
+.hcell.done{background:#d7f7e6;border-color:#2fb98a}
+@media(max-width:640px){
+  .titlecard .in{padding:16px 14px}
+  .courses{grid-template-columns:1fr;gap:9px}
+  .holegrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hud .pill{padding:5px 9px;font-size:.82rem;gap:6px}
+  .hud .pill b{font-size:1.05rem}
+  .tipbar .tip{font-size:.78rem;padding:5px 10px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

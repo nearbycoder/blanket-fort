@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scooter Post</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#3b8f55;--text:#1d2350;--act:#e85a4f;--on-act:#fff;overflow:hidden;background:#3b8f55}
+body.harbour{background:#2d7f9c}
+body.evening{background:#2a2c63}
+.full canvas{touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#18213fcc;border:2px solid #ffffff30;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.bellbtn{position:absolute;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;min-height:66px;padding:0 20px;border-radius:99px;font:400 1.25rem/1 var(--puffy);background:#ffd23a;color:#1d2350;border:3px solid #fff;box-shadow:0 6px 0 #0004;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;gap:8px}
+.bellbtn:active{transform:scale(.92)}
+.banner{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;z-index:4;background:#18213fcc;color:#fff;border:2px solid #ffffff28;border-radius:14px;padding:7px 14px;font:700 .88rem/1.2 var(--plain);pointer-events:none;text-align:center;max-width:calc(100% - 170px)}
+.titlecard .in{width:min(820px,100%);padding:20px 22px}
+.dtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.dtab{border:0;border-radius:16px;padding:9px 10px;background:#eef1fa;color:#1d2350;font:700 .9rem/1.2 var(--plain);cursor:pointer;text-align:left}
+.dtab small{display:block;font-size:.78rem;opacity:.78}
+.dtab[aria-pressed=true]{background:#ffd659;color:#4a2b00}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.rcard{border:2px solid #1d23501c;border-radius:18px;background:#fafaff;padding:10px;cursor:pointer;text-align:left;color:#1d2350;display:grid;gap:3px;font-family:var(--plain);transition:transform .2s}
+.rcard:hover{transform:translateY(-3px);background:#fff5d6}
+.rcard b{font:400 1.08rem/1.15 var(--puffy)}
+.rcard small{font-size:.8rem;opacity:.8}
+.rcard .stars{color:#e69600;letter-spacing:2px;font-size:.95rem}
+@media(max-width:640px){
+  .titlecard .in{padding:14px}
+  .dtabs{grid-template-columns:1fr;gap:6px}
+  .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .banner{display:none}
+  .bellbtn{min-height:58px;padding:0 15px;font-size:1.1rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Ancient Wonders",
+  "wing": "wander",
+  "order": 25,
+  "blurb": "Slide between Then and Now across 18 world wonders, tapping magnifying clues to uncover ancient secrets.",
+  "patch": "#c8842e",
+  "words": ["ancient", "wonders", "pyramid", "babylon", "petra", "machu picchu", "angkor wat", "stonehenge", "great wall", "colosseum", "taj mahal", "acropolis", "easter island", "history", "archaeology"],
+  "links": ["time-train", "spin-the-world", "fossil-museum"],
+  "song": "story",
+  "bunny": {
+    "name": "Papyrus",
+    "fluff": "#f2dfb8",
+    "ears": "up",
+    "wears": "crown",
+    "about": "Carries a tiny magnifying glass and claims to have helped stack one pyramid brick."
+  }
+}

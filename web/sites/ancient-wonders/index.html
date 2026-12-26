@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ancient Wonders</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #f8f1e1; --text: #2a1f16; --act: #b5651d; --on-act: #fff; }
+.atlas-wrap { width: min(1040px, 100% - 24px); margin: 0 auto; padding: 14px 0 64px; }
+.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.top-bar h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); margin: 0; color: #5c310d; }
+.pill { background: #fff9ec; border: 2px solid #d4b483; border-radius: 16px; padding: 7px 14px; font-weight: 700; font-size: .95rem; color: #5c310d; }
+.viewer-card { background: #fffdf7; border: 3px solid #dec79e; border-radius: 26px; padding: 14px; box-shadow: 0 12px 32px #4a2e101c; }
+.stage-box { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 230px; max-height: 460px; border-radius: 18px; overflow: hidden; background: #1e2838; touch-action: none; user-select: none; }
+.stage-box canvas { width: 100%; height: 100%; display: block; cursor: ew-resize; }
+.era-tag { position: absolute; top: 10px; padding: 5px 12px; border-radius: 999px; font: 700 .84rem/1.1 var(--plain); pointer-events: none; box-shadow: 0 3px 8px #0004; }
+.era-tag.then { left: 10px; background: #ffd866; color: #3d2100; }
+.era-tag.now { right: 10px; background: #263a52e6; color: #f0f7ff; }
+.hotspot { position: absolute; width: 42px; height: 42px; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid #fff; background: #c8641ce6; color: #fff; font: 700 1.1rem/1 var(--plain); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px #0006; transition: transform .2s, background .2s; z-index: 4; }
+.hotspot:hover { transform: translate(-50%, -50%) scale(1.16); }
+.hotspot.found { background: #258a5ee6; }
+.slider-row { display: flex; align-items: center; gap: 10px; margin: 12px 0 6px; padding: 8px 12px; background: #f6ebd4; border-radius: 16px; }
+.slider-row input[type=range] { flex: 1; accent-color: #b5651d; }
+.slider-row span { font-weight: 700; font-size: .9rem; color: #5c310d; white-space: nowrap; }
+.wonder-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 10px; }
+.wonder-head h2 { margin: 0 0 4px; color: #4a260a; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tag { background: #f4e4c1; color: #5c310d; border-radius: 999px; padding: 4px 11px; font-size: .84rem; font-weight: 700; }
+.tag.ancient { background: #ffd866; color: #3d2100; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.compare-box { background: #faf4e6; border-radius: 14px; padding: 11px 13px; border-left: 4px solid #c8842e; font-size: .95rem; }
+.compare-box.now { background: #eef4f8; border-left-color: #3a6e8f; }
+.compare-box strong { display: block; margin-bottom: 3px; font-size: .88rem; text-transform: uppercase; letter-spacing: .04em; opacity: .8; }
+.clue-panel { background: #fff5d6; border: 2px solid #e6b84c; border-radius: 16px; padding: 12px 14px; margin: 10px 0; }
+.clue-panel h3 { margin: 0 0 4px; color: #6e3c06; font-size: 1.15rem; }
+.clue-panel p { margin: 0; font-size: .95rem; }
+.strip-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+.strip-tabs button { border: 0; border-radius: 12px; padding: 8px 14px; background: #e8dcc4; color: #3d2611; font-weight: 700; cursor: pointer; min-height: 42px; }
+.strip-tabs button[aria-pressed=true] { background: #b5651d; color: #fff; }
+.wonder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.w-tile { border: 2px solid #dec79e; border-radius: 16px; background: #fffdf7; padding: 10px; text-align: left; cursor: pointer; color: #2a1f16; display: grid; gap: 3px; transition: transform .2s, border-color .2s; }
+.w-tile:hover { transform: translateY(-2px); border-color: #b5651d; }
+.w-tile[aria-current=true] { border-color: #b5651d; background: #fff4d9; box-shadow: 0 4px 12px #b5651d33; }
+.w-tile strong { font-size: .92rem; line-height: 1.2; }
+.w-tile small { font-size: .78rem; opacity: .75; }
+@media (max-width: 640px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .stage-box { aspect-ratio: 4 / 3; }
+  .hotspot { width: 38px; height: 38px; font-size: 1rem; }
+  .wonder-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

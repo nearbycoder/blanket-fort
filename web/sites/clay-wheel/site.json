@@ -1,0 +1,18 @@
+{
+  "name": "Pottery Wheel",
+  "wing": "make",
+  "order": 27,
+  "blurb": "Spin warm clay on the wheel, sculpt vases and mugs, match twelve pottery shapes, fire them in a glowing kiln, and paint with twenty-four glazes.",
+  "patch": "#c96a42",
+  "words": ["pottery", "clay", "wheel", "kiln", "glaze", "vase", "mug", "bowl", "teapot", "sculpt", "ceramic", "terracotta"],
+  "links": ["terrarium-jar", "quilt-studio", "stained-glass"],
+  "song": "make",
+  "makes": { "pottery": ["Pottery", "a piece of pottery"] },
+  "bunny": {
+    "name": "Kiln",
+    "fluff": "#e39c73",
+    "ears": "flop",
+    "wears": "scarf",
+    "about": "Tried to sculpt a teacup and accidentally made a very cosy flowerpot for its ears."
+  }
+}

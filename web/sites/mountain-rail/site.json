@@ -1,0 +1,18 @@
+{
+  "name": "Mountain Railway",
+  "wing": "wander",
+  "order": 23,
+  "blurb": "Drive a cosy alpine cog-wheel train across viaducts, tunnels and snowy peaks to collect 18 summit stamps.",
+  "patch": "#c9493b",
+  "words": ["train", "mountain", "railway", "alps", "cog", "snow", "viaduct", "tunnel", "glacier", "whistle", "bell", "passport", "goat", "marmot"],
+  "links": ["time-train", "train-set", "river-journey"],
+  "song": "wander",
+  "air": "wind",
+  "bunny": {
+    "name": "Chug",
+    "fluff": "#e8eff5",
+    "ears": "up",
+    "wears": "scarf",
+    "about": "Stamps every ticket twice and never forgets a thermos of cocoa."
+  }
+}

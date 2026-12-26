@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mountain Railway</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #18304a; --text: #f5f9ff; --act: #d94436; --on-act: #fff; }
+.rail-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.rail-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gauge { background: #142236dc; color: #f6fbff; border: 2px solid #ffd46666; border-radius: 16px; padding: 8px 14px; font: 400 1rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.gauge small { display: block; font: 400 .82rem/1.2 var(--plain); color: #cde2f7; }
+.cab-dock { position: absolute; z-index: 6; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100vw - 18px)); background: #3b2316ea; border: 3px solid #d4a44a; border-radius: 24px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 10px 28px #0007; color: #fff6e5; }
+.throttle-box { display: flex; align-items: center; gap: 8px; flex: 1 1 210px; }
+.throttle-box input[type=range] { flex: 1; accent-color: #f3ae22; }
+.cab-label { font: 700 .88rem/1 var(--plain); white-space: nowrap; color: #ffe39e; }
+.cab-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cab-btns .btn { min-height: 44px; padding: .4em .9em; font-size: .95rem; }
+.btn.brass { background: #f0b429; color: #241500; }
+.btn.brake { background: #5a2a27; color: #ffdeda; }
+.stop-banner { position: absolute; z-index: 7; left: 50%; top: 76px; transform: translateX(-50%); background: #fff9ec; color: #241811; border: 3px solid #c9493b; border-radius: 22px; padding: 14px 18px; width: min(400px, calc(100vw - 24px)); box-shadow: 0 14px 36px #0007; text-align: center; --text: #241811; --page: #fff9ec; }
+.stop-banner h3 { margin: 0 0 4px; color: #b53226; }
+.stop-banner p { margin: 0 0 10px; font-size: .95rem; }
+.passport-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 10px; margin-top: 10px; }
+.stamp-card { border: 2px dashed #b9a487; border-radius: 16px; background: #fbf5e8; padding: 10px 8px; text-align: center; cursor: pointer; color: #2a1d14; display: grid; gap: 5px; align-content: start; }
+.stamp-card.got { border-style: solid; border-color: var(--sc, #c9493b); background: #fffdf7; }
+.stamp-ring { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; border: 3px double var(--sc, #a89984); display: grid; place-items: center; font: 400 .82rem/1.05 var(--puffy); color: var(--sc, #a89984); transform: rotate(-6deg); padding: 4px; }
+.stamp-card span { font-weight: 700; font-size: .82rem; line-height: 1.15; }
+.stamp-card small { font-size: .74rem; opacity: .75; }
+@media (max-width: 560px) {
+  .gauge { font-size: .88rem; padding: 6px 10px; }
+  .rail-hud .btn { min-height: 40px; padding: .35em .75em; font-size: .88rem; }
+  .cab-dock { padding: 8px 10px; gap: 7px; }
+  .cab-btns .btn { min-height: 40px; padding: .35em .7em; font-size: .86rem; }
+  .passport-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

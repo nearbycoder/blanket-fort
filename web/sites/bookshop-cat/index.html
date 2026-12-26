@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cosy Bookshop</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3b261b;--text:#fff7eb;--act:#e89b48;--on-act:#2b1910;overflow:hidden}
+.bk-shell{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) 400px}
+.bk-stage{position:relative;overflow:hidden;min-width:0;background:#2b1c14}
+.bk-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.bk-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.bk-top>*{pointer-events:auto}
+.bk-pill{background:#fff8ecf0;color:#3b261b;border-radius:13px;padding:5px 10px;font-weight:700;font-size:.84rem;box-shadow:0 3px 0 #1f120b33;display:inline-flex;align-items:center;gap:5px}
+.bk-pill b{font:400 1.08rem/1 var(--puffy);color:#b85822}
+.bk-tip{position:absolute;left:10px;bottom:10px;z-index:4;background:#2b1910d9;color:#ffe6bf;border-radius:12px;padding:6px 11px;font-size:.8rem;font-weight:700;pointer-events:none}
+.bk-panel{background:linear-gradient(#f8ebd6,#eed9ba);color:#3b261b;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;box-shadow:inset 5px 0 0 #d4b48a;overflow:hidden}
+.bk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.bk-tabs .btn{min-height:40px;padding:.2em .35em;font-size:.84rem;background:#dfc29b;color:#3b261b;border-radius:11px}
+.bk-tabs .btn[aria-pressed=true]{background:#8d5b3e;color:#fff8ec}
+.bk-body{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px}
+.reader-card{background:#fffaf2;border-radius:18px;padding:11px 12px;border:2px solid #dfc098;display:grid;gap:7px}
+.reader-head{display:flex;gap:10px;align-items:center}
+.reader-badge{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 1.25rem/1 var(--puffy);color:#fff;flex:none}
+.reader-quote{margin:0;font-size:.92rem;line-height:1.35;font-weight:700;color:#4a2c1a}
+.shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.book-btn{border:2px solid #d4b48a;border-radius:13px;background:#fffdf8;color:#3b261b;padding:8px 9px;text-align:left;cursor:pointer;display:grid;gap:3px;border-left:9px solid var(--spine,#8d5b3e)}
+.book-btn:hover{background:#fff5e3}
+.book-btn strong{font-size:.84rem;line-height:1.15}
+.book-btn small{font-size:.74rem;opacity:.82;line-height:1.2}
+.topic-tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:99px;background:#f0dfc6;color:#4a2c1a;width:max-content}
+.cart-stack{background:#fffaf2;border-radius:16px;padding:11px;border:2px solid #dfc098;display:grid;gap:8px;text-align:center}
+.cart-book{margin:0 auto;padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;max-width:260px;box-shadow:0 4px 0 #0003}
+.bay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.bay-btn{border:2.5px solid #3b261b33;border-radius:14px;padding:10px 8px;color:#fff;font:700 .88rem/1.15 var(--plain);cursor:pointer;min-height:48px;text-shadow:0 1px 2px #0005}
+.deco-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.deco-item{background:#fffaf2;border-radius:14px;padding:9px;border:1.5px solid #dfc098;display:grid;gap:5px}
+.deco-item.owned{background:#eef8e6;border-color:#9bd186}
+.deco-item b{font-size:.84rem}
+.deco-item small{font-size:.74rem;opacity:.82;line-height:1.2}
+@media(max-width:860px){
+  .bk-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,.9fr) minmax(0,1.1fr)}
+  .bk-panel{box-shadow:inset 0 5px 0 #d4b48a;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+  .shelf-grid,.deco-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -2,6 +2,7 @@
 import { MORE1 } from './questions-more1.js';
 import { MORE2 } from './questions-more2.js';
 import { MORE3 } from './questions-more3.js';
+import { MORE4 } from './questions-more4.js';
 const T = {
 animals: ['Animals', '#ff8a3a', `
 How many legs does a spider have?|8|6|10|4|A spider has eight legs. Insects have six, so a spider is not an insect.
@@ -270,7 +271,7 @@ What is a haiku?|A short poem|A kind of dance|A long story|A sort of hat|It come
 };
 const parseLevels = (id, text) => text.split('\n@\n').map((b) => b.trim().split('\n').map((l) => { const [q, right, a, c, d, fact] = l.split('|'); return { q, right, wrong: [a, c, d], fact, topic: id }; }));
 export const TOPICS = Object.fromEntries(Object.entries(T).map(([id, [name, colour, text]]) => {
-  const batches = [text, MORE1[id], MORE2[id], MORE3[id]].filter(Boolean).map((src) => parseLevels(id, src));
+  const batches = [text, MORE1[id], MORE2[id], MORE3[id], MORE4[id]].filter(Boolean).map((src) => parseLevels(id, src));
   const levels = [0, 1, 2].map((lv) => batches.flatMap((b) => b[lv] ?? []));
   return [id, { id, name, colour, levels }];
 }));

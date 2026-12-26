@@ -1,0 +1,17 @@
+{
+  "name": "Scooter Post",
+  "wing": "play",
+  "order": 45,
+  "blurb": "Zip through eighteen cosy village routes on your scooter! Ring your bell for wandering ducks and sleepy cats, dodge puddles, and deliver warm pies and parcels.",
+  "patch": "#e85a4f",
+  "words": ["scooter", "pizza", "delivery", "post", "bike", "bicycle", "bell", "village", "parcel", "pie", "ducks", "cats", "route"],
+  "links": ["little-town", "bunny-bakery", "card-post", "soapbox-derby"],
+  "song": "play",
+  "bunny": {
+    "name": "Pedal",
+    "fluff": "#ffd7b5",
+    "ears": "short",
+    "wears": "scarf",
+    "about": "Rings the bicycle bell twice at every corner, even when nobody is there."
+  }
+}

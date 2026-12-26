@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>House Hunt Maker</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f6ebd2;--text:#2b2116;--act:#1d5e69;--on-act:#fff;background:radial-gradient(circle at 20% 0%,#fff6e0,#f2e1bc 70%,#e6cf9f)}
+.hm-wrap{width:min(1120px,100% - 24px);margin:0 auto;padding:14px 0 68px;display:grid;gap:14px}
+.hm-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hm-top h1{margin:0;color:#6c3b14;font-size:clamp(1.7rem,4.5vw,2.55rem)}
+.hm-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.hm-tabs .btn{min-height:44px;padding:.35em .95em;font-size:.96rem;background:#e4cfa1;color:#3b2611}
+.hm-tabs .btn[aria-pressed=true]{background:#1d5e69;color:#fff}
+.hm-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:14px;align-items:start}
+.parch{background:#fffaf0;border:3px solid #c99a49;border-radius:24px;padding:16px;box-shadow:0 8px 0 #b88a3c44,0 14px 28px #5c3a1022;display:grid;gap:12px}
+.parch h2,.parch h3{margin:0;color:#6c3b14}
+.zone-bar{display:flex;flex-wrap:wrap;gap:6px}
+.z-btn{border:2px solid #d7b16a;border-radius:12px;background:#f8ecd0;color:#4a2f14;min-height:38px;padding:4px 10px;font:700 .86rem/1.15 var(--plain);cursor:pointer}
+.z-btn[aria-pressed=true]{background:#b93b32;border-color:#8c261f;color:#fff}
+.clue-bank{display:grid;gap:8px;max-height:480px;overflow-y:auto;padding-right:4px}
+.clue-row{background:#fdf6e6;border:2px solid #e3c88d;border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.clue-row.added{border-color:#1d7856;background:#eefaf3}
+.clue-spot{font-weight:700;color:#1d5e69;font-size:.98rem;display:flex;align-items:center;gap:6px}
+.clue-rhyme{margin:4px 0 0;font-size:.93rem;line-height:1.38;color:#3d2d1d;white-space:pre-line}
+.trail-list{display:grid;gap:9px}
+.trail-item{background:#fff6df;border:2px dashed #c48e3b;border-radius:18px;padding:10px 12px;display:grid;gap:6px}
+.trail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.step-num{background:#b93b32;color:#fff;font-family:var(--puffy);font-size:.95rem;padding:2px 10px;border-radius:99px}
+.mini-btns{display:flex;gap:5px;flex-wrap:wrap}
+.mini-btns button{border:0;border-radius:10px;min-height:36px;padding:4px 9px;background:#e8d3a6;color:#3b2611;font-weight:700;font-size:.86rem;cursor:pointer}
+.mini-btns button:hover{background:#d8bb7f}
+.starter-row{display:flex;flex-wrap:wrap;gap:6px}
+.deck-stage{background:linear-gradient(180deg,#184e58,#103840);color:#fff9ec;border-radius:30px;padding:22px;border:4px solid #d69d3b;box-shadow:0 12px 0 #0c2a30,0 20px 44px #0004;display:grid;gap:16px;justify-items:center;text-align:center}
+.compass-wrap{width:116px;height:116px;display:grid;place-items:center}
+.compass-needle{transform-origin:50px 50px;transition:transform 1.1s cubic-bezier(.25,1.5,.45,1)}
+.trail-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
+.t-dot{width:34px;height:34px;border-radius:50%;background:#ffffff24;border:2px solid #ffffff55;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.t-dot.done{background:#2fb98a;border-color:#9ff7d6;color:#0e3326}
+.t-dot.now{background:#ffd15c;border-color:#fff;color:#2b1b0a;transform:scale(1.15)}
+.big-card{background:linear-gradient(180deg,#fffaf0,#f7e7c2);color:#2b1f12;border:4px solid #d6942a;border-radius:26px;padding:24px 20px;width:min(680px,100%);box-shadow:0 10px 0 #8a5b18;display:grid;gap:14px;text-align:center}
+.big-card .clue-big{font-family:'Young Serif',Georgia,serif;font-size:clamp(1.3rem,3.6vw,1.95rem);line-height:1.48;margin:0;white-space:pre-line;max-width:none}
+.peek-box{background:#f2dfb6;border:2px dashed #a86c22;border-radius:14px;padding:10px 14px;font-weight:700;color:#5a330e}
+.treasure-box{background:linear-gradient(160deg,#fff7d6,#ffe08a);color:#3a2209;border:4px solid #d98d1e;border-radius:26px;padding:26px 20px;width:min(680px,100%);box-shadow:0 10px 0 #94580c;display:grid;gap:12px}
+.print-sheet{background:#fff;color:#1d1d1d;border:2px solid #c99a49;border-radius:20px;padding:22px;display:grid;gap:18px}
+.print-key{border:2px solid #333;border-radius:12px;padding:14px}
+.print-key ol{margin:8px 0 0;padding-left:1.4em;display:grid;gap:5px}
+.cut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cut-card{border:2.5px dashed #444;border-radius:14px;padding:16px;break-inside:avoid;display:grid;gap:8px;background:#fff}
+.cut-card h3{margin:0;color:#222;font-size:1.15rem}
+.cut-card p{margin:0;font-family:'Young Serif',Georgia,serif;font-size:1.12rem;line-height:1.45;white-space:pre-line}
+@media(max-width:860px){
+  .hm-grid{grid-template-columns:1fr}
+  .cut-grid{grid-template-columns:1fr}
+  .deck-stage{padding:14px}
+  .big-card{padding:18px 14px}
+}
+@media print{
+  body{background:#fff !important;padding-top:0 !important}
+  body > div[style*="position:fixed"],.no-print{display:none !important}
+  .hm-wrap{width:100%;padding:0}
+  .print-sheet{border:0;padding:0;box-shadow:none}
+  .cut-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

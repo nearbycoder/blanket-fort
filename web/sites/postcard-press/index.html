@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Postcard Printer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#382b24;--text:#fff7ec;--act:#f2ae3b;--on-act:#2b190f;--toast:calc(100dvh - 170px);background:#382b24;overflow:hidden}
+.studio{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1fr) 372px}
+.view{position:relative;overflow:hidden;min-width:0;display:grid;place-items:center;padding:58px 16px 52px;background:radial-gradient(circle at 50% 45%,#634c3f,#2c2019 80%)}
+.top-bar{position:absolute;top:10px;left:12px;right:12px;z-index:4;display:flex;gap:7px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.top-bar>*{pointer-events:auto}
+.top-bar .btn{min-height:42px;padding:.25em .78em;font-size:.94rem}
+.top-bar .btn.soft{background:#fff6e8f0;color:#382218}
+.top-bar .btn[aria-pressed=true]{background:#ffd66b;color:#2b190f}
+.card-stage{width:min(100%,640px);aspect-ratio:3/2;perspective:1200px;position:relative}
+.card-flip{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.35,1.25,.45,1)}
+.card-flip.flipped{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.card-flip{transition:none}}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 16px 38px #0007,0 2px 0 #fff5 inset;background:#fff8ea}
+.card-face.back{transform:rotateY(180deg)}
+.card-face canvas{width:100%;height:100%;display:block;touch-action:none}
+.sticker-bar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;display:flex;gap:6px;background:#241812e0;padding:6px 10px;border-radius:99px;box-shadow:0 4px 14px #0005}
+.sticker-bar .btn{min-height:36px;padding:.2em .65em;font-size:.86rem;background:#fff6e8;color:#331d14}
+.sticker-bar[hidden]{display:none}
+.hint-pill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;background:#241812d9;color:#ffeec9;padding:5px 14px;border-radius:99px;font-size:.9rem;font-weight:700;pointer-events:none;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.side{background:linear-gradient(#7d4b37,#573021);padding:12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;box-shadow:inset 7px 0 0 #b07354;overflow:hidden;--page:#573021;--text:#fff7ec}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tabs .btn{min-height:42px;padding:.2em .25em;background:#3e1f14;color:#fff7ec;border-radius:12px;font-size:.86rem}
+.tabs .btn[aria-pressed=true]{background:#ffd66b;color:#2b190f}
+.well{overflow-y:auto;display:grid;gap:10px;align-content:start;padding:2px;scrollbar-width:thin;scrollbar-color:#ffd66b88 #0000}
+.sec{background:#3a1d128c;border-radius:15px;padding:10px;display:grid;gap:8px}
+.sec h3{margin:0;font-size:1rem;color:#ffd66b}
+.sec p{margin:0;font-size:.87rem;line-height:1.3;color:#ffe9d4}
+.dest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.dest-btn{border:2px solid #ffffff2a;border-radius:13px;background:#ffffff14;color:#fff7ec;padding:5px;cursor:pointer;display:grid;gap:4px;font:700 .82rem/1.1 var(--plain);text-align:center;transition:transform .2s}
+.dest-btn:hover{transform:translateY(-2px)}
+.dest-btn[aria-pressed=true]{background:#ffd66b;color:#2b190f;border-color:#fff}
+.dest-btn canvas{width:100%;aspect-ratio:3/2;border-radius:7px;display:block}
+.stk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stk-btn{border:2px solid #ffffff28;border-radius:12px;background:#ffffff18;color:#fff7ec;padding:5px 3px;cursor:pointer;display:grid;justify-items:center;gap:3px;font:700 .74rem/1.05 var(--plain);transition:transform .2s}
+.stk-btn:hover{transform:translateY(-2px) scale(1.05)}
+.stk-btn canvas{width:40px;height:40px;display:block}
+.stamp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stamp-btn{border:2px solid #ffffff2c;border-radius:12px;background:#ffffff16;color:#fff7ec;padding:5px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:700 .76rem/1.08 var(--plain);transition:transform .2s}
+.stamp-btn:hover{transform:translateY(-2px)}
+.stamp-btn[aria-pressed=true]{background:#ffd66b;color:#2b190f;border-color:#fff}
+.stamp-btn canvas{width:54px;height:66px;display:block}
+.opt-row{display:flex;gap:6px;flex-wrap:wrap}
+.opt-row .btn{min-height:36px;padding:.22em .62em;font-size:.86rem;background:#3e1f14;color:#fff}
+.opt-row .btn[aria-pressed=true]{background:#ffd66b;color:#2b190f}
+.fld{display:grid;gap:4px;font-weight:700;font-size:.9rem;color:#ffe6c2}
+.fld input,.fld textarea{width:100%;border:2px solid #ffd66b66;border-radius:11px;padding:7px 10px;background:#fff8ec;color:#2d1a11;font:400 .96rem/1.3 var(--plain);box-sizing:border-box;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:0;border-radius:10px;padding:5px 8px;background:#3e1f14;color:#ffeede;font:700 .8rem/1.15 var(--plain);cursor:pointer}
+.chips button:hover{background:#ffd66b;color:#2b190f}
+.foot{display:flex;flex-wrap:wrap;gap:6px}
+.foot .btn{min-height:42px;padding:.28em .7em;font-size:.94rem;flex:1 1 auto}
+.foot .btn.soft{background:#fff6e8;color:#382218}
+.foot .go{background:#d94e3b;color:#fff;font:400 1.15rem/1 var(--puffy);flex-basis:100%;min-height:48px}
+@media(max-width:860px){
+  .studio{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 44dvh}
+  .view{padding:48px 10px 44px}
+  .side{box-shadow:inset 0 6px 0 #b07354;padding:9px 9px max(8px,env(safe-area-inset-bottom));gap:7px}
+  .top-bar{top:6px;left:6px;right:6px;gap:5px}
+  .top-bar .btn{min-height:36px;padding:.2em .52em;font-size:.82rem}
+  .dest-grid{grid-template-columns:repeat(3,1fr);gap:5px}
+  .stk-grid{grid-template-columns:repeat(6,1fr);gap:5px}
+  .stk-btn canvas{width:30px;height:30px}
+  .stk-btn span{display:none}
+  .stamp-grid{grid-template-columns:repeat(4,1fr);gap:5px}
+  .stamp-btn canvas{width:42px;height:52px}
+  .foot{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .foot .btn{flex:none;min-height:40px}
+  .foot .go{order:-1;flex-basis:auto;min-height:40px;font-size:1.02rem}
+  .hint-pill{font-size:.8rem;bottom:6px}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soapbox Derby</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#3b9452;--text:#1d2350;--act:#e0562b;--on-act:#fff;overflow:hidden;background:linear-gradient(#6ec6f5,#49a85d)}
+.full canvas{touch-action:none}
+.overlay{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(#53b6e8e8,#3e9b56e8);padding:14px 14px 40px}
+.shell{width:min(1040px,100%);margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{color:#fff;margin:0;text-shadow:0 4px 0 #1f5c30;font-size:clamp(1.7rem,5vw,2.6rem)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .btn{min-height:44px;padding:.35em 1em}
+.garage{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 8px 0 #184a2855;display:grid;gap:10px}
+.preview{width:100%;height:190px;border-radius:18px;background:linear-gradient(#d8f1ff 0 60%,#7ec968 60% 100%);border:3px solid #1d235018}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font:700 .8rem/1.2 var(--plain);text-align:center}
+.statrow>div{background:#f4f3fb;border-radius:12px;padding:6px}
+.bar{height:7px;background:#dfe3f2;border-radius:99px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#e0562b;border-radius:99px}
+.cat-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cat-tabs button{border:0;border-radius:14px;min-height:42px;background:#eef1fa;color:#1d2350;font:700 .88rem/1.1 var(--plain);cursor:pointer;padding:4px}
+.cat-tabs button[aria-pressed=true]{background:#e0562b;color:#fff}
+.partgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+.part{border:2px solid #1d235018;border-radius:16px;background:#f9f9fd;padding:9px 8px;cursor:pointer;font:700 .86rem/1.2 var(--plain);color:#1d2350;text-align:center;display:grid;gap:4px;align-content:center;min-height:58px;transition:transform .2s}
+.part:hover{transform:translateY(-2px);background:#fff5d6}
+.part[aria-pressed=true]{background:#ffe49c;border-color:#e0562b;box-shadow:0 3px 0 #e0562b44}
+.swatch{width:28px;height:12px;border-radius:99px;margin:0 auto;border:1px solid #0002}
+.cuptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.ctab{border:0;border-radius:18px;padding:10px;background:#ffffffdd;color:#1d2350;cursor:pointer;font:700 .95rem/1.2 var(--plain);text-align:left;box-shadow:0 4px 0 #184a2840}
+.ctab small{display:block;font-size:.8rem;opacity:.78}
+.ctab[aria-pressed=true]{background:#ffd659;color:#4a2b00}
+.hillgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hcard{border:0;border-radius:20px;background:#fff;padding:12px;cursor:pointer;text-align:left;display:grid;gap:4px;box-shadow:0 6px 0 #184a2844;color:#1d2350;font-family:var(--plain);transition:transform .25s}
+.hcard:hover{transform:translateY(-3px)}
+.hcard b{font:400 1.12rem/1.1 var(--puffy)}
+.hcard small{font-size:.82rem;opacity:.8}
+.hcard .stars{color:#e69600;font-size:1rem;letter-spacing:2px}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#18233dcc;border:2px solid #ffffff30;border-radius:15px;padding:6px 12px;font:700 .92rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.jumpbtn{position:absolute;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;min-height:60px;padding:0 18px;border-radius:99px;font:400 1.25rem/1 var(--puffy);background:#ffd23a;color:#1d2350;border:3px solid #fff;box-shadow:0 6px 0 #0004;cursor:pointer;touch-action:manipulation}
+.jumpbtn:active{transform:scale(.92)}
+.finishcard{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#101c3277;backdrop-filter:blur(3px)}
+.finishcard .in{background:#fff;border-radius:28px;padding:24px;width:min(440px,100%);text-align:center;box-shadow:0 10px 0 #0004;color:#1d2350;display:grid;gap:10px}
+@media(max-width:760px){
+  .garage{grid-template-columns:1fr}
+  .preview{height:150px}
+  .cat-tabs{grid-template-columns:repeat(2,1fr)}
+  .cuptabs{grid-template-columns:1fr}
+  .hillgrid{grid-template-columns:repeat(2,1fr)}
+  .partgrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lens &amp; Mirror Lab</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#eef2ff;--text:#1c2345;--act:#4e6ef2;--on-act:#fff}
+.ol-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ol-badge{background:#1c2345;color:#ffd84d;padding:7px 14px;border-radius:99px;font:700 .95rem/1.2 var(--plain)}
+.ol-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.ol-tab{border:0;border-radius:18px;padding:10px 8px;background:#fff;color:#1c2345;font:700 .9rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #1c23451d,inset 0 0 0 2px #1c234514;display:grid;gap:2px;text-align:center;transition:transform .2s}
+.ol-tab:hover{transform:translateY(-2px)}
+.ol-tab[aria-pressed=true]{background:#4e6ef2;color:#fff;box-shadow:0 4px 0 #263fa8}
+.ol-tab small{font:700 .75rem/1 var(--plain);opacity:.85}
+.ol-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.ol-pnum{border:0;min-width:40px;height:38px;padding:0 10px;border-radius:12px;background:#fff;color:#1c2345;font:700 .9rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #1c23451a}
+.ol-pnum.solved{background:#23a574;color:#fff}
+.ol-pnum[aria-pressed=true]{outline:3px solid #1c2345;transform:translateY(-2px)}
+.ol-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:14px;align-items:start}
+.ol-stage-card{position:relative;border-radius:24px;overflow:hidden;background:#0e1530;box-shadow:0 8px 0 #1c234529,inset 0 0 0 3px #fff}
+.ol-stage{position:relative;width:100%;aspect-ratio:640/380;min-height:240px;touch-action:none}
+.ol-stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.ol-stage canvas:active{cursor:grabbing}
+.ol-panel{background:#fff;border-radius:24px;padding:16px;box-shadow:0 7px 0 #1c234518;display:grid;gap:11px}
+.ol-panel h2{margin:0;color:#2e48b8;font-size:1.38rem}
+.ol-mission{background:#f1f5ff;border:2px solid #b8c8ff;border-radius:15px;padding:10px 12px;font-size:.95rem;line-height:1.35;color:#1c2345}
+.ol-controls{background:#f7f8fc;border-radius:15px;padding:10px 12px;display:grid;gap:8px}
+.ol-controls label{font:700 .85rem/1.2 var(--plain);color:#424c78;display:flex;justify-content:space-between}
+.ol-controls input[type=range]{width:100%;accent-color:#4e6ef2}
+.ol-tray{display:flex;flex-wrap:wrap;gap:6px}
+.ol-chip{border:0;border-radius:13px;padding:8px 11px;min-height:40px;background:#e8edff;color:#1c2345;font:700 .86rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #1c23451c}
+.ol-chip[aria-pressed=true]{background:#ffd84d;color:#1c2345}
+.ol-chip:disabled{opacity:.42;cursor:not-allowed}
+.ol-status{display:flex;flex-wrap:wrap;gap:6px}
+.ol-pill{padding:5px 10px;border-radius:99px;font:700 .82rem/1.1 var(--plain);background:#eef1fa;color:#424c78}
+.ol-pill.lit{background:#dcfce7;color:#166534}
+.ol-tip{background:#eef8ff;border-radius:18px;padding:12px 15px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1a3a5c}
+.ol-tip p{margin:0;max-width:none;font-size:.95rem}
+@media(max-width:860px){.ol-grid{grid-template-columns:1fr}.ol-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.ol-tabs{grid-template-columns:repeat(2,1fr)}.ol-panel{padding:13px}.ol-stage{min-height:220px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

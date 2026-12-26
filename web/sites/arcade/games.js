@@ -17,6 +17,8 @@ import { ROOM8 } from './extra8.js';
 import { ROOM9 } from './extra9.js';
 import { ROOM10 } from './extra10.js';
 import { ROOM11 } from './extra11.js';
+import { ROOM12 } from './extra12.js';
+import { ROOM13 } from './extra13.js';
 export { hush };
 const face = (o) => picture(bunny(o)), svg = (s) => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
 const draw = (c, kind, x, y, r, colour, a = 0) => { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = colour; shape(c, kind, r); c.restore(); };
@@ -159,7 +161,7 @@ const tickle = {
 };
 addEventListener('keydown', (e) => { if (location.hash === '#tickle' && /^[1-9]$/.test(e.key)) tickle.now?.key(e.key - 1); });
 
-// The hall has eleven rooms of six. Walking off the end of one brings you into the next.
+// The hall has thirteen rooms of six. Walking off the end of one brings you into the next.
 export const ROOMS = [
   { name: 'Kitchen', colour: '#ff9d5c', wall: [62, 20, 70], glow: [150, 52, 96], games: [snake, toast, crumbs, jelly, tennis, pillows] },
   { name: 'Moon Room', colour: '#7ab4ff', wall: [12, 10, 58], glow: [52, 44, 150], games: [pinball, visitors, band, mop, roofs, clouds] },
@@ -172,5 +174,7 @@ export const ROOMS = [
   { name: 'Carnival', colour: '#d48cff', wall: [38, 14, 68], glow: [112, 40, 156], games: ROOM9 },
   { name: 'The Attic', colour: '#ffbe6b', wall: [46, 26, 20], glow: [122, 74, 42], games: ROOM10 },
   { name: 'Starport', colour: '#6cf0e8', wall: [8, 18, 58], glow: [28, 76, 142], games: ROOM11 },
+  { name: 'Greenhouse', colour: '#88eb78', wall: [14, 48, 34], glow: [42, 128, 76], games: ROOM12 },
+  { name: 'Clocktower', colour: '#ffd466', wall: [42, 30, 56], glow: [126, 92, 54], games: ROOM13 },
 ];
 export const GAMES = ROOMS.flatMap((r) => r.games);

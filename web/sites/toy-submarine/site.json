@@ -1,0 +1,18 @@
+{
+  "name": "Bath Submarine Rescue",
+  "wing": "play",
+  "order": 46,
+  "blurb": "Pilot your bright yellow wind-up submarine past rubber ducks, rising soap-bubble currents, sponge reefs and sunken plastic castles across twenty-four rescue missions!",
+  "patch": "#f0b429",
+  "words": ["submarine", "bath", "water", "rescue", "toys", "duck", "bubbles", "claw", "castle", "underwater", "sponge", "soap"],
+  "links": ["bathtub-racers", "bubble-lab", "deep-down", "sink-or-float"],
+  "song": "deep",
+  "air": "underwater",
+  "bunny": {
+    "name": "Periscope",
+    "fluff": "#fff0a8",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Spots lost plastic pirates through three feet of bubble bath."
+  }
+}

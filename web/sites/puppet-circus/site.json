@@ -1,0 +1,17 @@
+{
+  "name": "Flea Circus",
+  "wing": "play",
+  "order": 51,
+  "blurb": "Open a miniature velvet suitcase big-top and direct tiny costumed acrobats across eighteen playful trapeze, tightrope and cannonball acts.",
+  "patch": "#c93b4b",
+  "words": ["circus", "flea", "acrobat", "trapeze", "tightrope", "juggle", "cannon", "suitcase", "velvet", "spotlight", "curtain", "ringmaster"],
+  "links": ["puppet-show", "magic-hat", "arcade", "lantern-parade"],
+  "song": "arcade",
+  "bunny": {
+    "name": "Ringmaster",
+    "fluff": "#fff1e6",
+    "ears": "up",
+    "wears": "hat",
+    "about": "Tips a tiny velvet top hat before every triple somersault."
+  }
+}

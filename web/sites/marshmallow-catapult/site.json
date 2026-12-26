@@ -1,0 +1,17 @@
+{
+  "name": "Cushion Catapult",
+  "wing": "play",
+  "order": 47,
+  "blurb": "Pull back a wooden spoon catapult to bounce marshmallows off sofa pillows, ring brass tea-bells, and plop cleanly into steaming cocoa mugs across twenty-four living-room trick shots!",
+  "patch": "#c96a4b",
+  "words": ["catapult", "marshmallow", "cocoa", "mug", "spoon", "pillow", "cushion", "physics", "trick shot", "bell", "bounce", "launch"],
+  "links": ["pillow-golf", "mini-golf-space", "mattress-olympics", "bunny-bakery"],
+  "song": "play",
+  "bunny": {
+    "name": "Sling",
+    "fluff": "#ffe6ea",
+    "ears": "flop",
+    "wears": "bow",
+    "about": "Tests every marshmallow for maximum bounciness before loading the spoon."
+  }
+}

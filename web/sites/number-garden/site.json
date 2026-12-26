@@ -1,0 +1,17 @@
+{
+  "name": "Number Patterns",
+  "wing": "wonder",
+  "order": 36,
+  "blurb": "Spin Fibonacci sunflowers, paint Sierpiński fractals in Pascal's Triangle, pop prime bubbles, and solve 30 visual math puzzles.",
+  "patch": "#1fa67a",
+  "words": ["math", "numbers", "patterns", "fibonacci", "golden", "spiral", "pascal", "fractal", "primes", "sieve", "magic", "square", "symmetry", "puzzles"],
+  "links": ["frog-sums", "pizza-pieces", "turtle-trail", "secret-codes"],
+  "song": "puzzle",
+  "bunny": {
+    "name": "Fibbo",
+    "fluff": "#c8f7dc",
+    "ears": "up",
+    "wears": "leaf",
+    "about": "Counts petals: 1, 1, 2, 3, 5, 8... and then takes a nap."
+  }
+}
