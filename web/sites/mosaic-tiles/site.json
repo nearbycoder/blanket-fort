@@ -1,0 +1,19 @@
+{
+  "name": "Mosaic Tile Studio",
+  "wing": "make",
+  "order": 33,
+  "blurb": "Craft Mediterranean ceramic mosaics from fourteen guided templates or a free grid using square, triangle, diamond and pebble tiles in twenty-four glossy colours, then sweep in grout and shine with sunlight.",
+  "patch": "#2e7d9b",
+  "colour": "#2e7d9b",
+  "words": ["mosaic", "tiles", "ceramic", "grout", "mediterranean", "roman", "pattern", "dolphin", "owl", "sunburst", "glass", "craft"],
+  "links": ["stained-glass", "clay-wheel", "quilt-studio"],
+  "song": "make",
+  "makes": { "mosaictile": ["Mosaic Artwork", "a mosaic artwork"] },
+  "bunny": {
+    "name": "Tessera",
+    "fluff": "#a8d8ea",
+    "ears": "flop",
+    "wears": "glasses",
+    "about": "Sorts shiny sea-blue ceramic squares by sparkle level before lunch every single day."
+  }
+}

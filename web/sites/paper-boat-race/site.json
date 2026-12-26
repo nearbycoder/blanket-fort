@@ -1,0 +1,22 @@
+{
+  "name": "Paper Boat Regatta",
+  "wing": "play",
+  "order": 55,
+  "blurb": "Fold and paint a custom paper boat, then race three rivals down eight winding rain-gutter and garden-stream courses! Blow gentle puffs of wind into your sail, ride current ribbons, and dodge lily pads, ducks, and twigs!",
+  "patch": "#2c9eb8",
+  "colour": "#2c9eb8",
+  "words": ["paper", "boat", "regatta", "origami", "fold", "sail", "wind", "stream", "gutter", "race", "water", "lily", "duck", "river"],
+  "links": ["bathtub-racers", "river-journey", "paper-planes", "kite-day"],
+  "song": "race",
+  "air": "waves",
+  "makes": {
+    "boatcraft": ["Paper Boat", "a paper boat"]
+  },
+  "bunny": {
+    "name": "Origami",
+    "fluff": "#fff5d6",
+    "ears": "one",
+    "wears": "hat",
+    "about": "Folds crisp paper sails out of old treasure maps and never lets them get soggy."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "The Floating Bookshop",
+  "wing": "play",
+  "order": 59,
+  "blurb": "Catch fluttering spellbooks and return them to six glowing shelves, brew soothing chamomile tea for whimsical visitors, and emboss your own enchanted book cover.",
+  "patch": "#6b4ca8",
+  "colour": "#6b4ca8",
+  "words": ["magic", "library", "bookshop", "flying", "books", "spells", "tea", "owl", "dragon", "star", "riddles", "cover"],
+  "links": ["bookshop-cat", "story-nook", "magic-hat", "potion-pot"],
+  "song": "story",
+  "makes": { "magicbook": ["Enchanted Volume", "an enchanted volume"] },
+  "bunny": {
+    "name": "Quill",
+    "fluff": "#dfd4ff",
+    "ears": "one",
+    "wears": "star",
+    "about": "Sleeps curled inside an open star atlas and floats three inches off the rug when dreaming."
+  }
+}

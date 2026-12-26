@@ -1,0 +1,21 @@
+{
+  "name": "Code Garden",
+  "wing": "wonder",
+  "order": 42,
+  "blurb": "Snap colourful picture blocks to guide Pip the garden bee-bot across 24 clever flower beds and a Free Garden! Use loops and flower sensors to water sprouts and grow blooming patterns.",
+  "patch": "#e08a1e",
+  "colour": "#e08a1e",
+  "words": ["code", "coding", "blocks", "robot", "bee", "garden", "flowers", "loop", "repeat", "puzzle", "algorithm", "programming", "water", "sprouts"],
+  "links": ["turtle-trail", "grow-a-garden", "botanical-dome", "bug-hotel"],
+  "song": "puzzle",
+  "makes": {
+    "codebloom": ["Garden Program", "a garden program"]
+  },
+  "bunny": {
+    "name": "Sprout",
+    "fluff": "#ffe6a3",
+    "ears": "short",
+    "wears": "leaf",
+    "about": "Counts steps out loud in twos and waters every daisy twice."
+  }
+}

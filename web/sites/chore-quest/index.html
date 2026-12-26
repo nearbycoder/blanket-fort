@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helper Quest Board</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#18332c;--text:#fdf8ea;--act:#f2b63d;--on-act:#1f190c;background:radial-gradient(circle at 50% 0%,#285648,#17322b 65%,#0f221d)}
+.cq-wrap{width:min(1140px,100% - 24px);margin:0 auto;padding:14px 0 72px;display:grid;gap:14px}
+.cq-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.cq-top h1{margin:0;color:#ffe494;font-size:clamp(1.7rem,4.5vw,2.55rem)}
+.map-card{background:#122923;border:4px solid #d4a654;border-radius:28px;overflow:hidden;box-shadow:0 14px 32px #0006;display:grid}
+.map-stage{position:relative;width:100%;height:330px;overflow:hidden}
+.map-stage canvas{width:100%;height:100%;display:block}
+.map-hud{padding:12px 16px;background:linear-gradient(135deg,#21443a,#18342c);border-top:2px solid #d4a65466;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.reward-banner{display:inline-flex;align-items:center;gap:8px;background:#f8e8be;color:#2e200d;border-radius:99px;padding:6px 14px;font-weight:700;font-size:.98rem;border:2px solid #d4982c}
+.lantern-meter{display:flex;align-items:center;gap:8px;font-family:var(--puffy);font-size:1.25rem;color:#ffe484}
+.cq-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.85fr);gap:14px;align-items:start}
+.parchment{background:linear-gradient(180deg,#fffaf0,#f5e8cc);color:#261d14;border:4px solid #cf9e51;border-radius:26px;padding:16px;box-shadow:0 10px 0 #7b5827,0 18px 36px #0005;display:grid;gap:12px;--page:#fffaf0;--text:#261d14}
+.parchment h2,.parchment h3{margin:0;color:#2b4736}
+.hero-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.hero-chip{border:2.5px solid #c9a261;border-radius:99px;background:#fffdf6;color:#2a1f14;padding:6px 12px;font:700 .92rem/1.1 var(--plain);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.hero-chip[aria-pressed=true]{background:#2e8b6a;color:#fff;border-color:#1c5b44;box-shadow:0 0 0 3px #2e8b6a33}
+.realm-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.realm-btn{border:2px solid #d2b27b;border-radius:12px;background:#fff8e6;color:#3d2b15;min-height:38px;padding:4px 11px;font:700 .86rem/1.15 var(--plain);cursor:pointer}
+.realm-btn[aria-pressed=true]{background:#d98b26;color:#fff;border-color:#9e5f10}
+.quest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+.quest-card{background:#fffdf8;border:2.5px solid #e0c38e;border-radius:18px;padding:11px 12px;display:grid;gap:6px;align-content:space-between;transition:transform .15s,border-color .15s}
+.quest-card:hover{transform:translateY(-2px);border-color:#2e8b6a}
+.quest-card.done-today{background:#e7f8ef;border-color:#2e8b6a}
+.quest-top{display:flex;align-items:start;justify-content:space-between;gap:8px}
+.quest-ico{font-size:1.55rem;line-height:1}
+.quest-title{font-weight:700;font-size:.98rem;line-height:1.22;color:#241c13}
+.quest-meta{font-size:.8rem;color:#6e5638;font-weight:700}
+.quest-btn{border:0;border-radius:12px;background:#2e8b6a;color:#fff;padding:7px 10px;font:700 .88rem/1.15 var(--plain);cursor:pointer;width:100%}
+.quest-btn:hover{filter:brightness(1.08)}
+.log-list{display:grid;gap:7px;max-height:320px;overflow-y:auto}
+.log-item{background:#fffdf7;border-left:5px solid var(--hc,#2e8b6a);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem}
+.reward-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.reward-opt{border:2px solid #d7b77e;border-radius:14px;background:#fffdf7;color:#2d2011;padding:9px 8px;cursor:pointer;display:grid;gap:3px;justify-items:center;text-align:center;font:700 .84rem/1.2 var(--plain)}
+.reward-opt[aria-pressed=true]{background:#ffe494;border-color:#c97b14;box-shadow:0 0 0 3px #f2b63d44}
+.celebrate-box{background:linear-gradient(135deg,#fff0b5,#ffd26a);border:3px solid #c97b14;border-radius:20px;padding:14px;text-align:center;display:grid;gap:8px;color:#331e08}
+@media(max-width:880px){
+  .cq-grid{grid-template-columns:1fr}
+  .map-stage{height:250px}
+}
+@media print{
+  body{background:#fff !important;color:#000 !important;padding-top:0 !important}
+  .cq-top,.no-print{display:none !important}
+  .parchment{box-shadow:none !important;border:2px solid #888 !important}
+  .map-card{border:2px solid #888 !important;box-shadow:none !important}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Baby Dino Nursery",
+  "wing": "play",
+  "order": 61,
+  "blurb": "Keep twelve speckled dinosaur eggs warm in cosy fern nests, tap to hatch adorable baby dinos, feed them snacks, give muddy bubble baths, play pinecone fetch and watch them grow!",
+  "patch": "#4e9e62",
+  "colour": "#4e9e62",
+  "words": ["dinosaur", "dino", "nursery", "egg", "hatch", "baby", "triceratops", "stegosaurus", "bath", "feed", "forest", "nest"],
+  "links": ["dino-dig", "raise-a-dragon", "fossil-museum", "tiny-zoo"],
+  "song": "dino",
+  "air": "crickets",
+  "makes": { "dinonest": ["Baby Dino", "a baby dino"] },
+  "bunny": {
+    "name": "Bronty",
+    "fluff": "#c8e8b8",
+    "ears": "up",
+    "wears": "leaf",
+    "about": "Knows how to hum lullabies that make even sleepy ankylosauruses wiggle their tails."
+  }
+}

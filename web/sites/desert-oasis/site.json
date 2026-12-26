@@ -1,0 +1,22 @@
+{
+  "name": "Desert Oasis",
+  "wing": "wander",
+  "order": 30,
+  "blurb": "Follow caravan trails across golden dunes, red sandstone arches, palm oases and star-lit camps to discover 16 day and night creatures and dig desert rose crystals.",
+  "patch": "#d48334",
+  "colour": "#d48334",
+  "words": ["desert", "oasis", "dunes", "caravan", "camel", "fennec fox", "jerboa", "saguaro", "date palm", "crystals", "desert rose", "arches", "night", "stars"],
+  "links": ["ancient-wonders", "quiet-safari", "spin-the-world"],
+  "song": "wander",
+  "air": "wind",
+  "makes": {
+    "oasismap": ["Oasis Map", "an oasis map"]
+  },
+  "bunny": {
+    "name": "Saffron",
+    "fluff": "#f7cfa0",
+    "ears": "up",
+    "wears": "scarf",
+    "about": "Navigates between date palms by starlight and collects sparkly gypsum desert roses."
+  }
+}

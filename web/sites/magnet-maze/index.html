@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magnet Maze Lab</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f8f3eb;--text:#22253a;--act:#d93848;--on-act:#fff}
+.mm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.mm-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mm-badge{background:#22253a;color:#ffd84d;padding:7px 14px;border-radius:99px;font:700 .9rem/1.2 var(--plain)}
+.mm-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.mm-tab{border:0;border-radius:18px;padding:10px 8px;background:#fff;color:#22253a;font:700 .88rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #22253a1c,inset 0 0 0 2px #22253a12;display:grid;gap:2px;text-align:center;transition:transform .18s}
+.mm-tab:hover{transform:translateY(-2px)}
+.mm-tab[aria-pressed=true]{background:#d93848;color:#fff;box-shadow:0 4px 0 #8f1d28}
+.mm-tab small{font:700 .74rem/1 var(--plain);opacity:.85}
+.mm-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.mm-pnum{border:0;min-width:40px;height:38px;padding:0 10px;border-radius:12px;background:#fff;color:#22253a;font:700 .9rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #22253a1a}
+.mm-pnum.solved{background:#23a574;color:#fff}
+.mm-pnum[aria-pressed=true]{outline:3px solid #22253a;transform:translateY(-2px)}
+.mm-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr);gap:14px;align-items:start}
+.mm-stage-card{position:relative;border-radius:24px;overflow:hidden;background:#2a1f16;box-shadow:0 8px 0 #22253a28,inset 0 0 0 3px #fff}
+.mm-stage{position:relative;width:100%;aspect-ratio:640/400;min-height:250px;touch-action:none}
+.mm-stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.mm-stage canvas:active{cursor:grabbing}
+.mm-panel{background:#fff;border-radius:24px;padding:16px;box-shadow:0 7px 0 #22253a18;display:grid;gap:11px}
+.mm-panel h2{margin:0;color:#b82534;font-size:1.35rem}
+.mm-mission{background:#fff5f5;border:2px solid #f7c0c5;border-radius:15px;padding:10px 12px;font-size:.94rem;line-height:1.36;color:#22253a}
+.mm-controls{background:#f7f5f0;border-radius:15px;padding:10px 12px;display:grid;gap:8px}
+.mm-controls label{font:700 .84rem/1.2 var(--plain);color:#454966;display:flex;justify-content:space-between}
+.mm-controls input[type=range]{width:100%;accent-color:#d93848}
+.mm-tray{display:flex;flex-wrap:wrap;gap:6px}
+.mm-chip{border:0;border-radius:13px;padding:8px 11px;min-height:38px;background:#f3ede3;color:#22253a;font:700 .84rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #22253a1a}
+.mm-chip[aria-pressed=true]{background:#ffd84d;color:#22253a}
+.mm-chip.on{background:#dcfce7;color:#166534}
+.mm-chip.off{background:#fee2e2;color:#991b1b}
+.mm-actions{display:flex;flex-wrap:wrap;gap:8px}
+.mm-tip{background:#eef6ff;border-radius:18px;padding:12px 15px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1a365d}
+.mm-tip p{margin:0;max-width:none;font-size:.94rem}
+@media(max-width:860px){.mm-grid{grid-template-columns:1fr}.mm-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.mm-tabs{grid-template-columns:repeat(2,1fr)}.mm-panel{padding:13px}.mm-stage{min-height:230px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

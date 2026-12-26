@@ -1,0 +1,22 @@
+{
+  "name": "Firefly Meadow",
+  "wing": "play",
+  "order": 57,
+  "blurb": "Wander a magical summer twilight meadow! Gently sweep your glowing net to catch and release twelve rare colour-coded firefly species, discover their Morse-code flash rhythms, brighten the meadow with your lantern jar, and keep your glowing jar!",
+  "patch": "#2b3b75",
+  "colour": "#2b3b75",
+  "words": ["firefly", "fireflies", "meadow", "lantern", "jar", "twilight", "net", "catch", "release", "morse", "glow", "summer", "night", "moth"],
+  "links": ["night-sky", "aurora-camp", "lantern-parade", "bug-hotel"],
+  "song": "goodnight",
+  "air": "crickets",
+  "makes": {
+    "fireflyjar": ["Firefly Lantern", "a firefly lantern"]
+  },
+  "bunny": {
+    "name": "Glimmer",
+    "fluff": "#e8f7b0",
+    "ears": "flop",
+    "wears": "star",
+    "about": "Knows every firefly blink-song by heart and hums along in the clover."
+  }
+}

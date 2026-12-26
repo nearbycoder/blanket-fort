@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Observatory</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #060e24; --text: #ebfff9; --act: #2fd69b; --on-act: #042419; }
+.obs-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.obs-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #071430dc; color: #e8fff9; border: 2px solid #59f0c844; border-radius: 16px; padding: 7px 13px; font: 400 .96rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0005; }
+.pill small { display: block; font: 400 .76rem/1.2 var(--plain); color: #9cebd6; }
+.obs-dock { position: absolute; z-index: 6; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(820px, calc(100vw - 18px)); background: #071430e6; border: 2px solid #59f0c855; border-radius: 22px; padding: 10px 14px; display: grid; gap: 8px; box-shadow: 0 10px 28px #0007; color: #e6fff8; }
+.dials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dial { display: grid; gap: 3px; }
+.dial label { display: flex; justify-content: space-between; font: 700 .78rem/1.1 var(--plain); color: #b4f5e4; }
+.dial input[type=range] { width: 100%; accent-color: #3ef0b4; }
+.station-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.station-chips { display: flex; gap: 5px; overflow-x: auto; max-width: 100%; }
+.st-chip { border: 0; border-radius: 10px; padding: 7px 10px; min-height: 36px; background: #ffffff18; color: #dcfaf2; font: 700 .8rem/1 var(--plain); cursor: pointer; white-space: nowrap; }
+.st-chip[aria-pressed=true] { background: #3ef0b4; color: #042419; }
+.action-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+.action-btns .btn { min-height: 38px; padding: .35em .85em; font-size: .88rem; }
+.btn.flare { background: #9b6cf2; color: #fff; }
+.photo-card { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow: auto; background: #0b1936; color: #e8fff9; border: 2px solid #59f0c866; border-radius: 24px; padding: 18px; box-shadow: 0 18px 46px #000b; --text: #e8fff9; --page: #0b1936; }
+.photo-card img { width: 100%; border-radius: 14px; border: 3px solid #59f0c855; margin-bottom: 10px; }
+.photo-card h3 { margin: 0 0 6px; font-size: 1.35rem; color: #7af7cc; }
+.sci-grid { display: grid; gap: 10px; margin-top: 8px; }
+.sci-item { background: #f2f9fc; color: #162640; border-left: 5px solid var(--sc, #27827d); border-radius: 12px; padding: 10px 13px; }
+.sci-item h4 { margin: 0 0 4px; font-size: 1rem; color: #102845; }
+.sci-item p { margin: 0; font-size: .9rem; }
+@media (max-width: 640px) {
+  .dials { grid-template-columns: 1fr; gap: 6px; }
+  .pill { font-size: .84rem; padding: 6px 10px; }
+  .obs-hud .btn { min-height: 38px; padding: .3em .7em; font-size: .84rem; }
+  .obs-dock { padding: 8px 10px; gap: 6px; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

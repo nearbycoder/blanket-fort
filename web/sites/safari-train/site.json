@@ -1,0 +1,22 @@
+{
+  "name": "Savanna Express",
+  "wing": "wander",
+  "order": 29,
+  "blurb": "Ride a panoramic brass-and-steam wildlife train across six African savanna zones, blow the whistle, zoom binoculars and spot 18 animals.",
+  "patch": "#c97b2b",
+  "colour": "#c97b2b",
+  "words": ["safari", "train", "savanna", "baobab", "acacia", "lion", "elephant", "giraffe", "zebra", "rhino", "cheetah", "binoculars", "whistle", "postcard"],
+  "links": ["quiet-safari", "mountain-rail", "river-journey"],
+  "song": "wander",
+  "air": "crickets",
+  "makes": {
+    "safarisnap": ["Safari Postcard", "a safari postcard"]
+  },
+  "bunny": {
+    "name": "Acacia",
+    "fluff": "#f4d39e",
+    "ears": "one",
+    "wears": "hat",
+    "about": "Keeps a tiny brass pair of binoculars around its neck and waves at every passing giraffe."
+  }
+}

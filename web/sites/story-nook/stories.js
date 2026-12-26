@@ -1,10 +1,12 @@
 import { MORE_SHORT } from './stories-more.js';
 import { MORE_SHORT_2 } from './stories-more2.js';
 import { MORE_SHORT_3 } from './stories-more3.js';
+import { MORE_SHORT_4 } from './stories-more4.js';
 import { MORE_PATHS_1 } from './paths-more.js';
 import { MORE_PATHS_2 } from './paths-more2.js';
 import { MORE_PATHS_3 } from './paths-more3.js';
 import { MORE_PATHS_4 } from './paths-more4.js';
+import { MORE_PATHS_5 } from './paths-more5.js';
 // Original stories written for Blanket Fort. In a path story, each choice is [what you do, where it goes].
 export const SHORT = [
   { id: 'moon-button', title: 'The Moon Lost a Button', paras: ['One night the Moon looked down at its big round coat and saw that a button was missing.', '"Oh dear," said the Moon. "It must have fallen off over the hills."', 'Down below, a hedgehog called Bramble was looking for supper when something silver rolled out of the grass and stopped at her feet. It was as big as a dinner plate, and it glowed.', 'Bramble showed it to the owl. "It is a coin," said the owl, "for something very expensive."', 'She showed it to the frogs. "It is a boat," said the frogs, and six of them sat in it.', 'She showed it to the old badger, who put on his glasses and turned it over. On the back were four small holes and a bit of white thread.', '"This is a button," said the badger. "Somebody will be cold."', 'So Bramble pushed the button all the way up the highest hill. It took her most of the night. At the top she held it over her head and shouted, "Is this yours?"', 'The Moon bent down so low that the trees turned white. "It is," said the Moon. "How can I ever thank you?"', 'Bramble thought about it. "It is dark on the path home," she said.', 'And that is why, if you ever walk home at night, the Moon comes with you. It goes the same way you go, and it stops when you stop. It is just making sure.'] },
@@ -24,6 +26,7 @@ export const SHORT = [
   ...MORE_SHORT,
   ...MORE_SHORT_2,
   ...MORE_SHORT_3,
+  ...MORE_SHORT_4,
 ];
 export const PATHS = [{
   id: 'lighthouse', title: 'The Lighthouse at the End of the Garden', start: 'garden', pages: {
@@ -134,4 +137,4 @@ export const PATHS = [{
     sandwich: ["You break it in two. The bear eats its half in very small bites, to make it last. By the time you get to the palace, there are nine of you: the bear, the owl, a hare, some geese. Nobody makes any soup that night. Everybody has brought a bit of something, and they put it all in the middle of the big cold table. After a while, somebody notices that it is not a cold table any more.", []],
     read: ["\"Dear Cook,\" you read. \"You will have a cold by Tuesday. You always do. Here is the soup that I used to make you. Love, Mum.\" The cook blows his nose for a long time. Then he gets up and lights the stove. The Queen peels the carrots. She has never peeled one before, and she is terrible at it, and she will not let anybody help.", []],
     cook: ["You make the only soup you know, which is the one with letters in it. The Snow Queen looks into her bowl. She moves the letters about with her spoon for a long time. Then she turns the bowl round so that you can see. STAY FOR PUDDING, it says. So you do.", []],
-  } }, ...MORE_PATHS_1, ...MORE_PATHS_2, ...MORE_PATHS_3, ...MORE_PATHS_4];
+  } }, ...MORE_PATHS_1, ...MORE_PATHS_2, ...MORE_PATHS_3, ...MORE_PATHS_4, ...MORE_PATHS_5];

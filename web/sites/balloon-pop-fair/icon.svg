@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#e04868"/>
+  <path d="M0 14 Q8 22 16 14 Q24 22 32 14 Q40 22 48 14 Q56 22 64 14 L64 0 L0 0 Z" fill="#fff7e6"/>
+  <path d="M0 0 L16 0 L16 14 Q8 22 0 14 Z M32 0 L48 0 L48 14 Q40 22 32 14 Z" fill="#dc3f38"/>
+  <g>
+    <path d="M21 44 Q19 52 23 58" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="21" cy="34" rx="10" ry="12" fill="#3f9fdc" stroke="#1d2350" stroke-width="2.2"/>
+    <ellipse cx="17.5" cy="29" rx="2.5" ry="4" fill="#ffffff99" transform="rotate(-18 17.5 29)"/>
+  </g>
+  <g>
+    <path d="M43 42 Q45 50 41 58" fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="43" cy="31" rx="11" ry="13" fill="#ffd23a" stroke="#7a4c00" stroke-width="2.2"/>
+    <ellipse cx="39" cy="26" rx="2.6" ry="4.4" fill="#ffffffbb" transform="rotate(-18 39 26)"/>
+  </g>
+  <g transform="translate(34 45) rotate(-32)">
+    <line x1="-14" y1="0" x2="10" y2="0" stroke="#1d2350" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="10,-4 18,0 10,4" fill="#fff"/>
+    <polygon points="-14,0 -21,-6 -16,0 -21,6" fill="#2fb98a"/>
+  </g>
+</svg>

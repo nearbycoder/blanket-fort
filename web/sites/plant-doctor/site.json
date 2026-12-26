@@ -1,0 +1,22 @@
+{
+  "name": "The Plant Doctor",
+  "wing": "wonder",
+  "order": 39,
+  "blurb": "Run a cosy botanical clinic for 18 quirky potted plants! Diagnose thirsty leaves, pale stems, soggy soil, rootbound pots, and cheeky aphids, then nurse every plant back to bloom.",
+  "patch": "#2f9e5b",
+  "colour": "#2f9e5b",
+  "words": ["plant", "doctor", "botany", "flowers", "cactus", "fern", "orchid", "bonsai", "flytrap", "garden", "water", "sunlight", "ladybugs", "clinic", "science"],
+  "links": ["botanical-dome", "grow-a-garden", "bug-hotel", "terrarium-jar"],
+  "song": "wonder",
+  "air": "crickets",
+  "makes": {
+    "plantbadge": ["Plant Certificate", "a plant doctor certificate"]
+  },
+  "bunny": {
+    "name": "Clover",
+    "fluff": "#c8f2c2",
+    "ears": "flop",
+    "wears": "glasses",
+    "about": "Listens to every flowerpot with a tiny wooden stethoscope."
+  }
+}

@@ -28,5 +28,11 @@
   {"id":"cat-cafe-detectives","title":"The Cat Café Detective Club","author":"Beatrice Whisker","chapters":8},
   {"id":"cardboard-rocket","title":"Voyage of the Cardboard Rocket","author":"Leo Tape","chapters":8},
   {"id":"stained-glass-dragon","title":"The Stained Glass Dragon","author":"Clara Prism","chapters":8},
-  {"id":"mountain-railway-tales","title":"Tales of the Mountain Railway","author":"Gideon Track","chapters":8}
+  {"id":"mountain-railway-tales","title":"Tales of the Mountain Railway","author":"Gideon Track","chapters":8},
+  {"id":"glacier-express-owls","title":"The Owls of the Glacier Express","author":"Soren Frost","chapters":8},
+  {"id":"tide-pool-kingdom","title":"The Secret of the Tide Pool Kingdom","author":"Coralie Wave","chapters":8},
+  {"id":"bakery-on-wheels","title":"The Little Bakery on Wheels","author":"Pippa Crumb","chapters":8},
+  {"id":"lantern-lighthouse","title":"Keeper of the Lantern Lighthouse","author":"Callum Beacon","chapters":8},
+  {"id":"origami-aviators","title":"The Origami Aviators","author":"Hana Crease","chapters":8},
+  {"id":"midnight-observatory","title":"Notes from the Midnight Observatory","author":"Nadia Starling","chapters":8}
 ]

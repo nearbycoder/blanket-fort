@@ -1,0 +1,21 @@
+{
+  "name": "Fairground Balloon Pop",
+  "wing": "play",
+  "order": 54,
+  "blurb": "Step up to the village fairground booth! Stretch your dart sling through breezy wind gusts across fifteen waves of spinning balloons, golden prizes, and bobbing rubber ducks to fill your plushie prize shelf!",
+  "patch": "#e04868",
+  "colour": "#e04868",
+  "words": ["balloon", "pop", "fair", "fairground", "carnival", "dart", "sling", "target", "duck", "plushie", "prize", "tickets", "combo", "wind"],
+  "links": ["marshmallow-catapult", "balloon-ride", "mini-golf-space", "soapbox-derby"],
+  "song": "play",
+  "makes": {
+    "fairticket": ["Fair Prize", "a fair prize"]
+  },
+  "bunny": {
+    "name": "Popper",
+    "fluff": "#ffe0ec",
+    "ears": "up",
+    "wears": "bow",
+    "about": "Can juggle three rubber ducks while eyeing the top-shelf patchwork bear."
+  }
+}

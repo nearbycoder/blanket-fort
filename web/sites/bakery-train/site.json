@@ -1,0 +1,19 @@
+{
+  "name": "The Bakery Express",
+  "wing": "play",
+  "order": 60,
+  "blurb": "Roll through eight charming village stations in a steam-powered bakery train! Mix, shape and bake fourteen warm treats, pull the brass whistle, and serve waiting commuters.",
+  "patch": "#d96c3b",
+  "colour": "#d96c3b",
+  "words": ["bakery", "train", "pastry", "bread", "cinnamon", "pretzel", "croissant", "station", "whistle", "oven", "dough", "village"],
+  "links": ["bunny-bakery", "train-set", "mountain-rail", "morning-crumb"],
+  "song": "play",
+  "makes": { "trainloaf": ["Train Treat", "a train treat"] },
+  "bunny": {
+    "name": "Brioche",
+    "fluff": "#f7dfb6",
+    "ears": "flop",
+    "wears": "hat",
+    "about": "Dusts her whiskers with cinnamon sugar every morning before the 7:15 whistle blows."
+  }
+}

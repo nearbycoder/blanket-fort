@@ -1,0 +1,22 @@
+{
+  "name": "Snowy Ski Jump",
+  "wing": "play",
+  "order": 56,
+  "blurb": "Tuck down six grand snowy ski ramps from Bunny Slope to Olympic Cloud Ramp! Time your take-off at the lip, ride shimmering updrafts, pull mid-air trick flips, stick a telemark landing, and impress three bunny judges!",
+  "patch": "#4b7be5",
+  "colour": "#4b7be5",
+  "words": ["ski", "jump", "snow", "winter", "ramp", "flip", "trick", "telemark", "updraft", "bunny", "judges", "trophy", "olympic", "slope"],
+  "links": ["doodle-sled", "snowball-fort", "kite-day", "soapbox-derby"],
+  "song": "race",
+  "air": "wind",
+  "makes": {
+    "skijump": ["Ski Trophy", "a ski trophy"]
+  },
+  "bunny": {
+    "name": "Flurry",
+    "fluff": "#eef6ff",
+    "ears": "up",
+    "wears": "scarf",
+    "about": "Holds up a sparkling 20.0 scorecard every time someone sticks a crisp telemark landing."
+  }
+}

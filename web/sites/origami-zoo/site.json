@@ -1,0 +1,19 @@
+{
+  "name": "Origami Zoo Studio",
+  "wing": "make",
+  "order": 32,
+  "blurb": "Fold fourteen origami animals step by step from eighteen patterned washi papers, add cheerful eyes and tiny accessories, and pose them in a layered paper diorama.",
+  "patch": "#e06d53",
+  "colour": "#e06d53",
+  "words": ["origami", "paper", "fold", "crane", "frog", "fox", "whale", "butterfly", "dinosaur", "washi", "zoo", "diorama", "craft"],
+  "links": ["paper-folds", "terrarium-jar", "stained-glass"],
+  "song": "make",
+  "makes": { "origamipet": ["Origami Animal", "an origami animal"] },
+  "bunny": {
+    "name": "Washi",
+    "fluff": "#f7c7b5",
+    "ears": "up",
+    "wears": "bow",
+    "about": "Folded itself a tiny paper hat, then a paper boat, then an entire paper pond to float it in."
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Lullaby Mixer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#11142e;--text:#eef1ff;--act:#8f9eff;--on-act:#121536;background:radial-gradient(circle at 50% 0%,#232b62,#121636 62%,#090b1d)}
+.sl-wrap{width:min(1120px,100% - 24px);margin:0 auto;padding:14px 0 72px;display:grid;gap:14px}
+.sl-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sl-top h1{margin:0;color:#ffe6a3;font-size:clamp(1.65rem,4.4vw,2.45rem)}
+.projector{position:relative;border-radius:28px;overflow:hidden;border:3px solid #ffffff22;background:#0a0d22;box-shadow:0 16px 40px #0008;display:grid}
+.projector.expanded{position:fixed;inset:var(--bar) 0 0;border-radius:0;border:0;z-index:40}
+.sky-stage{position:relative;width:100%;height:340px;cursor:pointer;overflow:hidden}
+.projector.expanded .sky-stage{height:calc(100dvh - var(--bar) - 64px)}
+.sky-stage canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+.sky-overlay{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;pointer-events:none}
+.sky-pill{background:#121638cc;border:2px solid #ffe6a355;color:#ffeeb8;border-radius:99px;padding:6px 13px;font-weight:700;font-size:.88rem;pointer-events:auto}
+.sky-bar{padding:11px 14px;background:#151a40;border-top:2px solid #ffffff16;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.scene-row{display:flex;flex-wrap:wrap;gap:7px}
+.scene-btn{border:2px solid #ffffff26;border-radius:14px;background:#1e2452;color:#e6ebff;min-height:40px;padding:5px 11px;font:700 .86rem/1.15 var(--plain);cursor:pointer}
+.scene-btn[aria-pressed=true]{background:#ffe08a;color:#181a3d;border-color:#fff}
+.mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.panel{background:#181e47;border:3px solid #ffffff1a;border-radius:26px;padding:16px;box-shadow:0 12px 28px #0006;display:grid;gap:12px}
+.panel h2,.panel h3{margin:0;color:#ffe6a3}
+.slider-list{display:grid;gap:10px}
+.fader{background:#111536;border:2px solid #ffffff14;border-radius:16px;padding:10px 12px;display:grid;gap:6px}
+.fader.active{border-color:#8f9eff77;background:#1a2152}
+.fader-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:.94rem}
+.fader input[type=range]{width:100%;margin:0;accent-color:#ffe08a;cursor:pointer}
+.preset-row{display:flex;flex-wrap:wrap;gap:7px}
+.preset-btn{border:2px solid #ffffff26;border-radius:14px;background:#222a60;color:#eef1ff;min-height:40px;padding:6px 12px;font:700 .88rem/1.15 var(--plain);cursor:pointer}
+.preset-btn:hover{background:#2d377a}
+.timer-box{background:linear-gradient(135deg,#1d2457,#26205a);border:2px solid #ffe08a44;border-radius:20px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.timer-read{font-family:var(--puffy);font-size:1.45rem;color:#ffe6a3}
+.play-hero{background:linear-gradient(135deg,#ffe08a,#ffbe55) !important;color:#1a1638 !important;font-size:1.12rem;min-height:52px;padding:.45em 1.35em}
+@media(max-width:860px){
+  .mix-grid{grid-template-columns:1fr}
+  .sky-stage{height:260px}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

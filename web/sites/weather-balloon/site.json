@@ -1,0 +1,22 @@
+{
+  "name": "Sky Balloon Lab",
+  "wing": "wonder",
+  "order": 40,
+  "blurb": "Launch a high-altitude weather balloon from the meadow to 120 km through all 5 layers of Earth's atmosphere, collect 16 sky readings, and parachute safely home.",
+  "patch": "#2575d6",
+  "colour": "#2575d6",
+  "words": ["weather", "balloon", "atmosphere", "sky", "troposphere", "stratosphere", "mesosphere", "thermosphere", "exosphere", "ozone", "aurora", "meteors", "parachute", "science"],
+  "links": ["weather-machine", "cloud-spotter", "balloon-ride", "space-station"],
+  "song": "space",
+  "air": "wind",
+  "makes": {
+    "balloonlog": ["Flight Log", "a weather balloon flight log"]
+  },
+  "bunny": {
+    "name": "Strato",
+    "fluff": "#cfe8ff",
+    "ears": "one",
+    "wears": "goggles",
+    "about": "Packed three scarves because it gets chilly at ten kilometres up."
+  }
+}

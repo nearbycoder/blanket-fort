@@ -1,0 +1,20 @@
+{
+  "name": "Lighthouse Keeper",
+  "wing": "play",
+  "order": 62,
+  "blurb": "Take the cosy coastal watch across twelve twilight and foggy shifts! Polish the Fresnel lens, wind the clockwork lamp, ring the fog bell, steer the beam to guide ships past rocky reefs, and brew cocoa.",
+  "patch": "#306896",
+  "colour": "#306896",
+  "words": ["lighthouse", "keeper", "beacon", "ships", "ocean", "fog", "bell", "fresnel", "harbour", "cocoa", "coast", "reef"],
+  "links": ["lighthouse-watch", "deep-down", "wobbly-waves", "cloud-spotter"],
+  "song": "wander",
+  "air": "waves",
+  "makes": { "beaconlog": ["Keeper Log", "a keeper log"] },
+  "bunny": {
+    "name": "Lantern",
+    "fluff": "#f9ebc4",
+    "ears": "flop",
+    "wears": "scarf",
+    "about": "Carries a tiny tin mug of cocoa up all eighty spiral stairs without spilling a drop."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Snowglobe Maker",
+  "wing": "make",
+  "order": 36,
+  "blurb": "Build a magical glass snowglobe with carved bases, twenty-eight cosy miniatures, dreamy skies, swirling snow or fireflies, and a gentle music box — then give it a shake!",
+  "patch": "#3d85c6",
+  "colour": "#3d85c6",
+  "words": ["snowglobe", "snow", "winter", "glass", "shake", "miniature", "cabin", "castle", "craft", "globe", "sparkle", "magic"],
+  "links": ["terrarium-jar", "clay-wheel", "stained-glass", "music-box-shop"],
+  "song": "make",
+  "makes": { "snowglobe": ["Snowglobe", "a snowglobe"] },
+  "bunny": {
+    "name": "Flurry",
+    "fluff": "#d8ecff",
+    "ears": "flop",
+    "wears": "scarf",
+    "about": "Shook the snowglobe so enthusiastically that its own scarf is permanently dusted with glitter."
+  }
+}

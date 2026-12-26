@@ -1,0 +1,21 @@
+{
+  "name": "Magnet Maze Lab",
+  "wing": "wonder",
+  "order": 38,
+  "blurb": "Guide a gleaming steel marble through 24 magnetic-field puzzles and a free lab using bar magnets, repulsors, electromagnets, and iron shields.",
+  "patch": "#d93848",
+  "colour": "#d93848",
+  "words": ["magnet", "magnetic", "field", "compass", "iron", "steel", "marble", "maze", "electromagnet", "north", "south", "poles", "puzzle", "science"],
+  "links": ["magnet-mess", "optics-lab", "marble-run", "bright-sparks"],
+  "song": "puzzle",
+  "makes": {
+    "magnetpath": ["Magnet Maze", "a magnet maze"]
+  },
+  "bunny": {
+    "name": "Gauss",
+    "fluff": "#ffd0d6",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Collects paperclips on its whiskers without meaning to."
+  }
+}

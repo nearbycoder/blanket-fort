@@ -1,0 +1,19 @@
+{
+  "name": "Sunday Funnies Press",
+  "wing": "make",
+  "order": 34,
+  "blurb": "Publish multi-panel vintage newspaper comic strips in 3-, 4-, or 6-panel halftone layouts with twenty-four expressive characters, eighteen backdrops, speech bubbles, and POW! sound-effect stamps.",
+  "patch": "#d94e4e",
+  "colour": "#d94e4e",
+  "words": ["comic", "strip", "newspaper", "sunday", "funnies", "cartoon", "speech", "bubble", "pow", "halftone", "story", "panel"],
+  "links": ["comic-maker", "postcard-press", "stained-glass"],
+  "song": "make",
+  "makes": { "comicstrip": ["Sunday Funny", "a Sunday comic strip"] },
+  "bunny": {
+    "name": "Halftone",
+    "fluff": "#f5e1a4",
+    "ears": "one",
+    "wears": "hat",
+    "about": "Never leaves the newsroom without a green press visor, fresh comic ink, and a giant exclamation mark."
+  }
+}

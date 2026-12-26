@@ -1,6 +1,7 @@
 import { MORE_PICTURES } from './pictures-more.js';
 import { MORE_PICTURES_2 } from './pictures-more2.js';
 import { MORE_PICTURES_3 } from './pictures-more3.js';
+import { MORE_PICTURES_4 } from './pictures-more4.js';
 // The nook itself: a round window, a lamp, and a cat who has heard all the stories.
 const R = (s) => { let a = s; return () => ((a = (a * 16807) % 2147483647) / 2147483647); }, r = R(77);
 const stars = Array.from({ length: 46 }, () => `<circle class="tw" style="--d:${(r() * -4).toFixed(1)}s" cx="${(r() * 400 - 200).toFixed()}" cy="${(r() * 400 - 200).toFixed()}" r="${(r() * 2 + .8).toFixed(1)}" fill="#fff"/>`).join('');
@@ -41,4 +42,5 @@ export const PICTURES = {
   ...MORE_PICTURES,
   ...MORE_PICTURES_2,
   ...MORE_PICTURES_3,
+  ...MORE_PICTURES_4,
 };

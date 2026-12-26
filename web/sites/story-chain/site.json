@@ -1,0 +1,21 @@
+{
+  "name": "Pass-the-Notebook",
+  "wing": "together",
+  "order": 20,
+  "blurb": "Play the classic fold-the-paper silly story game for 2 to 6 players! Take turns answering secret prompts with idea dice and mini doodles—then dramatically unfold your hilarious illustrated storybook together.",
+  "patch": "#d47a28",
+  "colour": "#d47a28",
+  "words": ["story", "notebook", "exquisite corpse", "fold", "paper", "silly", "doodle", "drawing", "dice", "pass", "family", "together"],
+  "links": ["campfire-stories", "story-nook", "story-dice", "charades-hat"],
+  "song": "story",
+  "makes": {
+    "storychain": ["Chain Story", "a chain story"]
+  },
+  "bunny": {
+    "name": "Crease",
+    "fluff": "#fff1d0",
+    "ears": "flop",
+    "wears": "glasses",
+    "about": "Never peeks under the folded paper and giggles loudest when the story unfolds."
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fairground Balloon Pop</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#8c233c;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:radial-gradient(circle at 50% 15%,#c43756,#63152a)}
+.full canvas{cursor:crosshair;touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#3a0f1ecc;border:2px solid #ffe49c55;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.callout{position:absolute;left:50%;top:74px;translate:-50% 0;background:#fff;color:#1d2350;border-radius:20px;padding:8px 18px;font:400 1.25rem/1.15 var(--puffy);max-width:calc(100% - 28px);text-align:center;opacity:0;scale:.7;transition:all .3s cubic-bezier(.3,1.8,.5,1);pointer-events:none;box-shadow:0 6px 0 #0004;z-index:5}
+.callout.on{opacity:1;scale:1}
+.overlay{position:absolute;inset:0;z-index:7;overflow:auto;background:#3a0f1ee8;backdrop-filter:blur(3px);padding:16px 14px 44px}
+.shell{width:min(960px,100%);margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{color:#fff;margin:0;text-shadow:0 4px 0 #4d0d20;font-size:clamp(1.7rem,5vw,2.5rem)}
+.panel{background:#fff8f0;color:#1d2350;border-radius:28px;padding:18px;box-shadow:0 10px 0 #2b091566;display:grid;gap:12px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px}
+.wcard{border:2px solid #1d23501c;border-radius:18px;background:#fff;padding:11px;cursor:pointer;text-align:left;display:grid;gap:3px;color:#1d2350;font-family:var(--plain);transition:transform .18s}
+.wcard:hover{transform:translateY(-3px);background:#fff3cf}
+.wcard b{font:400 1.05rem/1.1 var(--puffy)}
+.wcard small{font-size:.78rem;opacity:.8}
+.wcard .stars{color:#e69600;letter-spacing:2px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.pcard{border:2px solid #1d23501c;border-radius:20px;background:#fff;padding:12px;text-align:center;display:grid;gap:6px;align-content:space-between;color:#1d2350}
+.pcard.locked{opacity:.65;background:#f3ece6}
+.pcard canvas{margin:0 auto;border-radius:14px;background:#fff7e8}
+.pcard b{font:400 1.05rem/1.1 var(--puffy)}
+.pcard small{font-size:.78rem;opacity:.82}
+.kbar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;gap:8px;align-items:center;pointer-events:none}
+.kbar>*{pointer-events:auto}
+@media(max-width:680px){
+  .wgrid{grid-template-columns:repeat(2,1fr)}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

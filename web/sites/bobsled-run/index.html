@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bobsled Run</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#1b4f8a;--text:#1d2350;--act:#e64539;--on-act:#fff;overflow:hidden;background:linear-gradient(#76c7f7,#1f5c9c)}
+.full canvas{touch-action:none}
+.overlay{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(#3888d4ee,#1a4882f2);padding:14px 14px 42px}
+.shell{width:min(1040px,100%);margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{color:#fff;margin:0;text-shadow:0 4px 0 #11325c;font-size:clamp(1.7rem,5vw,2.6rem)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .btn{min-height:44px;padding:.35em 1em}
+.shed{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 8px 0 #0d2b5255;display:grid;gap:10px}
+.preview{width:100%;height:190px;border-radius:18px;background:linear-gradient(#cceeff,#eef9ff);border:3px solid #1d235018}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font:700 .8rem/1.2 var(--plain);text-align:center}
+.statrow>div{background:#eef5fc;border-radius:12px;padding:6px}
+.bar{height:7px;background:#d6e4f2;border-radius:99px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2b7ec9;border-radius:99px}
+.sec-title{font:400 1.05rem/1.1 var(--puffy);color:#1d2350;margin:4px 0 0}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.opt{border:2px solid #1d23501a;border-radius:16px;background:#f7fbff;padding:8px;cursor:pointer;font:700 .84rem/1.15 var(--plain);color:#1d2350;text-align:center;display:grid;gap:4px;align-content:center;min-height:54px;transition:transform .18s}
+.opt:hover{transform:translateY(-2px);background:#fff5d6}
+.opt[aria-pressed=true]{background:#ffe49c;border-color:#e64539;box-shadow:0 3px 0 #e6453944}
+.swatch{width:34px;height:12px;border-radius:99px;margin:0 auto;border:1px solid #0002}
+.trackgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tcard{border:0;border-radius:22px;background:#fff;padding:14px;cursor:pointer;text-align:left;display:grid;gap:5px;box-shadow:0 6px 0 #0d2b5244;color:#1d2350;font-family:var(--plain);transition:transform .2s}
+.tcard:hover{transform:translateY(-3px);background:#fff9e6}
+.tcard b{font:400 1.18rem/1.1 var(--puffy)}
+.tcard small{font-size:.82rem;opacity:.82}
+.tcard .medals{font-size:1.05rem;font-weight:700;color:#c97a00}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#102544cc;border:2px solid #ffffff33;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.boostbar{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;gap:10px;align-items:center}
+.steerbtn{width:66px;height:66px;border-radius:50%;border:3px solid #fff;background:#102544cc;color:#fff;font:700 1.5rem/1 var(--plain);cursor:pointer;box-shadow:0 5px 0 #0004;touch-action:none;user-select:none}
+.steerbtn:active{transform:scale(.92);background:#2b7ec9}
+.boostbtn{min-height:60px;padding:0 20px;border-radius:99px;border:3px solid #fff;background:#ffd23a;color:#1d2350;font:400 1.2rem/1 var(--puffy);cursor:pointer;box-shadow:0 6px 0 #0004;touch-action:manipulation}
+.boostbtn:disabled{opacity:.5;filter:grayscale(.4)}
+.boostbtn:not(:disabled):active{transform:scale(.93)}
+.finishcard{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#0a1c3688;backdrop-filter:blur(3px)}
+.finishcard .in{background:#fff;border-radius:28px;padding:24px;width:min(450px,100%);text-align:center;box-shadow:0 10px 0 #0004;color:#1d2350;display:grid;gap:10px}
+@media(max-width:760px){
+  .shed{grid-template-columns:1fr}
+  .preview{height:155px}
+  .optgrid{grid-template-columns:repeat(2,1fr)}
+  .trackgrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

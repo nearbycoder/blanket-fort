@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Dino Nursery</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#1e3b28;--text:#f5fff5;--act:#57b86e;--on-act:#fff;overflow:hidden}
+.dn-shell{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1.15fr) 392px}
+.dn-stage{position:relative;overflow:hidden;min-width:0;background:#1c3b27}
+.dn-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.dn-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.dn-top>*{pointer-events:auto}
+.dn-pill{background:#f7fff5f2;color:#1c3b27;border-radius:13px;padding:5px 10px;font-weight:700;font-size:.82rem;box-shadow:0 3px 0 #0e241633;display:inline-flex;align-items:center;gap:5px}
+.dn-pill b{font:400 1.06rem/1 var(--puffy);color:#2c8244}
+.dn-bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:#16301fe0;color:#e6ffe9;border-radius:14px;padding:8px 12px;font-size:.82rem;font-weight:700}
+.dn-bar .btn{min-height:36px;font-size:.82rem;padding:.2em .72em}
+.dn-panel{background:linear-gradient(#eefae8,#dcf2d3);color:#1f3b26;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;box-shadow:inset 5px 0 0 #b4d9a6;overflow:hidden}
+.dn-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.dn-tabs .btn{min-height:40px;font-size:.84rem;background:#c5e3b8;color:#1f3b26;border-radius:11px}
+.dn-tabs .btn[aria-pressed=true]{background:#3a8a50;color:#fff}
+.dn-body{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px}
+.dn-card{background:#fbfff9;border-radius:16px;padding:10px 12px;border:2px solid #b8dca9;display:grid;gap:7px}
+.dn-card h2{margin:0;font:400 1.15rem/1.1 var(--puffy);color:#2a753f}
+.dn-card p{margin:0;font-size:.83rem;line-height:1.3}
+.meter-row{display:grid;gap:4px}
+.meter-label{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700}
+.meter-track{height:12px;background:#dcecd4;border-radius:99px;overflow:hidden}
+.meter-fill{height:100%;border-radius:99px;transition:width .25s}
+.care-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.care-btn{border:2px solid #b4d9a6;border-radius:13px;background:#fff;color:#1f3b26;padding:9px 8px;cursor:pointer;font:700 .82rem/1.15 var(--plain);display:grid;gap:3px;text-align:center;min-height:54px}
+.care-btn:hover{background:#f0faec}
+.care-btn small{font-size:.7rem;opacity:.8;font-weight:600}
+.care-btn.warm{background:#fff3d6;border-color:#e6a947}
+.care-btn.hatch{background:#47b368;color:#fff;border-color:#2a753f;grid-column:span 2}
+.nest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.nest-btn{border:2px solid #b8dca9;border-radius:13px;background:#fbfff9;color:#1f3b26;padding:8px;cursor:pointer;text-align:left;display:grid;gap:3px}
+.nest-btn.hatched{background:#e4f7e6;border-color:#74c789}
+.nest-btn.current{border-color:#2a753f;box-shadow:0 0 0 2px #47b36855}
+.nest-btn strong{font-size:.82rem}
+.nest-btn small{font-size:.72rem;opacity:.8}
+.dn-foot{display:flex;flex-wrap:wrap;gap:6px}
+.dn-foot .btn{min-height:40px;font-size:.84rem;flex:1 1 auto}
+.dn-foot .btn.soft{background:#fff;color:#1f3b26}
+.dn-foot .btn.keep{background:#3a8a50;color:#fff}
+@media(max-width:860px){
+  .dn-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr)}
+  .dn-panel{box-shadow:inset 0 5px 0 #b4d9a6;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

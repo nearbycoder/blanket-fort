@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Garden</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f4faee;--text:#22301d;--act:#e08a1e;--on-act:#fff}
+.cg-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.cg-badge{background:#22301d;color:#fde047;padding:7px 14px;border-radius:99px;font:700 .9rem/1.2 var(--plain)}
+.cg-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:10px}
+.cg-tab{border:0;border-radius:18px;padding:10px 8px;background:#fff;color:#22301d;font:700 .88rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #22301d1a,inset 0 0 0 2px #22301d12;display:grid;gap:2px;text-align:center}
+.cg-tab[aria-pressed=true]{background:#e08a1e;color:#fff;box-shadow:0 4px 0 #9e5c0a}
+.cg-tab small{font:700 .74rem/1 var(--plain);opacity:.85}
+.cg-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.cg-pnum{border:0;min-width:40px;height:38px;padding:0 10px;border-radius:12px;background:#fff;color:#22301d;font:700 .9rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #22301d1a}
+.cg-pnum.solved{background:#2f9e5b;color:#fff}
+.cg-pnum[aria-pressed=true]{outline:3px solid #22301d;transform:translateY(-2px)}
+.cg-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:14px;align-items:start}
+.cg-stage-card{border-radius:24px;overflow:hidden;background:#3a5f2e;box-shadow:0 8px 0 #22301d24,inset 0 0 0 3px #fff}
+.cg-stage{position:relative;width:100%;aspect-ratio:600/450;min-height:260px;touch-action:none}
+.cg-stage canvas{width:100%;height:100%;display:block;cursor:pointer}
+.cg-panel{background:#fff;border-radius:24px;padding:15px;box-shadow:0 7px 0 #22301d18;display:grid;gap:10px}
+.cg-panel h2{margin:0;color:#b8680a;font-size:1.34rem}
+.cg-mission{background:#fff9eb;border:2px solid #f7d999;border-radius:14px;padding:9px 11px;font-size:.92rem;line-height:1.35}
+.cg-palette{display:flex;flex-wrap:wrap;gap:6px}
+.cg-pbtn{border:0;border-radius:13px;padding:8px 10px;font:700 .83rem/1.1 var(--plain);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0003;transition:transform .12s}
+.cg-pbtn:hover{transform:translateY(-1px)}
+.cg-pbtn.move{background:#2563eb}
+.cg-pbtn.act{background:#16a34a}
+.cg-pbtn.loop{background:#d97706}
+.cg-pbtn.cond{background:#7c3aed}
+.cg-prog{background:#f5f7f2;border:2px solid #d9e4d1;border-radius:16px;padding:10px;min-height:110px;max-height:280px;overflow:auto;display:grid;gap:6px;align-content:start}
+.cg-prog.target{border-color:#e08a1e;background:#fffbf2}
+.cg-blk{border-radius:12px;padding:7px 9px;color:#fff;font:700 .84rem/1.15 var(--plain);display:grid;gap:6px;box-shadow:0 3px 0 #0003}
+.cg-blk.move{background:#2563eb}
+.cg-blk.act{background:#16a34a}
+.cg-blk.loop{background:#d97706}
+.cg-blk.cond{background:#7c3aed}
+.cg-blk.running{outline:3px solid #fde047;box-shadow:0 0 14px #fde047aa}
+.cg-blk-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cg-blk-btns{display:flex;gap:4px;align-items:center}
+.cg-mini{border:0;border-radius:8px;min-width:26px;height:25px;padding:0 6px;background:rgba(255,255,255,0.22);color:#fff;font:700 .78rem/1 var(--plain);cursor:pointer}
+.cg-mini:hover{background:rgba(255,255,255,0.38)}
+.cg-mini.picked{background:#fde047;color:#1e293b}
+.cg-children{margin-left:14px;padding:6px;border-radius:10px;background:rgba(0,0,0,0.16);display:grid;gap:5px;min-height:28px}
+.cg-children.target{outline:2px dashed #fde047}
+.cg-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.cg-tip{background:#eef8ff;border-radius:18px;padding:12px 15px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1a3a5c}
+.cg-tip p{margin:0;max-width:none;font-size:.94rem}
+@media(max-width:880px){.cg-grid{grid-template-columns:1fr}.cg-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.cg-tabs{grid-template-columns:repeat(2,1fr)}.cg-stage{min-height:235px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Wind Chime Workshop",
+  "wing": "make",
+  "order": 35,
+  "blurb": "Craft musical wind chimes from bamboo, brass tubes, sea glass, silver bells, ceramic stars and driftwood, decorate with beads and sun-catchers, and swipe or dial up the breeze to hear them ring.",
+  "patch": "#4e8999",
+  "colour": "#4e8999",
+  "words": ["wind", "chime", "music", "bamboo", "brass", "sea glass", "bell", "breeze", "pentatonic", "relax", "craft", "sound"],
+  "links": ["music-box-shop", "bead-shop", "terrarium-jar"],
+  "song": "goodnight",
+  "air": "wind",
+  "makes": { "windchime": ["Wind Chime", "a wind chime"] },
+  "bunny": {
+    "name": "Zephyr",
+    "fluff": "#cdecf2",
+    "ears": "up",
+    "wears": "leaf",
+    "about": "Listens to bamboo and sea-glass chimes on the porch until the evening breeze plays its favourite lullaby."
+  }
+}

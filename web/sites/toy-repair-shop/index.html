@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Toy Repair Shop</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#4d2c19;--text:#fff7ec;--act:#e0863a;--on-act:#fff;overflow:hidden}
+.tr-shell{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1.15fr) 390px}
+.tr-stage{position:relative;overflow:hidden;min-width:0;background:#3c2214}
+.tr-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.tr-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.tr-top>*{pointer-events:auto}
+.tr-pill{background:#fff8ecf2;color:#3d2211;border-radius:13px;padding:5px 10px;font-weight:700;font-size:.82rem;box-shadow:0 3px 0 #26130833;display:inline-flex;align-items:center;gap:5px}
+.tr-pill b{font:400 1.06rem/1 var(--puffy);color:#b5531a}
+.tr-banner{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:#2f190de0;color:#ffe9c7;border-radius:14px;padding:8px 12px;font-size:.84rem;font-weight:700}
+.tr-banner .btn{min-height:36px;font-size:.84rem;padding:.22em .75em}
+.tr-banner .test-btn{background:#3eb572;color:#fff}
+.tr-panel{background:linear-gradient(#f9ecd9,#edd5b4);color:#3b2213;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;box-shadow:inset 5px 0 0 #cfa97a;overflow:hidden}
+.tr-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tr-tabs .btn{min-height:40px;font-size:.86rem;background:#dfc198;color:#3b2213;border-radius:11px}
+.tr-tabs .btn[aria-pressed=true]{background:#b5531a;color:#fff8ec}
+.tr-body{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px}
+.toy-card{background:#fffaf2;border-radius:16px;padding:10px 12px;border:2px solid #d9b688;display:grid;gap:6px}
+.toy-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.toy-card h2{margin:0;font:400 1.18rem/1.1 var(--puffy);color:#9a4414}
+.toy-card p{margin:0;font-size:.84rem;line-height:1.3;color:#54311b}
+.step-list{display:grid;gap:6px}
+.step-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;background:#f7e8d2;border:2px solid transparent;font-size:.82rem;font-weight:700}
+.step-row.done{background:#dff6e4;color:#1e6336;border-color:#98dca8}
+.step-row.active{background:#fff3d6;border-color:#e0863a}
+.step-dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#cfa97a;color:#fff;font-size:.78rem;flex:none}
+.step-row.done .step-dot{background:#32a85c}
+.step-row.active .step-dot{background:#e0863a}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.tool-btn{border:2.5px solid #cfa97a;border-radius:14px;background:#fffdf8;color:#3b2213;padding:8px;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left;font:700 .82rem/1.15 var(--plain);min-height:52px}
+.tool-btn[aria-pressed=true]{border-color:#b5531a;background:#ffeed4;box-shadow:0 3px 0 #b5531a44}
+.tool-swatch{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1rem;flex:none}
+.shelf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.shelf-btn{border:2px solid #d4b082;border-radius:13px;background:#fffaf2;color:#3b2213;padding:8px;cursor:pointer;text-align:left;display:grid;gap:3px}
+.shelf-btn.fixed{background:#eef9ec;border-color:#88cf96}
+.shelf-btn.current{border-color:#b5531a;box-shadow:0 0 0 2px #e0863a66}
+.shelf-btn strong{font-size:.82rem}
+.shelf-btn small{font-size:.72rem;opacity:.8}
+.tr-foot{display:flex;flex-wrap:wrap;gap:6px}
+.tr-foot .btn{min-height:40px;font-size:.84rem;flex:1 1 auto}
+.tr-foot .btn.soft{background:#fff;color:#3b2213}
+.tr-foot .btn.keep{background:#3eb572;color:#fff}
+@media(max-width:860px){
+  .tr-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr)}
+  .tr-panel{box-shadow:inset 0 5px 0 #cfa97a;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+  .tool-grid{grid-template-columns:repeat(3,1fr);gap:5px}
+  .tool-btn{padding:6px;min-height:46px;font-size:.74rem;gap:5px}
+  .tool-swatch{width:24px;height:24px;font-size:.85rem}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Firefly Meadow</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#18214a;--text:#fff;--act:#ffd23a;--on-act:#1d2350;overflow:hidden;background:linear-gradient(#121a3d,#243866)}
+.full canvas{cursor:none;touch-action:none}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#121a3dcc;border:2px solid #ffd23a44;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.88rem}
+.callout{position:absolute;left:50%;top:72px;translate:-50% 0;background:#16204ae8;color:#fff7d6;border:2px solid #ffd23a88;border-radius:20px;padding:8px 18px;font:700 .95rem/1.25 var(--plain);max-width:calc(100% - 28px);text-align:center;opacity:0;scale:.8;transition:all .3s cubic-bezier(.3,1.8,.5,1);pointer-events:none;z-index:5}
+.callout.on{opacity:1;scale:1}
+.dock{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:calc(100% - 20px);max-width:680px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.dock .btn{min-height:46px;padding:.35em 1em;font-size:.92rem}
+.overlay{position:absolute;inset:0;z-index:7;overflow:auto;background:#101738e8;backdrop-filter:blur(4px);padding:16px 14px 44px}
+.shell{width:min(960px,100%);margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{color:#ffe999;margin:0;text-shadow:0 3px 0 #090e26;font-size:clamp(1.7rem,5vw,2.5rem)}
+.panel{background:#1b2654;color:#f4f7ff;border:2px solid #ffffff22;border-radius:26px;padding:18px;box-shadow:0 10px 0 #090e2666;display:grid;gap:12px}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.spcard{border:2px solid #ffffff22;border-radius:18px;background:#243269;padding:12px;display:grid;gap:5px;text-align:left;cursor:pointer;color:#fff;font-family:var(--plain);transition:transform .18s}
+.spcard:hover{transform:translateY(-2px);border-color:#ffd23a88}
+.spcard.unseen{opacity:.55;background:#19224a}
+.sphead{display:flex;align-items:center;gap:8px}
+.orb{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.spcard b{font:400 1.05rem/1.1 var(--puffy)}
+.morse{font:700 .95rem/1 var(--plain);letter-spacing:2px;color:#ffd23a}
+.spcard small{font-size:.78rem;opacity:.85}
+.ribbons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbtn{border:2px solid #ffffff33;border-radius:99px;padding:6px 13px;background:#243269;color:#fff;cursor:pointer;font:700 .84rem/1 var(--plain);display:inline-flex;align-items:center;gap:6px}
+.rbtn[aria-pressed=true]{border-color:#ffd23a;background:#34488f}
+.rdot{width:13px;height:13px;border-radius:50%;display:inline-block}
+@media(max-width:640px){
+  .spgrid{grid-template-columns:repeat(2,1fr)}
+  .dock .btn{font-size:.82rem;padding:.3em .75em;min-height:42px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

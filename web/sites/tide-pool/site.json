@@ -1,0 +1,22 @@
+{
+  "name": "Tide Pool Explorer",
+  "wing": "wander",
+  "order": 28,
+  "blurb": "Slide the tide from low to high, gently lift coastal rocks and kelp, and discover 20 living tide-pool creatures with touch reactions.",
+  "patch": "#1a8b82",
+  "colour": "#1a8b82",
+  "words": ["tide", "pool", "intertidal", "rock", "kelp", "anemone", "hermit crab", "sea star", "nudibranch", "octopus", "chiton", "blenny", "shore", "ocean"],
+  "links": ["coral-reef", "deep-down", "lighthouse-watch"],
+  "song": "deep",
+  "air": "waves",
+  "makes": {
+    "tidephoto": ["Tide Pool Snap", "a tide pool snap"]
+  },
+  "bunny": {
+    "name": "Barnacle",
+    "fluff": "#b5e6d8",
+    "ears": "flop",
+    "wears": "leaf",
+    "about": "Waits patiently on wet coastal boulders for low tide so it can wave at every hermit crab."
+  }
+}

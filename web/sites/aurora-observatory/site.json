@@ -1,0 +1,22 @@
+{
+  "name": "Aurora Observatory",
+  "wing": "wander",
+  "order": 31,
+  "blurb": "Tune solar wind speed, geomagnetic tilt and altitude from six polar mountaintop stations to paint real-physics auroras and snap long-exposure photos.",
+  "patch": "#27827d",
+  "colour": "#27827d",
+  "words": ["aurora", "observatory", "northern lights", "southern lights", "borealis", "australis", "solar wind", "tromso", "reykjavik", "fairbanks", "yellowknife", "ushuaia", "mcmurdo", "stars"],
+  "links": ["aurora-camp", "night-sky", "planet-parade"],
+  "song": "space",
+  "air": "wind",
+  "makes": {
+    "auroraphoto": ["Aurora Photo", "an aurora photo"]
+  },
+  "bunny": {
+    "name": "Magneto",
+    "fluff": "#a8f0d8",
+    "ears": "short",
+    "wears": "star",
+    "about": "Watches the solar wind meter from the observatory dome and hums softly whenever Kp reaches 7."
+  }
+}

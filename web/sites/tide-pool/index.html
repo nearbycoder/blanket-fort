@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide Pool Explorer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #143642; --text: #eefcff; --act: #22b5a8; --on-act: #042420; }
+.tide-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.tide-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #0c2c38dd; color: #e8fcff; border: 2px solid #75f0e244; border-radius: 16px; padding: 8px 14px; font: 400 1rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.tide-dock { position: absolute; z-index: 6; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(680px, calc(100vw - 18px)); background: #0c2c38e6; border: 2px solid #75f0e255; border-radius: 22px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 8px 24px #0006; color: #e8fcff; }
+.slider-wrap { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; }
+.slider-wrap input[type=range] { flex: 1; accent-color: #3fe0cf; }
+.tide-label { font: 700 .88rem/1 var(--plain); white-space: nowrap; color: #9cf5eb; }
+.preset-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.preset-btn { border: 0; border-radius: 12px; padding: 7px 11px; min-height: 40px; background: #ffffff1a; color: #e2fcff; font: 700 .85rem/1 var(--plain); cursor: pointer; }
+.preset-btn[aria-pressed=true] { background: #3fe0cf; color: #052623; }
+.tide-card { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(415px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow: auto; background: #fffef9; color: #162b38; border-radius: 26px; padding: 18px; box-shadow: 0 18px 46px #0009; --text: #162b38; --page: #fffef9; }
+.tide-card img { width: 100%; border-radius: 16px; border: 4px solid #daf5f2; margin-bottom: 10px; }
+.tide-card h3 { margin: 0 0 6px; font-size: 1.4rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { background: #dff5f2; color: #0d5e56; border-radius: 999px; padding: 3px 10px; font-size: .84rem; font-weight: 700; }
+.care-box { background: #effbf6; border-left: 4px solid #1a9b7e; color: #124a3e; padding: 9px 12px; border-radius: 10px; font-size: .9rem; margin: 8px 0 12px; }
+.book-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.book-tabs button { border: 0; border-radius: 12px; padding: 8px 12px; background: #e3f0f0; color: #162b38; font-weight: 700; cursor: pointer; min-height: 40px; }
+.book-tabs button[aria-pressed=true] { background: #1a8b82; color: #fff; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+.snap-tile { border: 3px solid #d7ecea; border-radius: 14px; background: #f3fbfa; padding: 6px; display: grid; gap: 4px; cursor: pointer; text-align: center; color: #162b38; }
+.snap-tile.seen { border-color: #1a8b82; background: #fff; }
+.snap-tile canvas { width: 100%; border-radius: 8px; }
+.snap-tile span { font-weight: 700; font-size: .82rem; line-height: 1.15; }
+.snap-tile small { font-size: .72rem; opacity: .72; }
+@media (max-width: 560px) {
+  .pill { font-size: .86rem; padding: 6px 10px; }
+  .tide-hud .btn { min-height: 40px; padding: .35em .7em; font-size: .86rem; }
+  .tide-dock { padding: 8px 10px; gap: 7px; }
+  .book-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

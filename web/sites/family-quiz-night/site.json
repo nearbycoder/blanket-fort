@@ -1,0 +1,21 @@
+{
+  "name": "Family Trivia Show",
+  "wing": "together",
+  "order": 19,
+  "blurb": "Spin the colorful studio wheel for a living-room game show! Buzz in across six playful categories—riddles, animal clues, silly true-or-false, rhymes, around the house, and mystery pictures—with a double-points finale and saveable winner trophy.",
+  "patch": "#d9462f",
+  "colour": "#d9462f",
+  "words": ["trivia", "quiz", "game show", "wheel", "buzzer", "teams", "riddles", "animals", "rhymes", "trophy", "family", "together"],
+  "links": ["charades-hat", "sofa-olympics", "campfire-stories", "family-band"],
+  "song": "together",
+  "makes": {
+    "quiztrophy": ["Trivia Trophy", "a trivia trophy"]
+  },
+  "bunny": {
+    "name": "Buzzer",
+    "fluff": "#ffe196",
+    "ears": "up",
+    "wears": "crown",
+    "about": "Slams the big glowing game-show button before the host even finishes reading the question."
+  }
+}

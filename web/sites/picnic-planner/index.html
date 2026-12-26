@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blanket Picnic Planner</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#fff6e8;--text:#252038;--act:#e05848;--on-act:#fff;background:linear-gradient(180deg,#d8f1ff,#fff6e8 48%,#e9f6df)}
+.pp-wrap{width:min(1140px,100% - 24px);margin:0 auto;padding:14px 0 72px;display:grid;gap:14px}
+.pp-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pp-top h1{margin:0;color:#b8382c;font-size:clamp(1.7rem,4.5vw,2.55rem)}
+.pp-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.pp-tabs .btn{min-height:44px;padding:.35em 1em;font-size:.96rem}
+.scene-shell{background:#fff;border:4px solid #e05848;border-radius:28px;overflow:hidden;box-shadow:0 12px 28px #2520381e;display:grid}
+.scene-stage{position:relative;width:100%;height:340px;overflow:hidden;cursor:grab}
+.scene-stage:active{cursor:grabbing}
+.scene-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.scene-bar{padding:11px 15px;background:#fff4e2;border-top:2px dashed #e0a66e;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.card{background:#fffdf9;border:3px solid #ecd2a8;border-radius:24px;padding:16px;box-shadow:0 8px 22px #25203812;display:grid;gap:12px}
+.card h2,.card h3{margin:0;color:#2e4a35}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.opt-btn{border:2.5px solid #dfc192;border-radius:15px;background:#fff8ea;color:#2b2238;min-height:42px;padding:6px 12px;font:700 .9rem/1.15 var(--plain);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.opt-btn[aria-pressed=true]{background:#e05848;color:#fff;border-color:#a53024;box-shadow:0 0 0 3px #e0584830}
+.filter-chip{border:2px solid #86c4a0;border-radius:99px;background:#eefaf3;color:#1b593c;padding:5px 12px;font:700 .84rem/1.1 var(--plain);cursor:pointer}
+.filter-chip[aria-pressed=true]{background:#238b5d;color:#fff;border-color:#156140}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:9px}
+.food-card{border:2.5px solid #e6d1ab;border-radius:18px;background:#fff;padding:10px;display:grid;gap:5px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,background .15s}
+.food-card:hover{transform:translateY(-2px);border-color:#e05848}
+.food-card.packed{background:#fff0ea;border-color:#e05848;box-shadow:0 0 0 2px #e0584833}
+.food-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.food-em{font-size:1.75rem;line-height:1}
+.food-name{font-weight:700;font-size:.94rem;color:#252038;line-height:1.2}
+.tag-row{display:flex;flex-wrap:wrap;gap:4px}
+.atag{font-size:.7rem;font-weight:700;padding:2px 6px;border-radius:99px;background:#eaf7f0;color:#1e6644}
+.atag.warn{background:#fff0d4;color:#8a4f0a}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.game-card{border:2.5px solid #d5e2c6;border-radius:18px;background:#fff;padding:12px;display:grid;gap:6px;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}
+.game-card:hover{transform:translateY(-2px);border-color:#2c8c5b}
+.game-card.picked{background:#e9f9ef;border-color:#238b5d;box-shadow:0 0 0 3px #238b5d33}
+.checklist-sheet{background:#fffdf8;border:4px solid #d98e46;border-radius:26px;padding:20px;display:grid;gap:14px}
+.cl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cl-box{background:#fff8eb;border:2px dashed #d8ab6a;border-radius:18px;padding:13px;display:grid;gap:8px;align-content:start}
+.cl-item{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.94rem;cursor:pointer}
+.cl-item.checked span{text-decoration:line-through;opacity:.55}
+@media(max-width:740px){
+  .scene-stage{height:270px}
+  .food-grid{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+}
+@media print{
+  body{background:#fff !important;color:#000 !important;padding-top:0 !important}
+  .pp-top,.pp-tabs,.no-print{display:none !important}
+  .checklist-sheet{border:2px solid #888 !important;box-shadow:none !important}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

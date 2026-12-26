@@ -1,0 +1,22 @@
+{
+  "name": "Bobsled Run",
+  "wing": "play",
+  "order": 53,
+  "blurb": "Paint a custom bobsled, pick your animal crew, lean into banked alpine ice curves, hit golden boost arrows, and race your own ghost across eight frosty tracks!",
+  "patch": "#2b7ec9",
+  "colour": "#2b7ec9",
+  "words": ["bobsled", "sled", "ice", "winter", "snow", "race", "racing", "alpine", "track", "ghost", "medal", "boost", "curve", "animal"],
+  "links": ["doodle-sled", "snowball-fort", "penguin-bowling", "soapbox-derby"],
+  "song": "race",
+  "air": "slide-ice",
+  "makes": {
+    "bobsledrun": ["Bobsled Team", "a bobsled team"]
+  },
+  "bunny": {
+    "name": "Glider",
+    "fluff": "#d9f2ff",
+    "ears": "flop",
+    "wears": "goggles",
+    "about": "Waxes the steel runners with peppermint balm before every single alpine heat."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Glacier Explorer",
+  "wing": "wander",
+  "order": 27,
+  "blurb": "Hike glowing blue ice crevasses, crystal ice caves, meltwater rivers and calving walls to spot 16 Arctic creatures and read ancient ice cores.",
+  "patch": "#1b87b8",
+  "colour": "#1b87b8",
+  "words": ["glacier", "arctic", "ice", "crevasse", "narwhal", "polar bear", "puffin", "beluga", "fox", "owl", "ice core", "snow", "calving", "expedition"],
+  "links": ["aurora-camp", "penguin-post", "mountain-rail"],
+  "song": "wander",
+  "air": "wind",
+  "makes": {
+    "glacierphoto": ["Glacier Snap", "a glacier snap"]
+  },
+  "bunny": {
+    "name": "Crampon",
+    "fluff": "#d8f3ff",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Carries a tiny wooden ice pick and leaves sparkly snowflake pawprints across blue glaciers."
+  }
+}

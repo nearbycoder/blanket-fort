@@ -1,0 +1,22 @@
+{
+  "name": "Blanket Picnic Planner",
+  "wing": "together",
+  "order": 22,
+  "blurb": "Plan a real or pretend family picnic! Choose your checkered blanket and meadow, beach, park, or living-room backdrop, pack 32 allergy-friendly foods and drinks, pick 3 picnic games, play on the blanket, and print your checklist.",
+  "patch": "#e05848",
+  "colour": "#e05848",
+  "words": ["picnic", "blanket", "basket", "food", "allergy-friendly", "games", "checklist", "meadow", "beach", "park", "printable", "family", "together"],
+  "links": ["little-cooks", "campfire-stories", "sofa-olympics", "kindness-jar"],
+  "song": "together",
+  "air": "wind",
+  "makes": {
+    "picnicbox": ["Picnic Basket", "a picnic basket"]
+  },
+  "bunny": {
+    "name": "Gingham",
+    "fluff": "#ffe6d4",
+    "ears": "flop",
+    "wears": "hat",
+    "about": "Guards the strawberry basket with great dignity and only nibbles the corners of sandwiches."
+  }
+}

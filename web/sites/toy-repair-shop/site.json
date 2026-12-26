@@ -1,0 +1,19 @@
+{
+  "name": "The Toy Repair Shop",
+  "wing": "play",
+  "order": 58,
+  "blurb": "Mend sixteen beloved wooden and plush toys on your cosy workbench with needle, wood glue, screwdriver, oil can, paintbrush and polish cloth, then test them working again!",
+  "patch": "#c97b42",
+  "colour": "#c97b42",
+  "words": ["toy", "repair", "workbench", "teddy", "train", "marionette", "tools", "mend", "fix", "glue", "paint", "shop"],
+  "links": ["teddy-hospital", "toy-box", "marionette-maker", "clock-shop"],
+  "song": "play",
+  "makes": { "fixedtoy": ["Repaired Toy", "a repaired toy"] },
+  "bunny": {
+    "name": "Bobbins",
+    "fluff": "#f6d7b0",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Keeps a tiny brass oil can behind one ear for squeaky clockwork mice."
+  }
+}

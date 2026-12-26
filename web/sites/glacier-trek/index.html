@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glacier Explorer</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body { --page: #0b2c47; --text: #eefaff; --act: #2db4e8; --on-act: #041d2e; }
+.glacier-hud { position: absolute; z-index: 6; top: 10px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.glacier-hud > * { pointer-events: auto; }
+.hud-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #07223ad9; color: #e8faff; border: 2px solid #88e6ff55; border-radius: 16px; padding: 8px 14px; font: 400 1rem/1.15 var(--puffy); box-shadow: 0 4px 12px #0004; }
+.zone-dock { position: absolute; z-index: 6; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 8px; padding: 8px; border-radius: 22px; background: #07223ae0; border: 2px solid #88e6ff44; box-shadow: 0 8px 24px #0006; max-width: calc(100vw - 20px); overflow-x: auto; }
+.zone-btn { border: 0; border-radius: 14px; padding: 9px 14px; min-height: 44px; background: #ffffff1a; color: #e2f8ff; font: 700 .94rem/1.1 var(--plain); cursor: pointer; white-space: nowrap; transition: transform .2s, background .2s; }
+.zone-btn[aria-pressed=true] { background: #4bd0ff; color: #052236; }
+.zone-btn:hover { transform: translateY(-2px); }
+.snap-card { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(415px, calc(100vw - 24px)); max-height: calc(100% - 28px); overflow: auto; background: #fffef9; color: #162945; border-radius: 26px; padding: 18px; box-shadow: 0 18px 46px #0009; --text: #162945; --page: #fffef9; }
+.snap-card img { width: 100%; border-radius: 16px; border: 4px solid #daf3fc; margin-bottom: 10px; }
+.snap-card h3 { margin: 0 0 6px; font-size: 1.4rem; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.badge { background: #dff4fc; color: #0d5778; border-radius: 999px; padding: 3px 10px; font-size: .84rem; font-weight: 700; }
+.note-box { background: #eef9f4; border-left: 4px solid #1b9b76; color: #134a3a; padding: 9px 12px; border-radius: 10px; font-size: .9rem; margin: 8px 0 12px; }
+.book-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+.book-tabs button { border: 0; border-radius: 12px; padding: 8px 12px; background: #e3eff5; color: #162945; font-weight: 700; cursor: pointer; min-height: 40px; }
+.book-tabs button[aria-pressed=true] { background: #1b87b8; color: #fff; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.snap-tile { border: 3px solid #d7ebf5; border-radius: 14px; background: #f3fafe; padding: 6px; display: grid; gap: 4px; cursor: pointer; text-align: center; color: #162945; }
+.snap-tile.seen { border-color: #1b87b8; background: #fff; }
+.snap-tile canvas { width: 100%; border-radius: 8px; }
+.snap-tile span { font-weight: 700; font-size: .84rem; line-height: 1.15; }
+.snap-tile small { font-size: .74rem; opacity: .72; }
+.core-wrap { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; margin-top: 10px; }
+.core-tube { display: grid; gap: 4px; padding: 8px; border-radius: 18px; background: #d6eef8; border: 3px solid #7ec6e6; }
+.core-band { border: 2px solid transparent; border-radius: 10px; padding: 10px 6px; cursor: pointer; font: 700 .78rem/1.15 var(--plain); text-align: center; color: #0e243a; transition: transform .15s, border-color .15s; min-height: 44px; }
+.core-band:hover { transform: scale(1.03); }
+.core-band[aria-pressed=true] { border-color: #162945; box-shadow: 0 0 0 2px #fff inset; }
+.core-info { background: #f2faff; border: 2px solid #c6e6f5; border-radius: 18px; padding: 14px; }
+.core-info h3 { margin: 0 0 6px; color: #0e4f73; }
+.core-stat { display: inline-block; background: #dff4fc; color: #0c4d6e; border-radius: 999px; padding: 3px 10px; font-size: .82rem; font-weight: 700; margin: 0 6px 8px 0; }
+@media (max-width: 560px) {
+  .pill { font-size: .88rem; padding: 6px 10px; }
+  .glacier-hud .btn { min-height: 40px; padding: .35em .75em; font-size: .88rem; }
+  .zone-btn { padding: 8px 10px; font-size: .84rem; }
+  .book-grid { grid-template-columns: 1fr 1fr; }
+  .core-wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

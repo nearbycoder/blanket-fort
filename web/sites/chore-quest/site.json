@@ -1,0 +1,21 @@
+{
+  "name": "Helper Quest Board",
+  "wing": "together",
+  "order": 21,
+  "blurb": "Turn everyday home helpers into a cooperative fantasy kingdom map! Complete 24 built-in or custom quests to light glowing trail lanterns together toward a shared family celebration.",
+  "patch": "#2e8b6a",
+  "colour": "#2e8b6a",
+  "words": ["chores", "helpers", "quests", "chart", "lanterns", "kingdom", "map", "cooperative", "reward", "celebration", "printable", "family", "together"],
+  "links": ["kindness-jar", "little-cooks", "family-band", "campfire-stories"],
+  "song": "together",
+  "makes": {
+    "chorechart": ["Quest Board", "a quest board"]
+  },
+  "bunny": {
+    "name": "Lantern",
+    "fluff": "#d8f3c8",
+    "ears": "up",
+    "wears": "leaf",
+    "about": "Tidies three acorn caps in a row and immediately lights a tiny golden lantern."
+  }
+}

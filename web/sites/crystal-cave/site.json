@@ -1,0 +1,21 @@
+{
+  "name": "Crystal Growing Lab",
+  "wing": "wonder",
+  "order": 41,
+  "blurb": "Mix supersaturated chemistry jars, tune temperature and seed crystals, watch real geometric lattices grow in time-lapse, and inspect crystal angles under a polarizing lens.",
+  "patch": "#7b4ae2",
+  "colour": "#7b4ae2",
+  "words": ["crystal", "chemistry", "salt", "halite", "alum", "sugar", "bismuth", "amethyst", "emerald", "copper", "lattice", "polarizing", "science", "jar"],
+  "links": ["rock-tumbler", "kitchen-chemistry", "optics-lab", "volcano-lab"],
+  "song": "wonder",
+  "makes": {
+    "crystaljar": ["Crystal Specimen", "a crystal specimen jar"]
+  },
+  "bunny": {
+    "name": "Facet",
+    "fluff": "#dfd4ff",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Turns every sugar cube slowly in the light to count its corners."
+  }
+}

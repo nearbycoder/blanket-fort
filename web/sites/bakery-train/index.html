@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bakery Express</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3b2316;--text:#fff7eb;--act:#e67a3e;--on-act:#fff;overflow:hidden}
+.bt-shell{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1.15fr) 396px}
+.bt-stage{position:relative;overflow:hidden;min-width:0;background:#2f1d13}
+.bt-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.bt-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.bt-top>*{pointer-events:auto}
+.bt-pill{background:#fff8ecf2;color:#3d2211;border-radius:13px;padding:5px 10px;font-weight:700;font-size:.82rem;box-shadow:0 3px 0 #26130833;display:inline-flex;align-items:center;gap:5px}
+.bt-pill b{font:400 1.06rem/1 var(--puffy);color:#c2521e}
+.bt-whistle{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:#2e190ee0;color:#ffecc9;border-radius:14px;padding:8px 12px;font-size:.82rem;font-weight:700}
+.bt-whistle .btn{min-height:36px;font-size:.82rem;padding:.2em .75em}
+.bt-whistle .toot{background:#f2b638;color:#381e0a}
+.bt-panel{background:linear-gradient(#fdf1df,#f2dbbd);color:#3b2213;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;box-shadow:inset 5px 0 0 #d6b286;overflow:hidden}
+.bt-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.bt-tabs .btn{min-height:40px;font-size:.8rem;padding:.2em .35em;background:#e4c59e;color:#3b2213;border-radius:11px}
+.bt-tabs .btn[aria-pressed=true]{background:#c95826;color:#fff}
+.bt-body{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px}
+.bt-card{background:#fffbf4;border-radius:16px;padding:10px 11px;border:2px solid #deb98d;display:grid;gap:7px}
+.bt-card h3{margin:0;font:400 1.06rem/1.15 var(--puffy);color:#b0471c}
+.treat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.treat-btn{border:2px solid #d9b589;border-radius:12px;background:#fff;color:#3b2213;padding:6px 8px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:7px;font:700 .78rem/1.15 var(--plain);min-height:42px}
+.treat-btn.wanted{border-color:#e67a3e;background:#fff3e0}
+.treat-btn[aria-pressed=true]{border-color:#b0471c;background:#ffe4c4;box-shadow:0 2px 0 #b0471c44}
+.treat-dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid #5c331444}
+.bake-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bake-steps .btn{min-height:42px;font-size:.78rem;padding:.2em .4em}
+.bake-steps .btn.ready{background:#3eb572;color:#fff}
+.commuter-list{display:grid;gap:7px}
+.commuter-row{background:#fff;border:2px solid #e0be94;border-radius:13px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.commuter-row.served{background:#e8f8ea;border-color:#8ed49c}
+.commuter-row .btn{min-height:36px;font-size:.78rem;padding:.2em .65em}
+.rack-row{display:flex;flex-wrap:wrap;gap:5px}
+.rack-chip{background:#ffe5c2;color:#54290d;border-radius:99px;padding:3px 9px;font-size:.74rem;font-weight:700}
+.opt-row{display:flex;flex-wrap:wrap;gap:6px}
+.opt-btn{border:2px solid #d9b589;border-radius:11px;background:#fff;color:#3b2213;padding:6px 9px;font:700 .78rem var(--plain);cursor:pointer;min-height:36px}
+.opt-btn[aria-pressed=true]{border-color:#c95826;background:#ffe6cc}
+.sw-row{display:flex;flex-wrap:wrap;gap:6px}
+.sw-dot{width:28px;height:28px;border-radius:50%;border:2.5px solid #3b221333;cursor:pointer}
+.sw-dot[aria-pressed=true]{transform:scale(1.12);border-color:#3b2213}
+.name-in{width:100%;padding:8px 10px;border-radius:11px;border:2px solid #d9b589;font:700 .88rem var(--plain);color:#3b2213}
+@media(max-width:860px){
+  .bt-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,.92fr) minmax(0,1.08fr)}
+  .bt-panel{box-shadow:inset 0 5px 0 #d6b286;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

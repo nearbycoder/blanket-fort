@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Plant Doctor</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#eef8f0;--text:#1c3224;--act:#2f9e5b;--on-act:#fff}
+.pd-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.pd-badge{background:#1c3224;color:#fde047;padding:7px 14px;border-radius:99px;font:700 .9rem/1.2 var(--plain)}
+.pd-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.pd-tab{border:0;border-radius:18px;padding:11px 10px;background:#fff;color:#1c3224;font:700 .94rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #1c32241a,inset 0 0 0 2px #1c322412;text-align:center}
+.pd-tab[aria-pressed=true]{background:#2f9e5b;color:#fff;box-shadow:0 4px 0 #1c6639}
+.pd-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:14px;align-items:start}
+.pd-stage-card{border-radius:24px;overflow:hidden;background:#dff0e3;box-shadow:0 8px 0 #1c322422,inset 0 0 0 3px #fff}
+.pd-stage{position:relative;width:100%;aspect-ratio:640/410;min-height:260px;touch-action:none}
+.pd-stage canvas{width:100%;height:100%;display:block;cursor:crosshair}
+.pd-panel{background:#fff;border-radius:24px;padding:16px;box-shadow:0 7px 0 #1c322418;display:grid;gap:11px}
+.pd-panel h2{margin:0;color:#217a45;font-size:1.38rem}
+.pd-quote{background:#f3fbf5;border:2px solid #b9e4c7;border-radius:15px;padding:10px 12px;font-size:.94rem;line-height:1.36}
+.pd-chart{background:#fffdf5;border:2px dashed #d6c598;border-radius:15px;padding:10px 12px;display:grid;gap:6px}
+.pd-sym{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .86rem/1.2 var(--plain);padding:5px 8px;border-radius:10px;background:#fef3c7;color:#78350f}
+.pd-sym.fixed{background:#dcfce7;color:#166534;text-decoration:line-through}
+.pd-sym.hidden{background:#f1f5f9;color:#475569}
+.pd-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.pd-tool{border:0;border-radius:14px;padding:9px 10px;background:#eef7f1;color:#1c3224;font:700 .85rem/1.18 var(--plain);cursor:pointer;text-align:left;box-shadow:inset 0 -3px 0 #1c322418;transition:transform .14s}
+.pd-tool:hover{transform:translateY(-1px);background:#ddf1e4}
+.pd-tool[aria-pressed=true]{background:#ffd84d;color:#1c3224;box-shadow:inset 0 -3px 0 #b4530944}
+.pd-tool small{display:block;font-weight:400;font-size:.76rem;opacity:.85}
+.pd-meter{display:flex;align-items:center;gap:8px;background:#f4f7f5;border-radius:12px;padding:8px 10px;font:700 .84rem/1.2 var(--plain)}
+.pd-bar{flex:1;height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.pd-bar i{display:block;height:100%;background:#2f9e5b;transition:width .35s}
+.pd-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.pd-card{border:0;border-radius:18px;padding:12px 10px;background:#fff;color:#1c3224;text-align:center;cursor:pointer;box-shadow:0 5px 0 #1c322418,inset 0 0 0 2px #d4eadb;display:grid;gap:4px;justify-items:center;transition:transform .16s}
+.pd-card:hover{transform:translateY(-2px)}
+.pd-card.healed{background:#f2fdf5;box-shadow:0 5px 0 #1c322418,inset 0 0 0 2px #2f9e5b}
+.pd-card[aria-pressed=true]{outline:3px solid #2f9e5b}
+.pd-emoji{font-size:1.85rem;line-height:1}
+.pd-tip{background:#eef8ff;border-radius:18px;padding:12px 15px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1a3a5c}
+.pd-tip p{margin:0;max-width:none;font-size:.94rem}
+@media(max-width:860px){.pd-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.pd-tools{grid-template-columns:1fr}.pd-roster{grid-template-columns:repeat(2,1fr)}.pd-stage{min-height:240px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

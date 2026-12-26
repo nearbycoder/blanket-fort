@@ -1,0 +1,22 @@
+{
+  "name": "Starlight Lullaby Mixer",
+  "wing": "together",
+  "order": 23,
+  "blurb": "Wind down together with a gentle starry ceiling projector and custom Web Audio lullaby mixer! Blend music box, warm harp, and soft celesta chords with rain, hearth fire, ocean waves, crickets, and wind, plus a fade-out sleep timer.",
+  "patch": "#3f4c94",
+  "colour": "#3f4c94",
+  "words": ["lullaby", "bedtime", "sleep", "stars", "projector", "music box", "harp", "celesta", "rain", "waves", "crickets", "fire", "timer", "calm", "together"],
+  "links": ["bedtime-winddown", "quiet-corner", "campfire-stories", "kindness-jar"],
+  "song": "goodnight",
+  "air": "crickets",
+  "makes": {
+    "lullabymix": ["Bedtime Mix", "a bedtime mix"]
+  },
+  "bunny": {
+    "name": "Twinkle",
+    "fluff": "#dcd8ff",
+    "ears": "flop",
+    "wears": "star",
+    "about": "Hums three sleepy notes on a tiny celesta and drifts off before the fourth."
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper Boat Regatta</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+*{box-sizing:border-box}
+body{--page:#1f7a8c;--text:#1d2350;--act:#f27c38;--on-act:#fff;overflow:hidden;background:linear-gradient(#53b9d6,#268299)}
+.full canvas{touch-action:none}
+.overlay{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(#3fa9c4ee,#1c6e85f2);padding:14px 14px 42px}
+.shell{width:min(1040px,100%);margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.topbar h1{color:#fff;margin:0;text-shadow:0 4px 0 #104959;font-size:clamp(1.7rem,5vw,2.6rem)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs .btn{min-height:44px;padding:.35em 1em}
+.studio{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:#fff;border-radius:26px;padding:16px;box-shadow:0 8px 0 #0d455455;display:grid;gap:10px}
+.preview{width:100%;height:190px;border-radius:18px;background:linear-gradient(#b5ebfa,#59c2e0);border:3px solid #1d235018}
+.sec-title{font:400 1.05rem/1.1 var(--puffy);color:#1d2350;margin:4px 0 0}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.opt{border:2px solid #1d23501a;border-radius:16px;background:#f5fcff;padding:8px;cursor:pointer;font:700 .84rem/1.15 var(--plain);color:#1d2350;text-align:center;display:grid;gap:4px;align-content:center;min-height:54px;transition:transform .18s}
+.opt:hover{transform:translateY(-2px);background:#fff5d6}
+.opt[aria-pressed=true]{background:#ffe49c;border-color:#f27c38;box-shadow:0 3px 0 #f27c3844}
+.swatch{width:34px;height:12px;border-radius:99px;margin:0 auto;border:1px solid #0002}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ccard{border:0;border-radius:22px;background:#fff;padding:14px;cursor:pointer;text-align:left;display:grid;gap:5px;box-shadow:0 6px 0 #0d455444;color:#1d2350;font-family:var(--plain);transition:transform .2s}
+.ccard:hover{transform:translateY(-3px);background:#fff9e6}
+.ccard b{font:400 1.18rem/1.1 var(--puffy)}
+.ccard small{font-size:.82rem;opacity:.82}
+.ccard .place{font-weight:700;color:#d16a00}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .pill{background:#0f4152cc;border:2px solid #ffffff38;border-radius:15px;padding:6px 12px;font:700 .9rem/1.2 var(--plain);display:flex;gap:10px;align-items:center}
+.hud .pill b{font:400 1.2rem/1 var(--puffy);color:#ffd23a}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.9rem}
+.cbar{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;z-index:5;display:flex;gap:10px;align-items:center}
+.sbtn{width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:#0f4152cc;color:#fff;font:700 1.45rem/1 var(--plain);cursor:pointer;box-shadow:0 5px 0 #0004;touch-action:none;user-select:none}
+.sbtn:active{transform:scale(.92);background:#2c9eb8}
+.puffbtn{min-height:60px;padding:0 22px;border-radius:99px;border:3px solid #fff;background:#ffd23a;color:#1d2350;font:400 1.2rem/1 var(--puffy);cursor:pointer;box-shadow:0 6px 0 #0004;touch-action:none;user-select:none}
+.puffbtn:active{transform:scale(.94);background:#ffe985}
+.finishcard{position:absolute;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#09304088;backdrop-filter:blur(3px)}
+.finishcard .in{background:#fff;border-radius:28px;padding:24px;width:min(450px,100%);text-align:center;box-shadow:0 10px 0 #0004;color:#1d2350;display:grid;gap:10px}
+@media(max-width:760px){
+  .studio{grid-template-columns:1fr}
+  .preview{height:155px}
+  .optgrid{grid-template-columns:repeat(2,1fr)}
+  .cgrid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

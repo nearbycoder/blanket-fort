@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lighthouse Keeper</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#112338;--text:#f2f8ff;--act:#f2b838;--on-act:#1c190e;overflow:hidden}
+.lk-shell{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1.18fr) 392px}
+.lk-stage{position:relative;overflow:hidden;min-width:0;background:#102238}
+.lk-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.lk-top{position:absolute;top:8px;left:10px;right:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+.lk-top>*{pointer-events:auto}
+.lk-pill{background:#f5fafff0;color:#14283d;border-radius:13px;padding:5px 10px;font-weight:700;font-size:.82rem;box-shadow:0 3px 0 #0a162444;display:inline-flex;align-items:center;gap:5px}
+.lk-pill b{font:400 1.06rem/1 var(--puffy);color:#205c8c}
+.lk-hint{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:#102238e0;color:#e6f3ff;border-radius:14px;padding:8px 12px;font-size:.82rem;font-weight:700}
+.lk-hint .btn{min-height:34px;font-size:.8rem;padding:.18em .68em}
+.lk-panel{background:linear-gradient(#edf5fc,#dceaf7);color:#14283d;padding:11px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;box-shadow:inset 5px 0 0 #b0cce6;overflow:hidden}
+.lk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.lk-tabs .btn{min-height:40px;font-size:.8rem;padding:.2em .35em;background:#c2d9ee;color:#14283d;border-radius:11px}
+.lk-tabs .btn[aria-pressed=true]{background:#255b8a;color:#fff}
+.lk-body{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px}
+.lk-card{background:#fafdff;border-radius:16px;padding:10px 11px;border:2px solid #b8d2ea;display:grid;gap:7px}
+.lk-card h3{margin:0;font:400 1.08rem/1.15 var(--puffy);color:#1e5380}
+.lk-card p{margin:0;font-size:.83rem;line-height:1.3}
+.m-row{display:grid;gap:3px}
+.m-lbl{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700}
+.m-bar{height:11px;background:#d6e6f5;border-radius:99px;overflow:hidden}
+.m-fill{height:100%;border-radius:99px;transition:width .2s}
+.duty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.duty-btn{border:2px solid #9dc0e0;border-radius:13px;background:#fff;color:#14283d;padding:9px 8px;cursor:pointer;font:700 .82rem/1.15 var(--plain);display:grid;gap:2px;text-align:center;min-height:52px}
+.duty-btn:hover{background:#f0f8ff}
+.duty-btn small{font-size:.7rem;opacity:.8;font-weight:600}
+.duty-btn.bell{background:#fff5d6;border-color:#e0ae38;grid-column:span 2}
+.shift-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.shift-btn{border:2px solid #b8d2ea;border-radius:10px;background:#fff;color:#14283d;padding:6px 4px;font:700 .78rem var(--plain);cursor:pointer;min-height:36px}
+.shift-btn.done{background:#dff5e6;border-color:#74c78d;color:#185930}
+.shift-btn[aria-pressed=true]{background:#255b8a;color:#fff;border-color:#153857}
+.opt-row{display:flex;flex-wrap:wrap;gap:6px}
+.opt-btn{border:2px solid #b8d2ea;border-radius:11px;background:#fff;color:#14283d;padding:6px 9px;font:700 .78rem var(--plain);cursor:pointer;min-height:36px}
+.opt-btn[aria-pressed=true]{border-color:#255b8a;background:#d6ebff}
+.log-list{display:grid;gap:6px;max-height:260px;overflow-y:auto}
+.log-item{background:#fffdf6;border:1.5px solid #d4c6a8;border-radius:11px;padding:7px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.78rem}
+.log-item strong{display:block;font-size:.82rem;color:#1c476e}
+@media(max-width:860px){
+  .lk-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr)}
+  .lk-panel{box-shadow:inset 0 5px 0 #b0cce6;padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

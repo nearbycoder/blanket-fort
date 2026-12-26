@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Trivia Show</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#1b1138;--text:#fff8ec;--act:#ffbe3b;--on-act:#24113a;background:radial-gradient(circle at 50% 0%,#3a1f6b,#1c113a 62%,#120a27)}
+.fq-wrap{width:min(1120px,100% - 24px);margin:0 auto;padding:14px 0 68px;display:grid;gap:14px}
+.fq-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.fq-top h1{margin:0;color:#ffe074;font-size:clamp(1.7rem,4.5vw,2.6rem);text-shadow:0 3px 0 #5b1d52}
+.marquee{background:linear-gradient(135deg,#2e1758,#461f68);border:3px solid #ffcb47;border-radius:24px;padding:12px 16px;box-shadow:0 8px 24px #0006,inset 0 0 20px #ffd24c22;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.round-pill{background:#ffbe3b;color:#24113a;font-family:var(--puffy);font-size:1.1rem;padding:6px 14px;border-radius:99px;letter-spacing:.02em}
+.finale-pill{background:linear-gradient(90deg,#ff595e,#ffca3a);color:#24113a;font-family:var(--puffy);font-size:1.05rem;padding:6px 14px;border-radius:99px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.podiums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+.podium{background:#2d1854;border:3px solid var(--tc,#ffd046);border-radius:22px 22px 14px 14px;padding:12px 12px 10px;display:grid;gap:6px;text-align:center;position:relative;transition:transform .25s,box-shadow .25s}
+.podium.buzzed{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 4px #ffe074,0 0 30px var(--tc,#ffd046);background:#442278}
+.podium.leader::after{content:'👑';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:1.45rem;filter:drop-shadow(0 2px 4px #0008)}
+.pod-ico{font-size:1.8rem;line-height:1}
+.pod-name{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod-score{font-family:var(--puffy);font-size:1.85rem;color:#ffe074;line-height:1}
+.pod-bar{height:8px;border-radius:99px;background:#160b2e;overflow:hidden}
+.pod-fill{height:100%;background:var(--tc,#ffd046);border-radius:99px;transition:width .4s ease}
+.studio-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:#29164d;border:3px solid #ffffff1e;border-radius:26px;padding:16px;box-shadow:0 12px 28px #0006;display:grid;gap:12px}
+.wheel-box{display:grid;justify-items:center;gap:12px;text-align:center}
+.wheel-stage{position:relative;width:min(310px,100%);aspect-ratio:1}
+.wheel-stage canvas{width:100%;height:100%;display:block;cursor:pointer}
+.q-stage{background:linear-gradient(180deg,#fffdf6,#fff2d4);color:#211238;border:4px solid #ffcb47;border-radius:28px;padding:20px 18px;box-shadow:0 10px 0 #7b4814,0 20px 44px #0007;display:grid;gap:14px;--page:#fffdf6;--text:#211238}
+.cat-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;color:#fff;font-weight:700;font-size:.92rem;width:max-content}
+.q-prompt{font-family:var(--puffy);font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.22;margin:0;color:#211238}
+.clue-list{display:grid;gap:8px;text-align:left}
+.clue-item{background:#fff8e5;border:2px solid #f0c36d;border-radius:14px;padding:9px 12px;font-weight:700;font-size:1rem}
+.clue-item.hidden-clue{background:#efe5cf;border-style:dashed;color:#7a6242;cursor:pointer}
+.choices-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.choice-btn{border:3px solid #d5c19a;border-radius:16px;background:#fff;color:#211238;padding:11px 14px;font:700 1rem/1.25 var(--plain);cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,background .15s}
+.choice-btn:hover{border-color:#d9462f;transform:translateY(-2px)}
+.choice-btn.correct{background:#239c6f;border-color:#156e4d;color:#fff}
+.choice-btn.wrong{background:#e76f51;border-color:#b5382a;color:#fff;opacity:.75}
+.mystery-frame{width:min(240px,100%);margin:0 auto;background:#1d123b;border-radius:22px;padding:14px;border:3px solid #ffcb47;display:grid;place-items:center;overflow:hidden}
+.mystery-frame svg{width:190px;height:190px;transition:filter .4s,transform .4s}
+.mystery-frame.sil svg{filter:brightness(0) invert(1) opacity(.92) drop-shadow(0 0 8px #ffd24c88)}
+.answer-box{background:#e7f9f1;border:3px solid #239c6f;border-radius:18px;padding:12px 14px;color:#113d2c;display:grid;gap:4px}
+.answer-box strong{font-family:var(--puffy);font-size:1.35rem}
+.buzzer-deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.buzzer-btn{border:0;border-radius:22px;min-height:76px;padding:10px 12px;background:var(--tc,#e63946);color:#fff;font-family:var(--puffy);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;gap:2px;box-shadow:0 7px 0 #0006,inset 0 4px 0 #ffffff55;transition:transform .1s,filter .2s;touch-action:manipulation;text-shadow:0 2px 0 #0004}
+.buzzer-btn:hover{filter:brightness(1.08)}
+.buzzer-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #0006}
+.buzzer-btn:disabled{opacity:.4;cursor:default;transform:none}
+.buzzer-btn small{font-family:var(--plain);font-size:.78rem;font-weight:700;opacity:.92}
+.trophy-stage{background:linear-gradient(180deg,#fffaf0,#ffeab8);color:#25143c;border:4px solid #ffbe3b;border-radius:28px;padding:22px 18px;text-align:center;display:grid;gap:14px;justify-items:center;--page:#fffaf0;--text:#25143c}
+.trophy-preview{width:min(520px,100%);border-radius:20px;border:3px solid #d99b26;box-shadow:0 10px 26px #0004}
+.setup-teams{display:grid;gap:10px}
+.team-edit{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:8px;align-items:center;background:#1e103b;padding:8px 10px;border-radius:16px}
+.ico-cycle{border:2px solid #ffffff33;border-radius:12px;background:#321b60;font-size:1.45rem;height:44px;cursor:pointer}
+@media(max-width:860px){
+  .studio-grid{grid-template-columns:1fr}
+  .wheel-stage{width:min(260px,80vw)}
+}
+@media print{
+  body{background:#fff !important;color:#000 !important;padding-top:0 !important}
+  .fq-top,.marquee,.podiums,.studio-grid,.no-print{display:none !important}
+  .trophy-stage{box-shadow:none !important;border:3px solid #b8860b !important}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>
