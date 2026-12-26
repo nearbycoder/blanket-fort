@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Music Box Shop</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#2e1d14;--text:#fff7ea;--act:#e8b343;--on-act:#2b170c;--toast:100px;background:radial-gradient(circle at 50% 0%,#4e2f1e,#23150e 78%);overflow-x:hidden}
+.shop{width:min(1080px,100% - 20px);margin:10px auto 34px;display:grid;gap:12px}
+.head-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.head-row h1{margin:0;font-size:clamp(1.65rem,4.5vw,2.4rem);color:#ffe4a8;text-shadow:0 3px 0 #1b0e08}
+.head-acts{display:flex;flex-wrap:wrap;gap:7px}
+.head-acts .btn{min-height:44px;padding:.3em .85em;font-size:.96rem}
+.head-acts .btn.soft{background:#4f3222;color:#fff5e6}
+.stage-card{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:12px;background:linear-gradient(180deg,#3e2518,#2a180f);border-radius:26px;padding:12px;box-shadow:0 10px 26px #0006,inset 0 2px 0 #ffffff1c}
+.box-wrap{position:relative;height:245px;border-radius:18px;overflow:hidden;background:#1e130c}
+.box-wrap canvas{width:100%;height:100%;display:block}
+.crank-panel{background:linear-gradient(180deg,#563420,#3d2314);border-radius:20px;padding:10px;display:grid;justify-items:center;align-content:space-between;gap:8px;box-shadow:inset 0 0 0 2px #d9a44a44}
+.crank-canvas{width:144px;height:144px;cursor:grab;touch-action:none}
+.crank-canvas:active{cursor:grabbing}
+.crank-controls{width:100%;display:grid;gap:6px}
+.crank-controls .btn{min-height:44px;width:100%;font-size:.98rem}
+.crank-controls .btn.playing{background:#e55d53;color:#fff}
+.speed-row{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:700;color:#ffe2a6}
+.speed-row input{flex:1}
+.strip-card{background:linear-gradient(180deg,#492d1d,#362014);border-radius:24px;padding:12px;display:grid;gap:10px;box-shadow:0 8px 22px #0005,inset 0 2px 0 #ffffff18}
+.strip-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.strip-bar .title{font:400 1.2rem/1.1 var(--puffy);color:#ffe4a8}
+.strip-bar .btn{min-height:40px;padding:.25em .75em;font-size:.92rem}
+.strip-bar .btn.soft{background:#5d3a26;color:#fff5e6}
+.strip-wrap{position:relative;overflow-x:auto;border-radius:16px;background:#faf0d7;box-shadow:inset 0 0 0 3px #c89d58,0 4px 12px #0004;scrollbar-width:thin;scrollbar-color:#c89d58 #f2e2be}
+.strip-wrap canvas{display:block;touch-action:none;cursor:crosshair}
+.custom-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#3a2216;border-radius:22px;padding:12px;box-shadow:inset 0 2px 0 #ffffff14}
+.custom-sec{display:grid;gap:8px;align-content:start}
+.custom-sec h3{margin:0;color:#ffd982;font-size:1.1rem}
+.chip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.chip-btn{border:2px solid #ffffff26;border-radius:14px;background:#4f3121;color:#fff6e8;min-height:44px;padding:6px 8px;font:700 .88rem/1.15 var(--plain);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .2s}
+.chip-btn:hover{transform:translateY(-2px)}
+.chip-btn[aria-pressed=true]{background:#ffd66b;color:#2b160b;border-color:#fff}
+.wood-dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff8;flex:none}
+.tune-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tune-tabs .btn{min-height:40px;padding:.25em .8em;font-size:.94rem}
+.tune-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tune-btn{border:2px solid #8a562833;border-radius:15px;background:#fff8ea;color:#2e1a10;padding:10px 12px;text-align:left;cursor:pointer;display:grid;gap:3px;transition:transform .2s}
+.tune-btn:hover{transform:translateY(-2px);background:#ffefc4}
+.tune-btn b{font:400 1.08rem/1.1 var(--puffy);color:#6e3a16}
+.tune-btn small{font-size:.86rem;opacity:.8}
+@media(max-width:780px){
+  .stage-card{grid-template-columns:1fr}
+  .box-wrap{height:210px}
+  .crank-panel{grid-template-columns:120px 1fr;align-items:center;justify-items:center}
+  .crank-canvas{width:116px;height:116px}
+  .custom-card{grid-template-columns:1fr}
+  .chip-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:460px){
+  .shop{width:calc(100% - 14px)}
+  .head-acts .btn{padding:.25em .65em;font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "Glass Jar World",
+  "wing": "make",
+  "order": 26,
+  "blurb": "Layer pebbles, charcoal and mossy soil in a glass jar, plant miniature botanicals, tuck in tiny critters, and mist your own water cycle.",
+  "patch": "#2e8b67",
+  "words": ["terrarium", "jar", "moss", "fern", "plants", "miniature", "fairy", "garden", "glass", "water cycle", "critters", "snail"],
+  "links": ["grow-a-garden", "bug-hotel", "fish-tank"],
+  "song": "wonder",
+  "air": "crickets",
+  "makes": { "terrarium": ["Jar World", "a glass jar world"] },
+  "bunny": {
+    "name": "Mossy",
+    "fluff": "#bfe8c2",
+    "ears": "short",
+    "wears": "leaf",
+    "about": "Sits very still beside the fern hoping someone will mistake it for a cushion of moss."
+  }
+}

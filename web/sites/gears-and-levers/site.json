@@ -1,0 +1,18 @@
+{
+  "name": "Gears & Levers",
+  "wing": "wonder",
+  "order": 30,
+  "blurb": "Balance elephants on seesaws, mesh spinning gears, hoist pianos with pulleys, and test ramps across 24 puzzles.",
+  "patch": "#d68422",
+  "words": ["gears", "levers", "pulleys", "ramps", "machines", "physics", "torque", "seesaw", "engineering", "puzzles", "cogs"],
+  "links": ["how-it-works", "marble-run", "clock-shop", "compass-club"],
+  "song": "puzzle",
+  "air": "gears",
+  "bunny": {
+    "name": "Ratchet",
+    "fluff": "#f7d488",
+    "ears": "flop",
+    "wears": "hat",
+    "about": "Clicks once for yes, twice for more gears."
+  }
+}

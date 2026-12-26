@@ -1,0 +1,17 @@
+{
+  "name": "Blanket Fort Radio",
+  "wing": "together",
+  "order": 12,
+  "blurb": "Tune a glowing wooden radio across twelve cosy fort stations, trigger the sixteen-button DJ soundboard, and read silly live broadcast scripts together.",
+  "patch": "#d46a34",
+  "words": ["radio", "music", "dj", "soundboard", "stations", "broadcast", "weather", "jokes", "cosy", "lullaby", "ambient", "together"],
+  "links": ["string-phone", "story-nook", "music-box-shop"],
+  "song": null,
+  "bunny": {
+    "name": "Dial",
+    "fluff": "#f2c6a0",
+    "ears": "one",
+    "wears": "glasses",
+    "about": "Keeps one ear pointed straight up for better reception."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Patchwork Studio",
+  "wing": "make",
+  "order": 24,
+  "blurb": "Piece together twelve classic patchwork blocks with thirty cosy fabrics, stitch a border, and drape your quilt over a glowing blanket fort.",
+  "patch": "#c9566e",
+  "words": ["quilt", "patchwork", "sew", "fabric", "patterns", "gingham", "plaid", "blanket", "fort", "blocks", "stitch", "sewing"],
+  "links": ["big-quilt", "pixel-patch", "bead-shop"],
+  "song": "make",
+  "makes": { "quiltblock": ["Patchwork Quilt", "a patchwork quilt"] },
+  "bunny": {
+    "name": "Thimble",
+    "fluff": "#f5d0dc",
+    "ears": "flop",
+    "wears": "bow",
+    "about": "Tried to hide under a gingham scrap and accidentally matched the sofa."
+  }
+}

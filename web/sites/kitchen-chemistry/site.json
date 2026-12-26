@@ -1,0 +1,17 @@
+{
+  "name": "Kitchen Chemistry",
+  "wing": "wonder",
+  "order": 29,
+  "blurb": "Twelve fizzy, colourful kitchen science experiments you can mix, poke, pour and explore.",
+  "patch": "#2da68a",
+  "words": ["chemistry", "science", "experiments", "fizz", "oobleck", "cabbage", "ph", "crystals", "density", "kitchen", "baking soda", "vinegar"],
+  "links": ["bubble-lab", "sink-or-float", "rainbow-room", "volcano-lab"],
+  "song": "wonder",
+  "bunny": {
+    "name": "Beaker",
+    "fluff": "#b5f2dc",
+    "ears": "up",
+    "wears": "goggles",
+    "about": "Measures everything twice, then adds a pinch of fizz."
+  }
+}

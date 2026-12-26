@@ -1,0 +1,17 @@
+{
+  "name": "The Kindness Jar",
+  "wing": "together",
+  "order": 13,
+  "blurb": "Drop glowing marbles of kindness and gratitude into your family jar, draw from seventy-two cheerful missions, and shake to watch fireflies swirl.",
+  "patch": "#3a84c8",
+  "words": ["kindness", "jar", "marbles", "gratitude", "thank you", "missions", "family", "notes", "fireflies", "cheerful", "together"],
+  "links": ["time-capsule", "morning-crumb", "card-post"],
+  "song": "together",
+  "bunny": {
+    "name": "Glimmer",
+    "fluff": "#d7e6ff",
+    "ears": "flop",
+    "wears": "star",
+    "about": "Counts all the glowing marbles before bedtime and adds an extra shiny one for good luck."
+  }
+}

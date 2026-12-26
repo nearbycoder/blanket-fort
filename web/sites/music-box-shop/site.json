@@ -1,0 +1,18 @@
+{
+  "name": "The Music Box Shop",
+  "wing": "make",
+  "order": 25,
+  "blurb": "Punch holes in a paper melody strip, turn the brass crank, and watch tiny clockwork dancers twirl to your music box.",
+  "patch": "#b56b2e",
+  "words": ["music box", "melody", "crank", "tune", "tines", "clockwork", "lullaby", "song", "punch", "paper", "ballerina"],
+  "links": ["song-maker", "floor-piano", "clock-shop"],
+  "song": null,
+  "makes": { "musicstrip": ["Music Box Tune", "a music box tune"] },
+  "bunny": {
+    "name": "Chime",
+    "fluff": "#f6e2a8",
+    "ears": "up",
+    "wears": "crown",
+    "about": "Turns around very slowly whenever anyone hums near the shelf."
+  }
+}

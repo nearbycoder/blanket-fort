@@ -13,5 +13,14 @@
   {"id":"clever-animals","title":"Tales of Clever Animals","author":"World Folktales Retold","chapters":10},
   {"id":"cloud-lighthouse","title":"The Secret of the Cloud Lighthouse","author":"Tamsin Gale","chapters":8},
   {"id":"andersen-kind","title":"Andersen's Kind Tales","author":"Retold from Hans Christian Andersen","chapters":8},
-  {"id":"biscuit-bakery","title":"The Great Biscuit Bakery Mystery","author":"Oliver Crumb","chapters":8}
+  {"id":"biscuit-bakery","title":"The Great Biscuit Bakery Mystery","author":"Oliver Crumb","chapters":8},
+  {"id":"paper-aeroplane-express","title":"The Paper Aeroplane Express","author":"Pippa Fold","chapters":8},
+  {"id":"lighthouse-cat","title":"The Lighthouse Keeper's Cat","author":"Barnaby Salt","chapters":8},
+  {"id":"myths-sun-moon-sea","title":"Myths of Sun, Moon & Sea","author":"World Legends Retold","chapters":8},
+  {"id":"pocket-dragon-almanac","title":"The Pocket Dragon's Almanac","author":"Emberlin Finch","chapters":8},
+  {"id":"midnight-cloud-train","title":"The Midnight Train to Cloud Station","author":"Jonah Whistle","chapters":8},
+  {"id":"brave-little-inventors","title":"Tales of Brave Little Inventors","author":"Clara Cog","chapters":8},
+  {"id":"secret-mossy-jars","title":"The Secret Garden of Mossy Jars","author":"Fern Hollow","chapters":8},
+  {"id":"captain-button","title":"Adventures of Captain Button","author":"Samuel Thread","chapters":8},
+  {"id":"winter-campfire-tales","title":"Winter Tales by the Campfire","author":"Rowan Spark","chapters":8}
 ]

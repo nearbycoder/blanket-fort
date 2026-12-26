@@ -1,0 +1,18 @@
+{
+  "name": "Compass Club",
+  "wing": "wonder",
+  "order": 31,
+  "blurb": "Rotate a brass compass, read contour maps and scale bars, and stamp 24 orienteering quests across four islands.",
+  "patch": "#2b8a57",
+  "words": ["compass", "map", "orienteering", "north", "directions", "bearings", "geography", "island", "contour", "explorer", "navigation"],
+  "links": ["treasure-island", "hedge-maze", "turtle-trail", "animal-tracks"],
+  "song": "wander",
+  "air": "wind",
+  "bunny": {
+    "name": "True North",
+    "fluff": "#b9e8c8",
+    "ears": "up",
+    "wears": "scarf",
+    "about": "Always faces north, even during naps."
+  }
+}

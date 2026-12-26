@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volcano Lab</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#23182e;--text:#fff7ee;--act:#ff6b2b;--on-act:#fff}
+.vl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.vl-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.vl-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:#ffffff18;font:700 .95rem/1.2 var(--plain);color:#ffe2a8}
+.vl-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:16px;align-items:start}
+.vl-stage-card{position:relative;border-radius:26px;overflow:hidden;background:#161024;box-shadow:0 10px 0 #0b061466,inset 0 0 0 2px #ffffff20}
+.vl-stage{position:relative;width:100%;height:clamp(310px,48vh,440px)}
+.vl-stage canvas{width:100%;height:100%;display:block}
+.vl-badge{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.vl-type-chip{pointer-events:auto;background:#170f24d9;border:2px solid #ff9c4780;border-radius:18px;padding:8px 14px;backdrop-filter:blur(4px);max-width:74%}
+.vl-type-chip b{display:block;font:400 1.25rem/1.1 var(--puffy);color:#ffd56b}
+.vl-type-chip small{display:block;font:.9rem/1.25 var(--plain);color:#ffe7cf;margin-top:2px}
+.vl-pressure{background:#170f24d9;border:2px solid #ffffff30;border-radius:16px;padding:7px 11px;min-width:96px;text-align:center}
+.vl-pressure span{display:block;font:700 .78rem/1 var(--plain);letter-spacing:.04em;text-transform:uppercase;color:#ffc499}
+.vl-meter{height:10px;border-radius:99px;background:#ffffff22;overflow:hidden;margin-top:5px}
+.vl-meter i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ffd54f,#ff6b2b,#ff2a4b);transition:width .2s}
+.vl-drop{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:center;pointer-events:none}
+.vl-drop button{pointer-events:auto;animation:boing .45s cubic-bezier(.3,1.7,.5,1)}
+.vl-panel{background:#322244;border-radius:26px;padding:18px;box-shadow:0 8px 0 #12091c80,inset 0 0 0 2px #ffffff18;display:grid;gap:14px}
+.vl-control{background:#241733;border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.vl-control-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vl-control-head strong{font:700 1rem/1.2 var(--plain);color:#ffd56b}
+.vl-control-head span{font:700 .9rem/1.2 var(--plain);color:#ffb380}
+.vl-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vl-seg button{border:0;border-radius:14px;padding:9px 6px;min-height:44px;background:#3a2850;color:#fff7ee;font:700 .9rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #0004;transition:transform .2s,background .2s}
+.vl-seg button:hover{transform:translateY(-2px)}
+.vl-seg button[aria-pressed=true]{background:#ffcf4a;color:#24142e;box-shadow:inset 0 -3px 0 #b87b00}
+.vl-presets{display:flex;flex-wrap:wrap;gap:6px}
+.vl-preset{border:0;border-radius:99px;padding:6px 12px;background:#ffffff18;color:#fff7ee;font:700 .86rem/1.2 var(--plain);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vl-preset:hover{background:#ffffff2b}
+.vl-preset.seen{background:#2d7d5e;color:#fff}
+.vl-science{background:#fff7ee;color:#241630;border-radius:22px;padding:15px 17px;margin-top:16px;box-shadow:0 7px 0 #0e071766}
+.vl-science-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.vl-science h3{margin:0;color:#b83818}
+.vl-science p{margin:0 0 8px;max-width:none}
+.vl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.vl-fact{background:#f5e5d5;border-radius:14px;padding:9px 11px;font-size:.92rem;line-height:1.3}
+.vl-fact b{display:block;color:#8e2a14;font-size:.82rem;text-transform:uppercase;letter-spacing:.03em}
+.vl-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vl-cabinet{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.vl-rock{border:0;border-radius:22px;padding:12px;background:#352447;color:#fff7ee;text-align:center;cursor:pointer;display:grid;justify-items:center;gap:6px;box-shadow:0 6px 0 #12091c80,inset 0 0 0 2px #ffffff1a;transition:transform .25s cubic-bezier(.3,2,.5,1)}
+.vl-rock:hover{transform:translateY(-4px)}
+.vl-rock.seen{background:#46305e;box-shadow:0 6px 0 #12091c80,inset 0 0 0 2px #ffd56b88}
+.vl-rock svg{width:84px;height:72px}
+.vl-rock strong{font:400 1.08rem/1.1 var(--puffy);color:#ffd56b}
+.vl-rock small{font:.84rem/1.2 var(--plain);color:#e4d3f2}
+.vl-tag{display:inline-block;padding:2px 8px;border-radius:99px;font:700 .74rem/1.2 var(--plain);background:#ffffff1c;color:#ffe6ba}
+.vl-rock-detail{display:grid;gap:12px}
+.vl-rock-hero{display:flex;gap:16px;align-items:center;background:#f7ece1;border-radius:18px;padding:14px}
+.vl-rock-hero svg{width:104px;height:90px;flex:none}
+.vl-rock-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.vl-rock-stat{background:#f1ebf8;border-radius:12px;padding:8px 10px;font-size:.92rem}
+.vl-rock-stat b{display:block;font-size:.76rem;text-transform:uppercase;color:#624486}
+@media(max-width:860px){.vl-grid{grid-template-columns:1fr}.vl-stage{height:300px}}
+@media(max-width:440px){.vl-cabinet{grid-template-columns:repeat(2,1fr)}.vl-rock-hero{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

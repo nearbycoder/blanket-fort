@@ -1,0 +1,18 @@
+{
+  "name": "Footprint Detective",
+  "wing": "wonder",
+  "order": 32,
+  "blurb": "Follow muddy, snowy and sandy trails of 36 real animals, solve track mysteries, and stamp your own gaits.",
+  "patch": "#6e5239",
+  "words": ["tracks", "footprints", "animals", "paws", "hooves", "nature", "wildlife", "detective", "trail", "forest", "mud", "snow"],
+  "links": ["quiet-safari", "tiny-zoo", "bug-hotel", "compass-club"],
+  "song": "wander",
+  "air": "crickets",
+  "bunny": {
+    "name": "Muddy",
+    "fluff": "#d8bfa6",
+    "ears": "flop",
+    "wears": "leaf",
+    "about": "Leaves tiny paw prints on every rug."
+  }
+}

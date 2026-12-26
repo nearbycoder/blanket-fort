@@ -5,7 +5,8 @@ import { RECIPES as FIRST } from './recipes.js';
 import { MORE } from './more.js';
 import { MORE2 } from './more2.js';
 import { MORE3 } from './more3.js';
-const RECIPES = [...FIRST, ...MORE, ...MORE2, ...MORE3];
+import { MORE4 } from './more4.js';
+const RECIPES = [...FIRST, ...MORE, ...MORE2, ...MORE3, ...MORE4];
 await ready; backdrop({ from: '#c94a20', to: '#ffb84a', shapes: ['ring', 'heart', 'dot', 'star', 'button'], colours: ['#fff', '#ffe9a8', '#ffd0b0', '#c8f0a0'], n: 32, size: [8, 26], alpha: .3 });
 const did = new Set(await save.get('did', [])), main = $('#main'), slug = (n) => n.toLowerCase().replace(/[^a-z]+/g, '-'); let tick = 0;
 // What to show, and what to leave out. The leaving out is remembered, because allergies do not change

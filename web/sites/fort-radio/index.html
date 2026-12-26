@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blanket Fort Radio</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#2a1912;--text:#fff5e6;--act:#f2a63b;--on-act:#2b150c;--toast:96px;background:radial-gradient(circle at 50% 0%,#4e2c1c,#20120c 78%)}
+.studio{width:min(1080px,100% - 20px);margin:10px auto 40px;display:grid;gap:14px}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.head h1{margin:0;font-size:clamp(1.7rem,4.6vw,2.45rem);color:#ffe4a6;text-shadow:0 3px 0 #180b06}
+.on-air{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:99px;font:400 1.05rem/1 var(--puffy);border:2px solid #ffffff30;background:#3a2117;color:#cdb8a6;cursor:pointer;transition:transform .2s,box-shadow .25s}
+.on-air .dot{width:12px;height:12px;border-radius:50%;background:#6e4b3c}
+.on-air.live{background:#c9332b;color:#fff;border-color:#ff9e92;box-shadow:0 0 20px #e84c3d88}
+.on-air.live .dot{background:#fff29c;box-shadow:0 0 8px #fff}
+.cabinet{background:linear-gradient(180deg,#8c4d27,#633217 55%,#4a230f);border-radius:30px;padding:16px;box-shadow:0 12px 30px #0007,inset 0 3px 0 #d6935a,inset 0 -5px 0 #2e1408;display:grid;gap:12px}
+.dial-frame{position:relative;height:178px;border-radius:20px;background:#1e1712;box-shadow:inset 0 4px 16px #000b,0 0 0 4px #c78b44;overflow:hidden}
+.dial-frame canvas{width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize}
+.tuner-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:#3d1f10aa;border-radius:18px;padding:10px 14px}
+.station-info{min-width:0}
+.station-info h2{margin:0;font-size:clamp(1.2rem,3vw,1.6rem);color:#ffe18e}
+.station-info p{margin:2px 0 0;font-size:.94rem;color:#f4dcc4;max-width:none}
+.dial-nav{display:flex;gap:6px}
+.dial-nav .btn{min-height:44px;padding:.25em .8em}
+.faders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fader{background:#3a1e10aa;border-radius:16px;padding:9px 13px;display:grid;gap:5px;font-weight:700;font-size:.92rem;color:#ffe4b8}
+.fader-top{display:flex;justify-content:space-between;align-items:center}
+.fader input{width:100%}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px}
+.preset{border:2px solid #ffffff22;border-radius:14px;background:#442312;color:#ffeedd;padding:7px 9px;text-align:left;cursor:pointer;display:grid;gap:2px;font:700 .88rem/1.15 var(--plain);transition:transform .2s}
+.preset:hover{transform:translateY(-2px);background:#5b3019}
+.preset[aria-pressed=true]{background:#ffd66b;color:#2b150c;border-color:#fff}
+.preset small{opacity:.82;font-size:.78rem}
+.lower{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start}
+.panel{background:linear-gradient(180deg,#442516,#30190e);border-radius:24px;padding:14px;box-shadow:0 8px 22px #0005,inset 0 2px 0 #ffffff1c;display:grid;gap:10px}
+.panel h2{margin:0;color:#ffe094;font-size:1.35rem}
+.sfx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sfx-btn{border:0;border-radius:16px;min-height:60px;padding:7px 5px;background:var(--c,#e67e45);color:#fff;font:700 .9rem/1.1 var(--plain);cursor:pointer;display:grid;place-items:center;gap:2px;text-align:center;box-shadow:inset 0 -4px 0 #0003,0 4px 10px #0004;transition:transform .16s}
+.sfx-btn:hover{transform:translateY(-2px) scale(1.03)}
+.sfx-btn:active,.sfx-btn.hit{transform:scale(.93);filter:brightness(1.18)}
+.sfx-btn small{font-size:.74rem;opacity:.9;font-weight:700}
+.script-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.script-tabs .btn{min-height:36px;padding:.2em .65em;font-size:.86rem;background:#59321e;color:#ffeedd}
+.script-tabs .btn[aria-pressed=true]{background:#ffd66b;color:#2b150c}
+.prompter{background:#fff8ea;color:#2b1a12;border-radius:18px;padding:14px 16px;display:grid;gap:9px;box-shadow:inset 0 0 0 3px #d9a452}
+.prompter-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prompter h3{margin:0;color:#8c3c1c;font-size:1.22rem}
+.prompter .tag{display:inline-block;background:#ffebc2;color:#7a3e10;padding:3px 9px;border-radius:99px;font-size:.8rem;font-weight:700}
+.prompter p{margin:0;font-size:1.06rem;line-height:1.48;max-width:none;white-space:pre-line}
+.prompter-foot{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.prompter-foot .btn{min-height:42px;padding:.25em .8em;font-size:.92rem}
+.prompter-foot .btn.cue{background:#d45334;color:#fff}
+.prompter-foot .btn.soft{background:#59321e;color:#fff6ea}
+@media(max-width:860px){
+  .lower{grid-template-columns:1fr}
+  .faders{grid-template-columns:1fr}
+  .tuner-row{grid-template-columns:1fr;text-align:center}
+  .dial-nav{justify-content:center}
+}
+@media(max-width:460px){
+  .studio{width:calc(100% - 14px)}
+  .cabinet{padding:11px;border-radius:22px}
+  .dial-frame{height:152px}
+  .sfx-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .sfx-btn{min-height:54px;font-size:.8rem;padding:5px 3px}
+  .presets{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

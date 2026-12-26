@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass Jar World</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#183b36;--text:#f5fff8;--act:#ffd66b;--on-act:#16332c;--toast:calc(100dvh - 180px);background:#183b36;overflow:hidden}
+.lab{position:fixed;inset:var(--bar) 0 0;display:grid;grid-template-columns:minmax(0,1fr) 368px}
+.view{position:relative;overflow:hidden;min-width:0}
+.view canvas{width:100%;height:100%;display:block;touch-action:none}
+.hud-top{position:absolute;top:10px;left:12px;right:12px;z-index:3;display:flex;gap:7px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.hud-top>*{pointer-events:auto}
+.hud-top .btn{min-height:44px;padding:.28em .8em;font-size:.96rem}
+.hud-top .btn.soft{background:#fffaf0ee;color:#183b36}
+.hud-top .btn.mist{background:#4ab8f0;color:#0e2c3d}
+.meter{background:#122b27cc;color:#eafff2;border-radius:99px;padding:6px 13px;font-size:.9rem;font-weight:700;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px #0004}
+.meter-bar{width:64px;height:9px;border-radius:99px;background:#ffffff30;overflow:hidden}
+.meter-fill{height:100%;background:linear-gradient(90deg,#7ee8c2,#4ab8f0);border-radius:99px;transition:width .25s}
+.sel-bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:#122b27dd;padding:7px 10px;border-radius:18px;box-shadow:0 6px 18px #0005;max-width:calc(100% - 20px)}
+.sel-bar .btn{min-height:38px;padding:.2em .65em;font-size:.9rem;background:#fffaf0;color:#183b36}
+.sel-bar .btn.del{background:#e55d53;color:#fff}
+.side{background:linear-gradient(#265446,#183a31);padding:12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;box-shadow:inset 7px 0 0 #3f7d68;overflow:hidden;--page:#183a31;--text:#f5fff8}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tabs .btn{min-height:42px;padding:.2em .3em;background:#122d26;color:#e8fff2;border-radius:12px;font-size:.9rem}
+.tabs .btn[aria-pressed=true]{background:#ffd66b;color:#16332c}
+.well{overflow-y:auto;display:grid;gap:9px;align-content:start;padding:2px;scrollbar-width:thin;scrollbar-color:#ffd66b88 #0000}
+.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.item-btn{border:2px solid #ffffff26;border-radius:14px;background:#ffffff16;color:#f5fff8;padding:6px 4px 7px;cursor:pointer;display:grid;justify-items:center;gap:4px;font:700 .82rem/1.1 var(--plain);transition:transform .2s}
+.item-btn:hover{transform:translateY(-2px);background:#ffffff24}
+.item-btn[aria-pressed=true]{background:#ffd66b;color:#16332c;border-color:#fff}
+.item-btn canvas{width:62px;height:62px}
+.layer-card{background:#122d26aa;border-radius:15px;padding:10px;display:grid;gap:7px}
+.layer-card h3{margin:0;font-size:1.05rem;color:#ffd66b}
+.layer-card p{margin:0;font-size:.88rem;opacity:.92}
+.layer-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.layer-row .btn{min-height:38px;padding:.2em .75em;font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:6px}
+.foot .btn{min-height:44px;padding:.28em .72em;font-size:.94rem;flex:1 1 auto}
+.foot .btn.soft{background:#fffaf0;color:#183b36}
+.foot .go{background:#43b581;color:#fff;font:400 1.2rem/1 var(--puffy);flex-basis:100%;min-height:48px}
+@media(max-width:860px){
+  .lab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 44dvh}
+  .side{box-shadow:inset 0 6px 0 #3f7d68;padding:10px 10px max(8px,env(safe-area-inset-bottom));gap:7px}
+  .item-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .item-btn canvas{width:50px;height:50px}
+  .hud-top{gap:5px;top:8px;left:8px;right:8px}
+  .hud-top .btn{min-height:40px;padding:.2em .55em;font-size:.88rem}
+  .foot{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .foot .btn{flex:none;min-height:42px}
+  .foot .go{order:-1;flex-basis:auto;min-height:42px;font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

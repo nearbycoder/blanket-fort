@@ -1,0 +1,18 @@
+{
+  "name": "Volcano Lab",
+  "wing": "wonder",
+  "order": 28,
+  "blurb": "Mix magma, build five real volcanoes, erupt them safely, and collect 18 volcanic rocks.",
+  "patch": "#d94e2a",
+  "words": ["volcano", "lava", "magma", "rocks", "geology", "eruption", "pumice", "obsidian", "science", "earth", "crystals"],
+  "links": ["dino-dig", "weather-machine", "deep-down", "kitchen-chemistry"],
+  "song": "dino",
+  "air": "fire",
+  "bunny": {
+    "name": "Pumice",
+    "fluff": "#f2b880",
+    "ears": "short",
+    "wears": "goggles",
+    "about": "Collects warm pebbles. Never sits on a hot one."
+  }
+}

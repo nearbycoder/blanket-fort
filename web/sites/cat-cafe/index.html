@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Cat Café</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f4d5ad;--text:#3b271c;--act:#e6744c;--on-act:#fff;overflow:hidden}
+.cf-root{position:relative;width:100%;height:100%;overflow:hidden;background:#f7e2c4}
+.cf-top{position:absolute;z-index:6;inset:8px 10px auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;pointer-events:none}
+.cf-top>*{pointer-events:auto}
+.cf-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cf-pill{background:#fffdf8f2;color:#3b271c;border-radius:14px;padding:6px 11px;font-weight:700;font-size:.88rem;box-shadow:0 3px 0 #3b271c22;display:inline-flex;align-items:center;gap:5px}
+.cf-pill b{font:400 1.15rem/1 var(--puffy);color:#d95b38}
+.cf-dock{position:absolute;z-index:6;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;pointer-events:none}
+.cf-dock>*{pointer-events:auto}
+.dock-tray{background:#fffdf8f5;border-radius:20px;padding:7px 10px;box-shadow:0 5px 0 #3b271c24;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.cf-tool{border:2.5px solid transparent;background:#faebd7;color:#3b271c;border-radius:13px;padding:6px 11px;font:700 .86rem/1.1 var(--plain);cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:5px}
+.cf-tool[aria-pressed=true]{border-color:#e6744c;background:#fff;box-shadow:0 2px 0 #3b271c1f}
+.cf-modal{position:absolute;inset:0;z-index:8;overflow:auto;background:#3b271c77;padding:16px 12px calc(36px + env(safe-area-inset-bottom))}
+.cf-sheet{max-width:980px;margin:0 auto;background:#fffaf2;border-radius:26px;padding:16px 18px;box-shadow:0 10px 0 #3b271c33;display:grid;gap:12px;color:#3b271c}
+.cf-sheet-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.cf-sheet-head h2{margin:0;font-size:1.5rem}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.cat-card{background:#fdf2e1;border-radius:18px;padding:10px;display:grid;gap:4px;justify-items:center;text-align:center}
+.cat-card.unmet{opacity:.6;filter:grayscale(.6)}
+.cat-card canvas{width:92px;height:78px;border-radius:12px;background:#fff8ec}
+.cat-card small{font-size:.78rem;line-height:1.25;opacity:.82}
+.deco-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.deco-card{background:#fdf2e1;border-radius:18px;padding:11px;display:grid;gap:6px;text-align:left}
+.deco-card.owned{background:#eefae6}
+.deco-card b{font-size:.95rem}
+.deco-card small{font-size:.8rem;opacity:.78;line-height:1.25}
+@media(max-width:640px){
+  .cf-tool{padding:5px 8px;font-size:.8rem;min-height:36px}
+  .album-grid,.deco-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bird Hide</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#3c2a1c;--text:#fdf7ea;--act:#5a9a58;--on-act:#fff;overflow:hidden;--toast:126px}
+.full>canvas{cursor:crosshair}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{background:#3a2719e8;color:#fff6e2;border:2px solid #c99d6a55;border-radius:18px;padding:6px 12px;font:700 .94rem/1.15 var(--plain);text-shadow:none;min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.hud .btn{min-height:42px;padding:.35em .85em;font-size:.92rem;text-shadow:none}
+.hud .btn.soft{background:#4f3724e8;color:#fff6e2}
+.tray-dock{position:absolute;z-index:4;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 16px));background:#3b2718ef;border:3px solid #8a623c;border-radius:20px;padding:7px 9px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;box-shadow:0 8px 24px #0007}
+.food-btn{border:0;border-radius:14px;padding:6px 11px;min-height:40px;background:#593d28;color:#fff4df;font:700 .86rem/1 var(--plain);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .12s}
+.food-btn:active{transform:scale(.94)}
+.food-btn[aria-pressed=true]{background:#e8b648;color:#2a1b0e}
+.food-dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+.snap-card{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1deg);width:min(380px,calc(100vw - 28px));max-height:calc(100% - 28px);overflow:auto;background:#fffdf8;color:#281e14;border-radius:14px;padding:14px;box-shadow:0 12px 0 #1e140c44,0 24px 50px #0007;text-align:center;animation:snap .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes snap{from{transform:translate(-50%,-36%) scale(.8) rotate(5deg);opacity:0}}
+.snap-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:2px solid #dfd2be;margin-bottom:8px}
+.snap-card .tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.snap-card .tag{background:#eef4e6;color:#2c562c;border-radius:12px;padding:3px 9px;font:700 .8rem/1.2 var(--plain)}
+.snap-card p{font-size:.95rem;margin:0 auto 10px}
+.book-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.book-tabs button{border:0;border-radius:14px;padding:6px 11px;min-height:36px;background:#ece4d6;color:#2a1f16;font:700 .85rem/1 var(--plain);cursor:pointer}
+.book-tabs button[aria-pressed=true]{background:#4c8b52;color:#fff}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:9px}
+.bird-card{border:2px solid #dfd3bf;border-radius:14px;background:#faf6ee;color:#281e14;padding:8px;text-align:center;cursor:pointer;display:grid;gap:4px;font:700 .85rem/1.15 var(--plain)}
+.bird-card.seen{background:#fff;border-color:#5a9a58}
+.bird-card canvas{width:100%;aspect-ratio:4/3;border-radius:8px;background:#c6e6f5}
+.bird-card small{font-weight:400;opacity:.75;font-size:.76rem}
+@media(max-width:520px){
+  .hud{top:8px;left:8px;right:8px}
+  .pill{font-size:.82rem;padding:4px 9px;min-height:38px}
+  .hud .btn{font-size:.82rem;padding:.3em .68em;min-height:38px}
+  .food-btn{padding:5px 8px;font-size:.78rem;min-height:36px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

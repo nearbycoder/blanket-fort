@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gears &amp; Levers</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#f7f1e3;--text:#252236;--act:#d6791c;--on-act:#fff}
+.gl-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.gl-badge{background:#252236;color:#ffd56b;padding:7px 14px;border-radius:99px;font:700 .95rem/1.2 var(--plain)}
+.gl-benches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.gl-bench-btn{border:0;border-radius:20px;padding:11px 10px;background:#fff;color:#252236;font:700 .95rem/1.15 var(--plain);cursor:pointer;box-shadow:0 5px 0 #2522361f,inset 0 0 0 2px #25223618;display:grid;gap:2px;text-align:center;transition:transform .2s}
+.gl-bench-btn:hover{transform:translateY(-2px)}
+.gl-bench-btn[aria-pressed=true]{background:#d6791c;color:#fff;box-shadow:0 5px 0 #8f4c09}
+.gl-bench-btn small{font:700 .78rem/1 var(--plain);opacity:.85}
+.gl-pbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+.gl-pnum{border:0;min-width:42px;height:40px;padding:0 11px;border-radius:14px;background:#fff;color:#252236;font:700 .92rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #2522361f}
+.gl-pnum.solved{background:#2ea877;color:#fff}
+.gl-pnum[aria-pressed=true]{outline:3px solid #252236;transform:translateY(-2px)}
+.gl-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:16px;align-items:start}
+.gl-stage-card{position:relative;border-radius:26px;overflow:hidden;background:#232842;box-shadow:0 9px 0 #2522362a,inset 0 0 0 3px #fff}
+.gl-stage{position:relative;width:100%;height:clamp(310px,48vh,420px)}
+.gl-stage canvas{width:100%;height:100%;display:block;cursor:pointer}
+.gl-panel{background:#fff;border-radius:26px;padding:18px;box-shadow:0 8px 0 #2522361c;display:grid;gap:12px}
+.gl-panel h2{margin:0;color:#a8550d;font-size:1.45rem}
+.gl-mission{background:#fff4df;border:2px solid #f0c26b;border-radius:16px;padding:11px 13px;font-size:.96rem;line-height:1.35;color:#3d2908}
+.gl-readout{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.gl-stat{background:#f2f0fa;border-radius:14px;padding:9px 11px;text-align:center}
+.gl-stat b{display:block;font-size:.76rem;text-transform:uppercase;color:#625c82}
+.gl-stat span{font:400 1.25rem/1.1 var(--puffy);color:#252236}
+.gl-tray{display:flex;flex-wrap:wrap;gap:7px}
+.gl-chip-btn{border:0;border-radius:14px;padding:8px 11px;min-height:42px;background:#efeae0;color:#252236;font:700 .88rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #25223620}
+.gl-chip-btn[aria-pressed=true]{background:#f3ae22;color:#1d2350}
+.gl-tip{background:#eef8f4;border-radius:18px;padding:13px 16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#1a473a}
+.gl-tip p{margin:0;max-width:none;font-size:.96rem}
+@media(max-width:860px){.gl-grid{grid-template-columns:1fr}.gl-benches{grid-template-columns:repeat(2,1fr)}.gl-stage{height:300px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

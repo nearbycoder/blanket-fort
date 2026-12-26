@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Chemistry</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#eff8f5;--text:#173634;--act:#1f997d;--on-act:#fff}
+.kc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.kc-score{background:#173634;color:#fff;padding:7px 14px;border-radius:99px;font:700 .95rem/1.2 var(--plain)}
+.kc-picker{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px;scrollbar-width:thin}
+.kc-tab{flex:none;border:0;border-radius:18px;padding:9px 13px;background:#fff;color:#173634;font:700 .9rem/1.15 var(--plain);cursor:pointer;display:flex;align-items:center;gap:7px;box-shadow:0 4px 0 #17363420,inset 0 0 0 2px #17363418;transition:transform .2s}
+.kc-tab:hover{transform:translateY(-2px)}
+.kc-tab[aria-pressed=true]{background:#1f997d;color:#fff;box-shadow:0 4px 0 #0f5746}
+.kc-tab .dot{width:10px;height:10px;border-radius:50%;background:#d2e6e0;flex:none}
+.kc-tab.done .dot{background:#f3ae22}
+.kc-tab[aria-pressed=true].done .dot{background:#ffe57a}
+.kc-bench{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:16px;align-items:start}
+.kc-stage-card{position:relative;border-radius:26px;overflow:hidden;background:#163038;box-shadow:0 9px 0 #17363428,inset 0 0 0 3px #fff}
+.kc-stage{position:relative;width:100%;height:clamp(310px,48vh,430px);touch-action:none}
+.kc-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.kc-hint{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}
+.kc-chip{background:#0f242ad9;color:#fff;padding:6px 12px;border-radius:14px;font:700 .88rem/1.25 var(--plain);box-shadow:inset 0 0 0 2px #ffffff24}
+.kc-panel{background:#fff;border-radius:26px;padding:18px;box-shadow:0 8px 0 #1736341f;display:grid;gap:12px}
+.kc-panel h2{margin:0;color:#125949;font-size:1.55rem}
+.kc-goal{background:#e7f7f2;border-radius:16px;padding:10px 12px;font-size:.96rem;line-height:1.35;color:#154a3e}
+.kc-ctrls{display:grid;gap:10px}
+.kc-row{display:flex;flex-wrap:wrap;gap:7px}
+.kc-mini-btn{border:0;border-radius:14px;padding:8px 11px;min-height:42px;background:#e9f4f1;color:#173634;font:700 .88rem/1.15 var(--plain);cursor:pointer;box-shadow:inset 0 -3px 0 #17363420;transition:transform .15s}
+.kc-mini-btn:hover{transform:translateY(-2px)}
+.kc-mini-btn[aria-pressed=true]{background:#f3ae22;color:#1d2350}
+.kc-mini-btn.tested{box-shadow:inset 0 0 0 2px #1f997d,inset 0 -3px 0 #17363420}
+.kc-ph-bar{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;height:18px;border-radius:8px;overflow:hidden}
+.kc-ph-bar span{display:block;height:100%;opacity:.45;transition:opacity .2s,transform .2s}
+.kc-ph-bar span.on{opacity:1;transform:scaleY(1.15)}
+.kc-why{background:#fff9ea;border:3px dashed #f3ae22;border-radius:22px;padding:15px 17px;margin-top:16px;color:#2e2514}
+.kc-why-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.kc-why h3{margin:0;color:#9e5c00}
+.kc-why p{margin:0 0 8px;max-width:none}
+.kc-home{background:#fff;border-radius:14px;padding:9px 12px;font-size:.92rem;color:#3d321c}
+@media(max-width:860px){.kc-bench{grid-template-columns:1fr}.kc-stage{height:300px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloud Spotter</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#4aa4e0;--text:#1d2b4a;--act:#265b9e;--on-act:#fff;overflow:hidden;--toast:110px}
+.full>canvas{cursor:crosshair}
+.hud{align-items:flex-start;flex-wrap:wrap;gap:8px}
+.hud .group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{background:#ffffffeb;color:#1d2b4a;border-radius:18px;padding:6px 12px;font:700 .95rem/1.15 var(--plain);text-shadow:none;box-shadow:0 4px 0 #152b4a38;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.hud .btn{min-height:44px;padding:.35em .9em;font-size:.95rem;text-shadow:none;--page:#fff}
+.modebar{position:absolute;z-index:4;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:min(680px,calc(100vw - 20px));pointer-events:none}
+.modebar>*{pointer-events:auto}
+.skybar{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;background:#ffffffeb;padding:6px 8px;border-radius:20px;box-shadow:0 5px 0 #152b4a38}
+.skybar button{border:0;border-radius:14px;padding:6px 11px;min-height:38px;background:#e7f2fc;color:#1d2b4a;font:700 .88rem/1 var(--plain);cursor:pointer;transition:transform .15s}
+.skybar button[aria-pressed=true]{background:#265b9e;color:#fff}
+.skybar button:active{transform:scale(.94)}
+.prompt-card{position:absolute;z-index:4;left:50%;top:68px;transform:translateX(-50%);width:min(480px,calc(100vw - 24px));background:#fffffff2;color:#1d2b4a;border-radius:22px;padding:12px 16px;box-shadow:0 6px 0 #152b4a33,0 14px 32px #0a183044;text-align:center}
+.prompt-card h3{margin:0 0 4px;font-size:1.2rem}
+.prompt-card p{margin:0 0 8px;font-size:.95rem;max-width:none}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.quiz-opts button{min-height:46px;font-size:.95rem;padding:8px 10px}
+.photo-card{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-1deg);width:min(380px,calc(100vw - 28px));max-height:calc(100% - 28px);overflow:auto;background:#fff;color:#1d2b4a;border-radius:14px;padding:14px;box-shadow:0 12px 0 #152b4a38,0 24px 50px #0a183066;text-align:center;animation:popcard .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes popcard{from{transform:translate(-50%,-36%) scale(.8) rotate(5deg);opacity:0}}
+.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:2px solid #d8e8f8;margin-bottom:8px}
+.photo-card .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.photo-card .tag{background:#e7f3ff;color:#1e4a80;border-radius:12px;padding:3px 9px;font:700 .82rem/1.2 var(--plain)}
+.photo-card p{font-size:.96rem;margin:0 auto 10px}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-top:10px}
+.atlas-item{border:2px solid #d5e6f8;border-radius:14px;background:#f7fbff;padding:8px;text-align:center;cursor:pointer;display:grid;gap:4px;align-content:start;color:#1d2b4a;font:700 .88rem/1.15 var(--plain)}
+.atlas-item.seen{background:#fff;border-color:#4ba3df}
+.atlas-item canvas{width:100%;aspect-ratio:4/3;border-radius:8px;background:#5aaee6}
+.atlas-item small{font-weight:400;opacity:.78;font-size:.78rem}
+@media(max-width:520px){
+  .hud{top:8px;left:8px;right:8px}
+  .hud .btn{padding:.3em .7em;font-size:.86rem;min-height:40px}
+  .pill{padding:4px 9px;font-size:.84rem;min-height:40px}
+  .prompt-card{top:60px;padding:10px 12px}
+  .quiz-opts{grid-template-columns:1fr 1fr;gap:6px}
+  .skybar button{padding:5px 8px;font-size:.8rem;min-height:36px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compass Club</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#edf5ec;--text:#193426;--act:#247a4b;--on-act:#fff}
+.cc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.cc-stamps{background:#193426;color:#ffe58a;padding:7px 14px;border-radius:99px;font:700 .95rem/1.2 var(--plain)}
+.cc-maps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cc-map-btn{border:0;border-radius:18px;padding:10px 8px;background:#fff;color:#193426;font:700 .92rem/1.15 var(--plain);cursor:pointer;box-shadow:0 4px 0 #19342620,inset 0 0 0 2px #19342618;display:grid;gap:2px;text-align:center}
+.cc-map-btn[aria-pressed=true]{background:#247a4b;color:#fff;box-shadow:0 4px 0 #114528}
+.cc-map-btn small{font:700 .78rem/1 var(--plain);opacity:.88}
+.cc-qbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cc-qnum{border:0;min-width:44px;height:40px;padding:0 11px;border-radius:14px;background:#fff;color:#193426;font:700 .9rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #1934261c}
+.cc-qnum.done{background:#2d9e64;color:#fff}
+.cc-qnum[aria-pressed=true]{outline:3px solid #193426;transform:translateY(-2px)}
+.cc-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;align-items:start}
+.cc-stage-card{position:relative;border-radius:26px;overflow:hidden;background:#2f86b8;box-shadow:0 9px 0 #19342628,inset 0 0 0 3px #fff}
+.cc-stage{position:relative;width:100%;height:clamp(330px,52vh,460px)}
+.cc-stage canvas{width:100%;height:100%;display:block;cursor:pointer}
+.cc-panel{background:#fff;border-radius:26px;padding:16px 18px;box-shadow:0 8px 0 #1934261c;display:grid;gap:12px}
+.cc-clue{background:#fff8e3;border:2px solid #e6b64c;border-radius:16px;padding:12px 14px;color:#382605}
+.cc-clue-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.cc-clue h2{margin:0;font-size:1.35rem;color:#8a5308}
+.cc-clue p{margin:0;font-size:.98rem;line-height:1.38}
+.cc-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cc-step{padding:4px 10px;border-radius:99px;font:700 .8rem/1.2 var(--plain);background:#f3e1b2;color:#543506}
+.cc-step.ok{background:#2d9e64;color:#fff}
+.cc-step.now{background:#e69b19;color:#fff}
+.cc-compass-box{background:#f5f2e6;border-radius:20px;padding:12px;display:grid;justify-items:center;gap:10px}
+.cc-dial-wrap{width:154px;height:154px;position:relative;touch-action:none}
+.cc-dial-wrap canvas{width:100%;height:100%;display:block;cursor:grab}
+.cc-dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
+.cc-dir{border:0;border-radius:12px;padding:7px 4px;min-height:38px;background:#fff;color:#193426;font:700 .88rem/1 var(--plain);cursor:pointer;box-shadow:0 3px 0 #1934261c}
+.cc-dir[aria-pressed=true]{background:#d94e2a;color:#fff}
+.cc-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;background:#fff;border-radius:22px;padding:14px 16px;margin-top:16px;box-shadow:0 6px 0 #19342616}
+.cc-leg-item{display:flex;align-items:center;gap:8px;font:700 .88rem/1.2 var(--plain);color:#234534}
+.cc-leg-dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid #19342644}
+@media(max-width:860px){.cc-grid{grid-template-columns:1fr}.cc-maps{grid-template-columns:repeat(2,1fr)}.cc-stage{height:320px}}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>

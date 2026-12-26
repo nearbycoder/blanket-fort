@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Parade</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="/shared/fort.css">
+<style>
+body{--page:#241e52;--text:#261f47;--act:#ff7b47;--on-act:#fff;overflow:hidden}
+.lp-root{position:relative;width:100%;height:100%;overflow:hidden;background:#1c1742}
+.lp-nav{position:absolute;z-index:7;inset:10px 10px auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;pointer-events:none}
+.lp-nav>*{pointer-events:auto}
+.lp-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.lp-tab{border:0;background:#ffffffd8;color:#261f47;border-radius:15px;padding:7px 13px;font:700 .9rem/1.1 var(--plain);cursor:pointer;min-height:42px;box-shadow:0 3px 0 #140f3344}
+.lp-tab[aria-pressed=true]{background:#ffbe4f;color:#261f47}
+.lp-panel{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(180deg,#1e1a4d 0%,#3c2b6e 55%,#7d4a6e 100%);padding:64px 12px calc(32px + env(safe-area-inset-bottom))}
+.lp-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.lp-card{background:#fffaf2;border-radius:26px;padding:14px 16px;box-shadow:0 8px 0 #140f3344;display:grid;gap:11px;color:#261f47}
+.lp-stage-box{border-radius:20px;background:radial-gradient(circle at 50% 45%,#4b377d,#1a1540);overflow:hidden;border:2px solid #ffe0a855}
+.lp-stage-box canvas{display:block;width:100%;height:260px}
+.shape-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
+.shape-btn{border:2.5px solid transparent;background:#f7efe4;border-radius:15px;padding:6px 4px;cursor:pointer;display:grid;justify-items:center;gap:3px;color:#261f47;font:700 .8rem/1.1 var(--plain)}
+.shape-btn canvas{width:54px;height:62px}
+.shape-btn[aria-pressed=true]{border-color:#ff7b47;background:#fff;box-shadow:0 3px 0 #261f4720}
+.swatches{display:flex;flex-wrap:wrap;gap:7px}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #261f4728;cursor:pointer;padding:0;background:var(--c)}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 3px #261f47;transform:scale(1.1)}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2.5px solid transparent;background:#f5ebe0;color:#261f47;border-radius:13px;padding:6px 11px;font:700 .85rem/1.1 var(--plain);cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{border-color:#ff7b47;background:#fff}
+.garland-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#261d54;border-radius:16px;padding:8px 10px;min-height:60px}
+.garland-item{border:2px solid #ffffff30;background:#ffffff14;border-radius:12px;padding:3px;cursor:pointer}
+.garland-item canvas{display:block;width:38px;height:48px}
+.parade-bar{position:absolute;z-index:6;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;pointer-events:none}
+.parade-bar>*{pointer-events:auto}
+.pill{background:#fffaf2f0;color:#261f47;border-radius:15px;padding:6px 12px;font-weight:700;font-size:.9rem;box-shadow:0 3px 0 #140f3344;display:inline-flex;align-items:center;gap:6px}
+.pill b{font:400 1.15rem/1 var(--puffy);color:#d95526}
+.chime-btn{min-height:58px;padding:.5em 1.6em;font-size:1.15rem;border-radius:22px;background:linear-gradient(180deg,#ffce54,#ff8a3d);color:#2a1808;border:0;font-weight:800;box-shadow:0 6px 0 #9e4414;cursor:pointer}
+.chime-btn:active{transform:translateY(3px);box-shadow:0 3px 0 #9e4414}
+@media(max-width:820px){
+  .lp-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lp-stage-box canvas{height:200px}
+  .shape-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lp-panel{padding-top:98px}
+}
+</style>
+</head>
+<body><main id="main"></main><script type="module" src="site.js"></script></body>
+</html>
