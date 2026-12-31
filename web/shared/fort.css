@@ -40,6 +40,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn svg { width: 24px; height: 24px; flex: none; }
 .field { display: grid; gap: 6px; font-weight: 700; }
 input:not([type=checkbox], [type=range], [type=color]), textarea, select { font-weight: 400; min-height: 48px; padding: .5em .8em; border: 2px solid color-mix(in srgb, currentColor 45%, transparent); border-radius: 14px; background: var(--sheet); color: var(--ink); width: 100%; }
+select { min-width: 0; max-width: 100%; text-overflow: ellipsis; --arrow-inset: .75em; }
+select:enabled { cursor: pointer; }
+/* Keep the native picker and let the system draw its own arrow in forced colors. */
+@media not (forced-colors: active) {
+  select:not([multiple], [size]:not([size="1"])) {
+    -webkit-appearance: none; appearance: none;
+    padding-right: calc(var(--arrow-inset) + 1.4em);
+    background-image: url('chevron-down.svg'); background-repeat: no-repeat;
+    background-position: right var(--arrow-inset) center; background-size: .9em auto;
+  }
+  input[list]::-webkit-calendar-picker-indicator {
+    color: transparent; opacity: 1; cursor: pointer;
+    background: url('chevron-down.svg') center / .9em auto no-repeat;
+  }
+}
 input[type=checkbox] { width: 26px; height: 26px; accent-color: var(--pine); flex: none; margin: 0; }
 input[type=range] { accent-color: var(--act); min-height: 32px; }
 .check { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
