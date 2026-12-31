@@ -2,6 +2,7 @@ import { h, api, modal, oops, sound, calm, pick, inBrowser } from '/shared/fort.
 import { face, icon } from '/shared/art.js';
 import { sky, ground, fireflies } from '/shared/magic.js';
 import { TENT } from '/shared/places.js';
+import { counts } from '/shared/edition.js';
 const main = document.querySelector('#main');
 async function show() {
   const d = await api('door').catch((e) => { oops(e); return null; }); if (!d) return;
@@ -10,7 +11,8 @@ async function show() {
     h('p', { class: 'lead' }, d.kids.length ? "Who's coming in?" : d.open ? 'A whole little internet, just for kids. No ads, no strangers, and it works without the internet.' : 'Nobody lives here yet.'),
     h('div', { class: 'who' }, d.kids.map((k, i) => h('button', { class: 'kid', style: `--i:${i}`, type: 'button', onclick: () => (k.knock ? knock(k) : enter(k).catch(oops)) }, h('span', { class: `lamp fabric-${k.fabric}` }, h('i'), h('span', { style: 'display:block;height:100%', svg: face(k.face) })), h('b', k.name))), d.open && !d.pin && d.kids.length > 0 && h('button', { class: 'kid', style: `--i:${d.kids.length}`, type: 'button', onclick: () => join(d) }, h('span', { class: 'lamp fabric-sky' }, h('i'), h('span', { style: 'display:grid;place-items:center;height:100%;font:400 4rem/1 var(--puffy);color:#fff' }, '+')), h('b', "I'm new"))),
     d.open && !d.kids.length && h('button', { class: 'btn big', type: 'button', onclick: () => join(d) }, 'Come inside'),
-    d.open ? h('div', { class: 'row', style: 'justify-content:center' }, inBrowser && h('a', { class: 'btn soft', href: '/get/' }, 'Keep it offline'), h('a', { class: 'btn soft', href: '/grownups/' }, 'Grown-ups')) : h('a', { class: d.kids.length ? 'btn soft' : 'btn', href: '/grownups/' }, d.kids.length ? 'Grown-ups' : 'Grown-ups: add a child')].filter(Boolean));
+    d.open ? h('div', { class: 'row', style: 'justify-content:center' }, inBrowser && h('a', { class: 'btn soft', href: '/get/' }, 'Keep it offline'), h('a', { class: 'btn soft', href: '/grownups/' }, 'Grown-ups')) : h('a', { class: d.kids.length ? 'btn soft' : 'btn', href: '/grownups/' }, d.kids.length ? 'Grown-ups' : 'Grown-ups: add a child'),
+    counts && h('small', { style: 'text-align:center' }, 'This website counts visits anonymously, without cookies.')].filter(Boolean));
 }
 // Make your own room: a name, a face and a blanket. Nothing else is asked, and nothing leaves the device.
 function join(d) {

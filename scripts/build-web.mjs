@@ -15,7 +15,7 @@ if (fs.existsSync(out) && fs.readdirSync(out).length && !fs.existsSync(path.join
 fs.rmSync(out, { recursive: true, force: true }); fs.cpSync(web, out, { recursive: true });
 const write = (f, s) => fs.writeFileSync(path.join(out, f), s), read = (f) => fs.readFileSync(path.join(out, f), 'utf8');
 
-write('shared/edition.js', "export const edition = 'browser';\n");
+write('shared/edition.js', `export const edition = 'browser';\nexport const counts = ${COUNTED.size > 0};\n`);
 write('shared/sites.json', JSON.stringify(readSites(web)));
 if (version) write('shared/release.js', read('shared/release.js').replace('VERSION = null', `VERSION = ${JSON.stringify(version.replace(/^v/, ''))}`));
 write('404.html', read('lost/index.html').replace(/src="lost\.js"/, 'src="/lost/lost.js"'));
@@ -24,7 +24,7 @@ write('CNAME', `${domain}\n`); write('.nojekyll', ''); write('robots.txt', 'User
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'";
 const COUNTER = `<script async crossorigin="anonymous" referrerpolicy="no-referrer" src="${STATS}/t.js?k=bhp_l5rPNrRlLPuJ_YeYgV6prp4A6TzkkpGExg7t7C9IwaI"></script>`;
 const HEAD = (counted) => `<meta http-equiv="Content-Security-Policy" content="${counted ? CSP.replace(/(script|connect)-src 'self'/g, `$& ${STATS}`) : CSP}"><meta name="referrer" content="same-origin"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/shared/icons/180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1d2350">${counted ? COUNTER : ''}`;
-const about = 'A magical little internet just for kids, that works completely offline. Games, stories, science, drawing, music and more. Free and open source, with no ads, no accounts and no tracking.';
+const about = 'A magical little internet just for kids, that works completely offline. Games, stories, science, drawing, music and more. Free and open source, with no ads, no accounts and no tracking inside.';
 const SHARE = `<meta name="description" content="${about}"><link rel="canonical" href="https://${domain}/"><meta property="og:title" content="Blanket Fort"><meta property="og:description" content="${about}"><meta property="og:image" content="https://${domain}/shared/icons/share.png"><meta property="og:url" content="https://${domain}/"><meta name="twitter:card" content="summary_large_image">`;
 const list = () => fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => path.relative(out, path.join(d.parentPath, d.name)).split(path.sep).join('/')).sort();
 for (const f of list()) if (f.endsWith('.html')) { const s = read(f); if (!s.includes('<meta charset="utf-8">')) throw new Error(`${f} has no <meta charset="utf-8">`); write(f, s.replace('<meta charset="utf-8">', `<meta charset="utf-8">${HEAD(COUNTED.has(f))}${f === 'index.html' ? SHARE : ''}`)); }

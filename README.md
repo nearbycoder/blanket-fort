@@ -2,7 +2,7 @@
 
 # Blanket Fort
 
-A whole little internet, just for kids, that works with no internet at all. Games, stories, science, drawing, music, maps, a newspaper, notes to your brother in the next room. No ads, no accounts, no strangers, no tracking.
+A whole little internet, just for kids, that works with no internet at all. Games, stories, science, drawing, music, maps, a newspaper, notes to your brother in the next room. No ads, no accounts, no strangers, no tracking inside.
 
 **[blanketfort.online](https://blanketfort.online)**
 
@@ -28,7 +28,7 @@ There is also a dust bunny hiding in every place, a yarn map of where you have b
 
 ## Three ways to have one
 
-**On the website.** Open [blanketfort.online](https://blanketfort.online) and go in. Everything a child makes is saved in that browser, on that device. Press *Keep the whole fort* once (about 30 MB, music and all) and it works with no connection from then on. Clearing the browser's site data empties the fort, so the Grown-ups page can save a copy of everything to a file.
+**On the website.** Open [blanketfort.online](https://blanketfort.online) and go in. Everything a child makes is saved in that browser, on that device. Press *Keep the whole fort* once (about 30 MB, music and all) and it works with no connection from then on. Clearing the browser's site data empties the fort, so the Grown-ups page can save a copy of everything to a file. The website counts visits anonymously, without cookies.
 
 **As an app.** For Mac, Windows and Linux. The first downloads are on their way to [Releases](https://github.com/nearbycoder/blanket-fort/releases). There is no address bar and no search engine, and the app refuses every request that would leave the computer.
 
